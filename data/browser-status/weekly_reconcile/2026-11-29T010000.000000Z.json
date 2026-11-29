@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-11-29T01:00:00+00:00",
+    "expected": {
+      "brave": [
+        "brave-android-changelog",
+        "brave-blog",
+        "brave-releases"
+      ],
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "opera": [
+        "opera-desktop",
+        "opera-mobile",
+        "opera-news"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "vivaldi": [
+        "vivaldi-android",
+        "vivaldi-desktop",
+        "vivaldi-ios"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "weekly_reconcile",
+    "origin": "daily",
+    "registry": "1a852e5aee881c45e9bb5eef4380402bb95d6624de529d88b43d82ea47203f09",
+    "start": "2026-01-01T00:00:00+09:00"
+  },
+  "browsers": {
+    "brave": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "chrome": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "edge": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null,
+      "effects": [
+        {
+          "feature_id": "feature-22acebbdbfb827df1f29d2b5",
+          "source_id": "edge-mobile-stable",
+          "item": "src-127f9ee0ad00c5d386f92c68",
+          "revision": "sr-54082b5552f67e814d5427be",
+          "snapshot": "f9a6627c1ec31fb1121603e9aaea57608d05832658e3aa490369bc7781fb923b",
+          "quote": "b5dcef2042b63bddc62146b54c15bed26a0ae02821b00b3b074d252c4014bb17",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-31e7a43c429829224b786171",
+          "source_id": "edge-stable-archive",
+          "item": "src-2b5a3caba6159864af0b2b2b",
+          "revision": "sr-140fd5759db63348afdb2744",
+          "snapshot": "ec8ad58a8bd0906d1813db3ac020f27d13944253f885cf1bc4dcdc388de71190",
+          "quote": "faa27a1b93e147d36c2a8d93057c7de48515b4ef85517e469aec1314f97bc4d7",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-32ba2488e8d22baa33485e41",
+          "source_id": "edge-stable-archive",
+          "item": "src-8745d21b7d3570dc3601be4d",
+          "revision": "sr-15cd444b28abf413059632fc",
+          "snapshot": "6ceaa87ae6f554ce42812c957a667e9174d963300af27577a6127737bc71d8ed",
+          "quote": "a087185c26251e12869084587299ec1574c3343aa4323483d18ac5252a09a481",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-38275a18759c4f293f2d3862",
+          "source_id": "edge-stable-archive",
+          "item": "src-e1375bca234e44ee098e15d1",
+          "revision": "sr-07c3fa959d7589118fb8d890",
+          "snapshot": "cd0262ba99b46b31b958967640191136a4f4d4f2c86c0cdc454af11ae6ab2dde",
+          "quote": "ba2410142d32aae6bf54601ba823f3709e3984ee935c8312e8a00e15c6155ed5",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4a55ccda0697e7322768ed21",
+          "source_id": "edge-stable-archive",
+          "item": "src-b7f2d82fbd927c61f7cda64c",
+          "revision": "sr-e4c3797f1792df893a7b151d",
+          "snapshot": "4ab931a849c37ba87336f76d39671b159e7e6d28d5e6985e0ba2739002851505",
+          "quote": "42ba976a807185962731e94255c1b51c1049a519dfa277f25d17232391dcbfda",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-f80cf0242f027ba378e8cb15",
+          "source_id": "edge-stable-archive",
+          "item": "src-0966406fccf1adac9687a3ee",
+          "revision": "sr-866e65051ef645b8836817f8",
+          "snapshot": "8ec396cc69ca0417077844fddb9bbc23ecbbd67643e7016aa848dd89744c0663",
+          "quote": "c2e7f01166f10e0f203a7d659730354fb90ff7abadc3005546e5d942dbcda9f7",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-faf4b7eaa2d06151dd01b508",
+          "source_id": "edge-stable-archive",
+          "item": "src-cacf7779338519e25a69ba56",
+          "revision": "sr-b9cd220f9254730aff327224",
+          "snapshot": "799666a56b39b61fe7a1880931c6c73a8f5aeea025a1a62c83c408cd4718d7c8",
+          "quote": "5575ababb1cfb465c1bb13b80dd2a59a88ff96d129b54726423e9053169b90b0",
+          "changed": true
+        }
+      ]
+    },
+    "firefox": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "opera": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "safari": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "vivaldi": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "whale": {
+      "status": "complete",
+      "classification": "aac7370bf6c11ee217ca1e0a27e85badbba68c35b33094c58de1139e535d6980",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    }
+  },
+  "checksum": "c92721d3eb1f1836eca68f293ca5a5fd70fe555fbfbdbc172c4c55e38d99d9ba"
+}

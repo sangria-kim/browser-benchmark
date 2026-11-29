@@ -15742,6 +15742,42 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-22acebbdbfb827df1f29d2b5",
+    "browser": "edge",
+    "canonical_key": "edge-ios-page-info-certificate",
+    "title": "Edge iOS 실험에서 페이지 정보 패널에 TLS 인증서 정보 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-127f9ee0ad00c5d386f92c68"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-127f9ee0ad00c5d386f92c68": [
+        "sr-54082b5552f67e814d5427be"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-54082b5552f67e814d5427be": "[iOS] Support to view SSL/TLS certificate information from the PageInfo panel (Under Experiment)"
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-01-01",
+      "cutoff": "2026-11-29T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-04-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-22ce3f32b911f06f8822ddce",
     "browser": "chrome",
     "canonical_key": "chromestatus:5222897150853120",
@@ -21829,6 +21865,42 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-31e7a43c429829224b786171",
+    "browser": "edge",
+    "canonical_key": "edge-address-bar-clipboard-suggestions",
+    "title": "Edge 주소 표시줄에 복사한 텍스트와 링크 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2b5a3caba6159864af0b2b2b"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-2b5a3caba6159864af0b2b2b": [
+        "sr-140fd5759db63348afdb2744"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-140fd5759db63348afdb2744": "Clipboard suggestions in the address bar . Microsoft Edge can suggest content based on text and links copied to the clipboard directly in the address bar dropdown. Admins can control availability of this feature using the AddressBarClipboardSuggestEnabled policy."
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-01-01",
+      "cutoff": "2026-11-29T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-07-31",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-31fe019e93db2403077d84db",
     "browser": "chrome",
     "canonical_key": "chromestatus:5753701012602880",
@@ -22149,6 +22221,42 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-32ba2488e8d22baa33485e41",
+    "browser": "edge",
+    "canonical_key": "edge-drop-retirement",
+    "title": "Edge 152에서 Drop 종료",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8745d21b7d3570dc3601be4d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-8745d21b7d3570dc3601be4d": [
+        "sr-15cd444b28abf413059632fc"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-15cd444b28abf413059632fc": "Drop is retired . We're simplifying Microsoft Edge. Drop is retired in Microsoft Edge version 152."
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-01-01",
+      "cutoff": "2026-11-29T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-08-27",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -24471,6 +24579,42 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-38275a18759c4f293f2d3862",
+    "browser": "edge",
+    "canonical_key": "edge-sleeping-tabs-default-timeout",
+    "title": "Edge 절전 탭 기본 대기 시간을 2시간에서 15분으로 단축",
+    "aliases": [],
+    "source_item_ids": [
+      "src-e1375bca234e44ee098e15d1"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-e1375bca234e44ee098e15d1": [
+        "sr-07c3fa959d7589118fb8d890"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-07c3fa959d7589118fb8d890": "Sleeping tabs timer default changed . Starting with Microsoft Edge version 152.0.4188.0, the default sleeping tabs timer changed from 2 hours to 15 minutes. Users can manage the experience in Edge settings at edge://settings/system/managePerformance ."
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-01-01",
+      "cutoff": "2026-11-29T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-10-15",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -31562,6 +31706,42 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-4a55ccda0697e7322768ed21",
+    "browser": "edge",
+    "canonical_key": "edge-collections-retirement",
+    "title": "Edge 149에서 컬렉션 제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b7f2d82fbd927c61f7cda64c"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-b7f2d82fbd927c61f7cda64c": [
+        "sr-e4c3797f1792df893a7b151d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-e4c3797f1792df893a7b151d": "Collections retirement . Collections have been removed in this update. Users can no longer access or use the feature. To keep saved content, users can export it, or move all pages to Favorites before updating to Microsoft Edge Stable 149. For more information, see Organize your ideas with Collections in Microsoft Edge - Microsoft Support ."
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-01-01",
+      "cutoff": "2026-11-29T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-06-04",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -103741,6 +103921,42 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-f80cf0242f027ba378e8cb15",
+    "browser": "edge",
+    "canonical_key": "edge-business-watermark-protection",
+    "title": "Edge for Business 미리보기에서 민감한 콘텐츠 위에 워터마크 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0966406fccf1adac9687a3ee"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-0966406fccf1adac9687a3ee": [
+        "sr-866e65051ef645b8836817f8"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-866e65051ef645b8836817f8": "Watermarking Protection in Microsoft Edge for Business. Watermarking Protection in Microsoft Edge helps organizations visibly reinforce data protection policies by overlaying a persistent watermark on sensitive content viewed in the browser. This feature is designed to deter unauthorized sharing, support compliance efforts, and increase user awareness when handling confidential information. For more information, see Watermarking Protection . Note that this experience is in public preview and can be accessed by opting in to targeted release in the Microsoft 365 admin center ."
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-01-01",
+      "cutoff": "2026-11-29T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-02-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-f816e286c5d6b05939ac9e4c",
     "browser": "chrome",
     "canonical_key": "chromestatus:5180316371124224",
@@ -104889,6 +105105,42 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-faf4b7eaa2d06151dd01b508",
+    "browser": "edge",
+    "canonical_key": "edge-windows-profile-desktop-shortcut",
+    "title": "Windows용 Edge 프로필 설정에서 바탕 화면 바로가기 생성·제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-cacf7779338519e25a69ba56"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-cacf7779338519e25a69ba56": [
+        "sr-b9cd220f9254730aff327224"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b9cd220f9254730aff327224": "Add setting to create or remove profile desktop shortcut for Windows . A new toggle is added in the profile settings to give users the ability to create or remove the profile desktop shortcut. Available only for Windows devices. Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout."
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-01-01",
+      "cutoff": "2026-11-29T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-04-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
