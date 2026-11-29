@@ -140,18 +140,18 @@ collect_daily
 
 1. 수집 프로세스가 끝났고 조사가 남았으면 `daily --record-incomplete`로 일일 상태를 남깁니다. 확인한 기능마다 `daily --save-item "$RUN/item.json"`을 실행합니다. 입력은 위의 **기능 한 건 저장** 형식을 따릅니다. 신규 기능에는 `browser`, `canonical_key`, `title`, 공식 `url`을 넣습니다. `source_id`로 등록 출처를 지정할 수 있습니다. 기존 후보는 `source_id`, `source_item_id`, 최신 `revision_id`로 해당 공식 URL과 원문을 지정합니다. `facts.version`, `facts.platform`, `facts.channel`, `facts.rollout_status`와 `evidence_quote`는 확인한 값만 넣습니다. 건별 저장도 전체 조사가 남으면 두 건수를 `null`로 기록합니다.
 2. 조사할 수 있게 된 출처는 `collect_daily --resume`으로 이어갑니다. 처음에 `--reviewed-attributions` 또는 `--brave-release-metadata`를 사용했다면 첫 수집과 재개 양쪽에 같은 내용의 파일을 지정합니다. 같은 기능·동일 근거는 다시 저장해도 한 건입니다. 코드·데이터 Git 커밋이나 고정한 기준이 바뀌었으면 이전 디렉터리를 보존하고 같은 마감에 새 `RUN_ID`와 `RUN`을 지정해 `collect_daily`로 시작합니다. 새 실행은 응답을 다시 받으므로 비공개 캐시 공간을 확보합니다.
-3. 필수 출처가 모두 끝나고 후보를 전부 판정한 브라우저만 `daily --save-browser firefox --save-features "$RUN/firefox.json"`과 같은 명령으로 확정합니다. 각 브라우저 파일에는 그 브라우저의 `decisions`와 모든 일반 후보의 `dispositions`를 넣습니다. 건별 저장에 사용한 동일한 항목·리비전은 `selected`로 지정하면 됩니다. URL만으로 저장한 뒤 실제 후보가 별도 ID로 나타나면 그 후보는 `selected`, `decisions`에는 같은 기능 키와 `change_kind: evidence_only`를 넣어 원문을 연결합니다. 후보가 없는 브라우저의 파일은 `{"decisions":[],"dispositions":[]}`입니다.
-4. 이 마감의 `data/browser-status/daily/2026-11-25T220000.000000Z.json`에서 `scope.expected`의 모든 브라우저가 `complete`인지 확인합니다. `data/daily-status/2026-11-26.json`의 `status`가 `complete`일 때만 최종 `collected_feature_count`와 `change_count`를 사용합니다. 중간 상태는 후보를 계속 조사합니다.
+3. 각 브라우저의 필수 출처 확인과 후보 판정을 마칠 때마다 `daily --save-browser firefox --save-features "$RUN/firefox.json"`과 같은 명령으로 확정합니다. 각 브라우저 파일에는 그 브라우저의 `decisions`와 모든 일반 후보의 `dispositions`를 넣습니다. 건별 저장에 사용한 동일한 항목·리비전은 `selected`로 지정하면 됩니다. URL만으로 저장한 뒤 실제 후보가 별도 ID로 나타나면 그 후보는 `selected`, `decisions`에는 같은 기능 키와 `change_kind: evidence_only`를 넣어 원문을 연결합니다. 후보가 없는 브라우저의 파일은 `{"decisions":[],"dispositions":[]}`입니다.
+4. 이 마감의 `data/browser-status/daily/2026-11-25T220000.000000Z.json`에서 `scope.expected`의 각 브라우저와 `browsers`의 상태를 대조합니다. 조사 결과를 보고할 때도 각 브라우저의 완료 여부를 따로 표시합니다. 아직 첫 건별·브라우저별 저장 전이라 상세 파일이 없으면, 해당 실행에 고정한 일일 대상 브라우저를 각각 미완료로 기록합니다. `data/daily-status/2026-11-26.json`의 `status`가 `complete`일 때만 최종 `collected_feature_count`와 `change_count`를 사용합니다. 중간 상태는 후보를 계속 조사합니다.
 
 ## 일일 수집 상태 파일
 
-건별·브라우저별 저장을 시작하지 않고 전체 조사를 한 번에 마치는 기존 경로는 같은 `--daily-status` 수집 후 `daily --save-features "$RUN/features.json"`을 사용합니다. 기본 수집 및 수동·백필 실행은 일일 상태 파일을 만들지 않습니다. 같은 시점의 UTC 마감 입력도 허용하며 공개 파일에는 한국 날짜와 `+09:00` 마감을 기록합니다.
+새 일일 조사는 모든 대상 브라우저를 각각 `--save-browser`로 확정합니다. 과거에 전체 저장으로 완료한 날짜는 기존 일일 상태 파일을 사용합니다. 기본 수집 및 수동·백필 실행은 일일 상태 파일을 만들지 않습니다. 같은 시점의 UTC 마감 입력도 허용하며 공개 파일에는 한국 날짜와 `+09:00` 마감을 기록합니다.
 
 분류를 끝내고 회귀 및 저장 경로 검증을 통과한 뒤 저장합니다. 이 모드의 분류 항목에 `change_kind`를 지정합니다. 실제 기능 추가·변경에는 `product_change`를 쓰고, 기능이 동일한 기존 항목의 공식 근거만 보강할 때는 `evidence_only`를 씁니다. 소스 본문이나 링크 변경만으로는 기능 변경이 아닙니다. 최상위 `collected_feature_count`는 이 실행에서 채택한 고유 기능 수입니다. 기능마다 한 번만 세며, 근거 보강만 한 기능도 포함합니다. 제외·미변경으로 판정한 후보는 세지 않습니다. `change_count`는 그중 실제 기능 추가·변경 수입니다.
 
 이 모드의 비공개 분류 파일은 `decisions`와 `dispositions` 배열을 갖는 객체입니다. `decisions`에는 위 기능 분류와 `change_kind`를 사용합니다. `dispositions`에는 각 후보의 `source_id`, `source_item_id`, 최신 `revision_id`, `disposition`을 한 번씩 기록합니다. 결과는 `selected`, `excluded`, `unchanged` 중 하나입니다. `selected`인 후보만 기능 분류 행과 연결됩니다. 판정이 없거나 미해결인 후보가 하나라도 있으면 완료로 저장하지 않습니다. 후보가 있지만 모두 제외하면 `decisions`만 빈 배열입니다. 두 배열이 모두 비는 경우는 후보가 없는 날뿐입니다. 일반 수집의 기존 배열 형식은 그대로입니다.
 
-브라우저별 저장을 사용하지 않고 일일 전체 검증을 마치지 못했으면 `--save-features` 대신 같은 실행에 `--record-incomplete`를 사용합니다. 이 단계는 두 건수를 `null`로 기록하고 후보를 보존합니다. `--allow-partial`로 완료 상태를 쓸 수 없습니다. 같은 날짜의 완료 상태는 미완료 재시도로 후퇴하지 않습니다. 완료본이 있으면 같은 날짜의 재실행은 기능 변경이나 건수 변경을 덮어쓰지 않습니다.
+첫 건별·브라우저별 저장 전에는 `--record-incomplete`로 일일 합계가 미확정임을 기록할 수 있습니다. 이 명령은 브라우저별 상세 파일을 생성하지 않습니다. `--allow-partial`로 완료 상태를 쓸 수 없습니다. 같은 날짜의 완료 상태는 미완료 재시도로 후퇴하지 않습니다. 완료본이 있으면 같은 날짜의 재실행은 기능 변경이나 건수 변경을 덮어쓰지 않습니다.
 
 잘못된 이름으로 커밋한 영수증은 원래 경로와 내용으로 복원한 뒤 새 커밋을 만듭니다. 현재 작업 트리와 Git HEAD에 잘못된 파일이 남아 있으면 저장과 검증이 중단됩니다. 정상 경로의 이전 확정 기록은 이름 변경이나 삭제 후에도 유지됩니다.
 
@@ -164,7 +164,7 @@ collect_daily
 
 ### 브라우저별 저장과 재시도
 
-일일 상태 실행이나 주간 전체 대조에서는 검증을 마친 브라우저부터 저장할 수 있습니다.
+일일 조사에서는 검증을 마친 브라우저부터 저장합니다. 주간 전체 대조에서도 브라우저별 저장을 사용할 수 있습니다.
 예를 들어 Firefox의 모든 필수 출처가 같은 마감으로 수집되면, Firefox 후보만 담은 분류 파일을 준비합니다.
 각 후보의 최종 판정과 채택한 기능의 `change_kind`는 위 일일 형식과 같습니다.
 

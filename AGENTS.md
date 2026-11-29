@@ -37,4 +37,6 @@ Use clear, short sentences in repository documents and pull requests. Follow ASD
 
 Collect browser updates from enabled entries in `config/sources.yml`. Classify each item using `docs/collection-policy.md`. Save only browser features and their official evidence. Keep all other candidates and operational files outside the repository.
 
+For each daily run, record a separate status for every browser in the daily scope. Save each browser with `--save-browser` as soon as its required sources, classifications and evidence pass validation. Keep unfinished browsers incomplete. Mark the day complete only after every browser in scope is complete.
+
 Finish collection when the feature catalog and its evidence are validated. Internal transfer preparation, packaging, import, synchronization and downstream analysis belong to the consumer. Preserve existing historical records and links.
