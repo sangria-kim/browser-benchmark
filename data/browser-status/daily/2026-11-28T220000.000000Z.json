@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-11-28T22:00:00+00:00",
+    "expected": {
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "daily",
+    "origin": "daily",
+    "registry": "1a852e5aee881c45e9bb5eef4380402bb95d6624de529d88b43d82ea47203f09",
+    "start": "2026-10-30T07:00:00+09:00"
+  },
+  "browsers": {
+    "chrome": {
+      "status": "complete",
+      "classification": "fff62ea236cf2c80450ac747f1cba3fa1e69dfb22ad16625484fdab2aae75aa6",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "edge": {
+      "status": "complete",
+      "classification": "36ba9726410264edb534ef29cee5b889206e709af7659d8946945f260d7c42d0",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "firefox": {
+      "status": "complete",
+      "classification": "71bd3061f5a7b95a39916d9d4f287d50a1981bdc12a517c03b8861a0d7b4d07a",
+      "effects": [
+        {
+          "feature_id": "feature-12a34159ba7712cf9b116602",
+          "source_id": "firefox-android",
+          "item": "src-6d2058fee30f55ec66051cad",
+          "revision": "sr-2a3a162208f2a7c0ce911d8d",
+          "snapshot": "3318bc301026fd685ec76ed567e4d36b0653c4c3ac7be1330751daa44d0dcfa0",
+          "quote": "abb0c637c5a6549aef20977f3a87225ea9d5807048fc67e9920fff1a215f8034",
+          "changed": false
+        },
+        {
+          "feature_id": "feature-56939d95e3a00ca2898a81f5",
+          "source_id": "firefox-android",
+          "item": "src-386d14a1c28caa74e4c5269f",
+          "revision": "sr-d22234b0036174cb80866911",
+          "snapshot": "d8647943256340e5fc24ea83b8b7798000997b5c05edff78ac9deb435317aa67",
+          "quote": "380a45f221429236861cb3eb965180172ccaeb00b2c7d1a4007100cbdd94f3a9",
+          "changed": false
+        },
+        {
+          "feature_id": "feature-6057056abac64c778f6684c0",
+          "source_id": "firefox-releases",
+          "item": "src-dbe377dbef5adfef3e646796",
+          "revision": "sr-44da50adbc65f6073358f5fc",
+          "snapshot": "6676198bc44278df63e32ce00b053493be63188290a95bb68221c85304039c54",
+          "quote": "955c523cf4257593b0600eb47eb83d80d660a321ecee3fdd838b3589040cd4f9",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-9cdc2542e74f8bc5ad4e7a2e",
+          "source_id": "firefox-android",
+          "item": "src-9bf3a131f939ebe26a80315d",
+          "revision": "sr-05282f42adb1e2919ff2de2e",
+          "snapshot": "f30086652109712b8ff01deea506d39b27ca34cbcd0f6db2fc1d907139159e2a",
+          "quote": "bf9724a894507794d8253548bdc618645eff0ebb94a4f93b2f74eba6982aa9a2",
+          "changed": false
+        }
+      ],
+      "change_count": 1,
+      "collected_feature_count": 4
+    },
+    "safari": {
+      "status": "complete",
+      "classification": "861d3c94bebd08faf2de0c28619ee3f5d8b9d3a960c3939b5b00a95fc4c10f4d",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "whale": {
+      "status": "complete",
+      "classification": "05e0c6081552305d680b38c6b5cf2d52a27aec8591a232732bc62bdbbcfd87f3",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    }
+  },
+  "checksum": "35a9e9b3cd66b9253bdd50aad4fbc9271dc2b58274b89b7d82219263ecb05fad"
+}
