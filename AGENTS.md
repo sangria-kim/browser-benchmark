@@ -35,6 +35,10 @@ Use clear, short sentences in repository documents and pull requests. Follow ASD
 
 ## Collection scope
 
-Collect browser updates from enabled entries in `config/sources.yml`. Classify each item using `docs/collection-policy.md`. Save only browser features and their official evidence. Keep all other candidates and operational files outside the repository.
+Collect browser updates from enabled entries in `config/sources.yml`. Classify each item using `docs/collection-policy.md`. Save browser features, their official evidence and the required collection status records. Keep other candidates and operational files outside the repository.
 
-Finish collection when the feature catalog and its evidence are validated. Internal transfer preparation, packaging, import, synchronization and downstream analysis belong to the consumer. Preserve existing historical records and links.
+For each daily run, record a separate status for every browser in the daily scope. Save each browser with `--save-browser` as soon as its required sources, classifications and evidence pass validation. Keep unfinished browsers incomplete. Mark the day complete only after every browser in scope is complete.
+
+For every browser update investigation, including daily, weekly and user-requested work, update [the collection status table](reports/collection-status.md) and link it in the results PR. Follow the date and retry rules in [the collection policy](docs/collection-policy.md#조사-완료표와-pr). Count a browser as failed only if its investigation started and did not finish. Append one result line in the same report for every investigation, even if the table stays the same. Include that change in the results PR.
+
+After you validate the feature catalog and its evidence, record the investigation result in the table. Internal transfer preparation, packaging, import, synchronization and downstream analysis belong to the consumer. Preserve existing historical records and links.
