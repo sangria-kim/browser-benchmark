@@ -143,7 +143,13 @@ collect_daily
 1. 수집 프로세스가 끝났고 조사가 남았으면 `daily --record-incomplete`로 일일 상태를 남깁니다. 확인한 기능마다 `daily --save-item "$RUN/item.json"`을 실행합니다. 입력은 위의 **기능 한 건 저장** 형식을 따릅니다. 신규 기능에는 `browser`, `canonical_key`, `title`, 공식 `url`을 넣습니다. `source_id`로 등록 출처를 지정할 수 있습니다. 기존 후보는 `source_id`, `source_item_id`, 최신 `revision_id`로 해당 공식 URL과 원문을 지정합니다. `facts.version`, `facts.platform`, `facts.channel`, `facts.rollout_status`와 `evidence_quote`는 확인한 값만 넣습니다. 건별 저장도 전체 조사가 남으면 두 건수를 `null`로 기록합니다.
 2. 조사할 수 있게 된 출처는 `collect_daily --resume`으로 이어갑니다. 처음에 `--reviewed-attributions` 또는 `--brave-release-metadata`를 사용했다면 첫 수집과 재개 양쪽에 같은 내용의 파일을 지정합니다. 같은 기능·동일 근거는 다시 저장해도 한 건입니다. 코드·데이터 Git 커밋이나 고정한 기준이 바뀌었으면 이전 디렉터리를 보존하고 같은 마감에 새 `RUN_ID`와 `RUN`을 지정해 `collect_daily`로 시작합니다. 새 실행은 응답을 다시 받으므로 비공개 캐시 공간을 확보합니다.
 3. 각 브라우저의 필수 출처 확인과 후보 판정을 마칠 때마다 `daily --save-browser firefox --save-features "$RUN/firefox.json"`과 같은 명령으로 확정합니다. 각 브라우저 파일에는 그 브라우저의 `decisions`와 모든 일반 후보의 `dispositions`를 넣습니다. 건별 저장에 사용한 동일한 항목·리비전은 `selected`로 지정하면 됩니다. URL만으로 저장한 뒤 실제 후보가 별도 ID로 나타나면 그 후보는 `selected`, `decisions`에는 같은 기능 키와 `change_kind: evidence_only`를 넣어 원문을 연결합니다. 후보가 없는 브라우저의 파일은 `{"decisions":[],"dispositions":[]}`입니다.
-4. 이 마감의 `data/browser-status/daily/2026-11-25T220000.000000Z.json`에서 `scope.expected`의 각 브라우저와 `browsers`의 상태를 대조합니다. 조사 결과를 보고할 때도 각 브라우저의 완료 여부를 따로 표시합니다. 아직 첫 건별·브라우저별 저장 전이라 상세 파일이 없으면, 해당 실행에 고정한 일일 대상 브라우저를 각각 미완료로 기록합니다. `data/daily-status/2026-11-26.json`의 `status`가 `complete`일 때만 최종 `collected_feature_count`와 `change_count`를 사용합니다. 중간 상태는 후보를 계속 조사합니다.
+4. 이 마감의 `data/browser-status/daily/2026-11-25T220000.000000Z.json`에서 `scope.expected`의 각 브라우저와 `browsers`의 상태를 대조합니다. 완료표의 실패 여부는 아래 절차로 판정합니다. `data/daily-status/2026-11-26.json`의 `status`가 `complete`일 때만 최종 `collected_feature_count`와 `change_count`를 사용합니다. 중간 상태는 후보를 계속 조사합니다.
+
+### 조사 중단 시 완료표 작성
+
+1. 실행의 비공개 `feature-run.json`에서 `attempted_sources`를 읽습니다. 수집기는 각 출처의 조사에 처음 진입할 때 이 목록을 디스크에 기록합니다. 같은 실행을 재개해도 이미 시도한 출처가 남습니다. 실행에 고정한 출처 설정으로 ID를 브라우저에 연결합니다.
+2. 해당 조사 범위의 완료가 검증된 브라우저는 `수집 완료`입니다. 시도한 출처가 있고 조사 종료 시점에 검증을 마치지 못한 브라우저만 `수집 실패`입니다. 예를 들어 Chrome의 첫 요청에서 중단되고 Firefox 조사는 시작하지 않았다면 이번 결과는 Chrome 실패, Firefox 미시도입니다. 날짜 행에는 같은 날의 다른 조사 결과도 반영합니다.
+3. `scope.expected`는 예정 범위이며 `incomplete`는 미시도 브라우저에도 부여되는 초기값입니다. 상세 파일이 없어도 실제 시도는 비공개 실행 기록으로 확인합니다. 이전 실행에 `attempted_sources`가 없으면 같은 실행의 출처별 결과·체크포인트·요청 기록으로 확인합니다. 수동으로 직접 조사한 출처는 첫 조회 시 비공개 작업 기록에 남깁니다. 시도 여부가 불명확하면 마지막으로 확인한 칸을 보존하고 PR 본문에 확인이 필요한 범위를 명시합니다.
 
 ## 일일 수집 상태 파일
 

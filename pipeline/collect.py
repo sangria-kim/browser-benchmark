@@ -118,7 +118,7 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
         else:
             state = dict(**inputs, repository=str(root), run_id=private.name, timezone='Asia/Seoul',
                          manual_since=since, config_hash=config_hash, workspace_id=uuid.uuid4().hex,
-                         observed={}, source_results={}, generations={})
+                         observed={}, source_results={}, generations={}, attempted_sources=[])
             if daily_status:
                 enabled, _ = registered_sources(root, None, mode=mode)
                 state['daily_status'] = dict(enabled=sorted(s['source_id'] for s in enabled),
@@ -161,6 +161,10 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
             sid = source['source_id']
             path = work / 'candidates' / source_path(source).name
             previous = state['source_results'].get(sid)
+            # A process can stop during the first request, before it publishes a result.
+            if 'attempted_sources' in state and sid not in state['attempted_sources']:
+                state['attempted_sources'].append(sid)
+                durable(state_path, encoded(state))
             try:
                 if previous and previous.get('checkpoint_invalid'):
                     raise ValueError('Invalid source checkpoint; use a fresh run')

@@ -227,6 +227,23 @@ class WindowTests(unittest.TestCase):
         self.assertIn(one, self.calls)
         self.assertNotEqual(self.state('fresh')['observed'], self.state('control')['observed'])
 
+    def test_interrupt_on_first_request_records_only_the_started_source(self):
+        sources = ['chrome-releases', 'firefox-beta']
+        self.payloads[HOME] = KeyboardInterrupt()
+        with self.assertRaises(KeyboardInterrupt):
+            self.cli('stopped', sources, cutoff=STATUS_CUTOFF, extra=['--daily-status'])
+        state = self.state('stopped')
+        self.assertEqual(set(sources), set(state['sources']))
+        self.assertEqual(['chrome-releases'], state['attempted_sources'])
+        self.assertEqual({}, state['source_results'])
+
+        release = HOME + '2026/11/release.html'
+        self.payloads[HOME] = self.card(release, '2026-11-12')
+        self.payloads[release] = self.article('2026-11-12')
+        self.payloads[self.sources['firefox-beta']['url']] = self.article('2026-11-12', body='c-release-notes')
+        self.cli('stopped', cutoff=STATUS_CUTOFF, extra=['--daily-status', '--resume'])
+        self.assertEqual(sources, self.state('stopped')['attempted_sources'])
+
     def test_resume_rejects_changed_commit_window_registry_or_corrupt_checkpoint(self):
         sid = 'firefox-beta'
         self.payloads[self.sources[sid]['url']] = self.article('2026-11-10', body='c-release-notes')
