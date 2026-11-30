@@ -720,7 +720,8 @@ dd {
 figure img,
 figure video,
 #candidate img,
-#candidate video {
+#candidate video,
+#official-preview img {
   display: block;
   max-width: 100%;
   max-height: 400px;
@@ -741,6 +742,11 @@ figure video,
   display: grid;
   gap: 4px;
   font-size: 12px;
+}
+.attach label.official-confirm {
+  display: flex;
+  align-items: start;
+  gap: 8px;
 }
 .attach form > button {
   justify-self: start;

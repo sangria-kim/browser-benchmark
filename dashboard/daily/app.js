@@ -425,6 +425,109 @@ function originalLink(path, label) {
     'https://github.com/sangria-kim/browser-benchmark/blob/' + encodeURIComponent(data.source.sha) + '/';
   return external(prefix + path.split('/').map(encodeURIComponent).join('/'), label);
 }
+function officialSearch(card) {
+  const title = card.original || card.title;
+  const platform = (card.platform || []).filter((value) => value && value !== '플랫폼 미확인');
+  const query = [brand(card.browser), title, ...platform, 'official screenshot'].join(' ');
+  return 'https://www.google.com/search?' + new URLSearchParams({ q: query });
+}
+
+const officialFields = ['source_url', 'reuse_url', 'credit', 'label', 'note'];
+function officialInputURL(value) {
+  return !/[\s\\\x00-\x1f\x7f]/.test(value) && /^https:\/\/[^/]/.test(value)
+    ? mediaURL(value) : '';
+}
+function officialKind(bytes) {
+  const prefix = Array.from(bytes.slice(0, 12));
+  const starts = (pattern) => pattern.every((value, index) => value === prefix[index]);
+  if (starts([137, 80, 78, 71, 13, 10, 26, 10])) return ['png', 'image/png'];
+  if (starts([255, 216, 255]) && bytes.at(-2) === 255 && bytes.at(-1) === 217) return ['jpg', 'image/jpeg'];
+  if (starts([82, 73, 70, 70]) && prefix.slice(8).join(',') === '87,69,66,80') return ['webp', 'image/webp'];
+  throw new Error('PNG, JPG 또는 WebP 이미지 파일만 추가할 수 있습니다.');
+}
+async function officialSubmission(card, values, file) {
+  if (!file || !file.size || file.size > 2 * 1024 * 1024) {
+    throw new Error('2 MiB 이하의 이미지 파일을 선택하세요.');
+  }
+  const fields = Object.fromEntries(officialFields.map((key) => [key, values[key].trim()]));
+  if (!officialInputURL(fields.source_url) || !officialInputURL(fields.reuse_url)) {
+    throw new Error('공개 HTTPS 원본 주소와 재게시 허가 주소를 입력하세요.');
+  }
+  if (!fields.credit || !fields.label || !fields.note) {
+    throw new Error('출처 표기, 화면 설명과 적용 범위를 입력하세요.');
+  }
+  if (!globalThis.crypto?.subtle) throw new Error('HTTPS로 공개 보드를 열어 다시 시도하세요.');
+  const content = await file.arrayBuffer();
+  const bytes = new Uint8Array(content);
+  const [ext, mime] = officialKind(bytes);
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', content));
+  const digest = Array.from(hash, (x) => x.toString(16).padStart(2, '0')).join('');
+  let binary = '';
+  for (let n = 0; n < bytes.length; n += 16384) {
+    binary += String.fromCharCode(...bytes.subarray(n, n + 16384));
+  }
+  const image_base64 = btoa(binary);
+  return { mime, submission: { version: 1, browser: card.browser, sha256: digest, ext,
+    entry: { cards: [card.id], file: card.browser + '/' + digest + '.' + ext, ...fields }, image_base64 } };
+}
+function officialForm(card) {
+  if (!/^[a-z][a-z0-9-]{0,31}$/.test(card.browser) ||
+      !detailCards.some((item) => item.id === card.id)) return '';
+  const source = (card.sources || []).find((url) => mediaURL(url));
+  const help = 'https://github.com/sangria-kim/browser-benchmark/blob/main/dashboard/official-media/README.md#수동-추가';
+  return '<details class="attach"><summary>공식 화면 수동 추가</summary><p>' +
+    external(officialSearch(card), '공식 화면 찾기') + (source ? ' · ' + external(source, '공식 근거 열기') : '') +
+    '</p><p>대상 카드: <code>' + esc(card.id) + '</code></p>' +
+    '<form id="official-attach"><label>공식 화면 파일 (PNG, JPG, WebP · 2 MiB 이하)' +
+    '<input type="file" name="image" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required></label>' +
+    '<label>공식 원본 URL<input type="url" name="source_url" maxlength="2000" required></label>' +
+    '<label>공개 재게시 허가 URL<input type="url" name="reuse_url" maxlength="2000" required></label>' +
+    '<label>출처 표기<input name="credit" maxlength="300" required></label>' +
+    '<label>화면 설명<input name="label" maxlength="300" required></label>' +
+    '<label>적용 범위 (플랫폼·버전·단계, 모르면 미확인)<input name="note" maxlength="1000" required></label>' +
+    '<label class="official-confirm"><input type="checkbox" required>공개 재게시가 허용되고 개인정보가 없음을 확인했습니다.</label>' +
+    '<button type="submit">이미지 미리 보기</button><div id="official-preview" role="status"></div></form>' +
+    '<p>이미지는 이 화면에서 전송되지 않습니다. 등록 파일을 내려받아 검토 후 GitHub PR에 반영하세요. ' +
+    external(help, '등록 절차') + '</p></details>';
+}
+
+let officialPreviewRun = 0;
+async function previewOfficial(form, card, box) {
+  const run = ++officialPreviewRun;
+  const live = () => box.isConnected && opened === card && run === officialPreviewRun;
+  box.textContent = '파일 확인 중입니다.';
+  try {
+    const fields = Object.fromEntries(officialFields.map((key) => [key, form.elements[key].value]));
+    const { mime, submission } = await officialSubmission(card, fields, form.elements.image.files[0]);
+    if (!live()) return;
+    const image = document.createElement('img');
+    image.alt = submission.entry.label;
+    image.src = 'data:' + mime + ';base64,' + submission.image_base64;
+    try {
+      await image.decode();
+    } catch {
+      throw new Error('이미지를 열 수 없습니다. 정상 이미지 파일을 선택하세요.');
+    }
+    if (!live()) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '등록 파일 내려받기';
+    button.addEventListener('click', () => {
+      if (!live()) return;
+      const blob = new Blob([JSON.stringify(submission)], { type: 'application/json' });
+      const address = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = address;
+      link.download = 'official-media-' + submission.sha256.slice(0, 12) + '.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(address), 1000);
+    });
+    box.replaceChildren(image, button);
+  } catch (error) {
+    if (live()) box.textContent = error.message;
+  }
+}
+
 function showDetails(c, button) {
   if (button) opener = button;
   opened = c;
@@ -522,6 +625,7 @@ function showDetails(c, button) {
     (c.condition ? '<p>' + esc(c.condition) + '</p>' : '') +
     '<section class="evidence"><h3>실제 화면</h3>' +
     (figures || '<p class="unavailable">실제 화면 미확보</p>') +
+    officialForm(c) +
     (c.media.length ? '' : attach) +
     '</section>' +
     '<section class="detail-question"><h3>삼성 브라우저 검토 질문</h3><p>' +
@@ -589,6 +693,11 @@ $('detail').addEventListener('click', (e) => {
   }
 });
 $('detail').addEventListener('submit', (e) => {
+  if (e.target.id === 'official-attach' && opened) {
+    e.preventDefault();
+    if (e.target.reportValidity()) void previewOfficial(e.target, opened, $('official-preview'));
+    return;
+  }
   if (e.target.id !== 'attach') return;
   e.preventDefault();
   const form = e.target,
@@ -642,6 +751,10 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'query') {
     query = e.target.value;
     results();
+  }
+  if (e.target.closest('#official-attach')) {
+    ++officialPreviewRun;
+    $('official-preview')?.replaceChildren();
   }
   if (e.target.closest('#attach') && e.target.matches('input,select')) $('candidate')?.replaceChildren();
 });

@@ -6,7 +6,7 @@ const vm = require('node:vm');
 function loadDaily(cards, stored = new Map(), daily_status = {}, extra = {}) {
   const node = {textContent:JSON.stringify({cards,issues:[],drafts:[],daily_status,...extra}),addEventListener(){}};
   const context = vm.createContext({
-    URL,location:{protocol:'https:'},window:{addEventListener(){}},
+    URL,URLSearchParams,crypto:require('node:crypto').webcrypto,btoa,location:{protocol:'https:'},window:{addEventListener(){}},
     document:{getElementById:()=>node,addEventListener(){}},
     localStorage:{getItem:key=>stored.get(key)||null},
   });
@@ -124,4 +124,28 @@ test('repository screenshots use constrained portable paths and link to their of
   assert.match(detail, /https:\/\/example.org\/source/);
   assert.match(detail, /https:\/\/example.org\/license/);
   assert.match(detail, /Publisher/);
+});
+
+test('manual official media export binds the real image bytes to the exact card without uploading', async () => {
+  const card = {id:'daily-2026-11-29-feature-widget',browser:'firefox', title:'위젯',
+    original:'Widget picker', platform:['Android'], sources:['https://example.org/release']};
+  const context = loadDaily([card]);
+  assert.match(context.officialForm(card), /공식 화면 수동 추가/);
+  assert.match(context.officialForm(card), /공식 근거 열기/);
+  assert.equal(context.officialForm({...card,id:'unpublished-card'}),'');
+  assert.equal(new URL(context.officialSearch(card)).searchParams.get('q'),
+    'Firefox Widget picker Android official screenshot');
+  const content = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aAioAAAAASUVORK5CYII=', 'base64');
+  const file = {size: content.length, arrayBuffer:async () => new Uint8Array(content).buffer};
+  const fields = {source_url:'https://example.org/image',reuse_url:'https://example.org/license',
+    credit:'Publisher',label:'Picker',note:'Android'};
+  const result = await context.officialSubmission(card, fields, file);
+  const digest = require('node:crypto').createHash('sha256').update(content).digest('hex');
+  assert.equal(result.mime, 'image/png');
+  assert.equal(result.submission.entry.file, 'firefox/' + digest + '.png');
+  assert.deepEqual(Array.from(result.submission.entry.cards), [card.id]);
+  assert.deepEqual(Buffer.from(result.submission.image_base64,'base64'), content);
+  await assert.rejects(context.officialSubmission(card,{...fields,reuse_url:'https://name@example.org'},file));
+  await assert.rejects(context.officialSubmission(card,fields,{size:2*1024*1024+1}));
+  await assert.rejects(context.officialSubmission(card,fields,{size:3,arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer}));
 });
