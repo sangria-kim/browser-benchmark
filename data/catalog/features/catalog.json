@@ -58386,6 +58386,60 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-8a97432d17f5abdb5ac79983",
+    "browser": "edge",
+    "canonical_key": "edge-android-app-signing-fingerprint-diagnostics",
+    "title": "Edge Android 앱 서명 인증서 지문 진단 탭",
+    "aliases": [],
+    "source_item_ids": [
+      "src-521d20885d056f9f3e410141"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-521d20885d056f9f3e410141": [
+        "sr-08a899b77786592f8c505159"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-08a899b77786592f8c505159": "[Android] Add an \"App Fingerprint\" tab to edge://efb-internals which shows the app's signing-certificate fingerprints to help with troubleshooting."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "beta",
+        "source_item_id": "src-521d20885d056f9f3e410141",
+        "revision_id": "sr-08a899b77786592f8c505159"
+      },
+      "platform": {
+        "value": [
+          "Android"
+        ],
+        "source_item_id": "src-521d20885d056f9f3e410141",
+        "revision_id": "sr-08a899b77786592f8c505159"
+      },
+      "version": {
+        "value": "159.0.4402.25",
+        "source_item_id": "src-521d20885d056f9f3e410141",
+        "revision_id": "sr-08a899b77786592f8c505159"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-01",
+      "cutoff": "2026-12-01T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-11-27",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-8ac793c4dd8f57e2b64ceabe",
     "browser": "chrome",
     "canonical_key": "chromestatus:5674107207155712",
@@ -73979,6 +74033,60 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-b092b53d2c1b969b8cbcf204",
+    "browser": "edge",
+    "canonical_key": "edge-android-shared-device-mode",
+    "title": "Edge Android 공유 기기 모드 중국 지역 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-d50b0ac8e636896ef5179877"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-d50b0ac8e636896ef5179877": [
+        "sr-dc07c4fcb016e47efae0ebaf"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-dc07c4fcb016e47efae0ebaf": "[Android] Added support for shared device mode for Microsoft Edge in the China region."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "beta",
+        "source_item_id": "src-d50b0ac8e636896ef5179877",
+        "revision_id": "sr-dc07c4fcb016e47efae0ebaf"
+      },
+      "platform": {
+        "value": [
+          "Android"
+        ],
+        "source_item_id": "src-d50b0ac8e636896ef5179877",
+        "revision_id": "sr-dc07c4fcb016e47efae0ebaf"
+      },
+      "version": {
+        "value": "159.0.4402.25",
+        "source_item_id": "src-d50b0ac8e636896ef5179877",
+        "revision_id": "sr-dc07c4fcb016e47efae0ebaf"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-01",
+      "cutoff": "2026-12-01T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-11-27",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -106297,24 +106405,34 @@
     "title": "WebAuthn remote desktop support",
     "aliases": [],
     "source_item_ids": [
-      "src-2315a5c31dd82703e77db35d"
+      "src-2315a5c31dd82703e77db35d",
+      "src-317eecbc13663dc7c7cd22c1"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
-      "status": "before_period",
+      "since": "2026-11-01",
+      "cutoff": "2026-12-01T07:00:00+09:00",
+      "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2025-08-22",
+      "evidence_date": "2026-11-30",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
-    }
+    },
+    "source_revision_ids": {
+      "src-317eecbc13663dc7c7cd22c1": [
+        "sr-702a32211b109898ac2cb9b3"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-702a32211b109898ac2cb9b3": "Chrome status: Proposed. Chrome milestones: Desktop 160, Android 160. The WebAuthenticationRemoteDesktopAllowedOrigins policy lets administrators allow remote desktop web clients, such as Azure Virtual Desktop and Windows 365, to make WebAuthn requests on behalf of a remote session. On Windows, macOS, Linux and Android, the policy applies when it's set as platform policy, at machine or user level, or as machine-level cloud policy from Chrome Enterprise Core. This lets organizations that manage devices with Group Policy, Microsoft Intune, Jamf or another MDM use the policy without user affiliation. When it's set as cloud user policy, it only applies to affiliated users. The policy is sensitive, so on Windows and macOS, platform policy is ignored unless the device is domain-joined, Entra-joined or enrolled in an MDM. On Android, platform policy means managed configurations set by an EMM, including for a work profile. On ChromeOS, the policy only applies to affiliated users and in kiosk sessions."
+    },
+    "feature_facts": {}
   },
   {
     "schema_version": 2,
