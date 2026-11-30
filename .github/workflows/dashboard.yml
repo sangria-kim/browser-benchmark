@@ -1,6 +1,16 @@
 name: Browser dashboard
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'dashboard/official-media/**'
+      - 'dashboard/daily/app.js'
+      - 'scripts/official_screenshots.py'
+      - 'scripts/build_daily_dashboard.py'
+      - 'tests/*media*.cjs'
+      - 'tests/test_official_screenshots_dashboard.py'
+      - '.github/workflows/dashboard.yml'
   push:
     branches: [main]
     paths:
@@ -54,16 +64,18 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: daily-dashboard
-          path: dist/index.html
+          path: |
+            dist/index.html
+            dist/official-screenshots/
           if-no-files-found: error
       - name: Build the design review preview
-        if: github.ref != 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
         run: |
           node --check dashboard/concepts/directions.js
           node --check dashboard/concepts/design.js
           python scripts/build_design_concepts.py
       - name: Attach the standalone HTML to this preview
-        if: github.ref != 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: dashboard-design-preview

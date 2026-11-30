@@ -415,6 +415,11 @@ function player(type, url, label) {
         '"></video>'
     : '<img src="' + esc(url) + '" alt="' + esc(label) + '" referrerpolicy="no-referrer">';
 }
+function archivedScreenshot(path) {
+  return typeof path === 'string' &&
+    /^official-screenshots\/[a-z][a-z0-9-]{0,31}\/[0-9a-f]{64}\.(png|jpg|webp)$/.test(path)
+    ? path : '';
+}
 function originalLink(path, label) {
   const prefix =
     'https://github.com/sangria-kim/browser-benchmark/blob/' + encodeURIComponent(data.source.sha) + '/';
@@ -449,6 +454,7 @@ function showDetails(c, button) {
     .map((item) => {
       const { media: m, owner } = item;
       const origin = item.local ? '이 브라우저에 저장한 자료' : '공식 제품 자료';
+      const archived = !item.local && m.type === 'image' && archivedScreenshot(m.archive_path);
       const scope =
         owner.id !== c.id || owner.media_version
           ? '원천 자료 · ' +
@@ -465,11 +471,12 @@ function showDetails(c, button) {
         : '';
       return (
         '<figure>' +
-        player(m.type, m.url, m.label || owner.title) +
+        player(m.type, archived || m.url, m.label || owner.title) +
         '<figcaption>' +
-        esc([scope, origin, m.note].filter(Boolean).join(' · ')) +
+        esc([scope, origin, m.note, archived && m.credit].filter(Boolean).join(' · ')) +
         ' · ' +
         external(m.url, '원본') +
+        (archived ? ' · ' + external(m.reuse_url, '이용 조건') : '') +
         '</figcaption>' +
         remove +
         '</figure>'

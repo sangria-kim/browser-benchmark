@@ -31,6 +31,8 @@ def write_home(output, root, payload, reports, selection, *, features=(), source
             detail_cards.append(card)
         else:
             board_cards.append(card)
+    from scripts.official_screenshots import attach_screenshots
+    attach_screenshots(root, output, board_cards + collected_cards + detail_cards)
     data = dict(cards=board_cards + collected_cards, detail_cards=detail_cards,
                 daily_status=statuses, drafts=drafts,
                 issues=sorted(editions.values(), key=lambda i: (i['day'], i['revision']), reverse=True),
