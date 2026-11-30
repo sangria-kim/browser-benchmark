@@ -96,3 +96,32 @@ test('newsletter keeps details for a legacy card hidden from the same-day board'
   assert.equal(rendered[1], 1);
   assert.equal(rendered[2], '편집 제목');
 });
+
+test('repository screenshots use constrained portable paths and link to their official origin', () => {
+  const context = loadDaily([], new Map(), {}, {source:{sha:'0'.repeat(40)}});
+  const path = 'official-screenshots/firefox/' + 'a'.repeat(64) + '.png';
+  assert.equal(context.archivedScreenshot(path), path);
+  for (const bad of ['/browser-benchmark/' + path, '//example.org/' + path,
+                     'official-screenshots/firefox/../outside.png',
+                     path.replace('.png', '.svg'), path + '?override']) {
+    assert.equal(context.archivedScreenshot(bad), '');
+  }
+  assert.match(context.player('image', path, 'Widget picker'), /<img src="official-screenshots\/firefox\//);
+  assert.match(context.external('https://example.org/source', '원본'), /href="https:\/\/example.org\/source"/);
+  const detail = vm.runInContext(`
+    (() => {
+      const nodes = {};
+      document.getElementById = id => nodes[id] ||= {open:true, querySelectorAll:()=>[]};
+      showDetails({id:'test', browser:'firefox', platform:['Android'], stage:'정식판',
+        version:'161', day:'2026-11-26', title:'Widget picker', record:'record.json', sources:[], media:[{
+          type:'image', archive_path:'${path}', url:'https://example.org/source',
+          reuse_url:'https://example.org/license', credit:'Publisher', label:'Widget picker',
+        }]});
+      return nodes['detail-body'].innerHTML;
+    })()
+  `, context);
+  assert.ok(detail.includes('src="' + path + '"'));
+  assert.match(detail, /https:\/\/example.org\/source/);
+  assert.match(detail, /https:\/\/example.org\/license/);
+  assert.match(detail, /Publisher/);
+});
