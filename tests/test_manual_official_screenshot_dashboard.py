@@ -73,3 +73,22 @@ class ManualOfficialScreenshotTests(TestCase):
         self.assertEqual({self.card: 'firefox'}, read_board(html, 'abc'))
         with self.assertRaisesRegex(ValueError, 'current commit'):
             read_board(html, 'def')
+
+    def test_documented_recovery_handles_interruptions_before_and_after_index_replace(self):
+        image = self.archive / 'assets' / self.asset
+        lock = self.archive / '.import-lock'
+        image.parent.mkdir(parents=True)
+        image.write_bytes(self.image)
+        lock.touch()
+        with self.assertRaises(FileExistsError):
+            add_entry(self.root, self.packet(), self.board)
+        # Before index replace, put only the new unindexed file outside the archive.
+        image.rename(self.root / 'interrupted-image.png')
+        lock.rename(self.root / 'interrupted-lock')
+        self.assertEqual('registered locally', add_entry(self.root, self.packet(), self.board))
+        # After index replace, the registered file must stay in place.
+        lock.touch()
+        lock.rename(self.root / 'second-interrupted-lock')
+        self.assertEqual('already registered', add_entry(self.root, self.packet(), self.board))
+        self.assertEqual([self.entry], json.loads(self.index.read_text()))
+        self.assertEqual(self.image, image.read_bytes())
