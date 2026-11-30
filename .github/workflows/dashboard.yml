@@ -6,10 +6,12 @@ on:
     paths:
       - 'dashboard/official-media/**'
       - 'dashboard/daily/app.js'
+      - 'dashboard/daily/style.css'
+      - 'scripts/import_official_screenshot.py'
       - 'scripts/official_screenshots.py'
       - 'scripts/build_daily_dashboard.py'
       - 'tests/*media*.cjs'
-      - 'tests/test_official_screenshots_dashboard.py'
+      - 'tests/test_*official*dashboard.py'
       - '.github/workflows/dashboard.yml'
   push:
     branches: [main]
