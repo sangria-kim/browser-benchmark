@@ -17,7 +17,7 @@ from urllib.parse import quote, urljoin, urlparse, urldefrag, urlencode
 from urllib.error import HTTPError
 
 from schemas.validate import validate_record, validate_transition, validate_dataset
-from .html import Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys
+from .html import Node, Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys
 from .firefox_ios import collect_firefox_ios
 from .safari_preview import collect_safari_preview, safari_request
 from .transport import HTTPTransport, Response
@@ -31,6 +31,23 @@ EDGE_RELEASE_VERSION = re.compile(r'^Version\s+(\d+(?:\.\d+){3})(?=[:\s]|$)', re
 VIVALDI_SNAPSHOT = re.compile(
     r'(?:^|[–—-]\s*)(?:Vivaldi\s+)?(Desktop|iOS)(?:\s+Browser)?\s+snapshot\s+'
     r'(\d+\.\d+(?:/\d+)*)(?=\s*(?:\||$))', re.I)
+TVOS_RELEASE = re.compile(r'tvOS \d+(?:\.\d+)+', re.I)
+APPLE_TV_MODEL = r'Apple TV (?:HD|4K(?: \d+(?:st|nd|rd|th) generation)?)'
+APPLE_TV_ONLY = re.compile(
+    rf'{APPLE_TV_MODEL}(?:(?:, (?:and )?| and ){APPLE_TV_MODEL})*(?: and later)?', re.I)
+
+
+def apple_tv_only_index_row(link):
+    """Use both columns of an explicit tvOS-only Apple security index row."""
+    row = next((node for node in link.ancestors() if node.tag == 'tr'), None)
+    if not row:
+        return False
+    cells = [cell for cell in row.children if isinstance(cell, Node) and cell.tag == 'td']
+    return (len(cells) == 3 and cells[0] in link.ancestors()
+            and link.text() == cells[0].text()
+            and TVOS_RELEASE.fullmatch(cells[0].text()) is not None
+            and APPLE_TV_ONLY.fullmatch(cells[1].text()) is not None
+            and date_value(cells[2].text()) is not None)
 
 
 def edge_release_metadata(headings):
@@ -796,6 +813,10 @@ class BrowserCollector:
                     self.problem(url, 'No registered document links in index')
                     enumeration_valid = False
                 for doc, node in found:
+                    # Keep mixed and ambiguous rows in scope. Skip a TV-only row
+                    # before fetching its detail; the index still counts as found.
+                    if source['source_id'] == 'safari-security' and apple_tv_only_index_row(node):
+                        continue
                     date = self.index_date(node, doc)
                     article = next((a for a in node.ancestors() if a.tag == 'article'), None)
                     metadata = chrome_post_header(node) if source['source_id'] == 'chrome-releases' else article
