@@ -66,6 +66,43 @@ class CollectorsTest(unittest.TestCase):
             text += '<a rel="next" href="%s">next</a>' % next_url
         return response(s['url'], text)
 
+    def test_safari_security_skips_only_explicit_apple_tv_rows_before_request(self):
+        s = source('safari-security')
+        tv, ios, mac, safari, mixed, unknown, shared = (
+            f'https://support.apple.com/en-us/{n}' for n in range(149720, 149727))
+
+        def row(url, title, devices):
+            return (f'<tr><td><p><a href="{url}">{title}</a></p></td>'
+                    f'<td><p>{devices}</p></td><td>13 Nov 2026</td></tr>')
+
+        body = ''.join([
+            row(tv, 'tvOS 27.2.1', 'Apple TV 4K 2nd generation and later'),
+            row(ios, 'iOS 27.2.1 and iPadOS 27.2.1', 'iPhone and iPad'),
+            row(mac, 'macOS 27.2.1', 'Mac'),
+            row(safari, 'Safari 27.2.1', 'macOS Sequoia'),
+            row(mixed, 'tvOS 27.2.1', 'Apple TV 4K and Mac'),
+            row(unknown, 'tvOS 27.2.1', 'All supported devices'),
+            row(shared, 'tvOS 27.2.1', 'Apple TV HD and Apple TV 4K'),
+            row(shared, 'iOS and tvOS 27.2.1', 'iPhone and Apple TV 4K'),
+        ])
+        mapping = {s['url']: response(s['url'], '<table>' + body + '</table>')}
+        for url in (ios, mac, safari, mixed, unknown, shared):
+            mapping[url] = self.release(url, '<main id="article-body"><h2>WebKit</h2>'
+                                             '<p>Improved WebKit validation.</p></main>')
+        state, _ = self.collect(s, mapping)
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([s['url'], ios, mac, safari, mixed, unknown, shared], self.transport.calls)
+
+    def test_safari_security_tv_only_index_is_valid_empty_coverage(self):
+        s = source('safari-security')
+        mapping = {s['url']: response(s['url'], '<table><tr><td><a href="/en-us/149721">'
+                   'tvOS 27.2.1</a></td><td>Apple TV 4K 2nd generation and later</td>'
+                   '<td>13 Nov 2026</td></tr></table>')}
+        state, records = self.collect(s, mapping)
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([], records)
+        self.assertEqual([s['url']], self.transport.calls)
+
     def test_all_types_pagination_language_duplicates_and_idempotence(self):
         s = source('vivaldi-desktop')
         en, ko = 'https://vivaldi.com/blog/release-en/', 'https://vivaldi.com/blog/release-ko/'

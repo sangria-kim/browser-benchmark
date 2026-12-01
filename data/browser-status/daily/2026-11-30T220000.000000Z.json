@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-11-30T22:00:00+00:00",
+    "expected": {
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "daily",
+    "origin": "daily",
+    "registry": "1a852e5aee881c45e9bb5eef4380402bb95d6624de529d88b43d82ea47203f09",
+    "start": "2026-11-01T07:00:00+09:00"
+  },
+  "browsers": {
+    "chrome": {
+      "status": "complete",
+      "classification": "d08979e6d3248abf958c5b7a710b60efacd296e48f9a4558b0efd57c57483174",
+      "effects": [
+        {
+          "feature_id": "feature-fd4da0a6047cb6f03fa8cb3b",
+          "source_id": "chrome-platform-status",
+          "item": "src-317eecbc13663dc7c7cd22c1",
+          "revision": "sr-702a32211b109898ac2cb9b3",
+          "snapshot": "c1ea3e27f81bb72a5bc0277384ec467097910de7e8985f01325439966e0ddd4f",
+          "quote": "c36b4efff3a694be4e9e0f7e08d0c7503d99cb104d3a98b9dd0f9329f3392f3f",
+          "changed": false
+        }
+      ],
+      "change_count": 0,
+      "collected_feature_count": 1
+    },
+    "edge": {
+      "status": "complete",
+      "classification": "19473b77087813159c6565cea76742d3d693a58d818a0af860551ee3c6bfe068",
+      "effects": [
+        {
+          "feature_id": "feature-8a97432d17f5abdb5ac79983",
+          "source_id": "edge-mobile-beta",
+          "item": "src-521d20885d056f9f3e410141",
+          "revision": "sr-08a899b77786592f8c505159",
+          "snapshot": "3b688b25d2ab850876377c9f1c912b2bd72300332a312551a348d7fc9b4bc384",
+          "quote": "fb548920c0e91ffc15a35c121f00365eb8263ae51ca8c6ed85f0da76bd96f6e0",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b092b53d2c1b969b8cbcf204",
+          "source_id": "edge-mobile-beta",
+          "item": "src-d50b0ac8e636896ef5179877",
+          "revision": "sr-dc07c4fcb016e47efae0ebaf",
+          "snapshot": "6504aacf732e693e693b71c4f5c593fbf38ceced31806f4267c7e834f4b51903",
+          "quote": "988bff0d5e91b16ff0cb789d7238277358ad29ab4f9955ba6a76ede0127416da",
+          "changed": true
+        }
+      ],
+      "change_count": 2,
+      "collected_feature_count": 2
+    },
+    "firefox": {
+      "status": "complete",
+      "classification": "8c2aa5fb7d4db20bb310c452efe40cdfba154ea0a45b376e2bd5b789742b8896",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "safari": {
+      "status": "complete",
+      "classification": "861d3c94bebd08faf2de0c28619ee3f5d8b9d3a960c3939b5b00a95fc4c10f4d",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "whale": {
+      "status": "complete",
+      "classification": "e4c79dc4fd7113b08e6db3fa722fdbcf49cc6be1970944459148bd3f06b2de3a",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    }
+  },
+  "checksum": "e9ec021465c61eee565bd3fc402e36055bdede82dcaccaa04b534e383ae5b7f8"
+}
