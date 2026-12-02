@@ -55,6 +55,24 @@
           "type": "integer",
           "minimum": 1
         },
+        "weekly_window": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "integer",
+              "const": 1
+            },
+            "mode": {
+              "const": "rolling"
+            },
+            "days": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": ["version", "mode", "days"],
+          "additionalProperties": false
+        },
         "overlap_days": {
           "type": "integer",
           "minimum": 0

@@ -101,7 +101,7 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
         registry = root / 'config/sources.yml'
         policy = load_config(registry)['baseline']
         days = policy.get('daily_window_days', 30)
-        start = window_start(mode, cutoff, policy_since, days, since)
+        start = window_start(mode, cutoff, policy_since, days, since, weekly_window=policy.get('weekly_window'))
         if daily_status:
             if mode != 'daily' or origin != 'daily':
                 raise ValueError('Daily status requires daily mode and daily origin')
@@ -179,6 +179,7 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                     reviewed_attributions=reviewed_attributions, brave_release_metadata=brave_release_metadata,
                     write_records=False)
                 collector.collection_mode = mode
+                collector.rolling_weekly = mode == 'weekly_reconcile' and policy.get('weekly_window') is not None
                 collector.window_start = None if mode == 'legacy' else start
                 collector.policy_since = policy_since
                 collector.checkpoint_context = digest(encoded([state['workspace_id'], config_hash, sid]))

@@ -439,6 +439,96 @@ def links(tree, base):
                 yield url, n.text(), n
 
 
+def rolling_archive_cards(tree, base, source_id, pattern):
+    """Read one recognized latest-post list, never a showcase or sidebar.
+
+    Opera's first page has a separate chronological list below its two
+    showcases. Archive pages use the other wrapper. Vivaldi uses the article
+    or blogcard containers already supported by its index date reader. An
+    unfamiliar or ambiguous layout must not establish a weekly boundary.
+    """
+    excluded_tags = {'nav', 'footer', 'header', 'aside'}
+
+    def outside(node):
+        return any(parent.tag in excluded_tags for parent in (node, *node.ancestors()))
+
+    if source_id == 'opera-desktop':
+        owners = [node for node in tree.walk() if node.attrs.get('id') == 'opera' and not outside(node)]
+        if len(owners) != 1:
+            raise ValueError('Recognized Opera latest-list owner missing or ambiguous')
+        first = urlsplit(base).path.rstrip('/') == '/desktop'
+        name = 'posts-wrapper-small' if first else 'posts-wrapper'
+        wrappers = [node for node in owners[0].walk() if node.has_class(name) and not outside(node)]
+        if len(wrappers) != 1:
+            raise ValueError('Recognized Opera latest-list wrapper missing or ambiguous')
+        check_root = wrappers[0]
+        cards = [node for node in check_root.children if isinstance(node, Node) and node.tag == 'article']
+        title_class = 'post-title'
+    elif source_id == 'vivaldi-desktop':
+        cards = [node for node in tree.walk() if (node.tag == 'article' or node.has_class('blogcard'))
+                 and not outside(node) and not any(parent.tag == 'article' or parent.has_class('blogcard')
+                                                  for parent in node.ancestors())]
+        if len({id(node.parent) for node in cards}) != 1:
+            raise ValueError('Vivaldi latest-list cards are missing or belong to different lists')
+        check_root = tree
+        title_class = None
+    else:
+        raise ValueError('Rolling archive adapter is not registered')
+    if not cards:
+        raise ValueError('Recognized latest-list cards missing')
+    result, covered_links = [], set()
+    for card in cards:
+        targets = [(url, node) for url, _, node in links(card, base)
+                   if pattern.fullmatch(url) and any(parent.tag in {'h2', 'h3'}
+                       and (title_class is None or parent.has_class(title_class)) for parent in node.ancestors()
+                       if parent is card or card in parent.ancestors())]
+        unique = {url for url, _ in targets}
+        if len(unique) != 1:
+            raise ValueError('Latest-list card has no single registered title link')
+        covered_links.update(id(node) for _, node in targets)
+        # A sticky post is still a candidate, but cannot prove chronological
+        # order or the lower boundary of the ordinary latest-post list.
+        result.append((targets[0][0], targets[0][1], not card.has_class('sticky')))
+    for url, _, node in links(check_root, base):
+        if (pattern.fullmatch(url) and not outside(node)
+                and any(parent.tag in {'h2', 'h3'} for parent in node.ancestors())
+                and id(node) not in covered_links):
+            raise ValueError('Registered latest-list title link is outside the recognized cards')
+    if not any(ordered for _, _, ordered in result):
+        raise ValueError('Latest-post list contains only sticky cards')
+    return result
+
+
+def rolling_archive_next(tree, base, source_url):
+    """Require the publisher's next link to advance exactly one archive page."""
+    source, current = urlsplit(source_url), urlsplit(base)
+    prefix = source.path.rstrip('/') + '/page/'
+    match = re.fullmatch(re.escape(prefix) + r'([1-9]\d*)/', current.path)
+    if ((current.scheme, current.netloc) != (source.scheme, source.netloc)
+            or current.query or current.fragment
+            or current.path != source.path and match is None):
+        raise ValueError('Unexpected weekly archive page URL')
+    number = int(match[1]) if match else 1
+    following = next_links(tree, base)
+    expected = source_url.rstrip('/') + '/page/' + str(number + 1) + '/'
+    if len(following) > 1 or following and following[0] != expected:
+        raise ValueError('Weekly archive has a non-sequential or ambiguous next link')
+    # Losing a next-link marker must not turn a visible later page into an
+    # apparent end of history. This also catches a changed pagination layout.
+    later = []
+    for node in tree.walk():
+        if node.tag != 'a' or not node.attrs.get('href'):
+            continue
+        target = urlsplit(urljoin(base, node.attrs['href']))
+        page = re.fullmatch(re.escape(prefix) + r'([1-9]\d*)/', target.path)
+        if (page and target.netloc == source.netloc and int(page[1]) > number
+                and not any(parent.tag in {'aside', 'footer'} for parent in node.ancestors())):
+            later.append(target)
+    if later and not following:
+        raise ValueError('Weekly archive exposes later pages without a usable next link')
+    return following
+
+
 def chrome_archive_before(node, url, since, exact_start=None):
     if node.tag != 'a' or node.attrs.get('id') != 'Blog1_blog-pager-older-link':
         return False

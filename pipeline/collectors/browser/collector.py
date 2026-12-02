@@ -17,7 +17,7 @@ from urllib.parse import quote, urljoin, urlparse, urldefrag, urlencode
 from urllib.error import HTTPError
 
 from schemas.validate import validate_record, validate_transition, validate_dataset
-from .html import Node, Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys
+from .html import Node, Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys, rolling_archive_cards, rolling_archive_next
 from .firefox_ios import collect_firefox_ios
 from .safari_preview import collect_safari_preview, safari_request
 from .transport import HTTPTransport, Response
@@ -218,6 +218,7 @@ class BrowserCollector:
     def __init__(self, repository, private_dir, transport=None, resume=False, reviewed_attributions=None, brave_release_metadata=None, *, write_records=True):
         self.write_records = write_records
         self.collection_mode = None
+        self.rolling_weekly = False
         self.fact_index = self.fact_review = None
         self.enrichment_blocked = False
         self.policy_since = self.window_start = self.checkpoint_context = self.attempt_seconds = None
@@ -437,6 +438,8 @@ class BrowserCollector:
     def budget(self, url, kind):
         self.check_time()
         cached = url in self.progress['responses'] if kind == 'pages' else url in self.progress['documents']
+        if kind == 'documents' and self.rolling_weekly:
+            cached = cached or url in self.progress.get('weekly_date_documents', [])
         if cached:
             return True
         field = 'new_' + kind
@@ -769,6 +772,50 @@ class BrowserCollector:
                 break
         return None
 
+    def weekly_index_dates(self, node, url):
+        """Resolve a missing card date from its own cached official article."""
+        card = next((parent for parent in node.ancestors()
+                     if parent.tag == 'article' or parent.has_class('blogcard')), None)
+        changed = modification(card) if card is not None else None
+        value = self.index_date(node, url)
+        if value:
+            return value, changed
+        if not self.budget(url, 'documents'):
+            raise ValueError('Weekly listing date could not be checked within the document budget')
+        response = self.get(url)
+        text = response.text()
+        if '<html' in text.lower() and '</html>' not in text.lower():
+            raise ValueError('Truncated weekly listing date document: ' + url)
+        root = Tree(text).root
+        body = boundary(root, self.source['source_id'])
+        value = published(root, self.source['source_id'], product_body=body) if body is not None else None
+        if not value:
+            self.problem(url, 'Weekly listing publication date is unknown')
+            raise ValueError('Weekly listing publication date is unknown: ' + url)
+        changed = reconcile_modification((changed, modification(root, body)),
+                                         'weekly index and document modification dates')
+        checked = self.progress.setdefault('weekly_date_documents', [])
+        if url not in checked:
+            checked.append(url)
+            self.write_progress()
+        return value, changed
+
+    def weekly_before_start(self, value):
+        if len(value) == 10:
+            # Date-only index entries can resolve to an offset timestamp on
+            # the article. Keep the same one-day guard as possible_index_date.
+            return datetime.strptime(value, '%Y-%m-%d').date() < (
+                instant(self.window_start).astimezone(SEOUL).date() - timedelta(days=1))
+        return instant(value) < instant(self.window_start)
+
+    @staticmethod
+    def weekly_date_increases(previous, value):
+        if len(previous) > 10 and len(value) > 10:
+            return instant(value) > instant(previous)
+        # A publisher's printed date has day precision. Do not invent a time
+        # for equal-day cards; mixed precision retains that publisher day.
+        return value[:10] > previous[:10]
+
     def collect_html(self):
         source = self.source
         if source['parser'] == 'html_document':
@@ -787,7 +834,16 @@ class BrowserCollector:
                 self.release_dates.update(json_body(history))
         chrome_releases_since = self.since if source['source_id'] == 'chrome-releases' else None
         pending_pages, visited_pages, documents, document_set = [source['url']], set(), [], set()
+        primary_documents = set()
         enumeration_valid = True
+        rolling = self.rolling_weekly and source['source_id'] in {'vivaldi-desktop', 'opera-desktop'}
+        previous_date, ordered_urls, boundary_page = None, set(), None
+        if rolling:
+            if not self.window_start:
+                raise ValueError('Rolling weekly archive requires its fixed window start')
+            self.state['weekly_discovery'] = dict(
+                version=1, basis='latest_published_list_and_direct_evidence',
+                start=self.window_start, cutoff=self.cutoff, pages=[])
         while pending_pages:
             if not self.budget(pending_pages[0], 'pages'):
                 break
@@ -805,7 +861,44 @@ class BrowserCollector:
                     self.unresolved(url, response, key='index-truncated')
                     self.problem(url, 'Truncated HTML index')
                     enumeration_valid = False
-                found = [(u, n) for u, text, n in links(root, response.url) if pattern.search(u) and u != source['url'] and self.index_link(n)]
+                stop_at_boundary = False
+                weekly_dates = {}
+                if rolling:
+                    if response.url != url:
+                        raise ValueError('Weekly archive redirected to a different page')
+                    cards = rolling_archive_cards(root, response.url, source['source_id'], pattern)
+                    following = rolling_archive_next(root, response.url, source['url'])
+                    ordered_dates = []
+                    for doc, node, ordered in cards:
+                        date, changed = self.weekly_index_dates(node, doc)
+                        weekly_dates[doc] = date, changed
+                        if ordered:
+                            if doc in ordered_urls:
+                                raise ValueError('Repeated article in weekly latest-post pagination: ' + doc)
+                            if previous_date and self.weekly_date_increases(previous_date, date):
+                                raise ValueError('Weekly latest-post dates are not descending: ' + doc)
+                            previous_date = date
+                            ordered_urls.add(doc)
+                            ordered_dates.append(date)
+                    all_before = all(self.weekly_before_start(date) for date in ordered_dates)
+                    # Check a whole additional page beyond the first boundary.
+                    # One old card, or one all-old first page, is insufficient.
+                    stop_at_boundary = boundary_page is not None and all_before
+                    proof = self.state['weekly_discovery']
+                    proof['pages'].append(dict(url=url, sha256=digest(response.body),
+                                               first_date=ordered_dates[0], last_date=ordered_dates[-1],
+                                               ordered_count=len(ordered_dates),
+                                               sticky_count=len(cards) - len(ordered_dates)))
+                    if stop_at_boundary:
+                        proof.update(termination='confirmed_before_window', boundary_page=boundary_page,
+                                     confirmation_page=url, older_pages=following)
+                    elif not following:
+                        proof.update(termination='publisher_pagination_end')
+                    if boundary_page is None and self.weekly_before_start(ordered_dates[-1]):
+                        boundary_page = url
+                    found = [(doc, node) for doc, node, _ in cards]
+                else:
+                    found = [(u, n) for u, text, n in links(root, response.url) if pattern.search(u) and u != source['url'] and self.index_link(n)]
                 if source['source_id'] == 'whale-notices':
                     found = [(urlparse(u)._replace(query='').geturl(), n) for u, n in found]
                 if not found:
@@ -817,10 +910,10 @@ class BrowserCollector:
                     # before fetching its detail; the index still counts as found.
                     if source['source_id'] == 'safari-security' and apple_tv_only_index_row(node):
                         continue
-                    date = self.index_date(node, doc)
+                    date = weekly_dates[doc][0] if rolling else self.index_date(node, doc)
                     article = next((a for a in node.ancestors() if a.tag == 'article'), None)
                     metadata = chrome_post_header(node) if source['source_id'] == 'chrome-releases' else article
-                    changed = modification(metadata) if metadata and self.window_start else None
+                    changed = weekly_dates[doc][1] if rolling else modification(metadata) if metadata and self.window_start else None
                     year = re.search(r'/mfsa(\d{4})-', doc) if source['source_id'] == 'firefox-security' else None
                     if changed and self.publication_status(changed) == 'after_cutoff':
                         self.revision_in_scope(doc, date, changed)
@@ -832,8 +925,10 @@ class BrowserCollector:
                     if doc not in document_set:
                         document_set.add(doc)
                         documents.append((doc, response, date, changed))
+                    primary_documents.add(doc)
                 if source['discovery']['pagination'] == 'next_link':
-                    for next_url in next_links(root, url, chrome_releases_since, self.window_start):
+                    next_pages = [] if stop_at_boundary else following if rolling else next_links(root, url, chrome_releases_since, self.window_start)
+                    for next_url in next_pages:
                         if urlparse(next_url).netloc != urlparse(source['url']).netloc:
                             self.problem(next_url, 'Unexpected pagination host')
                         elif next_url in visited_pages:
@@ -860,7 +955,8 @@ class BrowserCollector:
             try:
                 root = self.document(url, publication_date=discovery_date, modified=changed)
                 self.document_done(url)
-                if source['discovery']['follow_related_documents'] and url not in self.state['excluded_by_date'] and source['source_id'] != 'safari-security':
+                if (source['discovery']['follow_related_documents'] and url not in self.state['excluded_by_date']
+                        and source['source_id'] != 'safari-security' and (not rolling or url in primary_documents)):
                     body = boundary(root, source['source_id'])
                     if body:
                         for related, _, _ in links(body, url):

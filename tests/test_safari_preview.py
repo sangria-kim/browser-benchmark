@@ -95,6 +95,10 @@ class PreviewTests(unittest.TestCase):
         return state, json.loads((work / 'candidates' / (SID + '.json')).read_text())
 
     def test_weekly_recovers_251_and_preserves_existing_item_and_revision(self):
+        # This historical recovery predates the rolling weekly policy.
+        config = json.loads(self.registry.read_text())
+        config['baseline'].pop('weekly_window', None)
+        self.registry.write_text(json.dumps(config))
         # Seed the historical public row through the original html_index path.
         url = release_url(251)
         self.pages[url] = article(251, '2026-08-26T14:36:31-07:00')
