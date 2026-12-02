@@ -1005,6 +1005,100 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
                 self.assertTrue(any('outside the recognized cards' in error['reason'] for error in state['errors']))
                 self.assertNotIn('termination', state['weekly_discovery'])
 
+    def test_changed_title_markup_cannot_hide_a_recent_post_in_the_latest_list(self):
+        for sid in ('opera-desktop', 'vivaldi-desktop'):
+            for title_tag in ('h4', 'h1', 'div', 'image_only'):
+                with self.subTest(source=sid, title_tag=title_tag):
+                    s = source(sid)
+                    old, recent = (self.article_url(s, name) for name in ('old', 'recent'))
+                    if title_tag == 'image_only':
+                        title = '<a href="' + recent + '"><img src="recent.png" alt="Recent release"></a>'
+                    else:
+                        title = ('<' + title_tag + ' class="post-title"><a href="' + recent + '">Recent release</a>'
+                                 '</' + title_tag + '>')
+                    unknown = '<div class="post-card">' + title + '<time datetime="2026-12-02"></time></div>'
+                    html = self.archive(s, 1, [(old, '2026-11-20')]).text()
+                    if sid == 'opera-desktop':
+                        html = html.replace('</article>', '</article>' + unknown, 1)
+                    else:
+                        html = html.replace('</div></main>', unknown + '</div></main>', 1)
+                    state, rows = self.weekly(s, {s['url']: response(s['url'], html)})
+                    self.assertEqual('partial', state['status'])
+                    self.assertFalse(state['pagination_exhausted'])
+                    self.assertTrue(state['errors'])
+                    self.assertIn(s['url'], state['pending'])
+                    self.assertNotIn('termination', state['weekly_discovery'])
+                    self.assertEqual([s['url']], self.transport.calls)
+
+    def test_registered_links_must_belong_to_their_recognized_article_card(self):
+        for sid in ('opera-desktop', 'vivaldi-desktop'):
+            for placement in ('same_url_outside_card', 'different_url_inside_card'):
+                with self.subTest(source=sid, placement=placement):
+                    s = source(sid)
+                    old, recent = (self.article_url(s, name) for name in ('old', 'recent'))
+                    html = self.archive(s, 1, [(old, '2026-11-20')]).text()
+                    if placement == 'same_url_outside_card':
+                        unknown = '<div class="post-card"><a href="' + old + '"><img src="recent.png"></a></div>'
+                        if sid == 'opera-desktop':
+                            html = html.replace('</article>', '</article>' + unknown, 1)
+                        else:
+                            html = html.replace('</div></main>', unknown + '</div></main>', 1)
+                    else:
+                        other = '<a class="read-more" href="' + recent + '">A different recent release</a>'
+                        html = html.replace('</h2>', '</h2>' + other, 1)
+                    state, _ = self.weekly(s, {s['url']: response(s['url'], html)})
+                    self.assertEqual('partial', state['status'])
+                    self.assertFalse(state['pagination_exhausted'])
+                    self.assertTrue(state['errors'])
+                    self.assertIn(s['url'], state['pending'])
+                    self.assertNotIn('termination', state['weekly_discovery'])
+                    self.assertEqual([s['url']], self.transport.calls)
+
+    def test_same_article_thumbnail_and_read_more_links_are_valid_duplicates(self):
+        for sid in ('opera-desktop', 'vivaldi-desktop'):
+            with self.subTest(source=sid):
+                s = source(sid)
+                url, navigation = (self.article_url(s, name) for name in ('recent', 'navigation-only'))
+                html = self.archive(s, 1, [(url, '2026-12-05')]).text()
+                html = html.replace('<h2 class="post-title">',
+                                    '<a class="post-image" href="' + url + '"><img src="thumbnail.png"></a>'
+                                    '<h2 class="post-title">', 1)
+                html = html.replace('</h2>', '</h2><a class="read-more" href="' + url + '">Read more</a>', 1)
+                nav = '<nav><h4><a href="' + navigation + '">Navigation only</a></h4></nav>'
+                if sid == 'opera-desktop':
+                    html = html.replace('</article>', '</article>' + nav, 1)
+                else:
+                    html = html.replace('</div></main>', nav + '</div></main>', 1)
+                state, rows = self.weekly(s, {s['url']: response(s['url'], html), url: self.article(url)})
+                self.assertEqual('complete', state['status'])
+                self.assertEqual('publisher_pagination_end', state['weekly_discovery']['termination'])
+                self.assertEqual(1, state['documents'])
+                self.assertEqual([s['url'], url], self.transport.calls)
+                self.assertEqual({url}, {row['evidence']['url'] for row in rows})
+
+    def test_opera_changed_showcase_markup_stays_outside_the_latest_list(self):
+        s = source('opera-desktop')
+        recent, featured = (self.article_url(s, name) for name in ('recent', 'featured-only'))
+        showcase = ('<div class="carousel"><h4 class="post-title"><a href="' + featured + '">Featured</a></h4></div>'
+                    '<div class="posts-wrapper"><div class="post-card"><h4 class="post-title">'
+                    '<a href="' + featured + '">Featured</a></h4><time datetime="2026-12-05"></time></div></div>')
+        state, rows = self.weekly(s, {s['url']: self.archive(s, 1, [(recent, '2026-12-05')], showcase=showcase),
+                                    recent: self.article(recent)})
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([s['url'], recent], self.transport.calls)
+        self.assertEqual({recent}, {row['evidence']['url'] for row in rows})
+
+    def test_vivaldi_general_link_outside_the_card_list_remains_outside_coverage(self):
+        s = source('vivaldi-desktop')
+        recent, unrelated = (self.article_url(s, name) for name in ('recent', 'site-information'))
+        html = self.archive(s, 1, [(recent, '2026-12-05')]).text()
+        outside = '<p class="site-information"><a href="' + unrelated + '">About this blog</a></p>'
+        html = html.replace('</main>', outside + '</main>', 1)
+        state, rows = self.weekly(s, {s['url']: response(s['url'], html), recent: self.article(recent)})
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([s['url'], recent], self.transport.calls)
+        self.assertEqual({recent}, {row['evidence']['url'] for row in rows})
+
     def test_after_cutoff_revision_still_blocks_a_recent_publication(self):
         s = source('vivaldi-desktop')
         url = self.article_url(s, 'recent')

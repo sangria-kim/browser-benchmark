@@ -476,6 +476,7 @@ def rolling_archive_cards(tree, base, source_id, pattern):
         raise ValueError('Rolling archive adapter is not registered')
     if not cards:
         raise ValueError('Recognized latest-list cards missing')
+    list_root = check_root if source_id == 'opera-desktop' else cards[0].parent
     result, covered_links = [], set()
     for card in cards:
         targets = [(url, node) for url, _, node in links(card, base)
@@ -485,15 +486,20 @@ def rolling_archive_cards(tree, base, source_id, pattern):
         unique = {url for url, _ in targets}
         if len(unique) != 1:
             raise ValueError('Latest-list card has no single registered title link')
-        covered_links.update(id(node) for _, node in targets)
+        # A recognized card can repeat its title URL in an image or a
+        # read-more link. Cover those nodes, not other article URLs.
+        covered_links.update(id(node) for url, _, node in links(card, base) if url in unique)
         # A sticky post is still a candidate, but cannot prove chronological
         # order or the lower boundary of the ordinary latest-post list.
         result.append((targets[0][0], targets[0][1], not card.has_class('sticky')))
     for url, _, node in links(check_root, base):
+        # New card markup inside the known list must not escape coverage.
+        # Outside that list, retain Vivaldi's existing title-link check.
         if (pattern.fullmatch(url) and not outside(node)
-                and any(parent.tag in {'h2', 'h3'} for parent in node.ancestors())
+                and (list_root in node.ancestors()
+                     or any(parent.tag in {'h2', 'h3'} for parent in node.ancestors()))
                 and id(node) not in covered_links):
-            raise ValueError('Registered latest-list title link is outside the recognized cards')
+            raise ValueError('Registered latest-list article link is outside the recognized cards')
     if not any(ordered for _, _, ordered in result):
         raise ValueError('Latest-post list contains only sticky cards')
     return result
