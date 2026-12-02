@@ -47,6 +47,11 @@ class WindowTests(unittest.TestCase):
         self.repo = self.folder / 'repo'
         shutil.copytree(ROOT / 'config', self.repo / 'config')
         self.registry = self.repo / 'config/sources.yml'
+        # These fixtures exercise the original whole-history weekly contract.
+        # Rolling weekly policy and migration have separate end-to-end coverage.
+        historical = read(self.registry)
+        historical['baseline'].pop('weekly_window', None)
+        self.registry.write_bytes(encoded(historical))
         self.sources = {s['source_id']: s for s in read(self.registry)['sources']}
         self.payloads = {}
         self.calls = []

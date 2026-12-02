@@ -95,6 +95,11 @@ class EdgePolicyScopeTests(unittest.TestCase):
         return dict(decisions=decisions, dispositions=dispositions)
 
     def test_daily_and_weekly_use_enabled_scope_and_save(self):
+        # Keep this November 10 fixture under its original full-history policy.
+        registry = self.repo / 'config/sources.yml'
+        config = read(registry)
+        config['baseline'].pop('weekly_window', None)
+        registry.write_bytes(encoded(config))
         status = self.repo / 'data/daily-status/2026-11-24.json'
         weekly = {s['source_id'] for s in self.sources if s['enabled']}
         weekly_only = {s['source_id'] for s in self.sources

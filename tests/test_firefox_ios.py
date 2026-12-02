@@ -82,6 +82,11 @@ class FirefoxIosTests(unittest.TestCase):
         self.root = Path(temp.name)
         self.repo = self.root / 'repo'
         shutil.copytree(ROOT / 'config', self.repo / 'config')
+        # Preserve legacy full-history weekly cases; rolling tests opt in below.
+        registry = self.repo / 'config/sources.yml'
+        historical = json.loads(registry.read_text())
+        historical['baseline'].pop('weekly_window', None)
+        registry.write_text(json.dumps(historical))
         self.legacy_file = self.repo / 'data/source-items/firefox/firefox-ios.json'
         self.legacy_file.parent.mkdir(parents=True)
         shutil.copyfile(ROOT / self.legacy_file.relative_to(self.repo), self.legacy_file)
@@ -235,6 +240,62 @@ class FirefoxIosTests(unittest.TestCase):
         self.assertEqual(['99.1'], inventory['older_undated_shipping_versions'])
         self.assertEqual(['161.1'], inventory['missing_shipping_versions'])
         self.assertIn('429', str(state['errors']))
+
+    def use_rolling_weekly(self):
+        path = self.repo / 'config/sources.yml'
+        registry = json.loads(path.read_text())
+        registry['baseline']['weekly_window'] = {'version': 1, 'mode': 'rolling', 'days': 7}
+        path.write_text(json.dumps(registry))
+
+    def test_rolling_weekly_backlog_is_retained_without_hiding_current_missing_records(self):
+        self.use_rolling_weekly()
+        before = self.legacy_file.read_bytes()
+        self.pages[SHIPS].append(ship(4, 'firefox-v99.1', '2025-01-01T00:00:00Z'))
+        self.pages[APP_STORE_URL] = HTTPError(APP_STORE_URL, 429, 'Rate limited', {}, None)
+        state, rows = self.cli('rolling-backlog', mode='weekly_reconcile')
+        self.assertEqual([], rows)
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([], state['errors'])
+        self.assertEqual(['99.1'], state['firefox_ios_inventory']['older_undated_shipping_versions'])
+        self.assertIn('429', state['firefox_ios_inventory']['app_store_error'])
+        run = json.loads((self.root / 'runs/rolling-backlog/feature-run.json').read_text())
+        self.assertEqual('2026-11-18T07:00:00+09:00', run['start'])
+        self.cli('manual-still-strict', mode='manual', expected=2)
+        self.pages[SHIPS].append(ship(5, 'firefox-v161.1', '2026-11-23T12:00:00Z'))
+        state, _ = self.cli('rolling-current-gap', mode='weekly_reconcile', expected=2)
+        self.assertEqual(['99.1'], state['firefox_ios_inventory']['older_undated_shipping_versions'])
+        self.assertEqual(['161.1'], state['firefox_ios_inventory']['missing_shipping_versions'])
+        self.assertIn('429', str(state['errors']))
+        self.assertEqual(before, self.legacy_file.read_bytes())
+
+    def test_rolling_weekly_rechecks_late_official_notes_only_in_a_new_run(self):
+        self.use_rolling_weekly()
+        self.pages[SHIPS].append(ship(4, 'firefox-v99.1', '2025-01-01T00:00:00Z'))
+        self.pages[APP_STORE_URL] = HTTPError(APP_STORE_URL, 404, 'Not found', {}, None)
+        self.cli('rolling-original', mode='weekly_reconcile')
+        original_path = self.root / 'runs/rolling-original/work/browser/firefox-ios.json'
+        original = original_path.read_bytes()
+        self.pages[APP_STORE_URL] = store_html(('99.1', '2026-11-20T12:00:00+00:00', 'New official note.'))
+        self.calls.clear()
+        self.cli('rolling-original', mode='weekly_reconcile', resume=True)
+        self.assertEqual([], self.calls)
+        state, rows = self.cli('rolling-new-evidence', mode='weekly_reconcile')
+        self.assertEqual(['99.1'], [row['version'] for row in rows])
+        self.assertEqual([], state['firefox_ios_inventory']['older_undated_shipping_versions'])
+        self.assertEqual(original, original_path.read_bytes())
+
+    def test_rolling_weekly_includes_recent_edits_to_older_official_versions(self):
+        self.use_rolling_weekly()
+        self.rows['160.0']['notes'][0]['note'] = 'Tab sharing is now available.'
+        self.rows['160.0']['notes'][0]['modified'] = '2026-11-22T12:00:00Z'
+        self.prepare()
+        state, rows = self.cli('rolling-edit', mode='weekly_reconcile')
+        self.assertEqual('complete', state['status'])
+        original, = json.loads(self.legacy_file.read_text())
+        self.assertEqual([original['source_item_id']], [row['source_item_id'] for row in rows])
+        self.assertEqual(original['revisions'], rows[0]['revisions'][:-1])
+        self.assertEqual('item_change', rows[0]['temporal_scope']['basis'])
+        self.assertEqual('2026-11-22T12:00:00Z', rows[0]['temporal_scope']['evidence_date'])
 
     def schedule(self, *, cutoff=CUTOFF, text=None, published='2026-11-19T15:39:57Z'):
         requests = list(meeting_requests(cutoff))

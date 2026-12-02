@@ -152,9 +152,12 @@ def registry_snapshot(raw, mode):
 
 def check_window(scope, policy):
     mode = scope['mode']
-    start = window_start(mode, scope['cutoff'], policy['backfill_since'], policy.get('daily_window_days', 30))
+    start = window_start(mode, scope['cutoff'], policy['backfill_since'], policy.get('daily_window_days', 30),
+                         weekly_window=policy.get('weekly_window'))
     if re.search(r'[.,]\d{6}\d*[1-9]', scope['start']) or instant(scope['start']) != instant(start):
         if mode == 'weekly_reconcile':
+            if policy.get('weekly_window') is not None:
+                raise ValueError('Weekly window differs from the registered policy')
             raise ValueError('Weekly result requires the full registered history')
         raise ValueError('Daily window differs from the registered policy')
 

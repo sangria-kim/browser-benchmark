@@ -21,7 +21,7 @@ def policy_day(value):
     return instant(value).astimezone(SEOUL).date().isoformat()
 
 
-def window_start(mode, cutoff, policy_since, window_days, manual_since=None):
+def window_start(mode, cutoff, policy_since, window_days, manual_since=None, *, weekly_window=None):
     """Freeze an inclusive private instant; public scopes keep their calendar-day contract."""
     end = instant(cutoff).astimezone(SEOUL)
     floor = instant(policy_since + 'T00:00:00+09:00')
@@ -33,7 +33,15 @@ def window_start(mode, cutoff, policy_since, window_days, manual_since=None):
         start = instant(manual_since + 'T00:00:00+09:00' if len(manual_since) == 10 else manual_since)
         if start < floor:
             raise ValueError('Manual range starts before collection policy')
+    elif mode == 'weekly_reconcile' and weekly_window is not None:
+        if (not isinstance(weekly_window, dict) or set(weekly_window) != {'version', 'mode', 'days'}
+                or type(weekly_window['version']) is not int or weekly_window['version'] != 1
+                or weekly_window['mode'] != 'rolling' or type(weekly_window['days']) is not int
+                or weekly_window['days'] < 1):
+            raise ValueError('Invalid weekly collection window policy')
+        start = end - timedelta(days=weekly_window['days'])
     elif mode in ('weekly_reconcile', 'legacy'):
+        # Historical registries have no weekly_window. Keep their original scope.
         start = floor
     else:
         start = max(floor, end - timedelta(days=window_days))
