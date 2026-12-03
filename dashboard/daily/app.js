@@ -226,16 +226,23 @@ const isBoardUpdates = () => state.layout === 'board' && state.section === 'upda
 const featureVersion = (version) => version && version !== '미확인' && !version.startsWith('문서 ')
   ? 'version:' + version : 'unknown';
 function releaseKeys(row) {
+  const channel = row.channel || '';
   const rollout = (row.rollout_status || '').toLowerCase().replaceAll('_', ' ').trim();
-  if (/experiment|preview|trial|실험|미리보기|프리뷰/.test(rollout) ||
-      /^(developer|nightly|.*preview.*|experiment_source_main)$/.test(row.channel || '')) return ['preview'];
-  if (row.channel === 'beta' || /\bbeta\b|베타/.test(rollout)) return ['beta'];
-  if (/gradual|progressive|staged|phased|rolling out|점진|순차/.test(rollout)) return ['gradual'];
-  if (/^(planned|proposed)$/.test(rollout)) return ['unknown'];
-  if (/^(general availability|generally available|fully rolled out|available to all|모두 공개|전체 공개)$/.test(rollout)) return ['public'];
-  if (row.channel === 'stable_and_beta') return ['stable', 'beta'];
-  if (row.channel === 'stable') return ['stable'];
-  return ['unknown'];
+  const keys = [];
+  // The release channel and rollout scope can both describe the same evidence row.
+  if (channel === 'stable' || channel === 'stable_and_beta') keys.push('stable');
+  const beta = channel === 'beta' || channel === 'stable_and_beta' || /\bbeta\b|베타/.test(rollout);
+  const preview = /experiment|preview|trial|실험|미리보기|프리뷰/.test(rollout) ||
+    /^(developer|nightly|.*preview.*|experiment_source_main)$/.test(channel);
+  const gradual = /gradual|progressive|staged|phased|rolling out|점진|순차/.test(rollout);
+  if (beta) keys.push('beta');
+  if (preview) keys.push('preview');
+  if (gradual) keys.push('gradual');
+  if (!beta && !preview && !gradual &&
+      /^(general availability|generally available|fully rolled out|available to all|모두 공개|전체 공개)$/.test(rollout)) {
+    keys.push('public');
+  }
+  return keys.length ? keys : ['unknown'];
 }
 function filterRows(card) {
   if (card.filter_evidence?.length) return card.filter_evidence.map((row) =>

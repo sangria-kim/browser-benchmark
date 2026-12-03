@@ -95,6 +95,43 @@ test('board version and release are independent and must match the same evidence
   assert.deepEqual(JSON.parse(actual), [[true,true,false,true,false,true,true,false,true],true,true,false]);
 });
 
+test('board independently matches channel and rollout without assuming general availability', () => {
+  const context = loadDaily([]);
+  const cases = [
+    [{channel:'beta', rollout_status:'gradual'}, ['beta','gradual']],
+    [{channel:'stable', rollout_status:'phased'}, ['stable','gradual']],
+    [{channel:'developer', rollout_status:'experimental; progressive rollout'}, ['preview','gradual']],
+    [{channel:'stable', rollout_status:'fully rolled out'}, ['stable','public']],
+    [{channel:'beta', rollout_status:'available to all'}, ['beta']],
+    [{channel:'technology_preview', rollout_status:'available to all'}, ['preview']],
+    [{channel:'stable_and_beta'}, ['stable','beta']],
+    [{channel:'stable'}, ['stable']],
+    [{}, ['unknown']],
+  ];
+  for (const [row, expected] of cases) assert.deepEqual(Array.from(context.releaseKeys(row)), expected);
+});
+
+test('a gradual beta card renders once and requires a version from the same matching row', () => {
+  const day = '2026-11-28';
+  const card = { id:'edge-password', browser:'edge', day, title:'강력한 비밀번호 제안 대화상자 개선',
+    platform:['Windows'], version:'159.0.4402.7 / 158', stage:'베타', media:[],
+    filter_evidence:[{version:'159.0.4402.7',channel:'beta',rollout_status:'gradual'},
+      {version:'159.0.4402.7',channel:'stable',rollout_status:'gradual'},
+      {version:'158',channel:'stable'}] };
+  const context = loadDaily([card]);
+  const results = vm.runInContext(`JSON.stringify((() => {
+    state={layout:'board',section:'updates',day:'${day}',browser:'edge'};
+    const nodes={}; document.getElementById=id=>nodes[id] ||= {};
+    return [['version:159.0.4402.7','gradual'],['','beta'],
+      ['version:158','gradual'],['','public']].map(([version,release]) => {
+      boardVersion=version; boardRelease=release; results();
+      return [nodes['result-count'].textContent,
+        (nodes.results.innerHTML.match(/data-card="edge-password"/g) || []).length];
+    });
+  })())`, context);
+  assert.deepEqual(JSON.parse(results), [['1건',1],['1건',1],['0건',0],['0건',0]]);
+});
+
 test('board browser hashes do not replace newsletter revision hashes', () => {
   const day = '2026-11-26';
   const context = loadDaily([{id:'edge',day,browser:'edge'}], new Map(), {}, {
