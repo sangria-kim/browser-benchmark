@@ -915,3 +915,83 @@ figure video,
     margin-top: 12pt;
   }
 }
+
+/* The Board selects one browser. The Observatory and newsletter retain their archives. */
+#board-letter {
+  color: var(--accent);
+  background: var(--paper, white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 700;
+}
+[data-layout='board'][data-section='updates'] .workspace {
+  display: block;
+}
+#archive[hidden], #board-letter[hidden] {
+  display: none;
+}
+#switcher .board-tabs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper, white);
+}
+#switcher .board-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 4px;
+  border: 0;
+  border-radius: 7px;
+}
+#switcher .board-tabs [aria-current] {
+  background: var(--bg);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.board-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 215px) minmax(0, 215px) 1fr minmax(0, 215px);
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.board-filters label {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.board-filters label:last-child {
+  grid-column: 4;
+}
+.board-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+.board-heading {
+  margin-top: 14px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.board-results {
+  display: grid;
+  gap: 10px;
+}
+@media (max-width: 680px) {
+  #board-letter { margin-left: auto; }
+  [data-layout='board'][data-section='updates'] #layouts { order: 3; margin-left: 0; }
+  #switcher .board-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .board-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .board-filters label:last-child { grid-column: auto; }
+  .board-filters select { padding-inline: 5px; font-size: 12px; }
+}

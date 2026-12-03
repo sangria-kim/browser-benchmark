@@ -37,6 +37,12 @@ class DailyBoardTests(TestCase):
         self.assertEqual(len(changed), sum(c['collection_kind'] == '기능 변경' for c in cards))
         self.assertTrue(all(c['sources'] and c['device_test'] == '실기 확인 기록 없음' for c in cards))
         self.assertEqual(receipt, {k: data['daily_status'][day][k] for k in receipt})
+        self.assertTrue(all(c['filter_evidence'] for c in cards))
+        self.assertEqual(
+            {browser: {key: outcome[key] for key in ('status', 'change_count', 'collected_feature_count')}
+             for browser, outcome in detail['browsers'].items()},
+            data['daily_status'][day]['browser_results'],
+        )
         self.assertFalse(any(i['day'] == day for i in data['drafts']))
 
     def test_same_day_editorial_card_stays_available_only_for_details(self):
@@ -258,15 +264,15 @@ class PublicationHistoryTests(TestCase):
             self.board()
 
     def test_fact_precedence_requires_both_citation_parts(self):
-        snapshot = dict(version='source-version', platform=['Windows'], channel='beta')
-        for item, revision, expected in [('src-1', 'rev-1', 'feature-version'),
-                                         ('src-other', 'rev-1', 'source-version'),
-                                         ('src-1', 'rev-other', 'source-version')]:
+        snapshot = dict(version='source-version', platform=['Windows'], channel='beta', rollout_status='preview')
+        for item, revision, exact in [('src-1', 'rev-1', True),
+                                      ('src-other', 'rev-1', False),
+                                      ('src-1', 'rev-other', False)]:
             with self.subTest(item=item, revision=revision):
-                feature = dict(feature_facts={'version': dict(value='feature-version',
-                               source_item_id=item, revision_id=revision)})
-                self.assertEqual(dict(version=expected, platform=['Windows'], channel='beta'),
-                                 effect_facts(feature, self.effect, snapshot))
+                facts = {key: dict(value=value, source_item_id=item, revision_id=revision)
+                         for key, value in [('version', 'feature-version'), ('rollout_status', 'gradual')]}
+                expected = dict(snapshot, version='feature-version', rollout_status='gradual') if exact else snapshot
+                self.assertEqual(expected, effect_facts(dict(feature_facts=facts), self.effect, snapshot))
 
     def test_features_on_one_source_page_keep_independent_facts(self):
         second = deepcopy(self.feature)

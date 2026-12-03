@@ -53,6 +53,7 @@ let state,
   browserFilter = '',
   missing = false,
   generated = '';
+let boardVersion = '', boardRelease = '', lastBoardBrowser = 'chrome';
 let opened = null,
   opener = null;
 
@@ -69,7 +70,9 @@ function parseRoute() {
   const issue =
     editions.find((i) => i.day === day && String(i.revision) === revision) ||
     editions.find((i) => i.day === day);
-  return { layout, section, day, issue };
+  const browser = section === 'updates' && Object.hasOwn(brands, revision)
+    ? revision : lastBoardBrowser;
+  return { layout, section, day, issue, browser };
 }
 function navLink(url, label, active) {
   return '<a href="' + esc(url) + '"' + (active ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
@@ -215,7 +218,103 @@ function counts(rows) {
     '</div>'
   );
 }
+const releaseLabels = {
+  public: '모두 공개', stable: '정식 채널', gradual: '점진 공개', beta: '베타 공개',
+  preview: '실험·프리뷰', unknown: '미확인',
+};
+const isBoardUpdates = () => state.layout === 'board' && state.section === 'updates';
+const featureVersion = (version) => version && version !== '미확인' && !version.startsWith('문서 ')
+  ? 'version:' + version : 'unknown';
+function releaseKeys(row) {
+  const channel = row.channel || '';
+  const rollout = (row.rollout_status || '').toLowerCase().replaceAll('_', ' ').trim();
+  const keys = [];
+  // The release channel and rollout scope can both describe the same evidence row.
+  if (channel === 'stable' || channel === 'stable_and_beta') keys.push('stable');
+  const beta = channel === 'beta' || channel === 'stable_and_beta' || /\bbeta\b|베타/.test(rollout);
+  const preview = /experiment|preview|trial|실험|미리보기|프리뷰/.test(rollout) ||
+    /^(developer|nightly|.*preview.*|experiment_source_main)$/.test(channel);
+  const gradual = /gradual|progressive|staged|phased|rolling out|점진|순차/.test(rollout);
+  if (beta) keys.push('beta');
+  if (preview) keys.push('preview');
+  if (gradual) keys.push('gradual');
+  if (!beta && !preview && !gradual &&
+      /^(general availability|generally available|fully rolled out|available to all|모두 공개|전체 공개)$/.test(rollout)) {
+    keys.push('public');
+  }
+  return keys.length ? keys : ['unknown'];
+}
+function filterRows(card) {
+  if (card.filter_evidence?.length) return card.filter_evidence.map((row) =>
+    ({ version: featureVersion(row.version), release: releaseKeys(row) }));
+  // Legacy source selections describe a document, not a verified feature version.
+  const documentVersion = card.version?.startsWith('문서 ');
+  const legacyChannel = { '정식판': 'stable', '베타': 'beta', '정식·베타': 'stable_and_beta',
+    '개발자판': 'developer', '나이틀리': 'nightly', '소스 실험': 'experiment_source_main',
+    '정식판 내 초기 미리보기': 'stable_browser_early_preview_feature',
+    '정식판 · Windows 미리보기 필요': 'stable_browser_with_optional_windows_preview_update' }[
+    (card.stage || '').replace(/^(과거 보강|초기 기준선|원천 문서) · /, '')
+  ];
+  return (documentVersion ? card.version.slice(3).split(' / ') : [card.version]).map((version) => ({
+    version: documentVersion ? 'document:' + version : featureVersion(version),
+    release: releaseKeys({ channel: legacyChannel }),
+  }));
+}
+function allowedByBoardFilters(card) {
+  return filterRows(card).some((row) => (!boardVersion || row.version === boardVersion) &&
+    (!boardRelease || row.release.includes(boardRelease)));
+}
+function boardRows() {
+  return (byDay.get(state.day) || []).filter((card) => card.browser === state.browser);
+}
+function boardReceiptText() {
+  const results = dailyStatus[state.day]?.browser_results;
+  if (!results) return '브라우저별 수집 상태 미확인';
+  const outcome = results[state.browser];
+  if (!outcome) return '이 날짜의 일일 수집 대상 아님';
+  if (outcome.status !== 'complete') return '수집 미완료 · 저장된 기능만 표시';
+  const evidence = outcome.collected_feature_count - outcome.change_count;
+  return '수집 완료 · ' + (outcome.change_count ? '기능 변경 ' + outcome.change_count + '건'
+    : '기능 변경 없음') + (evidence > 0 ? ' · 근거 보강 ' + evidence + '건' : '');
+}
+const choice = (val, label, selected) =>
+  '<option value="' + esc(val) + '"' + (val === selected ? ' selected' : '') + '>' + esc(label) + '</option>';
+function boardFilters(rows) {
+  const values = rows.flatMap(filterRows);
+  const versions = [...new Set(values.map((row) => row.version))].sort((a, b) =>
+    a === 'unknown' ? (b === 'unknown' ? 0 : 1) : b === 'unknown' ? -1 :
+      b.localeCompare(a, undefined, { numeric: true }));
+  const releases = Object.keys(releaseLabels);
+  if (!versions.includes(boardVersion)) boardVersion = '';
+  const versionLabel = (value) => value === 'unknown' ? '미확인'
+    : value.startsWith('document:') ? '문서 ' + value.slice(9) : value.slice(8);
+  return '<div class="board-filters">' +
+    '<label>공개 상태<select id="board-release">' + choice('', '모든 상태', boardRelease) +
+      releases.map((value) => choice(value, releaseLabels[value], boardRelease)).join('') + '</select></label>' +
+    '<label>버전<select id="board-version">' + choice('', '모든 버전', boardVersion) +
+      versions.map((value) => choice(value, versionLabel(value), boardVersion)).join('') + '</select></label>' +
+    '<label>수집일 · 한국시간<select id="board-day">' +
+      days.map((day) => choice(href('board', 'updates', day, state.browser), day + ' (' + weekday(day) + ')',
+        href('board', 'updates', state.day, state.browser))).join('') + '</select></label></div>';
+}
+function boardUpdates() {
+  $('panel').innerHTML = boardFilters(boardRows()) +
+    '<div class="section-title board-heading"><h2>' + esc(brand(state.browser)) +
+    ' 기능 카드</h2><span id="result-count" role="status"></span></div>' +
+    '<p class="coverage">' + esc(boardReceiptText()) + '</p><div id="results"></div>';
+  results();
+}
 function results() {
+  if (isBoardUpdates()) {
+    const rows = boardRows();
+    const found = rows.filter(allowedByBoardFilters);
+    $('result-count').textContent = found.length + '건';
+    $('results').innerHTML = found.length
+      ? '<div class="board-results">' + found.map(storyCard).join('') + '</div>'
+      : '<p class="empty">' + (boardVersion || boardRelease
+        ? '조건에 맞는 기능 카드가 없습니다.' : '이 날짜에 표시할 기능 카드가 없습니다.') + '</p>';
+    return;
+  }
   const rows = byDay.get(state.day) || [];
   const term = query.trim().toLocaleLowerCase();
   const found = rows.filter(
@@ -238,25 +337,6 @@ function results() {
           : receipt.collected_feature_count === 0 ? '오늘 저장된 기능 카드가 없습니다.'
           : '이 날짜에는 개별 기능 카드 기록이 없습니다.') + '</p>'
       : '<p class="empty">조건에 맞는 기능 카드가 없습니다. <button data-reset>필터 초기화</button></p>';
-  } else if (state.layout === 'board') {
-    const ids = [...new Set(found.map((c) => c.browser))];
-    $('results').innerHTML =
-      '<div class="lanes">' +
-      ids
-        .map((id) => {
-          const lane = found.filter((c) => c.browser === id);
-          return (
-            '<section class="lane"><h3>' +
-            mark(id) +
-            ' <small>' +
-            lane.length +
-            '</small></h3>' +
-            lane.map(storyCard).join('') +
-            '</section>'
-          );
-        })
-        .join('') +
-      '</div>';
   } else {
     $('results').innerHTML = '<div class="cards">' + found.map(storyCard).join('') + '</div>';
   }
@@ -269,27 +349,10 @@ function updates() {
     : receipt.change_count === 0
       ? '수집 완료 · 오늘 업데이트 없음'
       : '수집 완료 · 기능 변경 ' + receipt.change_count + '건';
-  const board = state.layout === 'board';
   const filters =
     '<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="기능 카드 검색" placeholder="기능명, 브라우저, 플랫폼 검색" value="' +
     esc(query) +
     '"></label>' +
-    (board
-      ? '<label class="browser-select"><span>브라우저</span><select id="browser"><option value="">전체</option>' +
-        Object.keys(brands)
-          .map(
-            (id) =>
-              '<option value="' +
-              id +
-              '"' +
-              (browserFilter === id ? ' selected' : '') +
-              '>' +
-              brand(id) +
-              '</option>',
-          )
-          .join('') +
-        '</select></label>'
-      : '') +
     '<label class="check"><input type="checkbox" id="missing" ' +
     (missing ? 'checked' : '') +
     '> 화면 미확보만</label></div>';
@@ -298,7 +361,7 @@ function updates() {
     dateText(state.day) +
     ' 기능 변화</h2></div><span id="result-count" role="status"></span></div>' +
     (status ? '<p class="coverage">' + esc(status) + '</p>' : '') +
-    (!board ? counts(rows) : '') +
+    counts(rows) +
     filters +
     '<div id="results"></div>';
   results();
@@ -373,18 +436,28 @@ function render() {
   if (generated && section === 'letter' && issue?.generated !== generated) generated = '';
   document.body.dataset.layout = layout;
   document.body.dataset.section = section;
-  document.title = layoutNames[layout] + ' · ' + sections[section] + ' · 브라우저 벤치마크';
+  const board = isBoardUpdates();
+  if (board) lastBoardBrowser = state.browser;
+  $('archive').hidden = board;
+  const letterLink = $('board-letter');
+  if (letterLink) {
+    letterLink.hidden = !board;
+    letterLink.href = href('board', 'letter', issueDays.includes(day) ? day : issueDays[0]);
+  }
+  document.title = layoutNames[layout] + ' · ' + (board ? brand(state.browser) : sections[section]) + ' · 브라우저 벤치마크';
   $('layouts').innerHTML = Object.entries(layoutNames)
     .map(([id, label]) =>
-      navLink(href(id, section, day, section === 'letter' ? issue?.revision : null), label, id === layout),
+      navLink(href(id, section, day, section === 'letter' ? issue?.revision : id === 'board' ? state.browser : null), label, id === layout),
     )
     .join('');
   $('hero').innerHTML =
     layout === 'board'
-      ? '<div class="hero-name"><p class="kicker">브라우저 벤치마크 / 제품별 비교</p><h1>Browser Board<span>.</span></h1></div><p class="hero-note">같은 날의 기능 변화를<br>브라우저별로 비교하세요.</p>'
+      ? '<div class="hero-name"><p class="kicker">BROWSER BOARD</p><h1>브라우저 보드</h1><p>날짜별 브라우저 기능 변화와 공식 근거</p></div>'
       : '<div class="hero-name"><p class="kicker"><i class="signal"></i>BROWSER OBSERVATORY</p><h1>브라우저의 변화, <span>한눈에.</span></h1><p>날짜별 기능 업데이트와 공식 근거를 살펴보세요.</p></div>';
-  $('switcher').innerHTML =
-    '<nav aria-label="자료 보기">' +
+  $('switcher').innerHTML = board
+    ? '<nav class="board-tabs" aria-label="브라우저 선택">' + Object.keys(brands).map((id) =>
+      navLink(href('board', 'updates', day, id), brand(id), id === state.browser)).join('') + '</nav>'
+    : '<nav aria-label="자료 보기">' +
     Object.entries(sections)
       .map(([id, label]) =>
         navLink(
@@ -394,6 +467,7 @@ function render() {
             (id === 'updates' ? days : issueDays).includes(day)
               ? day
               : (id === 'updates' ? days : issueDays)[0],
+            layout === 'board' && id === 'updates' ? lastBoardBrowser : null,
           ),
           label,
           id === section,
@@ -401,9 +475,11 @@ function render() {
       )
       .join('') +
     '</nav><span>KST · 한국시간</span>';
-  archive();
+  if (!board) archive();
+  else $('archive').innerHTML = '';
   if (!day) $('panel').textContent = '아직 수집된 자료가 없습니다.';
   else if (section === 'letter') letter();
+  else if (board) boardUpdates();
   else updates();
 }
 function player(type, url, label) {
@@ -767,8 +843,13 @@ document.addEventListener('change', (e) => {
       location.hash = href(state.layout, 'letter', issue.day, issue.revision);
     else archive();
   }
-  if (e.target.id === 'browser') {
-    browserFilter = e.target.value;
+  if (e.target.id === 'board-day') location.hash = e.target.value;
+  if (e.target.id === 'board-release') {
+    boardRelease = e.target.value;
+    results();
+  }
+  if (e.target.id === 'board-version') {
+    boardVersion = e.target.value;
     results();
   }
   if (e.target.id === 'missing') {
@@ -813,6 +894,10 @@ window.addEventListener('hashchange', () => {
     browserFilter = '';
     missing = false;
   }
+  if (old.browser !== next.browser && next.section === 'updates' && next.layout === 'board') {
+    boardVersion = '';
+    boardRelease = '';
+  }
   render();
   try {
     localStorage.setItem('browser-benchmark:layout', state.layout);
@@ -822,7 +907,9 @@ window.addEventListener('hashchange', () => {
       ? '#layouts [aria-current]'
       : old.section !== state.section
         ? '#switcher [aria-current]'
-        : '.dates [aria-current]';
+        : isBoardUpdates()
+          ? old.browser !== state.browser ? '.board-tabs [aria-current]' : '#board-day'
+          : '.dates [aria-current]';
   const dest = document.querySelector(target);
   if (dest?.getClientRects().length) dest.focus({ preventScroll: true });
   else $('compact-day')?.focus({ preventScroll: true });
