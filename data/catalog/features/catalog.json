@@ -68737,6 +68737,62 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-a49e8be6e0650f29e0b25226",
+    "browser": "chrome",
+    "canonical_key": "gemini-agent-skills-packages",
+    "title": "Gemini in Chrome Agent Skills 패키지 가져오기",
+    "aliases": [],
+    "source_item_ids": [
+      "src-6a7a8cd866ef5ba764d99092"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-6a7a8cd866ef5ba764d99092": [
+        "sr-126f398e460a48cb20e5119b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-126f398e460a48cb20e5119b": "As early as Chrome 158, Skills in Chrome evolves from simple saved text prompts to Agent Skills, supporting structured, reusable, and page-aware skill packages"
+    },
+    "feature_facts": {
+      "platform": {
+        "value": [
+          "ChromeOS",
+          "Windows",
+          "macOS"
+        ],
+        "source_item_id": "src-6a7a8cd866ef5ba764d99092",
+        "revision_id": "sr-126f398e460a48cb20e5119b"
+      },
+      "rollout_status": {
+        "value": "gradual",
+        "source_item_id": "src-6a7a8cd866ef5ba764d99092",
+        "revision_id": "sr-126f398e460a48cb20e5119b"
+      },
+      "version": {
+        "value": "158",
+        "source_item_id": "src-6a7a8cd866ef5ba764d99092",
+        "revision_id": "sr-126f398e460a48cb20e5119b"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-03",
+      "cutoff": "2026-12-03T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-01",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-a4aca47048a7ce0f7f3ba63e",
     "browser": "chrome",
     "canonical_key": "chromestatus:5232684104155136",
@@ -104726,6 +104782,60 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-f9afa6f9c3f5f2bec4d889f2",
+    "browser": "edge",
+    "canonical_key": "pwa-ad-hoc-signing-policy-obsolete",
+    "title": "macOS PWA 코드 서명 끄기 정책 폐지",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4f3c4a0b86f402fe321f23c0"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-4f3c4a0b86f402fe321f23c0": [
+        "sr-b34d8f901818b9556f76a337"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b34d8f901818b9556f76a337": "AdHocCodeSigningForPWAsEnabled - Native application signing during Progressive Web Application installation (obsolete)"
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "beta",
+        "source_item_id": "src-4f3c4a0b86f402fe321f23c0",
+        "revision_id": "sr-b34d8f901818b9556f76a337"
+      },
+      "platform": {
+        "value": [
+          "macOS"
+        ],
+        "source_item_id": "src-4f3c4a0b86f402fe321f23c0",
+        "revision_id": "sr-b34d8f901818b9556f76a337"
+      },
+      "version": {
+        "value": "159.0.4402.36",
+        "source_item_id": "src-4f3c4a0b86f402fe321f23c0",
+        "revision_id": "sr-b34d8f901818b9556f76a337"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-03",
+      "cutoff": "2026-12-03T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-01",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
