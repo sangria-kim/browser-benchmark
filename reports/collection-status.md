@@ -29,3 +29,5 @@
 - 2026-12-01 일일 07:00 KST Safari 재검증. 종료 2026-12-01 08:26:17 KST. Apple 보안 목록에서 제품과 적용 기기가 Apple TV 전용으로 확인된 행을 제외했습니다. Safari 수집 완료(변경 0건), 전체 21/21 출처 완료. 변경 2건, 근거 보강 1건. [일일 결과](../data/daily-status/2026-12-01.json)
 
 - 2026-12-02 일일 07:00 KST, 5개 브라우저. 종료 2026-12-02 07:44:38 KST. Chrome·Edge·Firefox·Safari·Whale 수집 완료. 출처 21/21, 기능 변경 0건. Chrome 릴리스의 작성자 표기를 재확인했습니다. [일일 결과](../data/daily-status/2026-12-02.json)
+
+- 2026-12-03 일일 07:00 KST, 5개 브라우저. 종료 2026-12-03 08:00:25 KST. Chrome·Edge·Firefox·Safari·Whale 수집 완료. 출처 21/21, 기능 변경 2건(Chrome 1건, Edge 1건). [일일 결과](../data/daily-status/2026-12-03.json)
