@@ -52,7 +52,7 @@ def published_features(root, rel, effects, catalogs):
 
 def effect_facts(feature, effect, snapshot):
     """Prefer feature-specific values only for this exact receipt citation."""
-    facts = {slot: snapshot.get(slot) for slot in ('version', 'platform', 'channel')}
+    facts = {slot: snapshot.get(slot) for slot in ('version', 'platform', 'channel', 'rollout_status')}
     for slot, fact in feature.get('feature_facts', {}).items():
         if (fact['source_item_id'], fact['revision_id']) == (effect['item'], effect['revision']):
             facts[slot] = fact['value']
@@ -76,6 +76,10 @@ def daily_board(root, features, sources):
             continue
         browser_status.check_aggregate(root.resolve(), detail, {})
         browser_status.check_effects(detail, (feature_map, source_map))
+        statuses[day]['browser_results'] = {
+            name: {key: outcome[key] for key in ('status', 'change_count', 'collected_feature_count')}
+            for name, outcome in detail['browsers'].items()
+        }
         published = published_features(root, rel, [e for outcome in detail['browsers'].values()
                                                  for e in outcome.get('effects', [])], catalogs)
         effects_by_feature = defaultdict(list)
@@ -113,6 +117,10 @@ def daily_board(root, features, sources):
             )
             if rollouts:
                 card['condition'] += ' 배포 상태: ' + ' / '.join(rollouts) + '.'
+            card['filter_evidence'] = [
+                {key: row.get(key) for key in ('version', 'channel', 'rollout_status')}
+                for row in facts
+            ]
             card['question'] = question_for(card, None)
             cards.append(card)
     return statuses, cards

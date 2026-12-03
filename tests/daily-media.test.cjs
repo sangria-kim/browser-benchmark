@@ -42,39 +42,70 @@ test('merged source retains official and device-local evidence with its original
   });
 });
 
-test('board shows saved cards in partial runs and keeps a confirmed zero day', () => {
-  const partialDay = '2026-11-26';
-  const zeroDay = '2026-11-27';
-  const card = {id:'f1', day:partialDay, title:'탭 꾸미기', original:'탭 꾸미기', browser:'edge',
-    stage:'베타', platform:['Windows'], version:'158', media:[], collection_kind:'근거 보강'};
+test('board uses browser receipts and retains verified zero days without assigning zero outside scope', () => {
+  const day = '2026-11-26', zero = '2026-11-27';
+  const card = { id: 'f1', day, title: '탭 꾸미기', browser: 'edge', stage: '베타',
+    platform: ['Windows'], version: '158', media: [], collection_kind: '근거 보강' };
   const context = loadDaily([card], new Map(), {
-    [partialDay]:{status:'incomplete',change_count:null,collected_feature_count:null},
-    [zeroDay]:{status:'complete',change_count:0,collected_feature_count:0},
+    [day]: { status:'incomplete', browser_results:{
+      edge:{status:'incomplete'}, firefox:{status:'complete', change_count:0, collected_feature_count:0},
+    } },
+    [zero]: { status:'complete', browser_results:{
+      edge:{status:'complete', change_count:0, collected_feature_count:1},
+    } },
   });
-  assert.equal(vm.runInContext('days[0]', context), zeroDay);
-  for (const layout of ['board','observatory']) {
-    const partial = vm.runInContext(`
-      state={layout:'${layout}',day:'${partialDay}'};
+  assert.equal(vm.runInContext('days[0]', context), zero);
+  function render(boardDay, browser) {
+    return vm.runInContext(`
+      state={layout:'board',section:'updates',day:'${boardDay}',browser:'${browser}'};
       (()=>{ const nodes={}; const node=document.getElementById;
         document.getElementById=id=>nodes[id] ||= {};
-        updates(); document.getElementById=node;
+        boardUpdates(); document.getElementById=node;
         return JSON.stringify(nodes);
       })();
     `, context);
-    assert.match(partial,/수집 미완료/);
-    assert.doesNotMatch(partial,/오늘 업데이트 없음/);
-    assert.match(partial,/탭 꾸미기/);
-    assert.match(partial,/근거 보강/);
   }
-  const zero = vm.runInContext(`
-    state={layout:'board',day:'${zeroDay}'};
-    (()=>{ const nodes={}; document.getElementById=id=>nodes[id] ||= {};
-      updates();
-      return JSON.stringify(nodes);
-    })();
-  `, context);
-  assert.match(zero,/수집 완료 · 오늘 업데이트 없음/);
-  assert.match(zero,/오늘 저장된 기능 카드가 없습니다/);
+  assert.match(render(day,'edge'), /수집 미완료.*탭 꾸미기.*근거 보강/);
+  assert.match(render(day,'firefox'), /수집 완료 · 기능 변경 없음/);
+  assert.match(render(zero,'edge'), /수집 완료 · 기능 변경 없음 · 근거 보강 1건/);
+  assert.match(render(zero,'brave'), /일일 수집 대상 아님/);
+  assert.doesNotMatch(render(zero,'brave'), /수집 완료/);
+});
+
+test('board version and release are independent and must match the same evidence row', () => {
+  const context = loadDaily([]);
+  const actual = vm.runInContext(`JSON.stringify((() => {
+    const mixed = { filter_evidence: [
+      {version:'158', channel:'stable'}, {version:'159', channel:'beta'}
+    ] };
+    const select = (v, r, card = mixed) => {
+      boardVersion = v; boardRelease = r; return allowedByBoardFilters(card);
+    };
+    const values = [select('', 'beta'), select('version:158', ''), select('version:158', 'beta'),
+      select('version:159', 'beta'), select('', 'public'),
+      select('', 'gradual', {filter_evidence:[{channel:'stable',rollout_status:'rolling_out'}]}),
+      select('', 'preview', {filter_evidence:[{channel:'stable',rollout_status:'Experimental; rolling out'}]}),
+      select('version:158', '', {version:'문서 158',stage:'원천 문서 · 베타'}),
+      select('document:158', '', {version:'문서 158',stage:'원천 문서 · 베타'})];
+    state={day:'2026-11-26',browser:'edge'};
+    boardVersion = 'version:158'; boardRelease = 'beta';
+    const both = boardFilters([mixed]);
+    return [values, both.includes('version:159'), both.includes('value="stable"'), both.includes('disabled')];
+  })())`, context);
+  assert.deepEqual(JSON.parse(actual), [[true,true,false,true,false,true,true,false,true],true,true,false]);
+});
+
+test('board browser hashes do not replace newsletter revision hashes', () => {
+  const day = '2026-11-26';
+  const context = loadDaily([{id:'edge',day,browser:'edge'}], new Map(), {}, {
+    issues:[{day,revision:2},{day,revision:1}],
+  });
+  context.location.hash = '#board/updates/' + day + '/edge';
+  assert.equal(context.parseRoute().browser, 'edge');
+  context.location.hash = '#board/updates/' + day;
+  assert.equal(context.parseRoute().browser, 'chrome');
+  context.location.hash = '#board/letter/' + day + '/1';
+  assert.equal(context.parseRoute().issue.revision, 1);
 });
 
 test('newsletter keeps details for a legacy card hidden from the same-day board', () => {
