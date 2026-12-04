@@ -72531,6 +72531,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-ad41789721355ff0e906b22f",
+    "browser": "chrome",
+    "canonical_key": "global-privacy-control-opt-out",
+    "title": "사이트에 개인정보 사용 거부 신호 보내기 (GPC)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-576625bdbfbca10beda00b5a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-576625bdbfbca10beda00b5a": [
+        "sr-eb356cd44229f211a4efc873"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-eb356cd44229f211a4efc873": "Starting in Chrome 157, eligible users now have a new privacy setting in Chrome to send an opt-out request to websites regarding the use of their data."
+    },
+    "feature_facts": {
+      "version": {
+        "value": "157",
+        "source_item_id": "src-576625bdbfbca10beda00b5a",
+        "revision_id": "sr-eb356cd44229f211a4efc873"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-05",
+      "cutoff": "2026-12-05T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-04",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-ad470157089868187a5aa96f",
     "browser": "chrome",
     "canonical_key": "chromestatus:5718402851143680",
