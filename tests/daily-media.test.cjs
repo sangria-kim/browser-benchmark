@@ -72,6 +72,78 @@ test('board uses browser receipts and retains verified zero days without assigni
   assert.doesNotMatch(render(zero,'brave'), /수집 완료/);
 });
 
+test('board preserves a requested unpublished date and does not show it as zero', () => {
+  const context = loadDaily([], new Map(), {
+    '2026-12-04': {status:'complete', browser_results:{
+      chrome:{status:'complete',change_count:0,collected_feature_count:0},
+    }},
+    '2026-12-05': {status:'incomplete', browser_results:{
+      chrome:{status:'complete',change_count:2,collected_feature_count:2},
+      firefox:{status:'incomplete',change_count:null,collected_feature_count:null},
+    }},
+  });
+  const data = vm.runInContext(`JSON.stringify((() => {
+    const RealDate = Date;
+    Date = class extends RealDate {
+      constructor(...args) { super(...(args.length ? args : ['2026-12-05T15:05:00Z'])); }
+    };
+    const nodes = {};
+    document.getElementById = id => nodes[id] ||= {};
+    location.hash = '#board/updates/2026-12-06/chrome';
+    state = parseRoute();
+    boardUpdates();
+    const absent = {day:state.day,label:nodes.panel.innerHTML,count:nodes['result-count'].textContent};
+    location.hash = '#board/updates/2026-02-31/chrome';
+    const fallback = parseRoute().day;
+    state = {day:'2026-12-05', browser:'chrome'};
+    const completeInPartial = boardReceiptText();
+    state.browser = 'firefox';
+    const incomplete = boardReceiptText();
+    state = {day:'2026-12-04',browser:'chrome'};
+    const zero = boardReceiptText();
+    return {absent, fallback, completeInPartial, incomplete, zero, today:todayKST()};
+  })())`, context);
+  const {absent,fallback,completeInPartial,incomplete,zero,today} = JSON.parse(data);
+  assert.equal(today,'2026-12-06');
+  assert.equal(absent.day,today);
+  assert.match(absent.label,/결과 미반영/);
+  assert.match(absent.label,/2026-12-06 \(일\) · 오늘/);
+  assert.equal(absent.count,'');
+  assert.equal(fallback,'2026-12-05');
+  assert.equal(completeInPartial,'수집 완료 · 기능 변경 2건');
+  assert.match(incomplete,/수집 미완료/);
+  assert.equal(zero,'수집 완료 · 기능 변경 없음');
+});
+
+test('observatory archive distinguishes unpublished, incomplete and zero days on both layouts', () => {
+  const context = loadDaily([], new Map(), {
+    '2026-12-04': {status:'complete', change_count:0, collected_feature_count:0},
+    '2026-12-05': {status:'incomplete', change_count:null, collected_feature_count:null},
+  }, {issues:[{day:'2026-12-04',revision:1,count:2,generated:'2026-12-04'}]});
+  const result = JSON.parse(vm.runInContext(`JSON.stringify((() => {
+    const RealDate = Date;
+    Date = class extends RealDate {
+      constructor(...args) { super(...(args.length ? args : ['2026-12-06T15:00:00Z'])); }
+    };
+    const nodes = {};
+    document.getElementById = id => nodes[id] ||= {};
+    location.hash = '#observatory/updates/2026-12-07';
+    state = parseRoute();
+    archive();
+    const updates = nodes.archive.innerHTML;
+    location.hash = '#observatory/letter/2026-12-04/1';
+    state = parseRoute();
+    archive();
+    return {updates, letter:nodes.archive.innerHTML};
+  })())`, context));
+  assert.match(result.updates, /2026-12-07 · 미반영<[/]option>/);
+  assert.match(result.updates, /2026-12-05 · 미완료<[/]option>/);
+  assert.match(result.updates, /2026-12-07<[/]span><small>미반영<[/]small>/);
+  assert.match(result.updates, /2026-12-05<[/]span><small>미완료<[/]small>/);
+  assert.match(result.updates, /2026-12-04<[/]span><small>카드 0건<[/]small>/);
+  assert.match(result.letter, /2026-12-04<[/]span><small>2건<[/]small>/);
+});
+
 test('board version and release are independent and must match the same evidence row', () => {
   const context = loadDaily([]);
   const actual = vm.runInContext(`JSON.stringify((() => {
@@ -129,7 +201,7 @@ test('a gradual beta card renders once and requires a version from the same matc
         (nodes.results.innerHTML.match(/data-card="edge-password"/g) || []).length];
     });
   })())`, context);
-  assert.deepEqual(JSON.parse(results), [['1건',1],['1건',1],['0건',0],['0건',0]]);
+  assert.deepEqual(JSON.parse(results), [['카드 1건', 1], ['카드 1건', 1], ['카드 0건', 0], ['카드 0건', 0]]);
 });
 
 test('board browser hashes do not replace newsletter revision hashes', () => {
