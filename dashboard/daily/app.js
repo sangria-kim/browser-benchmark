@@ -153,7 +153,13 @@ function archive() {
     const active = i.day === day && (section === 'updates' || i.revision === issue?.revision);
     const url = href(layout, section, i.day, i.revision);
     const label = i.day + (i.revision > 1 ? ' · r' + i.revision : '');
-    return { active, url, label, count: i.count };
+    const receipt = dailyStatus[i.day];
+    const status = !receipt ? '미반영' : receipt.status === 'incomplete' ? '미완료' : '';
+    const update = section === 'updates';
+    const optionLabel = update && status ? label + ' · ' + status : label;
+    const countLabel = !update ? i.count + '건'
+      : [status, (i.count || !status) ? '카드 ' + i.count + '건' : ''].filter(Boolean).join(' · ');
+    return { active, url, label, optionLabel, countLabel };
   });
   const group =
     section === 'letter'
@@ -177,7 +183,7 @@ function archive() {
     (section === 'letter' && issue && !issue.generated
       ? option(href(layout, section, day, issue.revision), day + ' · 발행 전', true)
       : '') +
-    dates.map((i) => option(i.url, i.label, i.active)).join('') +
+    dates.map((i) => option(i.url, i.optionLabel, i.active)).join('') +
     '</select></label><nav class="dates" aria-label="날짜 선택">' +
     dates
       .map(
@@ -189,8 +195,8 @@ function archive() {
           '><span>' +
           i.label +
           '</span><small>' +
-          i.count +
-          '건</small></a>',
+          esc(i.countLabel) +
+          '</small></a>',
       )
       .join('') +
     '</nav>';

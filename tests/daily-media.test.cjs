@@ -115,6 +115,35 @@ test('board preserves a requested unpublished date and does not show it as zero'
   assert.equal(zero,'수집 완료 · 기능 변경 없음');
 });
 
+test('observatory archive distinguishes unpublished, incomplete and zero days on both layouts', () => {
+  const context = loadDaily([], new Map(), {
+    '2026-12-04': {status:'complete', change_count:0, collected_feature_count:0},
+    '2026-12-05': {status:'incomplete', change_count:null, collected_feature_count:null},
+  }, {issues:[{day:'2026-12-04',revision:1,count:2,generated:'2026-12-04'}]});
+  const result = JSON.parse(vm.runInContext(`JSON.stringify((() => {
+    const RealDate = Date;
+    Date = class extends RealDate {
+      constructor(...args) { super(...(args.length ? args : ['2026-12-06T15:00:00Z'])); }
+    };
+    const nodes = {};
+    document.getElementById = id => nodes[id] ||= {};
+    location.hash = '#observatory/updates/2026-12-07';
+    state = parseRoute();
+    archive();
+    const updates = nodes.archive.innerHTML;
+    location.hash = '#observatory/letter/2026-12-04/1';
+    state = parseRoute();
+    archive();
+    return {updates, letter:nodes.archive.innerHTML};
+  })())`, context));
+  assert.match(result.updates, /2026-12-07 · 미반영<[/]option>/);
+  assert.match(result.updates, /2026-12-05 · 미완료<[/]option>/);
+  assert.match(result.updates, /2026-12-07<[/]span><small>미반영<[/]small>/);
+  assert.match(result.updates, /2026-12-05<[/]span><small>미완료<[/]small>/);
+  assert.match(result.updates, /2026-12-04<[/]span><small>카드 0건<[/]small>/);
+  assert.match(result.letter, /2026-12-04<[/]span><small>2건<[/]small>/);
+});
+
 test('board version and release are independent and must match the same evidence row', () => {
   const context = loadDaily([]);
   const actual = vm.runInContext(`JSON.stringify((() => {
