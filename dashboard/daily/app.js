@@ -57,6 +57,20 @@ let boardVersion = '', boardRelease = '', lastBoardBrowser = 'chrome';
 let opened = null,
   opener = null;
 
+function validDay(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+function todayKST() {
+  const fields = Object.fromEntries(new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
+  return [fields.year, fields.month, fields.day].join('-');
+}
+function updateDays(today = todayKST()) {
+  return [...new Set([today, state.day, ...days])].filter(Boolean).sort().reverse();
+}
 function parseRoute() {
   const [mode, tab, date, revision] = location.hash.slice(1).split('/');
   let saved;
@@ -66,7 +80,8 @@ function parseRoute() {
   const layout = Object.hasOwn(layoutNames, mode) ? mode : saved === 'observatory' ? saved : 'board';
   const section = tab === 'letter' ? 'letter' : 'updates';
   const dates = section === 'letter' ? issueDays : days;
-  const day = dates.includes(date) ? date : dates[0];
+  const day = (section === 'updates' && validDay(date)) || dates.includes(date)
+    ? date : dates[0];
   const issue =
     editions.find((i) => i.day === day && String(i.revision) === revision) ||
     editions.find((i) => i.day === day);
@@ -129,7 +144,9 @@ function mediaLabel(c) {
 function archive() {
   const { layout, section, day, issue } = state;
   const issues = data.issues.filter((i) => !generated || i.generated === generated);
-  const entries = section === 'updates' ? days.map((d) => ({ day: d, count: (byDay.get(d) || []).length })) : issues;
+  const entries = section === 'updates' ? updateDays().map((d) => ({
+    day: d, count: (byDay.get(d) || []).length,
+  })) : issues;
   const option = (v, label, selected) =>
     '<option value="' + esc(v) + '"' + (selected ? ' selected' : '') + '>' + esc(label) + '</option>';
   const dates = entries.map((i) => {
@@ -268,7 +285,9 @@ function boardRows() {
   return (byDay.get(state.day) || []).filter((card) => card.browser === state.browser);
 }
 function boardReceiptText() {
-  const results = dailyStatus[state.day]?.browser_results;
+  const receipt = dailyStatus[state.day];
+  if (!receipt) return '결과 미반영';
+  const results = receipt.browser_results;
   if (!results) return '브라우저별 수집 상태 미확인';
   const outcome = results[state.browser];
   if (!outcome) return '이 날짜의 일일 수집 대상 아님';
@@ -285,6 +304,8 @@ function boardFilters(rows) {
     a === 'unknown' ? (b === 'unknown' ? 0 : 1) : b === 'unknown' ? -1 :
       b.localeCompare(a, undefined, { numeric: true }));
   const releases = Object.keys(releaseLabels);
+  const today = todayKST();
+  const visibleDays = updateDays(today);
   if (!versions.includes(boardVersion)) boardVersion = '';
   const versionLabel = (value) => value === 'unknown' ? '미확인'
     : value.startsWith('document:') ? '문서 ' + value.slice(9) : value.slice(8);
@@ -294,7 +315,8 @@ function boardFilters(rows) {
     '<label>버전<select id="board-version">' + choice('', '모든 버전', boardVersion) +
       versions.map((value) => choice(value, versionLabel(value), boardVersion)).join('') + '</select></label>' +
     '<label>수집일 · 한국시간<select id="board-day">' +
-      days.map((day) => choice(href('board', 'updates', day, state.browser), day + ' (' + weekday(day) + ')',
+      visibleDays.map((day) => choice(href('board', 'updates', day, state.browser),
+        day + ' (' + weekday(day) + ')' + (day === today ? ' · 오늘' : ''),
         href('board', 'updates', state.day, state.browser))).join('') + '</select></label></div>';
 }
 function boardUpdates() {
@@ -308,7 +330,9 @@ function results() {
   if (isBoardUpdates()) {
     const rows = boardRows();
     const found = rows.filter(allowedByBoardFilters);
-    $('result-count').textContent = found.length + '건';
+    const outcome = dailyStatus[state.day]?.browser_results?.[state.browser];
+    $('result-count').textContent = rows.length || outcome?.status === 'complete'
+      ? '카드 ' + found.length + '건' : '';
     $('results').innerHTML = found.length
       ? '<div class="board-results">' + found.map(storyCard).join('') + '</div>'
       : '<p class="empty">' + (boardVersion || boardRelease
@@ -344,7 +368,7 @@ function results() {
 function updates() {
   const rows = byDay.get(state.day) || [];
   const receipt = dailyStatus[state.day];
-  const status = !receipt ? '' : receipt.status === 'incomplete'
+  const status = !receipt ? '결과 미반영' : receipt.status === 'incomplete'
     ? '수집 미완료 · 저장된 기능만 표시'
     : receipt.change_count === 0
       ? '수집 완료 · 오늘 업데이트 없음'
@@ -464,9 +488,8 @@ function render() {
           href(
             layout,
             id,
-            (id === 'updates' ? days : issueDays).includes(day)
-              ? day
-              : (id === 'updates' ? days : issueDays)[0],
+            ((id === 'updates' && validDay(day)) || issueDays.includes(day))
+              ? day : (id === 'updates' ? days : issueDays)[0],
             layout === 'board' && id === 'updates' ? lastBoardBrowser : null,
           ),
           label,
