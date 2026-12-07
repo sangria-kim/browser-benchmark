@@ -10414,6 +10414,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-150385db471437bb1cb0c216",
+    "browser": "firefox",
+    "canonical_key": "firefox-devtools-vue-sfc-syntax-highlighting",
+    "title": "Firefox 디버거 Vue 단일 파일 컴포넌트 구문 강조",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f9544c053e02aba00455adb4"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f9544c053e02aba00455adb4": [
+        "sr-d591cb65aa33fb6b628d2956"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-d591cb65aa33fb6b628d2956": "The Debugger now supports syntax highlighting for Vue single-file components ( .vue files)."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-151fe69d9ee0137bd12ce7a0",
     "browser": "chrome",
     "canonical_key": "chromestatus:4694585584910336",
@@ -15357,6 +15392,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-2163f7c5ceaf7b18d36cda67",
+    "browser": "firefox",
+    "canonical_key": "firefox-private-window-multi-tab-close-warning",
+    "title": "Firefox 비공개 창의 여러 탭 닫기 확인 설정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-a4ce90d69d2582a66027606a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-a4ce90d69d2582a66027606a": [
+        "sr-79e705474e2cb613f51d3f5e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-79e705474e2cb613f51d3f5e": "A new setting, “Ask before closing multiple tabs in private windows”, helps prevent accidentally closing private windows, which can’t be reopened once closed."
     }
   },
   {
@@ -24203,6 +24273,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-36a36b04cf7202cd790af058",
+    "browser": "firefox",
+    "canonical_key": "firefox-third-party-security-module-isolation",
+    "title": "Firefox 서드파티 보안 모듈을 별도 프로세스로 분리",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4a6bc4d50ab491beae436c05"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4a6bc4d50ab491beae436c05": [
+        "sr-156c5359e188e9cb2aa30da8"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-156c5359e188e9cb2aa30da8": "Third-party security modules, such as those for smart cards and hardware security tokens, now run in a separate process, so a misbehaving device or driver can no longer crash Firefox."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-36a8772fa85e022b182a9ab5",
     "browser": "chrome",
     "canonical_key": "chrome-enterprise:5376006333530112",
@@ -30738,6 +30843,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-475e0a512d3b8013c8e9783c",
+    "browser": "firefox",
+    "canonical_key": "firefox-extension-dns-over-https-controls",
+    "title": "Firefox 확장 프로그램의 DNS over HTTPS 설정과 제어 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-912850790d23a8c7a488d8e9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-912850790d23a8c7a488d8e9": [
+        "sr-2e444a080a438c7a17c30239"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-2e444a080a438c7a17c30239": "Extensions can now configure DNS over HTTPS (DoH) with the new dohSettings property of the dns API, which requires the proxy permission and private browsing access. The DNS over HTTPS settings in Firefox Settings now show when an extension is controlling them."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-476c84d78b7c214aa7851130",
     "browser": "chrome",
     "canonical_key": "chromestatus:5786893650231296",
@@ -32497,6 +32637,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-4c1363f9c8cc7750a3678a26",
+    "browser": "firefox",
+    "canonical_key": "firefox-saved-tab-group-background-lazy-load",
+    "title": "Firefox 저장한 탭 그룹을 새 창에서 열 때 선택 탭만 로드",
+    "aliases": [],
+    "source_item_ids": [
+      "src-9f552821c1b38872eca3e982"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-9f552821c1b38872eca3e982": [
+        "sr-f6b4d855d8a5509cd223b5c2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f6b4d855d8a5509cd223b5c2": "Opening a saved tab group in a new window now loads only the selected tab, instead of loading every tab at once and playing any media in them."
     }
   },
   {
@@ -46440,6 +46615,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-6d346d31815e9106d5f2163b",
+    "browser": "firefox",
+    "canonical_key": "firefox-intersectionobserver-delay",
+    "title": "Firefox IntersectionObserver 알림 간격 설정 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c488bd1d0b1f1701844d3b96"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c488bd1d0b1f1701844d3b96": [
+        "sr-1a5cdc4da5affd996b1f41c9"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1a5cdc4da5affd996b1f41c9": "IntersectionObserver now supports the delay option, so sites can limit how often they're notified that an element has moved into or out of view, instead of reacting to every change while the page scrolls."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-6d437b3bb1b52dea14f316a0",
     "browser": "chrome",
     "canonical_key": "chromestatus:5153932394102784",
@@ -46679,6 +46889,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-6dc24f67320737bcede40a19",
+    "browser": "firefox",
+    "canonical_key": "firefox-container-aware-history",
+    "title": "Firefox 방문 기록에 컨테이너 표시 및 함께 삭제",
+    "aliases": [],
+    "source_item_ids": [
+      "src-6f9f3ed01406ec9d032e4a81"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-6f9f3ed01406ec9d032e4a81": [
+        "sr-a3c9f6f05aa43a23122ea073"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a3c9f6f05aa43a23122ea073": "Firefox View and the History sidebar now show which container each history entry belongs to, and deleting a container offers to also delete its browsing history, which is otherwise kept."
     }
   },
   {
@@ -60593,6 +60838,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-901194c6a44b35711b49d1e1",
+    "browser": "firefox",
+    "canonical_key": "firefox-android-homepage-centered-search-bar",
+    "title": "Firefox Android 홈 검색창 가운데 배치",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0fc14ed79d4e86e7a370027a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-0fc14ed79d4e86e7a370027a": [
+        "sr-b74705619b794cc38d55d60d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b74705619b794cc38d55d60d": "On Firefox for Android , you can now move the homepage search bar to the middle of the screen under Settings > Customize , when your address bar is set to the top."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-902a269f50eb16b302d9e361",
     "browser": "chrome",
     "canonical_key": "chromestatus:5129218731802624",
@@ -61341,6 +61621,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-91fbbd51c3d7ce308840feef",
+    "browser": "firefox",
+    "canonical_key": "firefox-alt-wheel-no-history-navigation",
+    "title": "Firefox Alt+휠을 방문 기록 이동 대신 스크롤로 변경",
+    "aliases": [],
+    "source_item_ids": [
+      "src-919e4a91af03112562b2b15d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-919e4a91af03112562b2b15d": [
+        "sr-3f6ce396b38ecce10e82921b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-3f6ce396b38ecce10e82921b": "Scrolling with a mouse wheel or trackpad while holding Alt ( Option on macOS) now scrolls the page instead of going back or forward in the tab's history, so an accidental key press no longer navigates away."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-9213cf08b074f17b158ca72b",
     "browser": "chrome",
     "canonical_key": "chrome-enterprise:4702935303979008",
@@ -61472,6 +61787,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-9258ca83926cd77c1f37160f",
+    "browser": "firefox",
+    "canonical_key": "firefox-macos-native-touchscreen-input",
+    "title": "Firefox 터치스크린 MacBook에서 네이티브 터치 입력 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-a52fd6ddf9ed91607344fc57"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-a52fd6ddf9ed91607344fc57": [
+        "sr-898322e438217b9e2dae331c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-898322e438217b9e2dae331c": "Firefox is now able to handle native touch input events directly on touchscreen MacBooks without emulating mouse events, so touch scrolling and multi-finger gestures work as they do on Windows and Linux."
     }
   },
   {
@@ -64987,6 +65337,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-9b9c8f3b4281abe59a93bfc6",
+    "browser": "firefox",
+    "canonical_key": "firefox-opentype-avar2-support",
+    "title": "Firefox 가변 글꼴 OpenType avar2와 CSS 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4d183d8cc2da8ccfe6878540"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4d183d8cc2da8ccfe6878540": [
+        "sr-8df608d84b147f61f8ba8389"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8df608d84b147f61f8ba8389": "Web fonts using version 2 of the OpenType axis variation table (avar2) now render correctly on all platforms, and @font-face supports tech(variations-avarv2) ."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-9ba9e033119532a0e31030b6",
     "browser": "chrome",
     "canonical_key": "chromestatus:5117902786396160",
@@ -68404,6 +68789,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-a397c3e8c2e21324c6e836bb",
+    "browser": "firefox",
+    "canonical_key": "firefox-iframe-reload-document-src",
+    "title": "Firefox 새로고침 시 페이지가 지정한 iframe 주소 로드",
+    "aliases": [],
+    "source_item_ids": [
+      "src-762583202938971d5d30f9cb"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-762583202938971d5d30f9cb": [
+        "sr-06dc683dd7ea23dbf2b0cd33"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-06dc683dd7ea23dbf2b0cd33": "Reloading a page now loads iframes as the page specifies instead of restoring what those iframes had navigated to, matching other browsers."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-a39dded3e2cb0cf3196b9bf5",
     "browser": "chrome",
     "canonical_key": "chromestatus:5187711071158272",
@@ -71065,6 +71485,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-a9b28f3cb1f04cda2283d1be",
+    "browser": "firefox",
+    "canonical_key": "firefox-device-local-sync-selection",
+    "title": "Firefox 동기화 항목을 기기별로 설정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ca6509105b635cbd628bc026"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ca6509105b635cbd628bc026": [
+        "sr-42ae507f30a19c939c83e347"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-42ae507f30a19c939c83e347": "Choosing what Firefox syncs now applies only to the device you're using, so each of your devices can sync different kinds of data."
     }
   },
   {
@@ -81187,6 +81642,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-c1525da26e7c7fd08f68b68c",
+    "browser": "firefox",
+    "canonical_key": "firefox-screen-sharing-restores-user-activation",
+    "title": "Firefox 화면 공유 직후 PIP를 열 수 있도록 사용자 활성화 복원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1e691f8f30c89ff06ff4d8e0"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-1e691f8f30c89ff06ff4d8e0": [
+        "sr-f8e32a2e711171e6828fa19d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f8e32a2e711171e6828fa19d": "getDisplayMedia() now restores user activation once screen sharing starts, so sites can open a Picture-in-Picture window right after the screen-sharing picker closes."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-c19d4be9767f9407b337d61b",
     "browser": "chrome",
     "canonical_key": "chromestatus:4966068076412928",
@@ -90002,6 +90492,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-d646b5ad1b73cc14f2749595",
+    "browser": "firefox",
+    "canonical_key": "firefox-css-ident-function",
+    "title": "Firefox CSS ident() 함수 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ee51ccd93bc11df5992da3d4"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ee51ccd93bc11df5992da3d4": [
+        "sr-bf46cdc235f12e002f0430e0"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-bf46cdc235f12e002f0430e0": "Firefox now supports the ident() arbitrary substitution function, which allows authors to dynamically construct identifiers by concatenating other values. The ident() function can be used wherever an <ident> is accepted."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-d6541fe912f61307105ef47c",
     "browser": "chrome",
     "canonical_key": "chromestatus:5534702526005248",
@@ -95299,6 +95824,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-e1ef8cb47e22cfb13f69c602",
+    "browser": "firefox",
+    "canonical_key": "firefox-android-darkest-oled-theme",
+    "title": "Firefox Android OLED용 Darkest 테마",
+    "aliases": [],
+    "source_item_ids": [
+      "src-58ab29c745cb66c09dc8149d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-58ab29c745cb66c09dc8149d": [
+        "sr-81d0a8927675bd4c7ea84fd2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-81d0a8927675bd4c7ea84fd2": "Firefox for Android now offers a Darkest theme designed for OLED screens. Choose it in Settings > Customize ."
     }
   },
   {
@@ -108242,6 +108802,7 @@
     "title": "Mini Window의 Firefox 160 Stable 수록",
     "aliases": [],
     "source_item_ids": [
+      "src-7e5d4c7cbbe88af4f60c1569",
       "src-legacy-7767639d059fcdac3c813d63",
       "src-legacy-b9bf0274c154b726f4e27487"
     ],
@@ -108252,16 +108813,24 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-08",
+      "cutoff": "2026-12-08T07:00:00+09:00",
       "status": "in_period",
-      "basis": "legacy_event",
-      "evidence_date": "2026-11-10",
+      "basis": "publication",
+      "evidence_date": "2026-12-07",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-7e5d4c7cbbe88af4f60c1569": [
+        "sr-7ff0f5cc68ec5743ee86f851"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7ff0f5cc68ec5743ee86f851": "Links can now be opened directly in Mini Window by right-clicking a link and choosing Open in Mini Window."
     }
   },
   {
