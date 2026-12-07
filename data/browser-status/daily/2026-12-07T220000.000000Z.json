@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-12-07T22:00:00+00:00",
+    "expected": {
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "daily",
+    "origin": "daily",
+    "registry": "ec8fd38dad6e468ec727d7254b46eea62534a36acbb676ba6d23645aabb9a29c",
+    "start": "2026-11-08T07:00:00+09:00"
+  },
+  "browsers": {
+    "chrome": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "edge": {
+      "status": "complete",
+      "classification": "fe38ef1b86406e9a1ef390382803572bc72060ed3a021abada6f093bddf859af",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "firefox": {
+      "status": "complete",
+      "classification": "56285dc199518a03b67ac7f20d560d48867a80e31a66b3d4e2ff8e731a72c6c8",
+      "effects": [
+        {
+          "feature_id": "feature-150385db471437bb1cb0c216",
+          "source_id": "firefox-beta",
+          "item": "src-f9544c053e02aba00455adb4",
+          "revision": "sr-d591cb65aa33fb6b628d2956",
+          "snapshot": "6bd2fc244d612bfb11c67952895d8902508b06012ce34869652701f55c29d908",
+          "quote": "e19141b554520fc07d6f8245c47eace59d354c565533ec1ff54a8dd7dfcbd3da",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-2163f7c5ceaf7b18d36cda67",
+          "source_id": "firefox-beta",
+          "item": "src-a4ce90d69d2582a66027606a",
+          "revision": "sr-79e705474e2cb613f51d3f5e",
+          "snapshot": "44c9d1dc49fb8ef700e349e7c40e5ba7b549933aed257831ecb997a986a79a1d",
+          "quote": "3095f9dab77e5d65d41465d54ef602609bf7fa4a88b7d7f011e6578ad6d532e0",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-36a36b04cf7202cd790af058",
+          "source_id": "firefox-beta",
+          "item": "src-4a6bc4d50ab491beae436c05",
+          "revision": "sr-156c5359e188e9cb2aa30da8",
+          "snapshot": "c62930b9102e1182df5521f0d648370717c5461e4358eb6c057f98a802f5bdb1",
+          "quote": "2f10834852128e0989cb066174c506a1462e3a3752e58c2176415d82496daeef",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-475e0a512d3b8013c8e9783c",
+          "source_id": "firefox-beta",
+          "item": "src-912850790d23a8c7a488d8e9",
+          "revision": "sr-2e444a080a438c7a17c30239",
+          "snapshot": "e6532cd18ce5b8d558c73bd770cae3746aff3986fd1f130c1f2e55230127e25f",
+          "quote": "9964c84cc3f4702c435345ee120a9946f1f2910ab4d8d30d50f50daa9d080680",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4c1363f9c8cc7750a3678a26",
+          "source_id": "firefox-beta",
+          "item": "src-9f552821c1b38872eca3e982",
+          "revision": "sr-f6b4d855d8a5509cd223b5c2",
+          "snapshot": "c6fbe190063ce8f61a7f88d1f3886422c482f842dfb77cfbbf277c72599497c5",
+          "quote": "bfd07f7dee2ff67fd49880fc8b7e10b5eb8b5d14579923bd3896065ddd4f3e56",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6d346d31815e9106d5f2163b",
+          "source_id": "firefox-beta",
+          "item": "src-c488bd1d0b1f1701844d3b96",
+          "revision": "sr-1a5cdc4da5affd996b1f41c9",
+          "snapshot": "f868457bf9e4dbf3f0628d52e85c7c1b0240e9053783f2df5eb3f0712364a2a2",
+          "quote": "3b70205a9b692d4815794d81fa1d45d23f144e2b1bd81b8de831f9ede6623bdb",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6dc24f67320737bcede40a19",
+          "source_id": "firefox-beta",
+          "item": "src-6f9f3ed01406ec9d032e4a81",
+          "revision": "sr-a3c9f6f05aa43a23122ea073",
+          "snapshot": "e922d0e52f8e94026b6e3b5bc9a6c1af6182eacc45f4171cd207d4bf871ac97b",
+          "quote": "b97a6add80d0593b9b09d60b9e2f41d8061245af56d79379b2176d8299c2b81c",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-901194c6a44b35711b49d1e1",
+          "source_id": "firefox-beta",
+          "item": "src-0fc14ed79d4e86e7a370027a",
+          "revision": "sr-b74705619b794cc38d55d60d",
+          "snapshot": "27dcedb04616c9d679e68beaa8e3f64b59d0a9b7d28501cc33a29e9e98459f0f",
+          "quote": "34f012aab8163a6cc48e99d843c83deee9a33ca275abef2bcb06bd65fb3ba692",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-91fbbd51c3d7ce308840feef",
+          "source_id": "firefox-beta",
+          "item": "src-919e4a91af03112562b2b15d",
+          "revision": "sr-3f6ce396b38ecce10e82921b",
+          "snapshot": "8f8219f6c2730f6ec0139ff4f46dd1ae34f6069eec8487574ddd8323974f52be",
+          "quote": "e43e1a5149002da2c61755251546ab5dc260984e0f6e7cb02eeb1cd85fd8be97",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-9258ca83926cd77c1f37160f",
+          "source_id": "firefox-beta",
+          "item": "src-a52fd6ddf9ed91607344fc57",
+          "revision": "sr-898322e438217b9e2dae331c",
+          "snapshot": "a3c5f63a3acebb19084dad9872e793e46fa49e8f91fcb983369ab97d86c26b48",
+          "quote": "ca595fb340885e5d5606d26c566114d297020065e7dcf2177b7eafbdcf0e3158",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-9b9c8f3b4281abe59a93bfc6",
+          "source_id": "firefox-beta",
+          "item": "src-4d183d8cc2da8ccfe6878540",
+          "revision": "sr-8df608d84b147f61f8ba8389",
+          "snapshot": "eea7d3c25cef12e78449f931c4003c07c1427df5443bc4dba2a08a1271ae5b3e",
+          "quote": "b1312dc7048d8e84ba82f1e24177800dec5adf234db88581dcbe528b4384cbeb",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-a397c3e8c2e21324c6e836bb",
+          "source_id": "firefox-beta",
+          "item": "src-762583202938971d5d30f9cb",
+          "revision": "sr-06dc683dd7ea23dbf2b0cd33",
+          "snapshot": "4773f3f367bd90c036e972c3b19e435d0fa1d9f7479907da7942b8fde2566951",
+          "quote": "cf86fb161b235ba8b42f8a1356b84c5eaaf74cad5af0d2528cd133398395a253",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-a9b28f3cb1f04cda2283d1be",
+          "source_id": "firefox-beta",
+          "item": "src-ca6509105b635cbd628bc026",
+          "revision": "sr-42ae507f30a19c939c83e347",
+          "snapshot": "ab62dca0270910a46ee837e3ec9bd32dc94968ffcf5df3e20223bed567168c4b",
+          "quote": "2079c854075bba50884ed3316af929de486f3a5826ee0b248a5508ae2477bdc6",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-c1525da26e7c7fd08f68b68c",
+          "source_id": "firefox-beta",
+          "item": "src-1e691f8f30c89ff06ff4d8e0",
+          "revision": "sr-f8e32a2e711171e6828fa19d",
+          "snapshot": "48eda3693446f3b50d43c5e3ea388890b533fce7c1d7b6ca8e24e6c197f887be",
+          "quote": "6f59c6e81771aa2c9c041f18001d42642e3689bb470793e5f804a3cc7a64cbbb",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-d646b5ad1b73cc14f2749595",
+          "source_id": "firefox-beta",
+          "item": "src-ee51ccd93bc11df5992da3d4",
+          "revision": "sr-bf46cdc235f12e002f0430e0",
+          "snapshot": "355d6e987b5d7694f605ec2567395295597d0853eed87578b0212bccf76952a2",
+          "quote": "ff9fc2effbfbf1eabc11c6da1733ff993df78575fdf829900b2f08a71a6f8c52",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e1ef8cb47e22cfb13f69c602",
+          "source_id": "firefox-beta",
+          "item": "src-58ab29c745cb66c09dc8149d",
+          "revision": "sr-81d0a8927675bd4c7ea84fd2",
+          "snapshot": "d95e6f0ddb44097584828d43e3a51414c71d748408994927e168eba157e89a91",
+          "quote": "b7703b138fc8fb04d5a6c3bf8081751bb9fcfceb9327e388fe7aed054ae35524",
+          "changed": true
+        },
+        {
+          "feature_id": "firefox-mini-window",
+          "source_id": "firefox-beta",
+          "item": "src-7e5d4c7cbbe88af4f60c1569",
+          "revision": "sr-7ff0f5cc68ec5743ee86f851",
+          "snapshot": "09675125d5a69ff96a1fa141bed9e73d3abfa1c723fd15d3accc40ec38188b71",
+          "quote": "92158157a70da878e3e7a4eb392c91471f132ff12e7725c2b287f4826c7ba004",
+          "changed": true
+        }
+      ],
+      "change_count": 17,
+      "collected_feature_count": 17
+    },
+    "safari": {
+      "status": "complete",
+      "classification": "861d3c94bebd08faf2de0c28619ee3f5d8b9d3a960c3939b5b00a95fc4c10f4d",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "whale": {
+      "status": "complete",
+      "classification": "a55716d9a91cd0842242a0bcc6ca43207d55cc5908fd1f7caf7b10e64716d681",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    }
+  },
+  "checksum": "dcf7b7d5adfe85cff9f0d83c9c62b8d5ce6f0987f0a8a2adac44e4f8304773ff"
+}
