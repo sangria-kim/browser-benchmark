@@ -49,9 +49,39 @@
       "collected_feature_count": 0
     },
     "edge": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "79ee38599e44bfbf908df847a1790fd7d56bea0dd75fd40450524c85747b98a4",
+      "effects": [
+        {
+          "feature_id": "feature-046f5e00b7d4c3141069ca21",
+          "source_id": "edge-stable",
+          "item": "src-13e83f9799256fbd8a4ecc90",
+          "revision": "sr-7e41558514ec09d3c6d6c4d7",
+          "snapshot": "546381b2a49932f5900e302d26a8bd051e89557d4cc793e17c9a08160e34606d",
+          "quote": "5cbe92c572074646ef80d737f40f389194da93b2e214e0db71a0d192c53b6736",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b5cb400d1df0db0acb8028f2",
+          "source_id": "edge-beta",
+          "item": "src-a893bb49cfe307c4b7c0ad47",
+          "revision": "sr-794e9afd286b27c4b8e44025",
+          "snapshot": "35d07cce0d049f12d9855e3dec564692c028ae112d325ee635d445a997ea291e",
+          "quote": "5b3162841af017154f55051e836052f04d9b79a55a657d8f76a8b042e3249c12",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-d8186ce98ddb8a9fd75dfffb",
+          "source_id": "edge-beta",
+          "item": "src-fbb7180ce46bb2326418cce8",
+          "revision": "sr-84c801ffef4d07b5e211561f",
+          "snapshot": "9d33d71aac6a2125bfad3050f54ed3448b358ac909cb09fbab9adb8374c4e11f",
+          "quote": "8d2d6ed9d20a1ce86531add496de95153e75fa844e4ecf0a2a29f8c822a24b2c",
+          "changed": true
+        }
+      ],
+      "change_count": 3,
+      "collected_feature_count": 3
     },
     "firefox": {
       "status": "incomplete",
@@ -73,5 +103,5 @@
       "collected_feature_count": 0
     }
   },
-  "checksum": "765bc8b8eea6bcafdabc9b464e12f9b6f7d83728bc36843d13a560bdf2398b00"
+  "checksum": "e220bf15b901d4fe2988a05424f1748bed3871074e1de9b728a21b6133deb8ab"
 }

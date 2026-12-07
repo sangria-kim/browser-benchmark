@@ -3869,6 +3869,58 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-046f5e00b7d4c3141069ca21",
+    "browser": "edge",
+    "canonical_key": "edge-safe-hosting-extension-policy-deprecation",
+    "title": "Edge 158에서 Safe Hosting 확장 자동 설치 종료 및 관리 정책 지원 중단 예고",
+    "aliases": [],
+    "source_item_ids": [
+      "src-13e83f9799256fbd8a4ecc90"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-13e83f9799256fbd8a4ecc90": [
+        "sr-7e41558514ec09d3c6d6c4d7"
+      ]
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-13e83f9799256fbd8a4ecc90",
+        "revision_id": "sr-7e41558514ec09d3c6d6c4d7"
+      },
+      "platform": {
+        "value": [
+          "Windows",
+          "macOS"
+        ],
+        "source_item_id": "src-13e83f9799256fbd8a4ecc90",
+        "revision_id": "sr-7e41558514ec09d3c6d6c4d7"
+      },
+      "version": {
+        "value": "158.0.4370.33",
+        "source_item_id": "src-13e83f9799256fbd8a4ecc90",
+        "revision_id": "sr-7e41558514ec09d3c6d6c4d7"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-07",
+      "cutoff": "2026-12-07T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-11-19",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-0477ad36afe790e69c8c96c8",
     "browser": "chrome",
     "canonical_key": "chromestatus:5768642492891136",
@@ -76543,6 +76595,58 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-b5cb400d1df0db0acb8028f2",
+    "browser": "edge",
+    "canonical_key": "edge-browsing-with-copilot-policy-retirement",
+    "title": "Edge 159 베타에서 Copilot 브라우징 활성화 정책 폐지",
+    "aliases": [],
+    "source_item_ids": [
+      "src-a893bb49cfe307c4b7c0ad47"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-a893bb49cfe307c4b7c0ad47": [
+        "sr-794e9afd286b27c4b8e44025"
+      ]
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "beta",
+        "source_item_id": "src-a893bb49cfe307c4b7c0ad47",
+        "revision_id": "sr-794e9afd286b27c4b8e44025"
+      },
+      "platform": {
+        "value": [
+          "Windows",
+          "macOS"
+        ],
+        "source_item_id": "src-a893bb49cfe307c4b7c0ad47",
+        "revision_id": "sr-794e9afd286b27c4b8e44025"
+      },
+      "version": {
+        "value": "159.0.4402.7",
+        "source_item_id": "src-a893bb49cfe307c4b7c0ad47",
+        "revision_id": "sr-794e9afd286b27c4b8e44025"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-07",
+      "cutoff": "2026-12-07T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-11-19",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-b5de0d0da96e626b5699f38a",
     "browser": "firefox",
     "canonical_key": "firefox-html-headingoffset-headingreset",
@@ -90657,6 +90761,57 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-d8186ce98ddb8a9fd75dfffb",
+    "browser": "edge",
+    "canonical_key": "edge-live-video-translation-policy-retirement",
+    "title": "Edge 159 베타에서 실시간 영상 번역 관리 정책 폐지",
+    "aliases": [],
+    "source_item_ids": [
+      "src-fbb7180ce46bb2326418cce8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-fbb7180ce46bb2326418cce8": [
+        "sr-84c801ffef4d07b5e211561f"
+      ]
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "beta",
+        "source_item_id": "src-fbb7180ce46bb2326418cce8",
+        "revision_id": "sr-84c801ffef4d07b5e211561f"
+      },
+      "platform": {
+        "value": [
+          "Windows"
+        ],
+        "source_item_id": "src-fbb7180ce46bb2326418cce8",
+        "revision_id": "sr-84c801ffef4d07b5e211561f"
+      },
+      "version": {
+        "value": "159.0.4402.7",
+        "source_item_id": "src-fbb7180ce46bb2326418cce8",
+        "revision_id": "sr-84c801ffef4d07b5e211561f"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-07",
+      "cutoff": "2026-12-07T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-11-19",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
