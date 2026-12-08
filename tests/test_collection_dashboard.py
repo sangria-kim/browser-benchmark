@@ -16,6 +16,48 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DailyBoardTests(TestCase):
+
+    def test_december_9_cards_have_matching_version_and_channel_in_rendered_data(self):
+        features = json.loads((ROOT / browser_status.CATALOG).read_text())
+        payload = dict(events=[], catalog={}, source={'sha': '0' * 40})
+        with TemporaryDirectory() as temp:
+            output = Path(temp)
+            write_home(output, ROOT, payload, [], {}, features=features, sources=load_source_items(ROOT))
+            data = json.loads((output / 'index.html').read_text().split('id="daily-data">')[1].split('</script>')[0])
+        cards = [c for c in data['cards'] if c['day'] == '2026-12-09']
+        for browser, version, channel, count in [('firefox', '162.0', 'stable', 15),
+                                                 ('safari', '27.3', 'beta', 87)]:
+            matching = [c for c in cards if c['browser'] == browser]
+            self.assertEqual(count, len(matching))
+            self.assertTrue(all(any(r['version'] == version and r['channel'] == channel
+                                    for r in c['filter_evidence']) for c in matching))
+        receipt = json.loads((ROOT / daily_status.FOLDER / '2026-12-09.json').read_text())
+        self.assertEqual(receipt, {k: data['daily_status']['2026-12-09'][k] for k in receipt})
+
+    def test_release_note_fallback_keeps_unknown_scope_and_confirmed_metadata(self):
+        url = 'https://www.firefox.com/en-US/firefox/162.0/releasenotes/'
+        effect = {'source_id': 'firefox-releases', 'item': 'item', 'revision': 'rev'}
+        snapshot = {'evidence': {'url': url}}
+        self.assertEqual('stable', effect_facts({}, effect, snapshot)['channel'])
+        self.assertIsNone(effect_facts({}, effect, snapshot)['rollout_status'])
+        self.assertIsNone(effect_facts({}, effect, snapshot)['platform'])
+        self.assertIsNone(effect_facts({}, effect, {**snapshot, 'version': '163.0'})['channel'])
+        for bad_url in (url.replace('/162.0/', '/162.0beta/'), url.replace('/162.0/', '/162.0esr/'),
+                        url.replace('www.firefox.com', 'www.firefox.com.example.org')):
+            self.assertIsNone(effect_facts({}, effect, {'evidence': {'url': bad_url}})['channel'])
+
+    def test_safari_beta_correction_requires_the_reviewed_revision_and_url(self):
+        effect = {'source_id': 'safari-release-notes', 'item': 'item', 'revision': 'rev'}
+        url = 'https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes'
+        snapshot = {'revision_id': 'rev', 'evidence': {'url': url}}
+        reviewed = {'url': url, 'version': '27.3', 'channel': 'beta', 'revisions': ['rev']}
+        self.assertEqual('beta', effect_facts({}, effect, snapshot, reviewed)['channel'])
+        self.assertIsNone(effect_facts({}, effect, snapshot)['channel'])
+        self.assertIsNone(effect_facts({}, effect, {**snapshot, 'revision_id': 'later'}, reviewed)['channel'])
+        self.assertIsNone(effect_facts({}, effect, {**snapshot, 'evidence': {'url': url + '-other'}},
+                                       reviewed)['channel'])
+
+
     def test_board_shows_saved_features_from_the_morning_run(self):
         day = '2026-11-26'
         cutoff = '2026-11-26T07:00:00+09:00'
