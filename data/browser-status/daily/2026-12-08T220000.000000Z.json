@@ -42,9 +42,11 @@
   },
   "browsers": {
     "chrome": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "afd2541257ce7ba042d9ecc426c280b31c1da239cbb52e8e72410e7cbbe6fe24",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
     },
     "edge": {
       "status": "complete",
@@ -54,14 +56,965 @@
       "collected_feature_count": 0
     },
     "firefox": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "7b19092eae25f83a61b91f76a9077429394a578f7ca6ee9f25734d08beee8819",
+      "effects": [
+        {
+          "feature_id": "feature-1538b83e1972dc5fa16866e8",
+          "source_id": "firefox-releases",
+          "item": "src-fa733727b3d1eace245646f4",
+          "revision": "sr-ea5d16159cc57f91782e26eb",
+          "snapshot": "fc8b0dccf7db10f8d3b5edefece969c4259d370f0f85d3427e397ab74a2041f1",
+          "quote": "d5ed96f0e7d677b1698ad1e36c029738a020f3dd3282b4314e6bfb166f592634",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-40ca85b24ac4b6e71531dcb4",
+          "source_id": "firefox-releases",
+          "item": "src-ea2ba939c53a2f1262649713",
+          "revision": "sr-fccf83b5de27f85e33ef58a5",
+          "snapshot": "5f97f3e4e96eb255afa0fa7cee5426dd6082f2d167672135bd7a01203c99704f",
+          "quote": "1f0683ed922833890b6b00c6f7f681096310b781f4040eea3973401d4195f4c0",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6899196cfc8aee129fce5559",
+          "source_id": "firefox-releases",
+          "item": "src-f96528c11dc7e3dd396364d6",
+          "revision": "sr-cb74ef82eca2d0943f7a847e",
+          "snapshot": "4e4c8a76ba1dd5a97a51f3843613ea23d6ad11972eec444c7f9784c34d7ebe1d",
+          "quote": "b95dd9f9a07b97abf5b713bb94da5e7c81c5120f8e829e51b2c914b80c74c5d9",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6a4b0a042cc838e55eda99c5",
+          "source_id": "firefox-releases",
+          "item": "src-dad5cc898acb80d180bb9d32",
+          "revision": "sr-40861c181ef2fc9f7f554c02",
+          "snapshot": "293f7aa392389225ea8c52e4677b5007a454da07e73205d3fb977a87fc4113b4",
+          "quote": "11a1af273bc8d6d74bcf175de383f5042c88740a530f37d70743a9d7705a2545",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-7de06545701beadf06015cd2",
+          "source_id": "firefox-releases",
+          "item": "src-f4b9de8a4cf55a63f8825899",
+          "revision": "sr-b470886f6bc88dfc9efa47a3",
+          "snapshot": "c804ce72175e2aa30c38650fef4044160e2946d5b428efad798ef26e15778a75",
+          "quote": "5a48a14971fc024d54ab1f6744e35bbdd3859f4d7225f6a5cd17fa4a509672db",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-913df7d1b0b52e8d36442a4c",
+          "source_id": "firefox-releases",
+          "item": "src-e16dca702317374d5ad40894",
+          "revision": "sr-d6e8a6bc7fca3be5c3e970a9",
+          "snapshot": "6387d1a3f7cdbf33dda232a094f073a458ddef046c022caa67969464f5d55ebd",
+          "quote": "4d2c2c982dd718919da7c0072fca518b09915573daecb7e8867fe8d6aeb2b657",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-ad541ad39926d5aad6871380",
+          "source_id": "firefox-releases",
+          "item": "src-1f300c87a311dbfe1cffeca3",
+          "revision": "sr-d1838a4d770e65d54ff0bb20",
+          "snapshot": "77ad6bde23e2ffb3c9fdaee0841e477b9a5650d5f4be54f43e4cdc3da3ce16be",
+          "quote": "2cf7e9a040479a33abe6c5618a965572d9130311962981160cf50fd03c883e5b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b5de0d0da96e626b5699f38a",
+          "source_id": "firefox-releases",
+          "item": "src-d970a69a034c5be8676099f2",
+          "revision": "sr-d121e3bfb5c768e7e6ade016",
+          "snapshot": "2a502d06861e4df61b3babc13156e5be94375609d2e732779d6246cc7f14a2c4",
+          "quote": "f59455c14cdfe76dfb69b93df924fbf36f6a30e91af5bc95179eb78b82a48457",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-c05a2ce916969c5165f1b0d6",
+          "source_id": "firefox-android",
+          "item": "src-004bd2835b4af8ef0fa5cf29",
+          "revision": "sr-1de87ce322899d828fef00fb",
+          "snapshot": "065fca2fcf81a5a09eb70597f2f3d6c9a7cb8295824d51366be9c654c26ad20e",
+          "quote": "23b20e4e78b19601ca1ef7bf3ae08dac74388c28f3f9960f2584f9beb0f5749b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-caf3a7856bf4124c87a1571c",
+          "source_id": "firefox-releases",
+          "item": "src-fb107aff506c4ba912fbd06d",
+          "revision": "sr-67d98b777dd5e87224c22780",
+          "snapshot": "f81f670cd98d20242cfd30566e6edc48529aeb39f7c94cd4661a20e49ac6ec0c",
+          "quote": "99aa56f9f37b6e0183c2369f517823461c8765a48981c27c59d20bd10fba977d",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-ccec0c249169375336cb671d",
+          "source_id": "firefox-releases",
+          "item": "src-e1ccc9929a2c1763376889c7",
+          "revision": "sr-dfef9834c386fa4a19fff2fe",
+          "snapshot": "5dcdd2ee60a571cf275046ee89eb387dde1f92125442dcf63bee8195470e5bf6",
+          "quote": "d96aa52dd2fa3a5361c461cffa22325ad601f1d18746475ae22165bd59180606",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-dec669396c2e71aaaadc6461",
+          "source_id": "firefox-releases",
+          "item": "src-f36c74235b1161e3bb170197",
+          "revision": "sr-006f975bcf62416f17837189",
+          "snapshot": "173539b25a71580e1ad0a13119b7655b5a42ee04e24763e878f12e7017fbb966",
+          "quote": "1c9770b86c2469d3d585f2b9bc521b25cb899a502821f0650e5cab6dea868344",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-df760edfc50a86243a7ed7b7",
+          "source_id": "firefox-releases",
+          "item": "src-e126b137b745b26adb529055",
+          "revision": "sr-1f09f93750dcc2ba67776be5",
+          "snapshot": "732a93c4e0145fdccbd1097f7e2a519c3f96e761cf7485b629db818b38347254",
+          "quote": "489eb9f3100403683eca71d20a8d33b2d7e4de6098b42169f92ea35de767b37d",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-f4505f1ab75199a72330fbb8",
+          "source_id": "firefox-android",
+          "item": "src-4abca1f769f3f26e04cb0adc",
+          "revision": "sr-955eebe5dc151addb5bcf88c",
+          "snapshot": "2e7b269e6d6914632d302b38f08837878636e85f1174e11f47139aeb2b6fcfec",
+          "quote": "f7d042c681fcd760c45b40fe7a739f634b4568f8d00f9e9abf2d825da80b98f7",
+          "changed": true
+        },
+        {
+          "feature_id": "firefox-copy-current-tab-url-shortcut",
+          "source_id": "firefox-releases",
+          "item": "src-56ca1f69a03c0577e2272df3",
+          "revision": "sr-826309844a5bf872eb771ae4",
+          "snapshot": "58b5d792ee7ff5008393e43ce0ff5bab120724f99dd113d881a90fea403b6707",
+          "quote": "5271d6b010eb2d07421aa9ece52c2ed447791ccb3c62b53eda46fdf4b09796e1",
+          "changed": true
+        }
+      ],
+      "change_count": 15,
+      "collected_feature_count": 15
     },
     "safari": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "8fba7ad7f474ce12b9b4940ee8f20ead5fda3527e8b96bde3e60d92bcede0eaf",
+      "effects": [
+        {
+          "feature_id": "feature-04ac2b9e11875172432c3881",
+          "source_id": "safari-release-notes",
+          "item": "src-ab0a80190400ac63f32d06c3",
+          "revision": "sr-8413f230455eeb7b12f36454",
+          "snapshot": "9d06a763524a94f78e208e2d5fd3816f7dcc7b5e6e3318fbf13bb0ddbd73c883",
+          "quote": "9b327a191f3f9a8765753d130cd375a910577fe50595280b20ee4af05fa3c934",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-05d176d1c4be34d9def2795d",
+          "source_id": "safari-release-notes",
+          "item": "src-7dc27ab393df1b6cd003a075",
+          "revision": "sr-aa27f1c1180c8bbc6cc957e1",
+          "snapshot": "9c0578d5de3691337b1678a097395d4a5da17ca28e59cc501eccc1b82cd75863",
+          "quote": "52535d9d98510956d158e73f43d2628a7b7773dfb365d4ac5bbcfe745738de3e",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-05d569b1865ee27833518737",
+          "source_id": "safari-release-notes",
+          "item": "src-e3494879b525a3921cca299d",
+          "revision": "sr-f76f6d3d7cd59526e0cf095c",
+          "snapshot": "f29174b1ee6b1c6e532e3d4b6067713b5abe3f3f1576ced6a1116388147a414a",
+          "quote": "7eaa3bb1da948a7e59e975c180cd394c6cf72843225eaa554ff8c507e82ad5a6",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-0a3f0dca4bdc6226e89b1b72",
+          "source_id": "safari-release-notes",
+          "item": "src-a9bf11c4d0cdb00e497b8fa3",
+          "revision": "sr-bd992647ca5d2b93ed317f44",
+          "snapshot": "5c773ec5266e064b8ebcd95f5bd4e61fad72722d8b1e20c2e0022a1732ee0854",
+          "quote": "17fbb4ad09c146243c1bb8c8a16eb50d68876d5bcd1858a8ea7f51f53af8665e",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-0ac2c4b495692d6ad587a618",
+          "source_id": "safari-release-notes",
+          "item": "src-fbacdd9c5d0e314ec73a40ee",
+          "revision": "sr-298843aa806bd903332486b4",
+          "snapshot": "ba3c5e288cb034d809993fac28c69635730013d0a7156bbdb411c16b865a02c1",
+          "quote": "0c3eb5365672ad3fc251a5c04efefb65c9151c829c3239ff45b615d216d9fc91",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-0b1680e8fca3454487c516d2",
+          "source_id": "safari-release-notes",
+          "item": "src-2c3ab1ae757f85f457c8621d",
+          "revision": "sr-07f26474cafe20a9922c8270",
+          "snapshot": "56c221164bd45b301424fb221a8b286dd7996238a4c3abece31b3aa333e8851b",
+          "quote": "7e7b10d1bc5f0b41b066299c431ee8cd741045944a68e5af7dfa2ec8f3f3aaff",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-0b90be3e444ba4964d69f87d",
+          "source_id": "safari-release-notes",
+          "item": "src-f131b084befa2fca1b8e94b1",
+          "revision": "sr-00196786eb721e81ea9141a1",
+          "snapshot": "34ef576369dbe35844f8acf15770f7402eb96df3fe49078b20e9e6005577e144",
+          "quote": "6c8c8dddfd4586307ff9784093d9bf5c4d7afaeedaf0f7d130f097004a771d72",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-0e4f047edb4892329de91c23",
+          "source_id": "safari-release-notes",
+          "item": "src-9253979fefdb1ceae68dd78b",
+          "revision": "sr-fda47a789142fa0e53a5515c",
+          "snapshot": "42b3b7fb3d02172c9bb232ef6323015548091c14596ac0b7380b2d615e5a34cd",
+          "quote": "c75ea85d893d6fc0a28d42637c7b3bf20aa8c2197300e81bbb1237df7b399f4e",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-104ab77bdca48355e6f724d3",
+          "source_id": "safari-release-notes",
+          "item": "src-c3d5bf64402e47e3fb6b287c",
+          "revision": "sr-d813357a20daa47222028a58",
+          "snapshot": "4808fdfd42fabdc9f0c52568544bb656d247851d96a1990320addbab866abdb0",
+          "quote": "0bc1d96158e832ea8e26aa970de026d1a6bd99d15e3ec5d518f1390e7f0fcaba",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-1a5b999dcbd8a6eeab5687fa",
+          "source_id": "safari-release-notes",
+          "item": "src-212f35de421b96cb7171804f",
+          "revision": "sr-63b27dc8dec389e650660e8f",
+          "snapshot": "4dd92b48549d0999f0ffe73c9c6f3a7b08d58d067e1033801ed96ea406206177",
+          "quote": "73d1042ea6eea4deefa94cca5dcece940a709c9c30d52db4a9a5f0c20d6859f2",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-1aa80cd78d33d5d2ef524625",
+          "source_id": "safari-release-notes",
+          "item": "src-2562c201d7228012a8384f72",
+          "revision": "sr-e7466174a4e29f835cd7952e",
+          "snapshot": "97d54086ec6329d145daf2a3ffeb3faa444e8e355599f05beff2e898202577b5",
+          "quote": "7cec7446fa3fdcfd724592cc58d2a135609c44cd1ac4248b9dd58a32f90e90de",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-21b0f03def238a6d8547570a",
+          "source_id": "safari-release-notes",
+          "item": "src-8cc203bd99cbc0bd5eeead69",
+          "revision": "sr-11e91055acce4bf75a584fdd",
+          "snapshot": "1557731a397201ed42c04ac993bff475d3ee9bcd76d1fe3b12f022b449ce772a",
+          "quote": "35443b7ecce90e81d29a2d43ecd1da5c3c58efd93fbb2a1ea67d5deb3e6becfe",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-22d98b3b7e2282901d4b3321",
+          "source_id": "safari-release-notes",
+          "item": "src-4558b480b9ce96744db6f0cc",
+          "revision": "sr-3030cb467fd0a9457fc85ad4",
+          "snapshot": "4c3a0cbe9ba90f66c7df27056c58a7f6d763bcc04cfa413bc7eff5ded479e34d",
+          "quote": "6eb23595e2cff69b80061d58261bd9f2ee68864c9f2f38eb43db26d78428c834",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-22d98b3b7e2282901d4b3321",
+          "source_id": "safari-release-notes",
+          "item": "src-bb99665e7df9656dbd64f87f",
+          "revision": "sr-6961b92a39583d9f867739da",
+          "snapshot": "2441184f4392b33e89c72d3d9de088f4651cff2178d9982c5213f8e81310afd2",
+          "quote": "bcb4cb813e06c7135992c4e2a93f5021a4e83f670a3c52d25e0e8d2f5374b99f",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-22d98b3b7e2282901d4b3321",
+          "source_id": "safari-release-notes",
+          "item": "src-f4bd59ec7144c2d61675fbf7",
+          "revision": "sr-92f930ccb0fc848c87addab0",
+          "snapshot": "d65184c48c62956f469c86a00c90e8eca5c4cba7fdbf4c6ce898def412bad635",
+          "quote": "5f1f7f9da654521e33a4c27bd12dded430f15fc46c0658d1ff58ad680af409d6",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-243ec301bf92b7f0676e391d",
+          "source_id": "safari-release-notes",
+          "item": "src-483a14a7c31ce0383a02fd89",
+          "revision": "sr-894a5edf2ce851a7fbde5ba4",
+          "snapshot": "10f56f7a646fbab44e772a5f44bb7184a246ad64410b0d9cda3442f921d06698",
+          "quote": "50b7dfdcf3b80dab91583b7587fa55740122fb1683f975e5da6979c0165aa155",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-264d1839e2574ee9ccf74665",
+          "source_id": "safari-release-notes",
+          "item": "src-4e0c511fb45ef32f6cc185f4",
+          "revision": "sr-90e653cfa1f631f900cddf35",
+          "snapshot": "33b27a1e91dd3aaa2fad824561806bb17f05fa0752de3382fc55ad025dd98eb7",
+          "quote": "94b5fb78d0704f4d33cb451616c02c2cd64415990e89010ba93d00d8c9546a6b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-2726cd4acc4feaea0ef76667",
+          "source_id": "safari-release-notes",
+          "item": "src-4c2d83fc4961cf8224097d93",
+          "revision": "sr-4ad25cdc39a79b1b8fd72c93",
+          "snapshot": "801e137e1de293ebd6a8b8ba0d1db89d59ba0cb9ef74861fb3d889a9e4897b94",
+          "quote": "ff0b119605a2075835c3c7e583d307d1e7c16e432c28f4c77bf25fc934103ad7",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-296910f0f7f7b140cb7ecfbd",
+          "source_id": "safari-release-notes",
+          "item": "src-0b03c9912d4e382323b8a0fe",
+          "revision": "sr-6cff473f26d133ce335c078e",
+          "snapshot": "59a073cccccaca4efbd9adaa08f400a2bc31861597f278318cfc61ac555b10ef",
+          "quote": "f8216d00ef53246562e08505fc92b8df5c0be32b823f5940108034b1f73d1a23",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-2bfdf8663c76c94464ea7121",
+          "source_id": "safari-release-notes",
+          "item": "src-80f170244d6fa7729e0dc802",
+          "revision": "sr-7bea3b57cb00e3263594f969",
+          "snapshot": "af6223e5baf95d516ef188ed19dd7848a3ca86abd9340a23649f79ae60dcff94",
+          "quote": "fec3e680ab6cf7cb4c4929e73ca4b0479ae41e3c1d1adbb9a732ba3ba0ef07e0",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-2ef17969e649aa9a0608c6f6",
+          "source_id": "safari-release-notes",
+          "item": "src-5d807ff104fe2e509856c1dd",
+          "revision": "sr-757a1a96c25ac6a196a05a4f",
+          "snapshot": "71aeaf6e223eb284dc0ca56d44baeaeec582ba53328ffb953ad50aece4ae14d0",
+          "quote": "bccee8df75a46ced38c3f4d564ae0664779946c9cab77c104774e8c0fb42f632",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-2ef787dd11f2a03dac8184db",
+          "source_id": "safari-release-notes",
+          "item": "src-56344d36e9f6cffecde40ed7",
+          "revision": "sr-66f9b1926eb81d06749871f5",
+          "snapshot": "623aa84f06c844f0c14f63d33b80e5cf7f578bb0653a00f901b437e2e8587a88",
+          "quote": "ed667065ce768f1571fba40292d23963a20e5add85e9d58de07a87461aff29b3",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-316d758db7d9904c5cb4bb8a",
+          "source_id": "safari-release-notes",
+          "item": "src-44cae5339d0fac1a3e4d4e8a",
+          "revision": "sr-0a698fe6fd1b4d71161e7e58",
+          "snapshot": "71393d0e4476b013b1d163b3b15d46d8a36f201c56c9adf2fd22ff2068e9bb8a",
+          "quote": "240ea4f61004798f27bee4659f74c200a4a587eef7a7e52b71ebc6b907993d58",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-32ecc3793f3a59e045dce7e2",
+          "source_id": "safari-release-notes",
+          "item": "src-e1b91f272279f9a2aaa2ba24",
+          "revision": "sr-bd67fea2fd84a8a67792899d",
+          "snapshot": "2e9b4435beff81e7de9069c3ea567ca91d7357117087f373db7de1635f61b8d9",
+          "quote": "3100f2543b65dea912fb90933d1f19cf4a87eb42cd8c84f11fb82c01389cf47c",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-34e49e8e2e17cc553fbc7255",
+          "source_id": "safari-release-notes",
+          "item": "src-e451eb908d52ff18288d4923",
+          "revision": "sr-4e2882cb0e5f0f7c2e94b29b",
+          "snapshot": "3e56ca39addcc37fb3c080c3d528986a202d04d14c0b82b5f73b201d573468c7",
+          "quote": "479b521069a121896c8dac6cc7b1131050ddcd3a2603b1324eb29090489c1ad4",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-36059aadfd796ae155fe4d95",
+          "source_id": "safari-release-notes",
+          "item": "src-64c9816dce55a409f1c5055a",
+          "revision": "sr-5068cebcf662ab6f6470d69c",
+          "snapshot": "daecf38d9ebc064769102fe9e1daf229413e56c345a27014b1c275c7094875fc",
+          "quote": "42acef21bd6edfed33855935fbdf87ac84c84bef240097220944afe49a95d977",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-3848c34255054e2cda136035",
+          "source_id": "safari-release-notes",
+          "item": "src-1225164fa1dc8e078141e05e",
+          "revision": "sr-b521f9d6ebbf2c224dc559ca",
+          "snapshot": "5e6db631b092c2b0da4d4830bc661a6afe0a6140e420c4acac1eb30052dcca6b",
+          "quote": "803406270b881ed9350ef5251a59889c97f87d43b1d5795849838ad4251a0435",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-44a45874a620625fc109e1cb",
+          "source_id": "safari-release-notes",
+          "item": "src-d078b59a1b5788c9fad58c18",
+          "revision": "sr-9f0b0d3053ed58b4d97bcaac",
+          "snapshot": "b1a828b1e3c9ea334f66c4f3deafb3fc48636979a0abe8300488865591cbdcf5",
+          "quote": "6f0add59a2f7325722783acacd6c44faf8aad18fb0201341f7eab4f0a2ec597d",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4671d958ed7648fdcffc927b",
+          "source_id": "safari-release-notes",
+          "item": "src-a6ad616249b812bd69f1db9d",
+          "revision": "sr-e4304a6810453c0a33a0d181",
+          "snapshot": "d0d813273504b4b50dbe07073cc58b4e00cc11bdbe88c2094a0f384f6cd75ed5",
+          "quote": "a497f9a54f31f0a36b353c74160dd7b4fec335eb3e2258e6196d475b233aadbd",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-473f7733970b6bf3f67e1080",
+          "source_id": "safari-release-notes",
+          "item": "src-af321e4c2e1324791723f52b",
+          "revision": "sr-a185af0bb70e86f874fa26d5",
+          "snapshot": "a5ed2e720b915cfce3e6fe9464a9fd509f9a6b93f7a33bbd11952cd986e4afe8",
+          "quote": "8bd147a29ce0132ebca4a8ac6b2b0b98d581b0613bce60e6ea0c0de244e92318",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-481626cf600bb6efa6a00834",
+          "source_id": "safari-release-notes",
+          "item": "src-41ac8b96dd093ace6fced94f",
+          "revision": "sr-40550ce79f3ac70fa192ab34",
+          "snapshot": "1732f40eb6570b54080be14c053b29e337fc5c9ebbe7079d9e173afbc21fc7f8",
+          "quote": "2bc5c631190ab157bfe738fcab8138b9f37920cf013248753a0ab0b475ea54f7",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4b8804a4d6031e3a5c33abf4",
+          "source_id": "safari-release-notes",
+          "item": "src-46ebc03cd4f66a2cf40afd95",
+          "revision": "sr-66bade57f1687238061950d9",
+          "snapshot": "0ae95dfc9c3dfea1cde86d1768c4cf8eb4ce8ae423f08906dbbce73994bdfc6b",
+          "quote": "10aa3f5135288b8b2c4491417ff8a5cb19bff1143fa2835ced2e785d40c59c3b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4c73ca4a4b40badfb8d3d89d",
+          "source_id": "safari-release-notes",
+          "item": "src-599c473ca38a8febdaf85cd3",
+          "revision": "sr-03595ac0d37dfec0528b5e3f",
+          "snapshot": "b7483a8ed760a1c4ca703e52ad85fc4202d03ac4c64537f7e7efb84e5618a486",
+          "quote": "25b4f4c12b8afb7672ece61a5e52fa1e4ac88e0c9a223b6b06eb74afb192521e",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4d462c21ef5164ad58483e3e",
+          "source_id": "safari-release-notes",
+          "item": "src-0809135b336b06c2bf6e44da",
+          "revision": "sr-5dfafba2d74cf237d6ee4517",
+          "snapshot": "e3a2cb3c7d2d87a0c395e65cf8fc95e26626c5feb56457f0a9bbfbeea4022b24",
+          "quote": "a73e92e9a72b1000fdb8a6ac4b9ee1d2b5a347cfd79bfe45d9bf28d8d353ee9c",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4d86774314c6864cff3a9c28",
+          "source_id": "safari-release-notes",
+          "item": "src-c773f67ea4f6a217eeff653a",
+          "revision": "sr-14379989b0e14e68443557f7",
+          "snapshot": "00a7e913a0c1f35e6337dc1939a91c53fe8d6c0061c3fafd59e8c1bebb109821",
+          "quote": "028fe83cee3cce4752a694e1638fcfd1542ffcb44f3aca71cbece7aba3f3f907",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4e777524f98feb9535180cbb",
+          "source_id": "safari-release-notes",
+          "item": "src-17c8d6b5ce2f242737bd6c36",
+          "revision": "sr-b3eb5e77a8b43e48298041c5",
+          "snapshot": "ac90b9baa69539aa502695080ccc4bb8b1829edd325aed5ee6749e289a2d1b0d",
+          "quote": "c6f3ce0d8f1a7d143591ba142383f8303fcfa7a651c577d5b1c109f405838674",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-4f0ea174fc8da6440499488b",
+          "source_id": "safari-release-notes",
+          "item": "src-6ce891822f9ce5f8460d9ae7",
+          "revision": "sr-08f4d84213e5ddcf245a5c54",
+          "snapshot": "860cd75faba6597c90b948732909963b6a1ee358f0fd2eafbf61a24a71dcb0d7",
+          "quote": "92a6f157c1837c4f979d08a80ab4af14033ba89c446fb768f40d78892b8bc7ff",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-52c0c064efeb83968eaccef1",
+          "source_id": "safari-release-notes",
+          "item": "src-1c2aa8607a131c4c9462ee9c",
+          "revision": "sr-853ea2867c2c5b54a11b2c2f",
+          "snapshot": "5e19cc2a4593b7cc99b8faa9763cec8669ad01e38612b08af922909dec559a0d",
+          "quote": "81a640344a0050ca5feb11f7a3940066c051bf0ffe9152e3cca49c27833abe89",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-53246966c90946704c0c7b08",
+          "source_id": "safari-release-notes",
+          "item": "src-56b16d12aaa25eabc59747f1",
+          "revision": "sr-ef914949be9349dfad8b13d6",
+          "snapshot": "d5aa81cfd8a2aa20f61376a5ba1abebd07bb09439da6e4126f1329b9810504e3",
+          "quote": "08046e1d6a867a5672e61b61d3afab16c7a181890234f3b2882dd4cde7080e18",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-567e640e303b311936ed4258",
+          "source_id": "safari-release-notes",
+          "item": "src-a2ba9569ba3c14c51101f747",
+          "revision": "sr-8e5d7685fe50c9ec659ebf96",
+          "snapshot": "31beb7a1b3535cd4b18856addc5e4a8053c66a0ea354e928fd4d1f0a51d05995",
+          "quote": "67f22269bf505ba6f9df7cae16ae0d46b274ffbe46f3cc3bf7160a09a61e3aaa",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-574c5824189b92fb90e37a84",
+          "source_id": "safari-release-notes",
+          "item": "src-547452365f9df16cec2c5a52",
+          "revision": "sr-401486852fca246b914b3385",
+          "snapshot": "8c17a89d6b4cc9323e1569d27abf47d8c290f7c7fd70d8f2f6de2a5d663d3a2b",
+          "quote": "300892da905a84032b0c49a5e8e80f6c37bfc07b6a551334f41124bb9e431426",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-574c5824189b92fb90e37a84",
+          "source_id": "safari-release-notes",
+          "item": "src-9c24ddee3f1e9e4e97715ea2",
+          "revision": "sr-72732e79d4cd304bb8324571",
+          "snapshot": "b58159abc740cf38957a4ab50a1f2c342afc0d6111dfc5c04d6ced2c57b2a4ff",
+          "quote": "41fff469584a99ac69104ceecb8ff08b3c8668cf4b894682e53da616f3b1ad5b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-57dad1151081f1b9f32119ab",
+          "source_id": "safari-release-notes",
+          "item": "src-44fa704285aabcffa7e37004",
+          "revision": "sr-54426245cea716d535d44d08",
+          "snapshot": "4935c735c9338d2f57396e9e2e299b48e8d468527474260f712e44d72cb5d6ae",
+          "quote": "742783f1b7399c4a73d0b56230fdef9e7b9b99aaac64db05fba50ab8d9302878",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-581c8dc16551e418608f66b8",
+          "source_id": "safari-release-notes",
+          "item": "src-626b9bc471586bfb7a1e0df8",
+          "revision": "sr-c2ad9cb9bb7af3ce76834202",
+          "snapshot": "c6afdae7309e44d7b61badf975194889791bf19342190fb0010d58262f69d96c",
+          "quote": "3f9f7969ae4fe1e67298010f84ed91e88905eb1fea0437b78d1656b254ae2e27",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-5f159f060c9298448a02ac92",
+          "source_id": "safari-release-notes",
+          "item": "src-453c9f05bd546601b8ecb6e3",
+          "revision": "sr-e142e6cbf835fb201ae08ec1",
+          "snapshot": "22f29557c8d0e9dc1bbbeb8f7144315eaeef8f1ae53ae161a2df1415ef78e753",
+          "quote": "8ed90daf409c14503558ad11d576b918bd78bc56e8b7abec0292fc5cdc69e82a",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-5f9229336ff1abe7140d64ee",
+          "source_id": "safari-release-notes",
+          "item": "src-be9989213d7e7625e5e498f6",
+          "revision": "sr-f8f08fcdcf52b09f8d16307e",
+          "snapshot": "06d49437af46c09b49ca7a1dffc8db7f01d0b2ba88ee0078fd6c65524e85ae5a",
+          "quote": "be89060d920068f4249e022747aaca689c467a332c7b3ef66427b8cad81dad08",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-612b46ef9492580aca6ed3dc",
+          "source_id": "safari-release-notes",
+          "item": "src-b1119613b1a4e9d3f3f91c34",
+          "revision": "sr-639ae2ed5181b89a5d4ca6fa",
+          "snapshot": "d7ace4d6ce0ecf8b7508e0a8ff01cff32a2580d49d9afe51de63ed17ae2fbb4f",
+          "quote": "b1816e98dfa6e811e2659a4c7768e535816b892650add237fef7e2b5515e813a",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-63c1007165e013a371423f05",
+          "source_id": "safari-release-notes",
+          "item": "src-484eb3f08d72243f2b689300",
+          "revision": "sr-b68d88f69137a986858daf45",
+          "snapshot": "9a40ecbaad5b86ef88beba5160fd5e71ed18b9cda7c58e44044b6e8ff1284d6d",
+          "quote": "2ce4d266df599c7b4cb990be5f5d952bb93104fa50a7dccdf5a9403746b562ef",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-67db536a6f1c2b7c003c2a08",
+          "source_id": "safari-release-notes",
+          "item": "src-4f69b1937cf4d932abff0fd3",
+          "revision": "sr-8c3bec87033f94f0b41e1cf0",
+          "snapshot": "61a19fd3aa50e55cfc0244783b4d2bafd36cc7ea941d8ba6318fa4bf8d78a949",
+          "quote": "608563d128658fbbdcc79eb0121140c7f036daa6fbe96d6ba2172b92ba26d759",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6adacb596961bcfc3a24d2b4",
+          "source_id": "safari-release-notes",
+          "item": "src-9ce9ee4051ffd5ac39c88f7a",
+          "revision": "sr-870ac01dbfcbeabc23a58505",
+          "snapshot": "39335272539103270c48c5845e657068797459483a56cbb6aa116883ff876348",
+          "quote": "47f87c5fc97a5cd1f0b264c9cea2ebf9eb1b0d8ef3059c4f26b392711a6d7235",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6e48ecc1c9c9fd5b00017925",
+          "source_id": "safari-release-notes",
+          "item": "src-b67e2588cfd2cc358066b97e",
+          "revision": "sr-d2fd80ffb67d9cf79af0404e",
+          "snapshot": "f02d702033014c4228378b22448350bcc112a0a98941a4ba52de8d3e5dd5c844",
+          "quote": "efe1c861a4edad4dfcd3af6e8c7d60509505d699296eac6e6769d3f981671aad",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-75a79b345aee30acbd6e6e1c",
+          "source_id": "safari-release-notes",
+          "item": "src-84afe9fb69a08cc9572b00a2",
+          "revision": "sr-f4046c79f823369179972ec4",
+          "snapshot": "576813d00d6450b1662782ee4efcea7a9cf011469761439e97836cfeac37b5b5",
+          "quote": "d381cfc805b8b5e83cbfa1f476d6b23e334e5009c80c98c6f391e55442fa25fd",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-7b55db08a0fec9bc2ab4ee8e",
+          "source_id": "safari-release-notes",
+          "item": "src-bcc27489a9533040a4488c3a",
+          "revision": "sr-22a66313ec534e749d52febd",
+          "snapshot": "7a54b8dab1d99033a7f107022318b08c64dde7b26d0144d2770a2f8ca5a8d699",
+          "quote": "3ee75bc9069aa2f12838bf88c9742f3c600f2e84e5f4e0a17735bb1f44313ec7",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-89a6ece7f19ea8c91d47b45d",
+          "source_id": "safari-release-notes",
+          "item": "src-f8f23ae56c7e4e1207407643",
+          "revision": "sr-a0fe4a7a162c0807bcd2c13b",
+          "snapshot": "1f770cd2f4c697f38cddd1804326f97f8ccedbfcd87a2bc605d7a89e0ee3882c",
+          "quote": "e42c1ac1f95775307cb973780d1463a87db19658bcea3804584d6a89833dd2de",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-905a5686b1130b07265381ac",
+          "source_id": "safari-release-notes",
+          "item": "src-a80fb4fad26b7f5f53609321",
+          "revision": "sr-171f14b895b78deac00eae26",
+          "snapshot": "62808da4710f09b7fee74fc40d15efb696cba6b4db25f6f0bf5ac5072d81ab56",
+          "quote": "1d334163a0cd18fdfd97d9f92c3f32db0ec01623a299cf1b823b72ac2af699d0",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-90b51c3042eb817b2b99dbe8",
+          "source_id": "safari-release-notes",
+          "item": "src-a2bd2ab31229b1c1070e8e80",
+          "revision": "sr-c2cc6dd184c84f2579025abf",
+          "snapshot": "5fdba20f4b3326ecdf9bfadead66335d71094676e2e5fec407b1b5f7fc556350",
+          "quote": "063ec61b18d0b95b06129f6d23a9dad00c189db90fa2733d6dd8fbe356c0c191",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-97deae0827e38c3da455d8fb",
+          "source_id": "safari-release-notes",
+          "item": "src-53f3cac5d6e14a52bcfc4167",
+          "revision": "sr-cb96f372c694bfd177d92294",
+          "snapshot": "d8ae78de66f1c2c90f6522882653fb54e4102584fecd6984fba095e8a4e4565e",
+          "quote": "748088a9b01e916e672ca346f3298e9778ecf11c5dca4b383876b25da47c1eb0",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-98e18d5e00d5fb59d5054672",
+          "source_id": "safari-release-notes",
+          "item": "src-693139fdb12db0d58d9592e7",
+          "revision": "sr-a2f9642290128b6c18001c29",
+          "snapshot": "05873d919195dd23ea613a85e43df211e8f49d2bd8c9b2a5529a5b608f316f6b",
+          "quote": "016ef66aba467b217d7f0106fbb2298ecc56469459c1bfb30c9f7351cb29399d",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-9a8d4590e4318fb7203275a0",
+          "source_id": "safari-release-notes",
+          "item": "src-2814568275ab69fee29558ba",
+          "revision": "sr-4a55268f13eccf1bb9e69e9f",
+          "snapshot": "4a80290a7269575ba8789c1e769cba6b5956a8edb2a4524f0347349cf5ced893",
+          "quote": "0260ef206523cc2ad111877a89d81896a53b3edc8773c953ff211ae68586b5d5",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-9cfe36238ca4a6b3fba87a6b",
+          "source_id": "safari-release-notes",
+          "item": "src-38d60fff0f6d41f7efa4462d",
+          "revision": "sr-65bc110339611ed9b9e862c1",
+          "snapshot": "4750cbab677c132b942d304f1af0e45c6bb70adb2f106887e1c2977df11dcebd",
+          "quote": "2b7f355c022668bd5c877e39606bb5faec788d6f910886e5864c3540e0ee35ed",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-a1a6ab6c2e97ff61879a9890",
+          "source_id": "safari-release-notes",
+          "item": "src-d0d3809096ae919c87368ab1",
+          "revision": "sr-95f46ebde63ddfde2f771e22",
+          "snapshot": "46ed140d21db295addf7541f774fa85326df2b0b43731f2b71a9de0ad4b1190c",
+          "quote": "295de641b2127851f181ba4f30623e2f15ca610c41554ebdea9a51387d9d1ac7",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-a42fdff74e040c83e3162309",
+          "source_id": "safari-release-notes",
+          "item": "src-a3b1ae5e62c66490694b508e",
+          "revision": "sr-640870142a6202af61dcbbae",
+          "snapshot": "f4daa04bb4f27e24a582895fb24a028d0093d26547cd7d16554f253dcb475811",
+          "quote": "83b2c3fd1ff22d20a62ee56194c1a5aff18a5cf8ed686df7f2c7200a205e55b9",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-aba588a746b06d57bc722991",
+          "source_id": "safari-release-notes",
+          "item": "src-39c83956b271afe1b05b9e74",
+          "revision": "sr-5dfe62a9d0a87835a8090018",
+          "snapshot": "4165284e34147a6cf9bfd1bb475d4e8b0f14ac52d142af94895a12bdce9368b2",
+          "quote": "4ac9692f20a8efe88b2fff8a46d0cf58c4a98b633e80c47e043d3a0723a0992f",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-afdea9cec3e2a422d9317603",
+          "source_id": "safari-release-notes",
+          "item": "src-df47cce9f3c8ee8f459caad2",
+          "revision": "sr-74b1e49cc359ef5e60925ac1",
+          "snapshot": "737e7abcccd669154e19e533feef19675daac5d6a65af34e5bea6f01af9f6535",
+          "quote": "ff00dc48ee85845db10ac6f2e46d149eadccdfc454364b7a0ec9a943c549ff59",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b3aa00f5a2cef3d4174d84e7",
+          "source_id": "safari-release-notes",
+          "item": "src-35c868a591f7653360f3c9d5",
+          "revision": "sr-04991883ecc187c81c1eca85",
+          "snapshot": "ccea6889c3ae41b9426b82d3369369d2866a05ae549aa895f5c803132fc52d62",
+          "quote": "5e2204574c34218f61bf8972c2dea3a4dfe721c37ad951867ab0f353e1584ed0",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b3d8c7a366c29209d575fa21",
+          "source_id": "safari-release-notes",
+          "item": "src-69d85169f92e86b604bf636e",
+          "revision": "sr-c4657e87d7562c754378db40",
+          "snapshot": "7ce2102164ab192a3157736010349f4a0df813aa80bbde7bda9f1473fcebf1a4",
+          "quote": "7ed875dee9e9669ef5cccd7e421cb588e0826dc5b0d82ebf7b5b63188565ce06",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b8cf75744ef3122d2938ce09",
+          "source_id": "safari-release-notes",
+          "item": "src-5dc2b1d13ad35284a7d8e169",
+          "revision": "sr-d37fc4c6fb8787579a3b03b3",
+          "snapshot": "10e601c426a26d78a6bb31cba4af0e4a8579fc42aae5d3baf2963ae7856d04a8",
+          "quote": "4180eb0577222258379db614a4c46738dbb3b777eea1254d241db4b53d06b9a6",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-ba377cc82bf06c5ba50a4942",
+          "source_id": "safari-release-notes",
+          "item": "src-fb2804ce66aeaf1d7b0fa4b0",
+          "revision": "sr-1527096d24b54e3247e12477",
+          "snapshot": "c41420e2e8deeee715b7351f41eac28f1c2770edb79e75faaea039fd5726813f",
+          "quote": "f48abe05b21328f46f6fbe89991dedd39dec9c7e66e04160c27be7872640bc23",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-bdd97cd296d6e520792e6184",
+          "source_id": "safari-release-notes",
+          "item": "src-88dda252a8220712400be04e",
+          "revision": "sr-d09544267b9f9f7aa1374eed",
+          "snapshot": "03cdc7780126e05823581c66649a599232a943939f08e7a7b5e0c1d21fe2c21f",
+          "quote": "162362901809092b61b739513e662e7d4a292aacc1c58b4c056680143f715bc5",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-c07f4dd31bb9cf3b001b8742",
+          "source_id": "safari-release-notes",
+          "item": "src-eaee2080ae1b1e6e2dd561d2",
+          "revision": "sr-512085059b19406c0ec656f6",
+          "snapshot": "cedee4695e96da8f4a6ac4897b03d36212cb0d61ca4594e5fae5f4e31e5ed882",
+          "quote": "b5b7c02abd03fe9a7bd4112f1bfbab2e208702877f8102fe99ec4936f34b78ac",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-c1b37037830108212af08008",
+          "source_id": "safari-release-notes",
+          "item": "src-28a3f89c117ad559af84e752",
+          "revision": "sr-3b715f8c5e3b0de9c7936642",
+          "snapshot": "b6aac2157d53e5567da2894b3a9188505b1efd3d231f39a94fbd7dea782cfaa9",
+          "quote": "aee435dc130ea4efc74d10a3b9a54833516885acfbff32ef7f6a1e79f3a6bddb",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-c415c584ac297d00050c315b",
+          "source_id": "safari-release-notes",
+          "item": "src-636cd8d3d4d504fce5a97191",
+          "revision": "sr-62d6bdee8ec285afa9e922a4",
+          "snapshot": "4fc640613f08820fa7f143867e65a12e3367cb262be4b57671dba6c5497fc926",
+          "quote": "2be27cbd4318a8f2b3c8e6136960cbc08926d62a327182d4be254672ddd02059",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-c7d821e66b629fe726f72a73",
+          "source_id": "safari-release-notes",
+          "item": "src-6d28efe8ff77067a3a976404",
+          "revision": "sr-b847875c4dcd1035e56fb582",
+          "snapshot": "32aa6c22442d06da01ac4ba2f7729a2d89db25cf934e52cd49b54341b5e50cfe",
+          "quote": "555829973df7e9735eb08d0eecc970b0e56bc303914350e28f8af5b4a0eff2dc",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-cae9b2644eb5880238941141",
+          "source_id": "safari-release-notes",
+          "item": "src-19a75e3f9c2723fb86863e25",
+          "revision": "sr-500aa86268cc45ccdfe464c8",
+          "snapshot": "20db0e21ee7d62751d6507e9b75e0b79a82498eab4589989d6eff040cb3bbb0a",
+          "quote": "97f58a95aed2eaaf84307e35a6fb60e84e68df7b71dcf231aaa88d72d50405cd",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-cbcef508995901757df71f2d",
+          "source_id": "safari-release-notes",
+          "item": "src-fc9ad2e3dd441af36f8a6e7f",
+          "revision": "sr-4af11a744e8c7b011e0e090b",
+          "snapshot": "d5acf3cb3d7dcc5768d66f11800f06f068d5455ae392324d75e361288a5fdbab",
+          "quote": "25ae93616b911e6d34a1e22e75cbe166c0bb8e00039c32406b10503418a02790",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-d293e10180ee9853ccb83073",
+          "source_id": "safari-release-notes",
+          "item": "src-1cb2a441b789eff8b2e2444f",
+          "revision": "sr-c2b4c1d5cda46a82c9ac36af",
+          "snapshot": "9822e6bb5604e817c4626c3566d299df3a33e1fd0567485136e656250fd1ce47",
+          "quote": "6a8bded23d7ed74c46d9b304479305435a8f2c34c7bcb3022e86f86ab4e6e5fb",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-d2ade2645dc6c1a8e007db72",
+          "source_id": "safari-release-notes",
+          "item": "src-3fa1c69085ed39fb286bb657",
+          "revision": "sr-372320c81987d3cc815d3a90",
+          "snapshot": "e24d7690374a2cfd8ea11ef2fa1a7d66ee4bbb4c03ba97c3dd7e42e6b54ce6dc",
+          "quote": "6e7b5becb1c9983cf435e981ed26567927148b8dcd170cb16cae8653ad50ad33",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-d8b52c4707c7c6e97b0274ba",
+          "source_id": "safari-release-notes",
+          "item": "src-153cb05379a18cbc7281459c",
+          "revision": "sr-16ca5cf957b239bd0412aefa",
+          "snapshot": "963b5e1dab70e72c9449f1a4502e5177bcf1a232a04900d0e5f1a022dcac8418",
+          "quote": "cff9eb964f8258633e2fb2c336f5f89e091fe3968d81fdb76d829311edeed3dd",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-dde0ed3972527374339d180a",
+          "source_id": "safari-release-notes",
+          "item": "src-243a0af9f7afd403bd47c0f8",
+          "revision": "sr-708be0568260286d254f5313",
+          "snapshot": "56e47a1af0f8e5b78bedb2946914c7a70713b36f210d9b5519f7642c0fe521d2",
+          "quote": "c9fa143f0ced172434c3ccb023b31e49c3ca9aaa9a52d388c885613ab0bf5819",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-de50207aaa0b766dff008fc7",
+          "source_id": "safari-release-notes",
+          "item": "src-859b4c9b7cb4ed62367546b6",
+          "revision": "sr-e2abccf56cc87adab740115e",
+          "snapshot": "649cc7a1021dd418b046c1efac142feaead63a9677cd4c39ec974770a027bcdf",
+          "quote": "507fce1207466c8e670c55661a341a63a039ada66046a114fe20797ee1060394",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e72d0ad2ebac4fca5aa01b1e",
+          "source_id": "safari-release-notes",
+          "item": "src-be3f409cb3e863f2ecac8fe2",
+          "revision": "sr-94316ff28918e62c4471f683",
+          "snapshot": "72c904e6a2141404b177fef9f7c4d9e72b88950811a1a3619698c953538d5d27",
+          "quote": "0ae1753dbc972b74a7400120d4f2932d0d9f59f9ad3b1ce988afeeeca5bfc8e8",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e8b35a99f3f5585ac0f5fa00",
+          "source_id": "safari-release-notes",
+          "item": "src-5f1ff784ef1104d33bd2cfb1",
+          "revision": "sr-f94ce52b3c5de3db00b82ef1",
+          "snapshot": "f96c3689a55206adae451857ae43d676584f371f1604b4fc4a970b96c9b675ec",
+          "quote": "a3f331b9b5c174c0bd4c8fc0627c14579da2883f98eaeca775f4a87bed363e65",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-eafe0e3156e1c69c3b35c948",
+          "source_id": "safari-release-notes",
+          "item": "src-0c4f029ad2bfc9310755321a",
+          "revision": "sr-942fe6f48df809f33467d999",
+          "snapshot": "b98f395c861464221f4d403a0cc410a6aea45457e715cc428b7747333c46dd1d",
+          "quote": "2a1e01ac942afc34b3da5e4cf0d5ef5815199d7f54608724da3a47dff20b375f",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-eb0990f625f0a654f97b72ab",
+          "source_id": "safari-release-notes",
+          "item": "src-b2873540d442101fbb7ec983",
+          "revision": "sr-dce4b50e73c5c9803dab72cc",
+          "snapshot": "ee0073baf63baa61331e989848b006a9aba6b30e7bca4935dd20bc38e3fc74de",
+          "quote": "41f183bb560d07c41b1cc5c7d397597dd3e257f9b07a2ae80658f949162e660b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-ecbdb450c60d09c58d5e7c2f",
+          "source_id": "safari-release-notes",
+          "item": "src-554ef5a59088bc7a83b7abec",
+          "revision": "sr-25a1276b2a18479adcf26119",
+          "snapshot": "fcb733ecdda118dd8928ecce9390e4599c7f5834a8f60d6a25aac1483ad790c4",
+          "quote": "52cbd200bef17bcdedf0c40a0bb88761af0f5b3495d41c73fc526c85616ce27b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-ed0b1887f19d863d12414243",
+          "source_id": "safari-release-notes",
+          "item": "src-a84a7f7c54ad18ecfdd43aa4",
+          "revision": "sr-ba41af761499636477432500",
+          "snapshot": "2fe965274928ab6cfdea588c9324093715879f1b453eb6281d079dfb0921afc2",
+          "quote": "cb63bb5655eba20a25e42a7c17606d8a79e462135a17f6c8087dc712346be713",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-f534ec7b0e5015d66b9555b6",
+          "source_id": "safari-release-notes",
+          "item": "src-8ca34c69e790f6ae1daf0ece",
+          "revision": "sr-922fda90fb9fbad9ae770a33",
+          "snapshot": "454e1cd0c390e5b6e3c7c21571e4a690b63e0c32879792d194f63ece8f5397d8",
+          "quote": "3a33dc80a0d9c02395fbe9f74b909070d08c0f019db3e653ced836d18ff5a370",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-fcb8071015f3834d0e89981c",
+          "source_id": "safari-release-notes",
+          "item": "src-efb9bb6e1e8a6152f743eff9",
+          "revision": "sr-4decfe695e37b8cd74334eaf",
+          "snapshot": "963825ba40405d6bedd498ba5dcead3119b50098a2a9d776527f58c458123e6d",
+          "quote": "675c9dda0af05b4b755f0e0d53cefe353e4a13dbe39a6f6b9dd71f6f3cdb4962",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-fd1b626c93e9cf0d636724a5",
+          "source_id": "safari-release-notes",
+          "item": "src-277dbd480476da1c7277e86a",
+          "revision": "sr-01de824321aac3a419c1cd67",
+          "snapshot": "bb64e9fed06dae1dabbf4b36f74f5412273653f99e31e58a1597940b68b8fcd6",
+          "quote": "1cbc4bbc0cedb0b7915a73d3d7c11cfdef4d092a5e261ad904e06cd2c64010f9",
+          "changed": true
+        },
+        {
+          "feature_id": "safari-adaptive-dark-mode",
+          "source_id": "safari-release-notes",
+          "item": "src-0b780e187f0d7fcea799e970",
+          "revision": "sr-20ff1549e9b0185398f243f8",
+          "snapshot": "dee17f3aeee0cbf45ce2ed5cab6e94c211d680d31982065bdd6642bdf0dba15f",
+          "quote": "660c5834ede68de840290d8b4a1fca5f05cc6c7991ed0f78eeefc62f5ab13b70",
+          "changed": true
+        }
+      ],
+      "change_count": 87,
+      "collected_feature_count": 87
     },
     "whale": {
       "status": "complete",
@@ -71,5 +1024,5 @@
       "collected_feature_count": 0
     }
   },
-  "checksum": "07bfabe9a52df3d318ce8f2fe9376d21416b05bd563c686516d368736da53a76"
+  "checksum": "35988bb3c0c111c48a158407b74facb0fd2e31990c2b4fde72446f331d6dc434"
 }
