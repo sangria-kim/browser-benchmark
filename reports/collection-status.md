@@ -56,3 +56,5 @@
 - 2026-12-09 일일 07:00 KST 후속 검증. 종료 2026-12-09 08:03:17 KST. 브라우저 5개, 공식 출처 21/21 수집 완료. 기능 변경: chrome 0건, edge 0건, firefox 15건, safari 87건, whale 0건. Edge·Whale의 첫 완료 상태를 보존했습니다. [일일 결과](../data/daily-status/2026-12-09.json)
 
 - 2026-12-10 일일 07:00 KST, 5개 브라우저. 부분 검증 2026-12-10 07:28:09 KST. Firefox 기능 변경 1건, Whale 0건 수집 완료. Edge 후보 판정, Chrome Releases 확인, Safari 보안 출처 확인을 이어갑니다. [일일 결과](../data/daily-status/2026-12-10.json)
+
+- 2026-12-10 일일 07:00 KST 후속 검증, Edge. 종료 2026-12-10 08:25:38 KST. Edge 공식 출처 7/7 확인, 변경 7건(출시 예고 포함). 기존 Firefox 1건·Whale 0건 완료 상태를 보존했습니다. Chrome Releases와 Safari 보안 출처 확인이 남았습니다. [일일 결과](../data/daily-status/2026-12-10.json)
