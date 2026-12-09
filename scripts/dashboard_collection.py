@@ -55,6 +55,7 @@ def published_features(root, rel, effects, catalogs):
 FIREFOX_RELEASE_PATHS = {
     'firefox-releases': r'/(?:en-US/)?firefox/([0-9]+(?:\.[0-9]+)+)/releasenotes/?',
     'firefox-android': r'/(?:en-US/)?firefox/android/([0-9]+(?:\.[0-9]+)+)/releasenotes/?',
+    'firefox-beta': r'/(?:en-US/)?firefox/([0-9]+(?:\.[0-9]+)+)beta/releasenotes/?',
 }
 
 
@@ -67,7 +68,7 @@ def release_note_facts(effect, snapshot, reviewed_safari):
         parsed = urlsplit(url)
         if parsed.scheme == 'https' and parsed.netloc in ('www.firefox.com', 'firefox.com'):
             if match := re.fullmatch(pattern, parsed.path):
-                return {'version': match[1], 'channel': 'stable'}
+                return {'version': match[1], 'channel': 'beta' if source == 'firefox-beta' else 'stable'}
     # Apple reuses this URL after release. Accept only the reviewed snapshots
     # from the beta collection, never another day or a later snapshot.
     if (source == 'safari-release-notes' and reviewed_safari and
@@ -90,6 +91,25 @@ def effect_facts(feature, effect, snapshot, reviewed_safari=None):
             if facts[slot] in (None, '', 'unknown'):
                 facts[slot] = value
     return facts
+
+
+def newest_numeric_version(versions):
+    # Compare release numbers, not text. Do not order non-version labels.
+    numeric = [v for v in versions if re.fullmatch(r'[0-9]+(?:\.[0-9]+)*', v)]
+    return max(numeric, key=lambda v: tuple(int(part) for part in v.split('.')), default=None)
+
+
+def latest_version_scope(facts):
+    """Choose a version and platform from the same evidence rows."""
+    versions = [row for row in facts if row.get('version')]
+    observed = [row for row in versions if row.get('rollout_status') != 'announced']
+    candidates = observed or versions
+    version = newest_numeric_version([row['version'] for row in candidates])
+    if not version:
+        return None, None, False
+    platforms = sorted({platform for row in candidates if row['version'] == version
+                        for platform in (row.get('platform') or []) if platform != 'unknown'})
+    return version, platforms or ['플랫폼 미확인'], not observed
 
 
 def daily_board(root, features, sources):
@@ -134,6 +154,7 @@ def daily_board(root, features, sources):
             reviewed_safari = reviewed_releases.get(receipt['cutoff'])
             facts = [effect_facts(f, e, r, reviewed_safari) for f, e, r in zip(frozen, effects, snapshots)]
             versions = sorted({r['version'] for r in facts if r.get('version')})
+            latest_version, latest_platform, latest_is_target = latest_version_scope(facts)
             platforms = sorted({p for r in facts for p in (r.get('platform') or []) if p != 'unknown'})
             stages = sorted({CHANNELS[r['channel']] for r in facts if r.get('channel') in CHANNELS})
             rollouts = sorted({r['rollout_status'] for r in facts if r.get('rollout_status')})
@@ -144,6 +165,7 @@ def daily_board(root, features, sources):
                 id=f'daily-{day}-{feature_id}', browser=feature['browser'], day=day, title=title,
                 title_id=feature_id, original=original, brief=original, stage=' / '.join(stages) or '단계 미확인',
                 version=' / '.join(versions) or '미확인', platform=platforms or ['플랫폼 미확인'],
+                latest_version=latest_version, latest_platform=latest_platform, latest_is_target=latest_is_target,
                 targets={}, builds='', announced=None, effective=None,
                 delta=' · '.join(filter(None, excerpts)), device_test='실기 확인 기록 없음',
                 condition='공식 자료에서 확인했습니다. 실제 설치본의 적용 여부는 확인하지 않았습니다.',
