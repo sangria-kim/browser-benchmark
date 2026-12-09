@@ -211,7 +211,8 @@ function storyCard(c) {
     '</span><strong>' +
     esc(c.title) +
     '</strong><span class="scope">' +
-    esc(scopeLine(c)) +
+    esc(scopeLine(isBoardUpdates() && !boardVersion && !boardRelease && c.latest_version
+      ? { ...c, version: (c.latest_is_target ? '목표 ' : '') + c.latest_version, platform: c.latest_platform } : c)) +
     '</span><span class="card-foot"><span>' +
     (c.collection_kind === '근거 보강' ? '근거 보강 · ' : '') +
     mediaLabel(c) +

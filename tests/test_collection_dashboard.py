@@ -268,6 +268,49 @@ class PublicationHistoryTests(TestCase):
         self.save_day('2026-11-28')
         self.commit('Enrich the same source revision on the next day')
 
+    def test_beta_to_stable_preserves_each_day_for_same_feature(self):
+        beta = dict(self.snapshot, revision_id='rev-2', version='163.0', channel='beta')
+        self.source['revisions'].append(beta)
+        self.feature['source_revision_ids']['src-1'].append('rev-2')
+        self.effect.update(revision='rev-2', snapshot=browser_status.value_hash(beta))
+        self.save_day('2026-11-28')
+        self.commit('Pin confirmed Beta evidence')
+        before = self.board()[1][-1]
+        latest = dict(beta, revision_id='rev-3', version='163.0', channel='stable')
+        self.source['revisions'].append(latest)
+        self.feature['source_revision_ids']['src-1'].append('rev-3')
+        self.effect.update(revision='rev-3', snapshot=browser_status.value_hash(latest))
+        self.save_day('2026-11-29')
+        self.commit('Record confirmed Stable evidence the next day')
+        old, new = self.board()[1][-2:]
+        self.assertEqual(before, old)
+        self.assertEqual(old['title_id'], new['title_id'])
+        self.assertEqual(('163.0', 'beta'), (old['latest_version'], old['filter_evidence'][0]['channel']))
+        self.assertEqual(('163.0', 'stable'), (new['latest_version'], new['filter_evidence'][0]['channel']))
+
+    def test_newest_version_platform_and_announced_target_do_not_mix(self):
+        from scripts.dashboard_collection import latest_version_scope
+        stable = {'version': '162.0', 'platform': ['Windows'], 'channel': 'stable'}
+        beta = {'version': '163.2', 'platform': ['Android'], 'channel': 'beta'}
+        announced = {'version': '164.0', 'platform': ['macOS'], 'rollout_status': 'announced'}
+        self.assertEqual(('163.2', ['Android'], False), latest_version_scope([stable, beta, announced]))
+        self.assertEqual(('162.0', ['Windows'], False), latest_version_scope([stable, announced]))
+        self.assertEqual(('164.0', ['macOS'], True), latest_version_scope([announced]))
+
+    def test_latest_numeric_version_and_exact_firefox_beta_url(self):
+        from scripts.dashboard_collection import newest_numeric_version
+        self.assertEqual('163.10', newest_numeric_version(['163.2', '163.10', '99.0', 'release note']))
+        self.assertIsNone(newest_numeric_version(['release note']))
+        snapshot = dict(evidence=dict(url='https://www.firefox.com/en-US/firefox/163.0beta/releasenotes/'))
+        effect = dict(self.effect, source_id='firefox-beta')
+        facts = effect_facts({}, effect, snapshot)
+        self.assertEqual('163.0', facts['version'])
+        self.assertEqual('beta', facts['channel'])
+        self.assertIsNone(facts['platform'])
+        self.assertIsNone(facts['rollout_status'])
+        snapshot['evidence']['url'] = 'https://www.firefox.com/en-US/firefox/163.0/releasenotes/'
+        self.assertIsNone(effect_facts({}, effect, snapshot)['version'])
+
     def test_same_revision_enrichment_and_merge_keep_old_card_fixed(self):
         before = self.board()[1][0]
         self.enrich()
