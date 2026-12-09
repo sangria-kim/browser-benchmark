@@ -13374,6 +13374,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-1bc34aa61b74f817ca845284",
+    "browser": "edge",
+    "canonical_key": "edge-entra-context-menu-copilot-actions",
+    "title": "Entra 사용자의 우클릭 메뉴에 Copilot 작업 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-005fcde3c27c9fadbf9649ab"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-005fcde3c27c9fadbf9649ab": [
+        "sr-0282022698b467445077ace6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-0282022698b467445077ace6": "Copilot actions directly in Edge context menus. Eligible Microsoft Entra ID users can access an embedded Copilot composer and contextual quick actions, including summarization, explanation, and"
+    },
+    "feature_facts": {
+      "version": {
+        "value": "160.0.4443.8",
+        "source_item_id": "src-005fcde3c27c9fadbf9649ab",
+        "revision_id": "sr-0282022698b467445077ace6"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-10",
+      "cutoff": "2026-12-10T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-1bc9230ba98f0e252d0e9059",
     "browser": "chrome",
     "canonical_key": "chromestatus:5792234276388864",
@@ -24682,6 +24724,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-35dd8c005c11b45919825afc",
+    "browser": "edge",
+    "canonical_key": "edge-idle-update-smart-relaunch",
+    "title": "유휴 상태에서 브라우저 업데이트 적용",
+    "aliases": [],
+    "source_item_ids": [
+      "src-dbc021fc55fa1361480206a7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-dbc021fc55fa1361480206a7": [
+        "sr-4166c759a5a9c140815969f8"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-4166c759a5a9c140815969f8": "Smarter and faster update application. Microsoft Edge can now apply pending updates when your browser is idle. We've updated the RelaunchNotification policy to allow you to manage idle restarts"
+    },
+    "feature_facts": {
+      "version": {
+        "value": "160.0.4443.8",
+        "source_item_id": "src-dbc021fc55fa1361480206a7",
+        "revision_id": "sr-4166c759a5a9c140815969f8"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-10",
+      "cutoff": "2026-12-10T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-35e7c8b6db0d18b18a5d5b5b",
     "browser": "chrome",
     "canonical_key": "chromestatus:5622587912617984",
@@ -32398,6 +32482,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-48e5dfbbfb4413d57706d9b9",
+    "browser": "edge",
+    "canonical_key": "edge-manifest-v2-enterprise-retirement",
+    "title": "기업용 Manifest V2 확장 지원 종료 예고",
+    "aliases": [],
+    "source_item_ids": [
+      "src-15b65ccf281af2393c2d6010"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-15b65ccf281af2393c2d6010": [
+        "sr-d6ff0d3f96872d7ab87b4c76"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-d6ff0d3f96872d7ab87b4c76": "Deprecation for Manifest V2 (MV2) browser extensions support. Microsoft Edge is retiring support for Manifest V2 (MV2) browser extensions and is moving fully to Manifest V3 (MV3). MV2 will no"
+    },
+    "feature_facts": {
+      "rollout_status": {
+        "value": "announced",
+        "source_item_id": "src-15b65ccf281af2393c2d6010",
+        "revision_id": "sr-d6ff0d3f96872d7ab87b4c76"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-10",
+      "cutoff": "2026-12-10T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -79789,6 +79915,53 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-b6c73e3b9e9ec967175c102b",
+    "browser": "edge",
+    "canonical_key": "edge-energy-saver-enterprise-policy-replacement",
+    "title": "정식 160부터 절전 모드 관리 정책 교체 예정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0cb620bdd53e7643dd9cfed3"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-0cb620bdd53e7643dd9cfed3": [
+        "sr-0080e8cc8d88459e88e90538"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-0080e8cc8d88459e88e90538": "Energy saver policy changes. The existing energy saver policies are being deprecated and a new policy will be used to control energy saver. The recommendation is to use the"
+    },
+    "feature_facts": {
+      "rollout_status": {
+        "value": "announced",
+        "source_item_id": "src-0cb620bdd53e7643dd9cfed3",
+        "revision_id": "sr-0080e8cc8d88459e88e90538"
+      },
+      "version": {
+        "value": "160",
+        "source_item_id": "src-0cb620bdd53e7643dd9cfed3",
+        "revision_id": "sr-0080e8cc8d88459e88e90538"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-10",
+      "cutoff": "2026-12-10T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-b6d69300b4a2c51a2cdc1a0a",
     "browser": "chrome",
     "canonical_key": "chromestatus:5599641280708608",
@@ -94168,6 +94341,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-d886944d2c3cbd2accb5dd8c",
+    "browser": "edge",
+    "canonical_key": "edge-qwac-page-info",
+    "title": "페이지 정보에서 QWAC 인증 조직 표시 예정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5f95dbb64d8e89a1e02e41c8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-5f95dbb64d8e89a1e02e41c8": [
+        "sr-dfc4e0d40aa584b57916ca2b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-dfc4e0d40aa584b57916ca2b": "Qualified website identity information. Microsoft Edge will support Qualified Website Authentication Certificates (QWACs), allowing users to view verified organization identity information in"
+    },
+    "feature_facts": {
+      "rollout_status": {
+        "value": "announced",
+        "source_item_id": "src-5f95dbb64d8e89a1e02e41c8",
+        "revision_id": "sr-dfc4e0d40aa584b57916ca2b"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-10",
+      "cutoff": "2026-12-10T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-d8b52c4707c7c6e97b0274ba",
     "browser": "safari",
     "canonical_key": "safari-extension-storage-access-level",
@@ -99544,6 +99759,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-e410d6f4f9e5799c2570d80f",
+    "browser": "edge",
+    "canonical_key": "edge-copilot-tab-scoped-conversations",
+    "title": "탭별 Copilot 대화 분리 예정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8dbfa725aafb4c20ec75fa2c"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-8dbfa725aafb4c20ec75fa2c": [
+        "sr-82c496cf961a8046926ca051"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-82c496cf961a8046926ca051": "Improved conversation organization in Copilot for Edge. Copilot in Edge will support separate conversations across browser tabs, allowing users to keep multiple conversations open concurrently."
+    },
+    "feature_facts": {
+      "rollout_status": {
+        "value": "announced",
+        "source_item_id": "src-8dbfa725aafb4c20ec75fa2c",
+        "revision_id": "sr-82c496cf961a8046926ca051"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-10",
+      "cutoff": "2026-12-10T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -104931,6 +105188,60 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-f0cf370331a837e2f9b25586",
+    "browser": "edge",
+    "canonical_key": "edge-macos-extended-stable-channel",
+    "title": "관리형 macOS에서 확장 정식 채널 지원 예정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8a7ed6508fac5dd4e707df1f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-8a7ed6508fac5dd4e707df1f": [
+        "sr-a852e5e8ea23583194672eb6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a852e5e8ea23583194672eb6": "Extended Stable channel support for macOS. Organizations managing macOS devices will be able to select the Microsoft Edge Extended Stable channel starting in Microsoft Edge 160, providing a"
+    },
+    "feature_facts": {
+      "platform": {
+        "value": [
+          "macOS"
+        ],
+        "source_item_id": "src-8a7ed6508fac5dd4e707df1f",
+        "revision_id": "sr-a852e5e8ea23583194672eb6"
+      },
+      "rollout_status": {
+        "value": "announced",
+        "source_item_id": "src-8a7ed6508fac5dd4e707df1f",
+        "revision_id": "sr-a852e5e8ea23583194672eb6"
+      },
+      "version": {
+        "value": "160",
+        "source_item_id": "src-8a7ed6508fac5dd4e707df1f",
+        "revision_id": "sr-a852e5e8ea23583194672eb6"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-10",
+      "cutoff": "2026-12-10T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
