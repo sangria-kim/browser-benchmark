@@ -6,6 +6,9 @@ on:
     paths:
       - 'dashboard/official-media/**'
       - 'dashboard/daily/app.js'
+      - 'dashboard/daily/reviewed-safari-releases.json'
+      - 'scripts/dashboard_collection.py'
+      - 'tests/test_collection_dashboard.py'
       - 'dashboard/daily/style.css'
       - 'scripts/import_official_screenshot.py'
       - 'scripts/official_screenshots.py'

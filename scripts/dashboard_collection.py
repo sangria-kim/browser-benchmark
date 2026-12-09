@@ -1,7 +1,9 @@
 """Read committed daily collection results for the board, not the newsletter."""
 from collections import defaultdict
 import json
+import re
 import subprocess
+from urllib.parse import urlsplit
 
 from pipeline import browser_status, daily_status
 from pipeline.reporting.newsletter import (
@@ -50,12 +52,43 @@ def published_features(root, rel, effects, catalogs):
     raise ValueError('Daily board has effects without publication history: ' + rel)
 
 
-def effect_facts(feature, effect, snapshot):
+FIREFOX_RELEASE_PATHS = {
+    'firefox-releases': r'/(?:en-US/)?firefox/([0-9]+(?:\.[0-9]+)+)/releasenotes/?',
+    'firefox-android': r'/(?:en-US/)?firefox/android/([0-9]+(?:\.[0-9]+)+)/releasenotes/?',
+}
+
+
+def release_note_facts(effect, snapshot, reviewed_safari):
+    """Use the exact evidence row. Never infer platform or rollout scope."""
+    url = snapshot.get('evidence', {}).get('url') or ''
+    source = effect.get('source_id')
+    pattern = FIREFOX_RELEASE_PATHS.get(source)
+    if pattern and (url := safe_url(url)):
+        parsed = urlsplit(url)
+        if parsed.scheme == 'https' and parsed.netloc in ('www.firefox.com', 'firefox.com'):
+            if match := re.fullmatch(pattern, parsed.path):
+                return {'version': match[1], 'channel': 'stable'}
+    # Apple reuses this URL after release. Accept only the reviewed snapshots
+    # from the beta collection, never another day or a later snapshot.
+    if (source == 'safari-release-notes' and reviewed_safari and
+            url == reviewed_safari['url'] and effect['revision'] == snapshot.get('revision_id') and
+            effect['revision'] in reviewed_safari['revisions']):
+        return {slot: reviewed_safari[slot] for slot in ('version', 'channel')}
+    return {}
+
+
+def effect_facts(feature, effect, snapshot, reviewed_safari=None):
     """Prefer feature-specific values only for this exact receipt citation."""
     facts = {slot: snapshot.get(slot) for slot in ('version', 'platform', 'channel', 'rollout_status')}
     for slot, fact in feature.get('feature_facts', {}).items():
         if (fact['source_item_id'], fact['revision_id']) == (effect['item'], effect['revision']):
             facts[slot] = fact['value']
+    fallback = release_note_facts(effect, snapshot, reviewed_safari)
+    # Do not combine a fallback release with a conflicting confirmed fact.
+    if all(facts[slot] in (None, '', 'unknown', value) for slot, value in fallback.items()):
+        for slot, value in fallback.items():
+            if facts[slot] in (None, '', 'unknown'):
+                facts[slot] = value
     return facts
 
 
@@ -64,6 +97,7 @@ def daily_board(root, features, sources):
     feature_map = {f['feature_id']: f for f in features}
     source_map = {s['source_item_id']: s for s in sources}
     titles = read_if_present(root / 'dashboard/daily/titles.json', {})
+    reviewed_releases = read_if_present(root / 'dashboard/daily/reviewed-safari-releases.json', {})
     statuses, cards, catalogs = {}, [], {}
     for path in sorted((root / daily_status.FOLDER).glob('*.json')):
         receipt = read(path)
@@ -97,7 +131,8 @@ def daily_board(root, features, sources):
             if not urls:
                 raise ValueError('Missing official URL for saved daily feature: ' + feature_id)
             changed = any(e['changed'] for e in effects)
-            facts = [effect_facts(f, e, r) for f, e, r in zip(frozen, effects, snapshots)]
+            reviewed_safari = reviewed_releases.get(receipt['cutoff'])
+            facts = [effect_facts(f, e, r, reviewed_safari) for f, e, r in zip(frozen, effects, snapshots)]
             versions = sorted({r['version'] for r in facts if r.get('version')})
             platforms = sorted({p for r in facts for p in (r.get('platform') or []) if p != 'unknown'})
             stages = sorted({CHANNELS[r['channel']] for r in facts if r.get('channel') in CHANNELS})
