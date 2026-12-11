@@ -54,3 +54,88 @@ inventory still supplies publication dates. Old releases beyond REST coverage
 with no verified modification date keep a v2 run partial. Capture a new v3
 inventory for the same cutoff before starting a new run. The collector never
 invokes the capture helper itself. [GitHub release fields](https://docs.github.com/en/graphql/reference/releases)
+
+## Reusing Chrome signoff reviews
+
+Use `--chrome-review-ledger /absolute/private/chrome-reviews.json` with a new
+collection and every resume of that run. Both `pipeline.collect` and
+`pipeline.run_daily` accept the option. Keep this file outside the repository.
+The collector does not create reviews or approve unknown signers.
+
+A trusted operator must first compare the cached official article with its
+product units. Confirm that only the terminal signature is excluded. Each
+review binds that decision to one exact official URL, the complete inert
+article template and the parser/policy implementation. A page footer change
+can reuse the review. Any template change, including whitespace, links,
+metadata or product text, requires another review. A new URL requires its own
+review. Product IDs, links, list items and nonterminal text retain their usual
+parser protection. Multiple article templates or author cards do not receive
+new ledger approval.
+
+The private `work/browser/chrome-releases.json` includes `chrome_reviews`
+diagnostics with the URL, response hash, template hash, parser hash, review ID
+and match reason. `review_matched` means the exact template review matched;
+it does not claim successful product classification or complete collection.
+`unresolved_signoff` records whether the parser still requires signoff review.
+No author names are copied into these diagnostics or public product records.
+
+Use this JSON structure. Replace all placeholders with reviewed evidence;
+the example is deliberately not an executable approval:
+
+```json
+{
+  "version": 1,
+  "reviews": [
+    {
+      "review_id": "chrome-review-20261212-01",
+      "source_id": "chrome-releases",
+      "url": "https://chromereleases.googleblog.com/2026/12/example.html",
+      "template_sha256": "<exact template hash from the private diagnostic>",
+      "parser_sha256": "<current parser hash from the private diagnostic>",
+      "policy_version": "chrome-signoff-v1",
+      "decision": "signoff_only",
+      "reviewer": "<reviewer identifier>",
+      "reviewed_at": "<actual review timestamp with timezone>",
+      "evidence_sha256": "<hash of the response actually reviewed>"
+    }
+  ]
+}
+```
+
+`evidence_sha256` identifies the original reviewed response; the current response
+need not have the same whole-page hash. Retain that original response in private
+storage. The ledger is a trusted manual input, not proof that an operator really
+performed a review. A name or the shared Blogger profile alone must not be used
+to generate a review. Explicit matching author-name metadata already works
+without this option. The existing built-in reviewed templates and legacy
+`--reviewed-attributions` remain compatible; the legacy option still binds its
+reviews to the entire response.
+
+Review IDs must be unique. Only one `signoff_only` review per URL can be active.
+To replace a review, retain the old entry with `decision: "revoked"` and add a
+new ID. Revocation applies to that ledger entry, not independent existing author
+metadata or the built-in parser evidence. An old revoked entry can coexist with
+one explicitly approved replacement. Changed policy/parser values remain valid
+ledger records but do not authorize exclusion.
+
+The parser hash covers `html.py` and `chrome_reviews.py`. Even unrelated edits
+in `html.py` conservatively expire ledger approvals. Do not overwrite an old
+hash without rechecking its evidence. Module globals are never changed by the
+ledger. Missing, expired or unusable reviews leave unknown signatures unresolved.
+
+The run pins the entire ledger in its configuration digest and copies it to
+`work/chrome-review-ledger.json`. Resume rejects a changed or omitted input and
+a changed, missing or linked snapshot. Keep the original input and old run;
+start a fresh run at the same cutoff after updating reviews. Successful saving
+can remove the temporary work directory, so preserve the operator's original
+ledger and evidence separately. Save commands do not accept the ledger option.
+
+The ledger does not write source records, change feature IDs or complete daily
+status. It only supplies one parser decision. Pagination, date scope, other
+parsing errors, classification and publication validation must still pass.
+Run the regression suite with:
+
+```sh
+python -m unittest discover -s tests -p 'test_chrome*signoff.py' -v
+python -m unittest discover -s tests -p test_chrome_review_ledger.py -v
+```

@@ -21,6 +21,7 @@ from .html import Node, Tree, boundary, blocks, links, next_links, published, mo
 from .firefox_ios import collect_firefox_ios
 from .safari_preview import collect_safari_preview, safari_request
 from .transport import HTTPTransport, Response
+from .chrome_reviews import ChromeReviews, parser_sha256
 from pipeline.temporal import SEOUL, dated_scope, instant, window_status
 from pipeline.source_item_shards import edge_policy_shards, read_edge_policies
 
@@ -215,7 +216,7 @@ class BrowserCollector:
     The private checkpoint contains
     pending URLs, reconciliation counts, errors and last successful cutoff.
     """
-    def __init__(self, repository, private_dir, transport=None, resume=False, reviewed_attributions=None, brave_release_metadata=None, *, write_records=True):
+    def __init__(self, repository, private_dir, transport=None, resume=False, reviewed_attributions=None, brave_release_metadata=None, *, write_records=True, chrome_review_ledger=None):
         self.write_records = write_records
         self.collection_mode = None
         self.rolling_weekly = False
@@ -230,6 +231,7 @@ class BrowserCollector:
         self.transport = transport or HTTPTransport()
         self.resume = resume
         self.reviewed_attributions = reviewed_attributions or {}
+        self.chrome_reviews = ChromeReviews(chrome_review_ledger) if chrome_review_ledger is not None else None
         self.brave_release_metadata = brave_release_metadata
         self.pending_selections = set()
         self.window_exclusions = {}
@@ -675,7 +677,14 @@ class BrowserCollector:
         if multi and self.rolling_revision_after_cutoff(root, url):
             return root
         reviewed = self.reviewed_attributions.get(digest(response.body), []) if self.source['source_id'] == 'chrome-releases' else ()
-        body = boundary(root, self.source['source_id'], reviewed, document_url=canonical_url)
+        diagnostics = [] if self.source['source_id'] == 'chrome-releases' else None
+        body = boundary(root, self.source['source_id'], reviewed, document_url=canonical_url,
+                        chrome_reviews=self.chrome_reviews, review_diagnostics=diagnostics)
+        if diagnostics is not None:
+            for entry in diagnostics:
+                entry['response_sha256'] = digest(response.body)
+                entry['parser_sha256'] = self.chrome_reviews.parser if self.chrome_reviews else parser_sha256()
+            self.state.setdefault('chrome_reviews', []).extend(diagnostics)
         publication = None if multi else publication_date
         if not multi and not publication_verified and (not publication or len(publication) == 10):
             page_date = published(root, self.source['source_id'], product_body=body if self.window_start else None)
