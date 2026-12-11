@@ -12,6 +12,7 @@ import uuid
 
 from pipeline import browser_status, weekly_status
 from pipeline.collectors.browser import BrowserCollector
+from pipeline.collectors.browser.chrome_reviews import ChromeReviews
 from pipeline.collectors.browser.collector import EXCERPT_LIMIT, atomic_json
 from pipeline.deduplicate import feature_identity
 from pipeline.feature_enrichment import FeatureIndex, read_jobs
@@ -59,8 +60,11 @@ def file_digest(path):
 
 def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, transport=None,
                     daily_status=False, mode=None, since=None,
-                    origin=None, resume=False, reviewed_attributions=None, brave_release_metadata=None):
+                    origin=None, resume=False, reviewed_attributions=None, brave_release_metadata=None, chrome_review_ledger=None):
     """Collect only into this run's private workspace, checkpointing each source."""
+    if chrome_review_ledger is not None:
+        reviews = ChromeReviews(chrome_review_ledger)
+        chrome_review_ledger = reviews.value
     root, private = Path(repository).resolve(), Path(private_dir).resolve()
     require_external(root, private)
     private.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -107,10 +111,13 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                 raise ValueError('Daily status requires daily mode and daily origin')
             scheduled_cutoff(cutoff)
         code_commit, base_commit = publication_commits(root)
+        metadata = [reviewed_attributions or {}, brave_release_metadata]
+        if chrome_review_ledger is not None:
+            metadata.append({'chrome_review_ledger': chrome_review_ledger, 'parser_sha256': reviews.parser})
         inputs = dict(registry=file_digest(registry), base_commit=base_commit, code_commit=code_commit,
                       start=start, cutoff=cutoff, mode=mode, origin=origin,
                       sources=[source['source_id'] for source in sources],
-                      metadata=digest(encoded([reviewed_attributions or {}, brave_release_metadata])))
+                      metadata=digest(encoded(metadata)))
         config_hash = digest(encoded(inputs))
         if resume:
             if state['config_hash'] != config_hash:
@@ -124,6 +131,10 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                 state['daily_status'] = dict(enabled=sorted(s['source_id'] for s in enabled),
                                              registry=inputs['registry'], catalog=file_digest(root / FEATURE_CATALOG))
             work.mkdir(mode=0o700)
+            if chrome_review_ledger is not None:
+                raw_ledger = encoded(chrome_review_ledger)
+                state['chrome_review_ledger_sha256'] = digest(raw_ledger)
+                durable(work / 'chrome-review-ledger.json', raw_ledger)
             owner = state['workspace_id']
             if daily_status or mode == 'weekly_reconcile':
                 scope, paths = browser_scope(root, state)
@@ -177,7 +188,7 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                         continue
                 collector = BrowserCollector(root, work / 'browser', transport, resume=resume,
                     reviewed_attributions=reviewed_attributions, brave_release_metadata=brave_release_metadata,
-                    write_records=False)
+                    write_records=False, chrome_review_ledger=chrome_review_ledger)
                 collector.collection_mode = mode
                 collector.rolling_weekly = mode == 'weekly_reconcile' and policy.get('weekly_window') is not None
                 collector.window_start = None if mode == 'legacy' else start
@@ -289,6 +300,10 @@ def verify_workspace(work, state):
     if owner != state['workspace_id'] and (not state.get('browser_pin')
             or owner != state['workspace_id'] + '\n' + state['browser_pin']):
         raise ValueError('Collection ownership or browser baseline changed; use a fresh collection at the same cutoff')
+    ledger_path = work / 'chrome-review-ledger.json'
+    expected = state.get('chrome_review_ledger_sha256')
+    if ledger_path.is_symlink() or file_digest(ledger_path) != expected:
+        raise ValueError('Pinned Chrome review ledger changed; use a fresh run')
 
 
 def browser_scope(root, state):
@@ -840,6 +855,8 @@ def main(*, daily=False):
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--brave-release-metadata', type=Path)
     parser.add_argument('--reviewed-attributions', type=Path)
+    parser.add_argument('--chrome-review-ledger', type=Path,
+                        help='Private URL/template-bound Chrome signoff reviews')
     parser.add_argument('--save-features', type=Path, help='Save classified features from the private collection, offline')
     args = parser.parse_args()
     if daily:
@@ -848,7 +865,7 @@ def main(*, daily=False):
         args.private_dir = args.private_dir / args.run_id
     if args.save_item:
         if (args.save_features or args.save_browser or args.resume or args.source or args.cutoff or args.allow_partial
-                or args.origin or args.since or args.reviewed_attributions or args.brave_release_metadata
+                or args.origin or args.since or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger
                 or args.mode not in (None, 'manual') or daily and (args.daily_status or args.record_incomplete)):
             parser.error('--save-item uses the existing run scope or a new manual workspace')
         from pipeline.item_publication import save_item
@@ -857,8 +874,12 @@ def main(*, daily=False):
         print(json.dumps({'feature_id': effect['feature_id'], 'changed': effect['changed']}))
         return 0
     if args.save_browser is not None and (not args.save_features or args.resume or args.source or args.cutoff
-            or args.allow_partial or args.origin or args.reviewed_attributions or args.brave_release_metadata):
+            or args.allow_partial or args.origin or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger):
         parser.error('--save-browser requires --save-features and uses the existing run scope')
+    if args.chrome_review_ledger is not None:
+        require_external(args.repository.resolve(), args.chrome_review_ledger.resolve())
+        if args.save_features or daily and args.record_incomplete:
+            parser.error('--chrome-review-ledger is only used when collecting')
     if daily and args.record_incomplete:
         if args.save_features or args.allow_partial or args.resume or args.daily_status or args.source or args.cutoff or args.mode or args.since or args.origin:
             parser.error('--record-incomplete uses only the existing run')
@@ -880,7 +901,8 @@ def main(*, daily=False):
         mode=args.mode or (None if args.resume else 'daily' if daily else 'manual'), since=args.since,
         origin=args.origin, resume=args.resume, daily_status=daily and args.daily_status,
         reviewed_attributions=load_config(args.reviewed_attributions) if args.reviewed_attributions else None,
-        brave_release_metadata=load_config(args.brave_release_metadata) if args.brave_release_metadata else None)
+        brave_release_metadata=load_config(args.brave_release_metadata) if args.brave_release_metadata else None,
+        chrome_review_ledger=load_config(args.chrome_review_ledger) if args.chrome_review_ledger else None)
     print(json.dumps({'collection_complete': result['complete'], 'candidates': str(args.private_dir / 'work/candidates'),
                       'enrichment': str(args.private_dir / 'work/enrichment')}))
     return 0 if result['complete'] else 2

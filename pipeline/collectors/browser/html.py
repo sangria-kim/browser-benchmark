@@ -369,9 +369,13 @@ def remove_chrome_post_signoff(fragment, author, reviewed_template, reviewed_sig
         fragment.children.append(UnresolvedChromeSignoff('document', parent=fragment))
 
 
-def expand_chrome_post_templates(body, reviewed_signoffs, document_url):
+def expand_chrome_post_templates(body, reviewed_signoffs, document_url, chrome_reviews=None,
+                                 review_diagnostics=None, template_review_allowed=True):
     # Chrome Releases stores the article markup in an inert Blogger template.
     # Its noscript copy remains excluded by SKIP.
+    templates = [node for content in body.children if isinstance(content, Node) and content.has_class('post-content')
+                 for node in content.children if isinstance(node, Node) and node.tag == 'script'
+                 and node.attrs.get('type') == 'text/template' and 'src' not in node.attrs]
     for content in body.children:
         if not isinstance(content, Node) or not content.has_class('post-content'):
             continue
@@ -385,6 +389,14 @@ def expand_chrome_post_templates(body, reviewed_signoffs, document_url):
             authors = [n for n in fragment.walk() if n.attrs.get('itemprop') == 'author']
             template_hash = hashlib.sha256(template.encode()).hexdigest()
             reviewed_template = REVIEWED_CHROME_TEMPLATES.get(document_url) == template_hash
+            matched, reason, review_id = False, 'no_ledger', None
+            if chrome_reviews is not None:
+                matched, reason, review_id = chrome_reviews.resolve(document_url, template_hash)
+                if len(templates) != 1 or not template_review_allowed:
+                    matched, reason = False, 'ambiguous_templates'
+                elif len(authors) != 1 or authors[0] is not children[-1]:
+                    matched, reason = False, 'ambiguous_author'
+            reviewed_template = reviewed_template or matched
             author = None
             if authors and authors[-1] is children[-1]:
                 if len(authors) == 1 or reviewed_template:
@@ -393,11 +405,15 @@ def expand_chrome_post_templates(body, reviewed_signoffs, document_url):
                 if node.attrs.get('itemprop') == 'author' or node.tag == 'header':
                     node.parent.children.remove(node)
             remove_chrome_post_signoff(fragment, author, reviewed_template, reviewed_signoffs if authors else ())
+            if review_diagnostics is not None:
+                unresolved = any(isinstance(node, UnresolvedChromeSignoff) for node in fragment.walk())
+                review_diagnostics.append(dict(url=document_url, template_sha256=template_hash,
+                    review_id=review_id, review_status=reason, unresolved_signoff=unresolved))
             fragment.parent = content
             content.children[index] = fragment
 
 
-def boundary(tree, source_id, reviewed_signoffs=(), *, document_url=None):
+def boundary(tree, source_id, reviewed_signoffs=(), *, document_url=None, chrome_reviews=None, review_diagnostics=None):
     nodes = list(tree.walk())
     # Select the publisher's product body, never navigation, replies or author cards.
     selectors = {
@@ -425,7 +441,8 @@ def boundary(tree, source_id, reviewed_signoffs=(), *, document_url=None):
                 matches.append(n)
         if matches:
             if key == 'chrome-releases':
-                expand_chrome_post_templates(matches[0], reviewed_signoffs, document_url)
+                expand_chrome_post_templates(matches[0], reviewed_signoffs, document_url,
+                                             chrome_reviews, review_diagnostics, len(matches) == 1)
             # Learn has a title-only .content before its complete article body.
             return max(matches, key=lambda n: len(n.text())) if key == 'edge' else matches[0]
     return None

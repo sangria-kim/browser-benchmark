@@ -61,3 +61,5 @@
 - 2026-12-10 일일 07:00 KST 후속 검증, Edge. 종료 2026-12-10 08:25:38 KST. Edge 공식 출처 7/7 확인, 변경 7건(출시 예고 포함). 기존 Firefox 1건·Whale 0건 완료 상태를 보존했습니다. Chrome Releases와 Safari 보안 출처 확인이 남았습니다. [일일 결과](../data/daily-status/2026-12-10.json)
 
 - 2026-12-11 일일 07:00 KST, 5개 브라우저. 부분 검증 2026-12-11 07:24:05 KST. Edge·Firefox·Safari·Whale 수집 완료(기능 변경 각 0건). 공식 출처 20/21 완료. Chrome Releases 원문 확인을 이어갑니다. [일일 결과](../data/daily-status/2026-12-11.json)
+
+- 2026-12-12 요청 작업, Chrome Releases 검토 기록 재사용 구현 검증. 종료 2026-12-12 00:59:14 KST. 새 공식 수집은 전체 미시도입니다. 기존 보관 기사 46개를 격리 재생해 미해석 서명 3건의 검토 재사용과 parsed 항목 457개의 보존을 확인했습니다. 신규 회귀 17개와 기존 서명 회귀 7개를 통과했습니다. 이는 전체 일일 수집 완료 검증이 아니며, 기존 기능 ID·수집 이력과 12월 11일 미완료 상태를 보존했습니다. [검토 재사용 규칙](../pipeline/collectors/browser/README.md#reusing-chrome-signoff-reviews)
