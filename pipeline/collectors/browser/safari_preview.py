@@ -310,7 +310,9 @@ def verify_freshness(headers, observed, cutoff):
     if not re.fullmatch(r'[0-9]+', raw_age):
         raise ValueError('Invalid Apple release-1 HTTP Age')
     age = max(int(raw_age), (observed - issued).total_seconds())
-    if issued > observed or age > (observed - cutoff).total_seconds():
+    # The Date header has one-second precision; a response issued in the
+    # same second it was observed can carry a Date up to one second ahead.
+    if issued > observed + timedelta(seconds=1) or age > (observed - cutoff).total_seconds():
         raise ValueError('Apple release-1 response does not establish freshness at cutoff')
     if (re.search(r'(?:^|,)\s*11[0-3]\b', headers.get('warning', ''))
             or re.search(r'\b(?:fwd\s*=\s*stale\b|ttl\s*=\s*-\d+)', headers.get('cache-status', ''), re.I)):
@@ -568,7 +570,8 @@ def collect_safari_preview(collector):
         url = urls.get(version)
         if not url:
             target = APPLE_INDEX + '#stp-release-' + str(version)
-            if (version == 1 and collector.collection_mode == 'daily' and years.get(1) == 2016
+            if (version == 1 and collector.collection_mode in ('daily', 'weekly_reconcile')
+                    and years.get(1) == 2016
                     and int(collector.window_start[:4]) > 2016 and not state['errors']):
                 try:
                     exclude_old_apple_release_one(collector)

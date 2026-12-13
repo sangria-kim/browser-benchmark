@@ -1176,6 +1176,7 @@
     "title": "FedCM passive 로그인에서 처음 정보를 공유하는 계정의 동의 화면을 bubble에서 modal로 옮겨 IdP의 계정관리·개인정보처리방침·약관 링크를 보여줍니다. 기존 재방문 계정은 원래 흐름을 유지합니다.",
     "aliases": [],
     "source_item_ids": [
+      "src-db5f43c8ce6d77f4bf2af171",
       "src-legacy-8275ef206549bf41380c0a66",
       "src-legacy-861674624156d66be8f229d1",
       "src-legacy-cee1e6b6960f5ebadb43462e",
@@ -1189,16 +1190,24 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
-      "status": "unknown",
-      "basis": "unknown",
-      "evidence_date": null,
-      "precision": "unknown",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-02",
+      "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "No supported item date."
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-db5f43c8ce6d77f4bf2af171": [
+        "sr-205d3a2184aa958f806c36bc"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-205d3a2184aa958f806c36bc": "Chrome status: Proposed. Identity providers can provide their privacy policy, terms of service, and account management URLs, and the browser links to them on the sign-up screen for Desktop and Android."
     }
   },
   {
@@ -1720,6 +1729,8 @@
     "title": "Copilot browser use URL 허용 정책 수록",
     "aliases": [],
     "source_item_ids": [
+      "src-4bcbf6675c0ebd4e5defd686",
+      "src-78018335cbd630e39b077b93",
       "src-legacy-b4dad5336409fdc2392dd563",
       "src-legacy-b74827437f4c8a5074dc2503",
       "src-legacy-e777ae0e216de65635a030ed"
@@ -1731,16 +1742,28 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
-      "basis": "legacy_event",
-      "evidence_date": "2026-11-06",
+      "basis": "publication",
+      "evidence_date": "2026-11-19",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4bcbf6675c0ebd4e5defd686": [
+        "sr-fbbd5a131d06f3cc7e37e5f2"
+      ],
+      "src-78018335cbd630e39b077b93": [
+        "sr-2f1c9e6879b88796995e434d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-fbbd5a131d06f3cc7e37e5f2": "CopilotBrowserUseAllowList - Allow Copilot browser use on specified URLs",
+      "sr-2f1c9e6879b88796995e434d": "CopilotBrowserUseBlockList - Block Copilot browser use on specified URLs"
     }
   },
   {
@@ -1939,6 +1962,7 @@
     "title": "Performance detector 및 정책을 Edge 164에서 종료할 예정",
     "aliases": [],
     "source_item_ids": [
+      "src-25fe06e958c51f148c2f0fc9",
       "src-legacy-1d4beca0c1f40b6646290ce4",
       "src-legacy-96c21fcf928206d9efe0b93a",
       "src-legacy-f4c43ed1a0b1af4b1cc36b4e"
@@ -1950,16 +1974,24 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
-      "basis": "legacy_event",
-      "evidence_date": "2026-11-06",
+      "basis": "publication",
+      "evidence_date": "2026-11-13",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-25fe06e958c51f148c2f0fc9": [
+        "sr-468ca465f7f4e4efbd9a1087"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-468ca465f7f4e4efbd9a1087": "PerformanceDetectorEnabled - Performance Detector Enabled (deprecated)"
     }
   },
   {
@@ -3875,7 +3907,8 @@
     "title": "Edge 158에서 Safe Hosting 확장 자동 설치 종료 및 관리 정책 지원 중단 예고",
     "aliases": [],
     "source_item_ids": [
-      "src-13e83f9799256fbd8a4ecc90"
+      "src-13e83f9799256fbd8a4ecc90",
+      "src-4de0f663b554f07f542c353d"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
@@ -3883,6 +3916,9 @@
     "source_revision_ids": {
       "src-13e83f9799256fbd8a4ecc90": [
         "sr-7e41558514ec09d3c6d6c4d7"
+      ],
+      "src-4de0f663b554f07f542c353d": [
+        "sr-176e6f919dc323977a99f13c"
       ]
     },
     "feature_facts": {
@@ -3907,8 +3943,8 @@
     },
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-07",
-      "cutoff": "2026-12-07T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
       "evidence_date": "2026-11-19",
@@ -3917,6 +3953,9 @@
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_excerpts": {
+      "sr-176e6f919dc323977a99f13c": "EdgeSafeHostingExtensionEnabled - Control Microsoft Edge Safe Hosting Extension (deprecated)"
     }
   },
   {
@@ -4210,6 +4249,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-04d39cedf8b4b427de5e45ac",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5168812180766720",
+    "title": "확장 프로그램 사이트별 접근 토글과 chrome.permissions.addHostAccessRequest API 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-23eb873784bf502e4102fc15"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-03",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-23eb873784bf502e4102fc15": [
+        "sr-f755f0dec1ee1fa4f097748b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f755f0dec1ee1fa4f097748b": "Chrome status: Proposed. This launch redesigns the Extensions toolbar menu so users can turn extension site access on or off per site, and adds the chrome.permissions.addHostAccessRequest API. Existing enterprise extension policies (ExtensionSettings, ExtensionInstallForcelist, policy-blocked hosts) remain authoritative: users can't change site access for admin-installed extensions or on policy-blocked sites, consistent with what we approved for Phase 3a (launch/4512317)."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-04d48aa795207486227b46be",
     "browser": "chrome",
     "canonical_key": "chromestatus:5111042975465472",
@@ -4233,6 +4307,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-04e7f24f7430e3f891578594",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5113572475666432",
+    "title": "Chrome 160 온디바이스 AI 설정 페이지 신설",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0733b75508d82f59a5fb2b98"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-0733b75508d82f59a5fb2b98": [
+        "sr-57c48d5caa817ec0aacbbe6d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-57c48d5caa817ec0aacbbe6d": "Starting in Chrome 160, Chrome introduces a new **On-device AI settings** page `chrome://settings/ai` that gives users transparency into the generative AI models stored on their device and lets them turn off on-device AI or remove individual models at any time."
     }
   },
   {
@@ -5037,6 +5146,46 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-06b7d1fda7381a140a221c69",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5149597570826240",
+    "title": "Android 음성 검색에 Google 앱 Voice Plate UI 사용 제안 (Chrome 160 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1ad08425a17d104f08b1bd94",
+      "src-b802f9360bf39a9c9cc21fe8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-1ad08425a17d104f08b1bd94": [
+        "sr-9dfd37dfb91d07e354ef7b22"
+      ],
+      "src-b802f9360bf39a9c9cc21fe8": [
+        "sr-9f7ca52c2348d5af1544ee33"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-9dfd37dfb91d07e354ef7b22": "Chrome status: Proposed. Chrome milestones: Android 160. Chrome on Android is updating its Omnibox and New Tab Page voice search experience to invoke the Google App's Voice Plate UI for speech transcription when Google is the default search engine and the Google App is available, replacing the legacy Android system speech recognizer dialog. Existing enterprise controls continue to apply: the AudioCaptureAllowed policy governs both the new and legacy voice search flows, so no new policy is required.",
+      "sr-9f7ca52c2348d5af1544ee33": "Chrome status: Proposed. Chrome milestones: Android 160. Updates the Omnibox and New Tab Page voice search experience on Chrome for Android to invoke the Google App's Voice Plate UI for speech transcription when Google is the default search engine and the Google App is available. Replaces the legacy Android system speech recognizer dialog for that flow while keeping existing enterprise controls intact. The AudioCaptureAllowed policy continues to govern voice search without requiring a new policy."
     }
   },
   {
@@ -7990,6 +8139,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-0db31f39227bf8b9883a8183",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5195921611685888",
+    "title": "공유 워커에서 전용 워커 시작 제안 (Chrome 163 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0596c7cbe12faf238d41f7c0"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-12",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-0596c7cbe12faf238d41f7c0": [
+        "sr-90b59bbe00286d5ec9605a3c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-90b59bbe00286d5ec9605a3c": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163, WebView 163. A shared worker can use new Worker() to start a dedicated worker. This lets two tabs share a worker that delegates expensive tasks to a child. If one tab closes, the other can keep using the same child worker. This applies to classic and module workers."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-0db3ec6538845d493790b89a",
     "browser": "chrome",
     "canonical_key": "chromestatus:5724922840088576",
@@ -8790,6 +8974,7 @@
     "aliases": [],
     "source_item_ids": [
       "src-791c74e0423a9868f2703bbf",
+      "src-82401e65b4e4b75ee07490e0",
       "src-e101bd34209a3a570c123fd2"
     ],
     "event_ids": [],
@@ -8797,11 +8982,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -8814,11 +8999,15 @@
       ],
       "src-791c74e0423a9868f2703bbf": [
         "sr-230dc17777a96da864263b11"
+      ],
+      "src-82401e65b4e4b75ee07490e0": [
+        "sr-250aa2d3c549e4e1eed2305f"
       ]
     },
     "source_revision_excerpts": {
       "sr-f93230fce499e3e1111fcae4": "Select Password from the context menu. Users can now manually access saved credentials when password suggestions don't appear automatically. When a user right-clicks a recognized username or password field, a new Select Password option appears in the context menu. From there, users with saved credentials can: Search saved credentials by domain or username Fill credentials directly into the selected field View credential details after completing OS authentication Manage saved passwords through existing Edge Password Manager surfaces This provides a reliable fallback path for sign-in scenarios where autofill suggestions are not surfaced, reducing the need for users to copy credentials manually. No configuration is required, and existing password management policies continue to apply.",
-      "sr-230dc17777a96da864263b11": "Select Password from the context menu. Users can now manually access saved credentials when password suggestions don't appear automatically. When a user right-clicks a recognized username or password field, a new Select Password option appears in the context menu. From there, users with saved credentials can: Search saved credentials by domain or username Fill credentials directly into the selected field View credential details after completing OS authentication Manage saved passwords through existing Edge Password Manager surfaces This provides a reliable fallback path for sign-in scenarios where autofill suggestions are not surfaced, reducing the need for users to copy credentials manually. No configuration is required, and existing password management policies continue to apply."
+      "sr-230dc17777a96da864263b11": "Select Password from the context menu. Users can now manually access saved credentials when password suggestions don't appear automatically. When a user right-clicks a recognized username or password field, a new Select Password option appears in the context menu. From there, users with saved credentials can: Search saved credentials by domain or username Fill credentials directly into the selected field View credential details after completing OS authentication Manage saved passwords through existing Edge Password Manager surfaces This provides a reliable fallback path for sign-in scenarios where autofill suggestions are not surfaced, reducing the need for users to copy credentials manually. No configuration is required, and existing password management policies continue to apply.",
+      "sr-250aa2d3c549e4e1eed2305f": "Select Password from the context menu . Users can manually access saved credentials when password suggestions don't appear automatically. When a user right-clicks a recognized username or password field, a new Select Password option appears in the context menu. From there, users with saved credentials can: Search saved credentials by domain or username. Fill credentials directly into the selected field. View credential details after completing OS authentication. Manage saved passwords through existing Microsoft Edge Password Manager surfaces. This feature provides a reliable fallback for sign-in scenarios where autofill suggestions don't appear. No configuration is required, and existing password management policies continue to apply. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout."
     },
     "feature_facts": {
       "channel": {
@@ -11225,6 +11414,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-168eeaacafe9ee5b36d7ed07",
+    "browser": "safari",
+    "canonical_key": "safari-unload-event-removal",
+    "title": "unload 이벤트 지원 제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-93af02243d1d090be900e27e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-93af02243d1d090be900e27e": [
+        "sr-8e68006d77aa8ea0a1339201"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8e68006d77aa8ea0a1339201": "Removed support for the unload event. ( [contact omitted] ) (191974522)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-93af02243d1d090be900e27e",
+        "revision_id": "sr-8e68006d77aa8ea0a1339201",
+        "value": "258"
+      }
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-16b3c688e067ab47035a8c58",
     "browser": "chrome",
     "canonical_key": "chromestatus:5669602927312896",
@@ -12638,6 +12869,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-1a23d3681726d8a38e8cc20e",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-skill-virustotal-scan",
+    "title": "Gemini in Chrome 스킬 저장 전 VirusTotal 검사",
+    "aliases": [],
+    "source_item_ids": [
+      "src-aae6c9d02f763a1363607563"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-aae6c9d02f763a1363607563": [
+        "sr-a68b82dbc34554967c81fc37"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a68b82dbc34554967c81fc37": "To keep users safe, before skills are saved they’re scanned by VirusTotal for malicious behavior, like prompt injection, and for links to known malware, malicious domains, or phishing sites."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-1a33800681997e1d77a5f152",
     "browser": "chrome",
     "canonical_key": "chromestatus:5170880732987392",
@@ -13380,7 +13646,8 @@
     "title": "Entra 사용자의 우클릭 메뉴에 Copilot 작업 추가",
     "aliases": [],
     "source_item_ids": [
-      "src-005fcde3c27c9fadbf9649ab"
+      "src-005fcde3c27c9fadbf9649ab",
+      "src-16315583bc2582dcad30c097"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
@@ -13388,10 +13655,14 @@
     "source_revision_ids": {
       "src-005fcde3c27c9fadbf9649ab": [
         "sr-0282022698b467445077ace6"
+      ],
+      "src-16315583bc2582dcad30c097": [
+        "sr-985e7f458e57632b654da1a0"
       ]
     },
     "source_revision_excerpts": {
-      "sr-0282022698b467445077ace6": "Copilot actions directly in Edge context menus. Eligible Microsoft Entra ID users can access an embedded Copilot composer and contextual quick actions, including summarization, explanation, and"
+      "sr-0282022698b467445077ace6": "Copilot actions directly in Edge context menus. Eligible Microsoft Entra ID users can access an embedded Copilot composer and contextual quick actions, including summarization, explanation, and",
+      "sr-985e7f458e57632b654da1a0": "CommercialCopilotContextMenuEnabled - Allow the Copilot compose box and quick actions in the right-click context menu"
     },
     "feature_facts": {
       "version": {
@@ -13402,11 +13673,11 @@
     },
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-10",
-      "cutoff": "2026-12-10T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-12-08",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -13935,18 +14206,19 @@
     "title": "관리자가 맞춤 Remix의 일괄 추출 허용 제어",
     "aliases": [],
     "source_item_ids": [
-      "src-51bf62c370a3603926b1522f"
+      "src-51bf62c370a3603926b1522f",
+      "src-f33364379e2f8bbfb199008b"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -13956,7 +14228,13 @@
     "source_revision_ids": {
       "src-51bf62c370a3603926b1522f": [
         "sr-0d6b72e5a6d5c69b5c26a398"
+      ],
+      "src-f33364379e2f8bbfb199008b": [
+        "sr-043f5e3723e9a3cf069b5b06"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-043f5e3723e9a3cf069b5b06": "RemixBulkExtractionAllowed - Allow bulk extraction in Custom Remixes"
     }
   },
   {
@@ -14173,6 +14451,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-1d831f008e73f6b4307b2c3d",
+    "browser": "edge",
+    "canonical_key": "edge-enterprise-new-tab-page-experience",
+    "title": "Edge 159 Stable 업무용 새 탭 페이지 경험 순차 배포",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c07aff2d0cedf65a8652a799"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c07aff2d0cedf65a8652a799": [
+        "sr-c13117827ac7138cac8a79b1"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c13117827ac7138cac8a79b1": "Enterprise New Tab Page experience . Microsoft Edge for Business has a modern New Tab Page experience. Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue the rollout."
     }
   },
   {
@@ -14724,6 +15037,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-1ecd27a511e6fa1ccb4d7432",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5077578619682816",
+    "title": "Chrome 웹 스토어 아이콘 URL 임시 서명 링크 전환 예고 (2027년 1월~)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4b477da5944cce9ecb9bf4a7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4b477da5944cce9ecb9bf4a7": [
+        "sr-7a2ed0f472fde94c27ee423f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7a2ed0f472fde94c27ee423f": "Starting no earlier than January 2027, Chrome Web Store item icon URLs returned by the [Chrome Management API]( will change from permanent links on `lh3.googleusercontent.com` to temporary signed links on `chromewebstore.fife.usercontent.google.com`."
     }
   },
   {
@@ -15554,6 +15902,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-20ea888e075c96128bd4db3a",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-skill-reference-files",
+    "title": "Gemini in Chrome 스킬에 참조 파일 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5b7b46482aa24d3c423fe68f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-5b7b46482aa24d3c423fe68f": [
+        "sr-4f1b8f977f4186c1636e0481"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-4f1b8f977f4186c1636e0481": "Now you can add reference files to a skill alongside your instructions, so Gemini can draw on that context without a long prompt."
     }
   },
   {
@@ -21205,18 +21588,20 @@
     "title": "마지막 탭을 닫아도 Edge 창 유지",
     "aliases": [],
     "source_item_ids": [
-      "src-bc3aec9ff4bb2620a2e2c64b"
+      "src-8a331f90222b18f06a1152f8",
+      "src-bc3aec9ff4bb2620a2e2c64b",
+      "src-e937113dadba2628e786ec2c"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -21226,10 +21611,18 @@
     "source_revision_ids": {
       "src-bc3aec9ff4bb2620a2e2c64b": [
         "sr-ce96b5273ed3bc9634ef5482"
+      ],
+      "src-8a331f90222b18f06a1152f8": [
+        "sr-a514c7ad4a57d89a7c62ea4e"
+      ],
+      "src-e937113dadba2628e786ec2c": [
+        "sr-0e22e5a7cd45737b416b8788"
       ]
     },
     "source_revision_excerpts": {
-      "sr-ce96b5273ed3bc9634ef5482": "Prevent closure of the browser when closing last tab. When all tabs are closed, Microsoft Edge will ask whether to continue using the browser after closing the last tab. This will keep the browser open when user closes their last tab, so they have an option to resume or start a new browsing task without launching the browser again. Users can manage the experience through the “Keep the Edge window open when closing the last tab” setting under edge://settings/appearance/browserBehavior or admins can control availability to this feature using the SpawnNtpOnLastTabCloseEnabled policy."
+      "sr-ce96b5273ed3bc9634ef5482": "Prevent closure of the browser when closing last tab. When all tabs are closed, Microsoft Edge will ask whether to continue using the browser after closing the last tab. This will keep the browser open when user closes their last tab, so they have an option to resume or start a new browsing task without launching the browser again. Users can manage the experience through the “Keep the Edge window open when closing the last tab” setting under edge://settings/appearance/browserBehavior or admins can control availability to this feature using the SpawnNtpOnLastTabCloseEnabled policy.",
+      "sr-a514c7ad4a57d89a7c62ea4e": "SpawnNtpOnLastTabCloseEnabled - Keep Microsoft Edge window open when user closes their last tab.",
+      "sr-0e22e5a7cd45737b416b8788": "Prevent closure of the browser when closing last tab . When all tabs are closed, Microsoft Edge asks whether to continue using the browser after the last tab closes. This option keeps the browser open so users can resume or start a new browsing task without launching the browser again. Users can manage the experience through the Keep the Edge window open when closing the last tab setting under edge://settings/appearance/browserBehavior . Administrators can control feature availability with the SpawnNtpOnLastTabCloseEnabled policy."
     }
   },
   {
@@ -21294,18 +21687,19 @@
     "title": "관리자가 지정 도메인의 Remix 차단",
     "aliases": [],
     "source_item_ids": [
-      "src-0200a20045686e58191c3dcc"
+      "src-0200a20045686e58191c3dcc",
+      "src-1a3dd5d8917509571bb7fac5"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -21315,7 +21709,13 @@
     "source_revision_ids": {
       "src-0200a20045686e58191c3dcc": [
         "sr-72430412ddd308f4577d3a5c"
+      ],
+      "src-1a3dd5d8917509571bb7fac5": [
+        "sr-9fdb573dbe08566b09f09894"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-9fdb573dbe08566b09f09894": "RemixDomainBlocklist - Block Remix on specified domains"
     }
   },
   {
@@ -23572,6 +23972,7 @@
     "title": "Edge의 브라우저 내장 XSLT 기본 비활성화 일정",
     "aliases": [],
     "source_item_ids": [
+      "src-154915c75ed01c9c37783607",
       "src-d61517e9e1bdbb2519f42700"
     ],
     "event_ids": [],
@@ -23579,11 +23980,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-10-27",
-      "cutoff": "2026-11-26T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -23593,10 +23994,14 @@
     "source_revision_ids": {
       "src-d61517e9e1bdbb2519f42700": [
         "sr-4c3ca78a475162aaad87ef56"
+      ],
+      "src-154915c75ed01c9c37783607": [
+        "sr-2884f6462c6a651f837b7ca7"
       ]
     },
     "source_revision_excerpts": {
-      "sr-4c3ca78a475162aaad87ef56": "Microsoft Edge is deprecating browser-native Extensible Stylesheet Language Transformations (XSLT) . Microsoft Edge will disable the XSLTProcessor JavaScript API and XML processing instructions that reference XSLT stylesheets by default. XML processing instructions that reference CSS stylesheets are not affected. Rollout timeline Microsoft Edge 157: Browser-native XSLT is off by default in the Canary, Dev, and Beta channels. Microsoft Edge 159: Browser-native XSLT will be off by default in the Stable channel. The existing XSLTEnabled policy can explicitly enable or disable XSLT regardless of the browser default. If the policy is not configured, XSLT follows the browser default behavior. Site owners can temporarily use the XSLT deprecation origin trial to keep browser-native XSLT enabled"
+      "sr-4c3ca78a475162aaad87ef56": "Microsoft Edge is deprecating browser-native Extensible Stylesheet Language Transformations (XSLT) . Microsoft Edge will disable the XSLTProcessor JavaScript API and XML processing instructions that reference XSLT stylesheets by default. XML processing instructions that reference CSS stylesheets are not affected. Rollout timeline Microsoft Edge 157: Browser-native XSLT is off by default in the Canary, Dev, and Beta channels. Microsoft Edge 159: Browser-native XSLT will be off by default in the Stable channel. The existing XSLTEnabled policy can explicitly enable or disable XSLT regardless of the browser default. If the policy is not configured, XSLT follows the browser default behavior. Site owners can temporarily use the XSLT deprecation origin trial to keep browser-native XSLT enabled",
+      "sr-2884f6462c6a651f837b7ca7": "Microsoft Edge has deprecated browser-native Extensible Stylesheet Language Transformations (XSLT) . Microsoft Edge has disabled the XSLTProcessor JavaScript API and XML processing instructions that reference XSLT stylesheets by default. XML processing instructions that reference CSS stylesheets are not affected. Rollout timeline Microsoft Edge 157: Browser-native XSLT is off by default in the Canary, Dev, and Beta channels. Microsoft Edge 159: Browser-native XSLT is off by default in the Stable channel. The existing XSLTEnabled policy can explicitly enable or disable XSLT regardless of the browser default. If the policy isn't configured, XSLT follows the browser default behavior. Site owners can temporarily use the XSLT deprecation origin trial to keep browser-native XSLT enabled for a registered origin. Both mitigations are temporary and are planned to stop functioning in Microsoft Edge 176. Action recommended for administrators: Identify internal and business-critical applications that use the XSLTProcessor JavaScript API or XML processing instructions that reference XSLT styleshe"
     }
   },
   {
@@ -23904,18 +24309,19 @@
     "title": "Edge 관리 Windows 기기에서 자동 실행 여부 선택 순차 배포",
     "aliases": [],
     "source_item_ids": [
-      "src-981dd0ffe4c6c89f864e8254"
+      "src-981dd0ffe4c6c89f864e8254",
+      "src-a3e30210bc3c08321aefba18"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-10-27",
-      "cutoff": "2026-11-26T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -23925,10 +24331,14 @@
     "source_revision_ids": {
       "src-981dd0ffe4c6c89f864e8254": [
         "sr-b38e05b043b20a9e25ffb5f6"
+      ],
+      "src-a3e30210bc3c08321aefba18": [
+        "sr-50ef4affdd23112b8709c5ed"
       ]
     },
     "source_revision_excerpts": {
-      "sr-b38e05b043b20a9e25ffb5f6": "Autolaunch opt-in experience for managed devices . Microsoft Edge will introduce an opt-in experience that allows users on managed devices to choose whether Edge launches automatically when Windows starts. Administrators can also manage this behavior through the LaunchEdgeOnWindowsStartupEnabled policy with opt-in, opt-out, and user-choice configurations. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout."
+      "sr-b38e05b043b20a9e25ffb5f6": "Autolaunch opt-in experience for managed devices . Microsoft Edge will introduce an opt-in experience that allows users on managed devices to choose whether Edge launches automatically when Windows starts. Administrators can also manage this behavior through the LaunchEdgeOnWindowsStartupEnabled policy with opt-in, opt-out, and user-choice configurations. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout.",
+      "sr-50ef4affdd23112b8709c5ed": "Autolaunch opt-in experience for managed devices . Microsoft Edge introduces an opt-in experience that lets users on managed devices choose whether Edge launches automatically when Windows starts. Administrators can also manage this behavior through the LaunchEdgeOnWindowsStartupEnabled policy with opt-in, opt-out, and user-choice configurations. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout."
     }
   },
   {
@@ -24730,6 +25140,7 @@
     "title": "유휴 상태에서 브라우저 업데이트 적용",
     "aliases": [],
     "source_item_ids": [
+      "src-ccf18bcbe250c1acbe63268b",
       "src-dbc021fc55fa1361480206a7"
     ],
     "event_ids": [],
@@ -24738,10 +25149,14 @@
     "source_revision_ids": {
       "src-dbc021fc55fa1361480206a7": [
         "sr-4166c759a5a9c140815969f8"
+      ],
+      "src-ccf18bcbe250c1acbe63268b": [
+        "sr-bc1045eb7d0f06165d81d126"
       ]
     },
     "source_revision_excerpts": {
-      "sr-4166c759a5a9c140815969f8": "Smarter and faster update application. Microsoft Edge can now apply pending updates when your browser is idle. We've updated the RelaunchNotification policy to allow you to manage idle restarts"
+      "sr-4166c759a5a9c140815969f8": "Smarter and faster update application. Microsoft Edge can now apply pending updates when your browser is idle. We've updated the RelaunchNotification policy to allow you to manage idle restarts",
+      "sr-bc1045eb7d0f06165d81d126": "RelaunchNotification - Added Smart (5) = Smart - Restart when the user is idle or away, or automatically after a required restart warning policy option"
     },
     "feature_facts": {
       "version": {
@@ -24752,8 +25167,8 @@
     },
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-10",
-      "cutoff": "2026-12-10T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
       "evidence_date": "2026-12-08",
@@ -25243,6 +25658,41 @@
     },
     "source_revision_excerpts": {
       "sr-156c5359e188e9cb2aa30da8": "Third-party security modules, such as those for smart cards and hardware security tokens, now run in a separate process, so a misbehaving device or driver can no longer crash Firefox."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-36a6437337396179184c5704",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:6259062047113216",
+    "title": "CSS 타임라인 이름을 기본 전역 범위로 변경 제안 (Chrome 161 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-629b614c913b541220cad7da"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-629b614c913b541220cad7da": [
+        "sr-8c0bac91824e00dc88ed3ff1"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8c0bac91824e00dc88ed3ff1": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The currently shipped blink Implementation does not fully follow the spec. The CSS working group resolved to make names global by default along with steps for resolving conflicts. RESOLVED: change timeline scoping to be global by default (like anchor names), and have triggers do the same RESOLVED: change timeline clash resolution to use last in tree order RESOLVED: When multiple elements declare clashing trigger names, the last in tree order wins (matching anchorpos and now timelines) RESOLVED: if a name is multiple in one property, last wins; if a name is defined by both event and timeline, event wins (because it's alphabetically earlier) These issues have been resolved as part of Interop 2026 for scroll-animations, where the implementation is behind a flag (CSSTimelineScopeGlobal) that is currently marked experimental. This feature has a dependency on tree-scoping timeline names ( which is also behind an experimental flag (CSSTreeScopedScrollTimeline)."
     }
   },
   {
@@ -26479,6 +26929,53 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-39857ad0b62ea65c852de6c5",
+    "browser": "opera",
+    "canonical_key": "opera-google-ai-mode-start-page",
+    "title": "시작 페이지 Google 검색창에서 AI Mode 열기 (Early Bird)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-412b995d7221096d0d6be1eb"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-07T11:00:05+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-412b995d7221096d0d6be1eb": [
+        "sr-620bdcb5471cbeed9efa1286"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-620bdcb5471cbeed9efa1286": "Google AI Mode ( #google-ai-mode , #google-ai-mode-split-screen ) You can open Google AI Mode straight from the Google search box on the Start Page. Type your question, click the AI Mode button and go."
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-412b995d7221096d0d6be1eb",
+        "revision_id": "sr-620bdcb5471cbeed9efa1286",
+        "value": "142"
+      },
+      "channel": {
+        "source_item_id": "src-412b995d7221096d0d6be1eb",
+        "revision_id": "sr-620bdcb5471cbeed9efa1286",
+        "value": "stable_browser_early_preview_feature"
+      }
     }
   },
   {
@@ -28143,6 +28640,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-3e162cea009912c4a2ff9c48",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5143730880380928",
+    "title": "SVG <mpath>가 기본 도형 요소 참조 가능하도록 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-75c4c59af1d462be92dc2212"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-12",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-75c4c59af1d462be92dc2212": [
+        "sr-da95fd245d494c11c3abb05c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-da95fd245d494c11c3abb05c": "Chrome status: Proposed. The href of an SVG <mpath> element can reference any shape element (<circle>, <ellipse>, <line>, <polygon>, <polyline>, <rect>), not only <path>. An <animateMotion> with such an <mpath> moves its target along the shape's equivalent path. Until now Chrome only resolved <path> targets, so an <mpath> pointing at another shape did not define a motion path."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-3e367082b5e8c6d7fd4b1e7e",
     "browser": "chrome",
     "canonical_key": "chromestatus:4680129030651904",
@@ -28220,6 +28752,53 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-3e65ff6a3c42523dabb8e8cc",
+    "browser": "opera",
+    "canonical_key": "opera-certificate-warning-refresh",
+    "title": "인증서 경고 화면 개편·설명 명확화 (기본 켜짐)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-37ccfd84f35262965e2f91de"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-07T11:00:05+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-37ccfd84f35262965e2f91de": [
+        "sr-df0b34afcb18275ae3cd9dfe"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-df0b34afcb18275ae3cd9dfe": "Certificate warnings have a new look. If a site’s certificate has a problem, the warning now explains it more clearly, so you can decide what to do next. This feature is enabled by default. ( #certificate-warning-refresh )"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-37ccfd84f35262965e2f91de",
+        "revision_id": "sr-df0b34afcb18275ae3cd9dfe",
+        "value": "142"
+      },
+      "channel": {
+        "source_item_id": "src-37ccfd84f35262965e2f91de",
+        "revision_id": "sr-df0b34afcb18275ae3cd9dfe",
+        "value": "stable"
+      }
     }
   },
   {
@@ -28878,6 +29457,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-3fe5c657e41a37f838f284ad",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5122368753238016",
+    "title": "HTML 이미지 미리보기(Image Preview) 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ea4890498949769507b38b49"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-04",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-ea4890498949769507b38b49": [
+        "sr-2250a6f5914df054f210b115"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-2250a6f5914df054f210b115": "Chrome status: Proposed. Image Preview lets a page provide a lightweight preview while its main image loads. The browser replaces the preview when the main image would normally be displayed. If the main image is ready first, it skips the preview. The browser manages this lifecycle instead of requiring site-specific code."
     }
   },
   {
@@ -31424,6 +32038,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-46134ead82eeca6e86da86bb",
+    "browser": "safari",
+    "canonical_key": "safari-webextension-extension-types",
+    "title": "웹 확장 extensionTypes 네임스페이스 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8ed925fb765e78cfcb24d06a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8ed925fb765e78cfcb24d06a": [
+        "sr-83363f78f58d68a2ad3c9758"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-83363f78f58d68a2ad3c9758": "Added support for the extensionTypes namespace in Web Extensions, including the types Safari supports such as ImageFormat , RunAt , and CSSOrigin . ( [contact omitted] ) (192093972)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-8ed925fb765e78cfcb24d06a",
+        "revision_id": "sr-83363f78f58d68a2ad3c9758",
+        "value": "258"
+      }
     }
   },
   {
@@ -35183,6 +35839,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-4e825c70d453e228273ef785",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5115878401245184",
+    "title": "Chrome 160 iOS·iPadOS 기업 워터마크 보호",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1d4334460c8d6ec61e47301e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-1d4334460c8d6ec61e47301e": [
+        "sr-b605eca350f0b9b6377960a4"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b605eca350f0b9b6377960a4": "Starting in Chrome 160 on iOS and iPadOS, admins can apply a custom watermarking layer to web pages that contain sensitive data."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-4e85f56c20dc0ab134ff2b5c",
     "browser": "chrome",
     "canonical_key": "chromestatus:5111031684399104",
@@ -35561,6 +36252,7 @@
     "title": "CSS white-space-trim 지원",
     "aliases": [],
     "source_item_ids": [
+      "src-4d58d5fea67f885f572df5a3",
       "src-6ce891822f9ce5f8460d9ae7"
     ],
     "event_ids": [],
@@ -35568,12 +36260,12 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
-      "basis": "publication",
-      "evidence_date": "2026-12-07",
-      "precision": "day",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
@@ -35582,10 +36274,21 @@
     "source_revision_ids": {
       "src-6ce891822f9ce5f8460d9ae7": [
         "sr-08f4d84213e5ddcf245a5c54"
+      ],
+      "src-4d58d5fea67f885f572df5a3": [
+        "sr-c39f65400a5f4b1cc3af0bf9"
       ]
     },
     "source_revision_excerpts": {
-      "sr-08f4d84213e5ddcf245a5c54": "Added support for the white-space-trim property. (182751076)"
+      "sr-08f4d84213e5ddcf245a5c54": "Added support for the white-space-trim property. (182751076)",
+      "sr-c39f65400a5f4b1cc3af0bf9": "Added support for white-space-trim: discard-inner on block containers. ( [contact omitted] ) (192688807)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-4d58d5fea67f885f572df5a3",
+        "revision_id": "sr-c39f65400a5f4b1cc3af0bf9",
+        "value": "258"
+      }
     }
   },
   {
@@ -35812,6 +36515,7 @@
     "title": "DLP copy prevention trigger",
     "aliases": [],
     "source_item_ids": [
+      "src-179a375a610a8a6ab0ffad74",
       "src-251f1173d25e30a7656cbac1",
       "src-565dd33b1fb8f7fc31de9273",
       "src-716a3c4f148f2bffc7575661",
@@ -35826,16 +36530,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-04",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-179a375a610a8a6ab0ffad74": [
+        "sr-8d34f6e4fb690709f31006c7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8d34f6e4fb690709f31006c7": "Chrome Enterprise Premium introduces a new rule trigger for the copy content action for [Data Loss Prevention]( (DLP)."
     }
   },
   {
@@ -36009,18 +36721,19 @@
     "aliases": [],
     "source_item_ids": [
       "src-17daf3c75281bba992001e98",
-      "src-25b59d155125dd3d14a8227f"
+      "src-25b59d155125dd3d14a8227f",
+      "src-bca9fba7bb3738e01e9a3580"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -36033,11 +36746,15 @@
       ],
       "src-25b59d155125dd3d14a8227f": [
         "sr-a5f61511f637d28b68d7c618"
+      ],
+      "src-bca9fba7bb3738e01e9a3580": [
+        "sr-59db1032328bf345657dd7d4"
       ]
     },
     "source_revision_excerpts": {
       "sr-ab1fc67ab4ff9a2b736f087d": "Adding support for viewing Sensitivity labels applied to a Microsoft Information Protection (MIP) Protected PDF. Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents.",
-      "sr-a5f61511f637d28b68d7c618": "Adding support for viewing Sensitivity labels applied to a Microsoft Information Protection (MIP) Protected PDF. Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents."
+      "sr-a5f61511f637d28b68d7c618": "Adding support for viewing Sensitivity labels applied to a Microsoft Information Protection (MIP) Protected PDF. Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents.",
+      "sr-59db1032328bf345657dd7d4": "Adding support for viewing Sensitivity labels applied to a Microsoft Information Protection (MIP) Protected PDF . Enterprise customers can view sensitivity labels applied to MIP-protected PDF documents. This information helps customers understand the data classification and handle sensitive documents appropriately."
     },
     "feature_facts": {
       "channel": {
@@ -36637,18 +37354,19 @@
     "title": "관리자가 맞춤 Remix 허용 제어",
     "aliases": [],
     "source_item_ids": [
-      "src-07b5e3184e42fc3c6df27d6d"
+      "src-07b5e3184e42fc3c6df27d6d",
+      "src-9d8c1bb5a23a33913cf2baf7"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -36658,7 +37376,13 @@
     "source_revision_ids": {
       "src-07b5e3184e42fc3c6df27d6d": [
         "sr-70f7c00cb45eb1ffdd3f70c4"
+      ],
+      "src-9d8c1bb5a23a33913cf2baf7": [
+        "sr-168f304f2431d4383684e98a"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-168f304f2431d4383684e98a": "RemixCustomRemixesAllowed - Allow Custom Remixes"
     }
   },
   {
@@ -37324,18 +38048,19 @@
     "aliases": [],
     "source_item_ids": [
       "src-08adfb208c30434ce0f81351",
-      "src-361008af8bd7fa8d14eaa14d"
+      "src-361008af8bd7fa8d14eaa14d",
+      "src-48bd9509e7bbfb91541c84b2"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -37348,11 +38073,15 @@
       ],
       "src-361008af8bd7fa8d14eaa14d": [
         "sr-bb1abc7cf71a871f6f8bc34a"
+      ],
+      "src-48bd9509e7bbfb91541c84b2": [
+        "sr-7b05e01f77b646736e956edd"
       ]
     },
     "source_revision_excerpts": {
       "sr-f6d1c74447ee2f0c9a9e213a": "Improved Strong Password Suggestions. The password-generation experience has been improved with a redesigned dialog that makes strong passwords easier to accept during signup and password changes. The update introduces clearer actions, pre-fills suggested passwords and removes the password-strength indicator while preserving existing sign-in eligibility, password-saving behavior, and enterprise policy controls. Administrators can manage availability through the existing PasswordGeneratorEnabled policy. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout.",
-      "sr-bb1abc7cf71a871f6f8bc34a": "Improved Strong Password Suggestions. The password-generation experience has been improved with a redesigned dialog that makes strong passwords easier to accept during signup and password changes. The update introduces clearer actions, pre-fills suggested passwords and removes the password-strength indicator while preserving existing sign-in eligibility, password-saving behavior, and enterprise policy controls. Administrators can manage availability through the existing PasswordGeneratorEnabled policy. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout."
+      "sr-bb1abc7cf71a871f6f8bc34a": "Improved Strong Password Suggestions. The password-generation experience has been improved with a redesigned dialog that makes strong passwords easier to accept during signup and password changes. The update introduces clearer actions, pre-fills suggested passwords and removes the password-strength indicator while preserving existing sign-in eligibility, password-saving behavior, and enterprise policy controls. Administrators can manage availability through the existing PasswordGeneratorEnabled policy. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout.",
+      "sr-7b05e01f77b646736e956edd": "Improved Strong Password Suggestions . The password-generation experience has a redesigned dialog that makes strong passwords easier to accept during signup and password changes. The update introduces clearer actions, pre-fills suggested passwords, and removes the password-strength indicator. Existing sign-in eligibility, password-saving behavior, and enterprise policy controls remain unchanged. Administrators can manage availability through the existing PasswordGeneratorEnabled policy. Note: This is a controlled feature rollout. If you don't see this change, check back as we continue the rollout."
     },
     "feature_facts": {
       "channel": {
@@ -37595,6 +38324,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-5310c831f5468fee081bd9d0",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:6207492391567360",
+    "title": "Chrome 160 데스크톱 탭 포커스",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2366e50b52ad07843a70bf19"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-2366e50b52ad07843a70bf19": [
+        "sr-ebc78f0654d3ca0cb4fd9753"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-ebc78f0654d3ca0cb4fd9753": "Starting in Chrome 160 on desktop, users can use **Tab Focus** to reduce visual clutter and stay focused on multi-step workflows without closing their other open tabs."
     }
   },
   {
@@ -39964,6 +40728,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-58d4fc2660dd79da6e5d2b5c",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-detachable-toolbar-popups",
+    "title": "분리 가능한 툴바 팝업 (Desktop Snapshot)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-6926367dddd77ad682b3da94"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09T14:08:28+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-6926367dddd77ad682b3da94": [
+        "sr-ee1f20ff860be9c506c9ed64"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-ee1f20ff860be9c506c9ed64": "[Toolbars] Detachable Toolbar Popups and extension popup polish (VB-132877)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-58dfc19dcb4b7cecd2232333",
     "browser": "chrome",
     "canonical_key": "chromestatus:5728579069411328",
@@ -40738,6 +41537,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-5b0b407c5acaefe5f433a91f",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5108483996385280",
+    "title": "RTCSessionDescriptionInit.type 필수화 제안 (Chrome 162 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-112ab8e39230913dfdea5350"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-112ab8e39230913dfdea5350": [
+        "sr-03ea5fc3fdd73907349adb1a"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-03ea5fc3fdd73907349adb1a": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. The RTCSessionDescriptionInit.type must be required according to the WebRTC spec, but it is optional in Blink. As part of Interop 2026, we want to make it required to align with the spec and all other major browser engines. Since required-ness cannot be controlled via WebIDL we have implemented it in C++ and guard it with a Runtime Enabled Feature that should act as a kill switch once we ship the change. Arguably, this can also be seen as a bug fix guarded by a kill switch."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-5b25db046eb39c1815101dc4",
     "browser": "chrome",
     "canonical_key": "chromestatus:6548327782940672",
@@ -41368,6 +42202,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-5cb555525faa35eef02b690b",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:6213843624787968",
+    "title": "RTCIceCandidatePair를 사전 객체에서 인터페이스로 전환 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2d364ffd40e7d6a8499a6a3d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-03",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-2d364ffd40e7d6a8499a6a3d": [
+        "sr-7677cb307a44d110792a0ca2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7677cb307a44d110792a0ca2": "Chrome status: Proposed. Converts RTCIceCandidatePair from a plain dictionary object to an interface with stable object identity. Repeated calls to RTCIceTransport.getSelectedCandidatePair() now return the same RTCIceCandidatePair instance while the selected pair is unchanged, enabling direct equality comparisons (===) and instanceof checks across calls and with upcoming ICE candidate pair events. Because local and remote are now prototype getters rather than own properties, Object.keys() returns an empty array and JSON.stringify() returns \"{}\" when called on an RTCIceCandidatePair."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-5cb56a27858f87ef0fc14f65",
     "browser": "chrome",
     "canonical_key": "chromestatus:5688366657961984",
@@ -41634,6 +42503,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-5d57f611b0fb12f2d354b1fe",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5097864555528192",
+    "title": "애니메이션 타임라인 이름의 트리 범위 매칭 제안 (Chrome 161 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c92e213e16f8fa263f389899"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-c92e213e16f8fa263f389899": [
+        "sr-1620f5ebba9f40920c8de07d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1620f5ebba9f40920c8de07d": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The blink implementation of name matches was based on the flat tree. The CSS working group resolved to make it loosely matched (tree-scope based). The rationale is to be consistent with name scoping rules for other features like view transitions, and to reduce opportunities for leaking shadow DOM internals. This was fixed as part of Interop 2026 for scroll-driven animations, but remains behind the experimental flag CSSTreeScopedScrollTimeline. Scroll-driven animations now ship on Firefox and Safari with tree-scoped timelines. There is a low risk of a name that previously matched for a timeline, no longer matching. A usecounter was added (CSSTimelineTreeScopeMismatch) to catch the number of mismatches. This number has remained virtually zero with a brief spike affecting 1.8e-8% of page loads. The mismatch is due a timeline declared inside shadowDOM being used by an animation outside the shadowDOM, which is no longer permitted per spec."
     }
   },
   {
@@ -44523,6 +45427,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-639d97f2f32c4e321ac500a6",
+    "browser": "safari",
+    "canonical_key": "safari-canvas-tone-mapping",
+    "title": "CanvasToneMapping 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-dcbd19816f4f74e7a83ac68d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-dcbd19816f4f74e7a83ac68d": [
+        "sr-5e0809e5ff3fae84c98bd579"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-5e0809e5ff3fae84c98bd579": "Added support for CanvasToneMapping, e.g.: c.getContext(\"2d\", {colorType: \"float16\", toneMapping: {mode: \"extended\"}} . ( [contact omitted] ) (192324836)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-dcbd19816f4f74e7a83ac68d",
+        "revision_id": "sr-5e0809e5ff3fae84c98bd579",
+        "value": "258"
+      }
     }
   },
   {
@@ -47823,6 +48769,46 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-6ba42247f6824607a2b34de8",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-auto-apply-skills",
+    "title": "Gemini in Chrome 스킬 자동 적용 켜기·끄기 제어 근거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-7b1bd289d91e2b8ee44a33b4",
+      "src-8fe68e92522978b2de3aaf0a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-7b1bd289d91e2b8ee44a33b4": [
+        "sr-a751aa3a36c9caa1eaadfaa9"
+      ],
+      "src-8fe68e92522978b2de3aaf0a": [
+        "sr-5b8009fb5da6d72113b414eb"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a751aa3a36c9caa1eaadfaa9": "You can turn automatic use on or off for each skill, and you can still run any skill yourself by typing a forward slash (/) or clicking the plus sign (+) in Gemini in Chrome. To keep you in control, Gemini in Chrome asks for your confirmation before sensitive actions, like sending an email or adding a calendar event.",
+      "sr-5b8009fb5da6d72113b414eb": "Gemini in Chrome can now automatically apply your saved skills (whether you built them, imported them, or added them from Chrome's library) when they're relevant to the page you're viewing and what you're trying to get done."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-6bccf35a41f5b3a658dc031e",
     "browser": "chrome",
     "canonical_key": "chromestatus:5091631933947904",
@@ -48282,6 +49268,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-6cd4174032af3118d979e83c",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-enterprise-adblocking-level-policy",
+    "title": "기업 정책으로 광고 차단 수준 설정 (Desktop Snapshot)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-086e2b75393786d8f6ed296c"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09T14:08:28+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-086e2b75393786d8f6ed296c": [
+        "sr-9de6e15cd92707f3b5de03c2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-9de6e15cd92707f3b5de03c2": "[Enterprise] Adblocking level policy (VB-132594)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-6ceeda2f1af25817c153c1b8",
     "browser": "chrome",
     "canonical_key": "chromestatus:6685419223646208",
@@ -48305,6 +49326,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-6cf2f63c3f90459cd3686c66",
+    "browser": "opera",
+    "canonical_key": "opera-webmcp-page-tools",
+    "title": "내장 AI가 WebMCP 페이지 도구 사용",
+    "aliases": [],
+    "source_item_ids": [
+      "src-053cfaae78da2713421bff31"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T13:00:00+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-053cfaae78da2713421bff31": [
+        "sr-0914005871a34294504341e7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-0914005871a34294504341e7": "Starting today, Opera users can use the built-in browser AI to interact with websites’ AI tools through WebMCP, a new web standard that lets websites declare the tools available on their pages. The website offers the tools, and Opera AI or Neon Chat uses them when you ask. It works in Opera One, Opera GX, Opera Air and Opera Neon."
     }
   },
   {
@@ -52626,6 +53682,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-776f442ce6c6d1468f428e3c",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5116347410415616",
+    "title": "RTCError.httpRequestStatusCode 폐지·제거 계획 (162 폐지, 165 제거)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c3f7bdeb02f2067f83fa3a86"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-c3f7bdeb02f2067f83fa3a86": [
+        "sr-0e5787312c6a4bcde6451019"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-0e5787312c6a4bcde6451019": "Chrome status: Proposed. Chrome milestones: Desktop 165, Android 165, WebView 165. Deprecate and Remove the httpRequestStatusCode field from RTCError and RTCErrorInit. RTCError is a DOMException. Instances created by the platform never set the httpRequestStatusCode. Only instances created by the application (we don't have counters, but this should be rare) can set this field. The field does not exist in the WebRTC spec and no other major engines implement this field. Our plan is to deprecate in M162 and remove in M165."
     }
   },
   {
@@ -60333,6 +61424,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-899dbf8e3c8fec2656a88270",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:4924906256072704",
+    "title": "AsyncContext JavaScript API 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8f51da1c157afd95a5f6eb55"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-8f51da1c157afd95a5f6eb55": [
+        "sr-84899c81115fbe45a6e9b016"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-84899c81115fbe45a6e9b016": "Chrome status: Proposed. AsyncContext is a new JavaScript API that allows automatic propagation of state across async code execution flows. It's AsyncVariable objects can be used to store global state that is preserved across operations such as `await`, promise resolution, `setTimeout`, and many other asynchronous web APIs. Unrelated pieces of asynchronous code that are running interleaved see their own AsyncContext.AsyncVariable states, without interfering with each other."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-89a6ece7f19ea8c91d47b45d",
     "browser": "safari",
     "canonical_key": "safari-css-hyphenate-limit-chars",
@@ -61490,6 +62616,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-8c6176b0157f1202dcc68936",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5085863896809472",
+    "title": "Chrome 161 관리 클라이언트 인증서 기기 이름 설정·시크릿 모드 제외 예고",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b1e676628f6324c5fff85231"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b1e676628f6324c5fff85231": [
+        "sr-09852b3d093a97529c97da27"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-09852b3d093a97529c97da27": "Starting in Chrome 161, admins using Chrome Enterprise Premium's Google Certificate Authority connector can configure managed client certificates to use the device's OS hostname as the Subject Common Name (CN) instead of the default virtual device or profile ID."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-8c68a3160f49362af1ad3e6c",
     "browser": "chrome",
     "canonical_key": "chromestatus:6259163214643200",
@@ -62242,6 +63403,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-8e152b62aca981c8b52eb6d4",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5203082219749376",
+    "title": "chrome.enterprise.policy API 도입",
+    "aliases": [],
+    "source_item_ids": [
+      "src-e40d8b0ac9caf0d97182d55b"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e40d8b0ac9caf0d97182d55b": [
+        "sr-fe9f81258b107a53b729e7cd"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-fe9f81258b107a53b729e7cd": "Extensions that are force-installed by policy, [ExtensionInstallForcelist]( or [ExtensionSettings]( can now use the new **chrome.enterprise.policy API** to:"
     }
   },
   {
@@ -63142,6 +64338,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-90c1d83709598fffee6a8645",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-chat-skill-builder",
+    "title": "Gemini in Chrome와 대화해 스킬 만들기",
+    "aliases": [],
+    "source_item_ids": [
+      "src-7d2d1c17ac124d2037ab5090"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-7d2d1c17ac124d2037ab5090": [
+        "sr-8b74ceef0c0abe50e74ad9c7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8b74ceef0c0abe50e74ad9c7": "You can now chat directly with Gemini in Chrome to build skills. Just explain what you want the skill to do, and Gemini will handle the rest. It will even ask clarifying questions along the way to make sure everything works the way you intended."
     }
   },
   {
@@ -65897,6 +67128,7 @@
     "title": "Retire Express checkout",
     "aliases": [],
     "source_item_ids": [
+      "src-2e20da482a6de98fb5b88b89",
       "src-f163f16e2bb37e9e9c2705c2"
     ],
     "event_ids": [],
@@ -65904,8 +67136,8 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-19T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
       "evidence_date": "2026-11-19",
@@ -65919,11 +67151,15 @@
       "src-f163f16e2bb37e9e9c2705c2": [
         "sr-b4add1d4edd34363869ce853",
         "sr-a403b5bb8ee0a4f1d7c8d5d9"
+      ],
+      "src-2e20da482a6de98fb5b88b89": [
+        "sr-92d8bb68299d08d3adb8961a"
       ]
     },
     "source_revision_excerpts": {
       "sr-b4add1d4edd34363869ce853": "Express checkout has been retired and is disabled by default.",
-      "sr-a403b5bb8ee0a4f1d7c8d5d9": "Express checkout has been retired and is disabled by default."
+      "sr-a403b5bb8ee0a4f1d7c8d5d9": "Express checkout has been retired and is disabled by default.",
+      "sr-92d8bb68299d08d3adb8961a": "EdgeWalletCheckoutEnabled - Enable Wallet Checkout feature (deprecated)"
     }
   },
   {
@@ -66511,6 +67747,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-98fd6b370badf4dc64f285bd",
+    "browser": "safari",
+    "canonical_key": "safari-webdriver-bidi-dedicated-worker-realm-events",
+    "title": "WebDriver BiDi 전용 워커 realm 수명주기 이벤트 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-a98fdfdface51b8a90ab455f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-a98fdfdface51b8a90ab455f": [
+        "sr-fc3b4013dcd43ba7c3c1de96"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-fc3b4013dcd43ba7c3c1de96": "Added support for dedicated worker realm lifecycle events in WebDriver BiDi. ( [contact omitted] ) (167107006)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-a98fdfdface51b8a90ab455f",
+        "revision_id": "sr-fc3b4013dcd43ba7c3c1de96",
+        "value": "258"
+      }
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-9900c2f4bdb2d0659426fc91",
     "browser": "chrome",
     "canonical_key": "chromestatus:5357329815699456",
@@ -66723,6 +68001,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-9961f2df384dfb7e7bf7677c",
+    "browser": "safari",
+    "canonical_key": "safari-fetch-later-api",
+    "title": "fetchLater() API와 FetchLaterResult 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-80852975e38c25aec40071b9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-80852975e38c25aec40071b9": [
+        "sr-c77f2c88d64c2581c437140f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c77f2c88d64c2581c437140f": "Added support for the fetchLater() API and FetchLaterResult . ( [contact omitted] ) (188015546)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-80852975e38c25aec40071b9",
+        "revision_id": "sr-c77f2c88d64c2581c437140f",
+        "value": "258"
+      }
     }
   },
   {
@@ -67290,6 +68610,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-9a764ef07c57446b7aa4686f",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5121097476472832",
+    "title": "AudioContext 상태 전이를 비동기로 변경 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-91f9a1e3cf2078f6a60808e9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-91f9a1e3cf2078f6a60808e9": [
+        "sr-747867c08f6daaa5ea9cbf5d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-747867c08f6daaa5ea9cbf5d": "Chrome status: Proposed. The Web Audio API spec defines the AudioContext state changes during construction, suspend(), and resume() as asynchronous. As a result, AudioContext.state should read 'suspended' right after an AudioContext is constructed, and 'running' right after suspend() is called on a running context. Firefox and Safari follow the spec, but Chrome changes the state synchronously in the constructor and in suspend(). This feature makes the AudioContext state change asynchronously after construction and after suspend(), matching the spec and the other browsers."
     }
   },
   {
@@ -67982,6 +69337,7 @@
     "title": "기본 파란색 테마 선택",
     "aliases": [],
     "source_item_ids": [
+      "src-90cbdee448c6527074b0f390",
       "src-919fe84acdfb28eb3687db85"
     ],
     "event_ids": [],
@@ -67989,11 +69345,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -68003,7 +69359,13 @@
     "source_revision_ids": {
       "src-919fe84acdfb28eb3687db85": [
         "sr-9edd0b4c7ef54778d1392c08"
+      ],
+      "src-90cbdee448c6527074b0f390": [
+        "sr-15823d74a5b4899fb62a2d85"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-15823d74a5b4899fb62a2d85": "New Default Blue Theme . Microsoft Edge now offers a new default blue theme alongside the existing gray theme, giving users more choice when personalizing their browser."
     }
   },
   {
@@ -70644,6 +72006,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-a2bba8ad5a30633c9f6697d5",
+    "browser": "safari",
+    "canonical_key": "safari-css-background-clip-text-border-area",
+    "title": "background-clip: text border-area 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f97391f26e78df4725ba0535"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f97391f26e78df4725ba0535": [
+        "sr-aab4eebc35b6b855a6b43df2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-aab4eebc35b6b855a6b43df2": "Added support for background-clip: text border-area . ( [contact omitted] ) (139394526)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-f97391f26e78df4725ba0535",
+        "revision_id": "sr-aab4eebc35b6b855a6b43df2",
+        "value": "258"
+      }
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-a2c12a638263bcfa008f7de0",
     "browser": "chrome",
     "canonical_key": "chromestatus:5670121114697728",
@@ -71721,6 +73125,7 @@
       "src-c751a724ef95c73213f0a2b2",
       "src-d4eb1b607975611e3ac66589",
       "src-de6c93fc9212bbc95bd9b9ef",
+      "src-e72fee241e3d50d8e7d5f140",
       "src-f988044ebe89c47d5b11a52e",
       "src-fc662ccb084e270b4d577ef5"
     ],
@@ -71729,16 +73134,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-18",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e72fee241e3d50d8e7d5f140": [
+        "sr-667d73d9ea306eff608c2cc6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-667d73d9ea306eff608c2cc6": "Chrome 152 deprecated the original PDF viewer architecture, including the [PdfViewerOutOfProcessIframeEnabled]( enterprise policy, which allowed admins to temporarily revert to the original architecture. As part of the final rollout, Chrome 160 removes the [PdfViewerOutOfProcessIframeEnabled]( enterprise policy."
     }
   },
   {
@@ -71965,18 +73378,19 @@
     "title": "관리 브라우저의 비소속 사용자에게 프록시 재정의 정책 적용",
     "aliases": [],
     "source_item_ids": [
-      "src-e7f3fc3350a137bb9ee4aadd"
+      "src-e7f3fc3350a137bb9ee4aadd",
+      "src-ea0b35dbb7c791ebab0afeaf"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -71986,7 +73400,13 @@
     "source_revision_ids": {
       "src-e7f3fc3350a137bb9ee4aadd": [
         "sr-978cda1fd13012adf0a40d4d"
+      ],
+      "src-ea0b35dbb7c791ebab0afeaf": [
+        "sr-1c814d40a37c1d7a26c19cf1"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-1c814d40a37c1d7a26c19cf1": "EnableProxyOverrideRulesForAllUsers - Allow proxy override rules for unaffiliated users"
     }
   },
   {
@@ -72500,6 +73920,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-a72bacef401f0b44e7cabfaf",
+    "browser": "safari",
+    "canonical_key": "safari-webextension-runtime-platform-arch-arm64",
+    "title": "웹 확장 runtime.PlatformArch.ARM64 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b41e2a327de54834a012bca7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b41e2a327de54834a012bca7": [
+        "sr-cc0e9923babc7a9d5640f682"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-cc0e9923babc7a9d5640f682": "Fixed runtime.getPlatformInfo() to report arm64 as the architecture on 64-bit ARM, and added runtime.PlatformArch.ARM64 . ( [contact omitted] ) (192734251)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-b41e2a327de54834a012bca7",
+        "revision_id": "sr-cc0e9923babc7a9d5640f682",
+        "value": "258"
+      }
     }
   },
   {
@@ -76526,6 +77988,58 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-afe2a4c652c8c54751fb7371",
+    "browser": "safari",
+    "canonical_key": "safari-css-url-request-modifiers",
+    "title": "CSS URL 요청 수정자 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5f6d0bda54be01ed38c4e081",
+      "src-db494234f8f11a245a8f1f5b",
+      "src-f8507b8dd150fe8fced0c867"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-5f6d0bda54be01ed38c4e081": [
+        "sr-3aaac7defb90b06ad00096a8"
+      ],
+      "src-db494234f8f11a245a8f1f5b": [
+        "sr-6430c3280b24312ade5f1e28"
+      ],
+      "src-f8507b8dd150fe8fced0c867": [
+        "sr-4555a7655c9b61c4b40880e6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-3aaac7defb90b06ad00096a8": "Added support for the integrity() CSS URL request modifier. ( [contact omitted] ) (192593458)",
+      "sr-6430c3280b24312ade5f1e28": "Added support for CSS URL Request Modifiers on SVG filter URLs. ( [contact omitted] ) (192775463)",
+      "sr-4555a7655c9b61c4b40880e6": "Added support for request URL modifiers on @import . ( [contact omitted] ) (192737287)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-5f6d0bda54be01ed38c4e081",
+        "revision_id": "sr-3aaac7defb90b06ad00096a8",
+        "value": "258"
+      }
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-afe9167a8477e32f8272daf2",
     "browser": "chrome",
     "canonical_key": "chromestatus:5734273533345792",
@@ -79133,6 +80647,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-b5168cdd5d5226c91f245c0d",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5171292356608000",
+    "title": "웹 알림 클릭 시 열 탐색 URL 지정 제안 (Chrome 163 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-6d3b63e21c7e0c19f90b0cba"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-6d3b63e21c7e0c19f90b0cba": [
+        "sr-c445cfb8a32738a408fa73dd"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c445cfb8a32738a408fa73dd": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163. Web apps can specify the URL to open when a user clicks a notification or one of its action buttons. A notification can take the user directly to an order, a calendar event, or a conversation without running a JavaScript click handler."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-b539dc98a526478647c226e5",
     "browser": "chrome",
     "canonical_key": "chromestatus:5071131271888896",
@@ -79469,7 +81018,10 @@
     "title": "Edge 159 베타에서 Copilot 브라우징 활성화 정책 폐지",
     "aliases": [],
     "source_item_ids": [
-      "src-a893bb49cfe307c4b7c0ad47"
+      "src-62cf0fc7a4ee875aee8116e4",
+      "src-a893bb49cfe307c4b7c0ad47",
+      "src-caa3290aae3518bc9e4ee01b",
+      "src-d8c2f6439f1e57666279a7b3"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
@@ -79477,6 +81029,15 @@
     "source_revision_ids": {
       "src-a893bb49cfe307c4b7c0ad47": [
         "sr-794e9afd286b27c4b8e44025"
+      ],
+      "src-d8c2f6439f1e57666279a7b3": [
+        "sr-a8ce04097593d18a8225ab50"
+      ],
+      "src-62cf0fc7a4ee875aee8116e4": [
+        "sr-6ed9a562b4e070c8ae229c2a"
+      ],
+      "src-caa3290aae3518bc9e4ee01b": [
+        "sr-4ecd26086adb1e6254a28d1c"
       ]
     },
     "feature_facts": {
@@ -79501,8 +81062,8 @@
     },
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-07",
-      "cutoff": "2026-12-07T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
       "evidence_date": "2026-11-19",
@@ -79511,6 +81072,11 @@
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_excerpts": {
+      "sr-a8ce04097593d18a8225ab50": "AllowBrowsingWithCopilot - Controls the availability of browsing with Copilot in Microsoft Edge. (obsolete)",
+      "sr-6ed9a562b4e070c8ae229c2a": "BrowsingWithCopilotBlockList - Browsing with Copilot Blocked URLs (obsolete)",
+      "sr-4ecd26086adb1e6254a28d1c": "BrowsingWithCopilotAllowList - Browsing with Copilot Allowed URLs (obsolete)"
     }
   },
   {
@@ -79921,7 +81487,11 @@
     "title": "정식 160부터 절전 모드 관리 정책 교체 예정",
     "aliases": [],
     "source_item_ids": [
-      "src-0cb620bdd53e7643dd9cfed3"
+      "src-0cb620bdd53e7643dd9cfed3",
+      "src-81e66fa524b5e69c7168c526",
+      "src-8a63ba9233bf13078bf12ce0",
+      "src-8b617e02a560ea27ef06e409",
+      "src-a4770b34c4d0a8140825ca2d"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
@@ -79929,10 +81499,26 @@
     "source_revision_ids": {
       "src-0cb620bdd53e7643dd9cfed3": [
         "sr-0080e8cc8d88459e88e90538"
+      ],
+      "src-81e66fa524b5e69c7168c526": [
+        "sr-b8e5482ef83ef844a19821c3"
+      ],
+      "src-8a63ba9233bf13078bf12ce0": [
+        "sr-28800481d9200bd14d9d5042"
+      ],
+      "src-8b617e02a560ea27ef06e409": [
+        "sr-85b0adb22a5ab1f9c6855937"
+      ],
+      "src-a4770b34c4d0a8140825ca2d": [
+        "sr-d1331a3632fa435a1694574d"
       ]
     },
     "source_revision_excerpts": {
-      "sr-0080e8cc8d88459e88e90538": "Energy saver policy changes. The existing energy saver policies are being deprecated and a new policy will be used to control energy saver. The recommendation is to use the"
+      "sr-0080e8cc8d88459e88e90538": "Energy saver policy changes. The existing energy saver policies are being deprecated and a new policy will be used to control energy saver. The recommendation is to use the",
+      "sr-b8e5482ef83ef844a19821c3": "BatterySaverModeAvailability - Configure when energy saver is active",
+      "sr-28800481d9200bd14d9d5042": "EfficiencyModeOnPowerEnabled - Enable efficiency mode when the device is connected to a power source (deprecated)",
+      "sr-85b0adb22a5ab1f9c6855937": "EfficiencyMode - Configure when energy saver (previously named efficiency mode) should become active (deprecated)",
+      "sr-d1331a3632fa435a1694574d": "EfficiencyModeEnabled - Efficiency mode enabled (deprecated)"
     },
     "feature_facts": {
       "rollout_status": {
@@ -79948,8 +81534,8 @@
     },
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-10",
-      "cutoff": "2026-12-10T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
       "evidence_date": "2026-12-08",
@@ -80056,16 +81642,25 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-17T23:30:24.003777+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-09-30",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-2aaafe7cc7e4f41b6dea0e38": [
+        "sr-5b760d448ced4d35ad9728e7",
+        "sr-f6026b4243840397e6aa1d0d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f6026b4243840397e6aa1d0d": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and Document so authors can obtain and convert precise DOM geometry using standard DOMPoint, DOMRect, and DOMQuad objects."
     }
   },
   {
@@ -81550,6 +83145,7 @@
     "title": "Level up for Chrome on iOS",
     "aliases": [],
     "source_item_ids": [
+      "src-84edaae1b61f6642fc52e7df",
       "src-df70559149d8eea767d5c532",
       "src-f2b043c6fc8b8d0b4a02b665"
     ],
@@ -81558,16 +83154,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-09",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-84edaae1b61f6642fc52e7df": [
+        "sr-b4fe6555f5922e8c42dd6838"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b4fe6555f5922e8c42dd6838": "As early as Chrome 160, admins can disable the **Level up** promotion screen for their employees using the [PromotionsEnabled]( enterprise policy,"
     }
   },
   {
@@ -84679,6 +86283,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-c23a5a346a24fd4135efc7e1",
+    "browser": "safari",
+    "canonical_key": "safari-input-event-target-ranges",
+    "title": "InputEvent 초기화 사전에 targetRanges 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ddc0b2c9f23752858ea1a103"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ddc0b2c9f23752858ea1a103": [
+        "sr-f32f24529b0da58e2488ebdd"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f32f24529b0da58e2488ebdd": "Added support for targetRanges in the InputEvent initializer dictionary. ( [contact omitted] ) (192577409)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-ddc0b2c9f23752858ea1a103",
+        "revision_id": "sr-f32f24529b0da58e2488ebdd",
+        "value": "258"
+      }
     }
   },
   {
@@ -90957,6 +92603,48 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-d00ff16f3d025288da7f917c",
+    "browser": "safari",
+    "canonical_key": "safari-css-half-border-box",
+    "title": "CSS half-border-box 참조 상자 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-aa7b14bba34e367bb65367f8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-aa7b14bba34e367bb65367f8": [
+        "sr-62f84422720489eeb7eaddda"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-62f84422720489eeb7eaddda": "Added support for the half-border-box reference box. ( [contact omitted] ) (192714680)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-aa7b14bba34e367bb65367f8",
+        "revision_id": "sr-62f84422720489eeb7eaddda",
+        "value": "258"
+      }
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-d023e0a6c85a0d1d44f4ba7f",
     "browser": "chrome",
     "canonical_key": "chromestatus:5774579609108480",
@@ -91146,6 +92834,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-d06c2cd92d2e57deb69f750a",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5072678196215808",
+    "title": "로컬 전용 외부 프로토콜의 웹 실행 차단 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0ac32813927521674f35fbdf"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-01",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-0ac32813927521674f35fbdf": [
+        "sr-38cdcd157d4d9e7c59ce0a15"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-38cdcd157d4d9e7c59ce0a15": "Chrome status: Proposed. Blocks web-initiated launches of external protocol URLs that applications have marked as local-only. It recognizes local+ prefixed URL schemes and, on Windows, protocol handlers registered with the LocalOnly marker. This lets native applications expose protocols for trusted local callers without allowing arbitrary websites to invoke them."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-d078ea68196c82040600f19a",
     "browser": "chrome",
     "canonical_key": "chromestatus:5189366316793856",
@@ -91179,18 +92902,19 @@
     "title": "Disable Workspaces V1 by default",
     "aliases": [],
     "source_item_ids": [
-      "src-5723ccbfdbc75d0ee5e5ec95"
+      "src-5723ccbfdbc75d0ee5e5ec95",
+      "src-aaac5c67e804e62c5f6cb1aa"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-19T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -91201,11 +92925,15 @@
       "src-5723ccbfdbc75d0ee5e5ec95": [
         "sr-5a2d74045a14d6ce1f32c552",
         "sr-e20b2e2bb4aa2d378913a8d6"
+      ],
+      "src-aaac5c67e804e62c5f6cb1aa": [
+        "sr-b676277ba62d7b68c5427e0c"
       ]
     },
     "source_revision_excerpts": {
       "sr-5a2d74045a14d6ce1f32c552": "Microsoft Edge Workspaces V1 is disabled by default in Edge 158 and fully removed in Edge 159.",
-      "sr-e20b2e2bb4aa2d378913a8d6": "Microsoft Edge Workspaces V1 is disabled by default in Edge 158 and fully removed in Edge 159."
+      "sr-e20b2e2bb4aa2d378913a8d6": "Microsoft Edge Workspaces V1 is disabled by default in Edge 158 and fully removed in Edge 159.",
+      "sr-b676277ba62d7b68c5427e0c": "Workspaces V1 is retired . Microsoft Edge Workspaces V1 was disabled by default in Edge 158 and is fully removed in Edge 159. Users who opened Edge 150 or later have already migrated to Workspaces V2. Users who didn't complete migration before V1 was removed can no longer access their V1 Workspaces. For more information about new capabilities in V2, see Microsoft Edge Workspaces ."
     }
   },
   {
@@ -93905,6 +95633,46 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-d7a9427a529ef5b114f51ad6",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-radio-speed-dial-default",
+    "title": "기본 Speed Dial에 Vivaldi Radio 추가 (Desktop)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-7ebfcd66cd69631a7a2d6214",
+      "src-8814a5af659e50ef5a8f7d96"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11T08:28:11+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8814a5af659e50ef5a8f7d96": [
+        "sr-5cbb7b717247c682ee49336e"
+      ],
+      "src-7ebfcd66cd69631a7a2d6214": [
+        "sr-2cabd86a9513491befa123ff"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-5cbb7b717247c682ee49336e": "[Speed Dial] Add Vivaldi Radio to the defaults (VAB-14322)",
+      "sr-2cabd86a9513491befa123ff": "[Speed Dials] Add Vivaldi Radio to the defaults (VAB-14322)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-d7b3d1747e1e1961750ea473",
     "browser": "chrome",
     "canonical_key": "chromestatus:4841046007742464",
@@ -94161,6 +95929,7 @@
     "title": "Edge 159 베타에서 실시간 영상 번역 관리 정책 폐지",
     "aliases": [],
     "source_item_ids": [
+      "src-b4a5c5e3e59f71520061face",
       "src-fbb7180ce46bb2326418cce8"
     ],
     "event_ids": [],
@@ -94169,6 +95938,9 @@
     "source_revision_ids": {
       "src-fbb7180ce46bb2326418cce8": [
         "sr-84c801ffef4d07b5e211561f"
+      ],
+      "src-b4a5c5e3e59f71520061face": [
+        "sr-c7c20286b798cea7c224ad70"
       ]
     },
     "feature_facts": {
@@ -94192,16 +95964,19 @@
     },
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-07",
-      "cutoff": "2026-12-07T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_excerpts": {
+      "sr-c7c20286b798cea7c224ad70": "LiveVideoTranslationEnabled - Allows users to translate videos to different languages. (obsolete)"
     }
   },
   {
@@ -94726,23 +96501,32 @@
       "src-5373eab36ea36b0f6faded2c",
       "src-58f7985097380a502375428d",
       "src-7263cf9a9fd681a40c7d6c06",
-      "src-91f79ffae6b26c42f85052d8"
+      "src-91f79ffae6b26c42f85052d8",
+      "src-b05a31d49274bf4614e530df"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-16",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b05a31d49274bf4614e530df": [
+        "sr-7bc512b01a6eec212a2091fc"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7bc512b01a6eec212a2091fc": "Chrome 160 supports collecting and reporting details of enterprise-issued client certificates as part of its security signal pipeline on Windows, macOS, and Linux."
     }
   },
   {
@@ -95986,6 +97770,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-dc1e544f8be02f151d86b89c",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-contacts-merge",
+    "title": "연락처 패널에서 연락처 병합 (Desktop Snapshot, 첫 버전)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5e741bea5f99ae0ce0ffc803"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09T14:08:28+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-5e741bea5f99ae0ce0ffc803": [
+        "sr-1b3d35f683abddce07786fdc"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1b3d35f683abddce07786fdc": "[Contacts] First version of merging contacts: highlight contacts from the panel and right click to merge them (VB-93406)"
     }
   },
   {
@@ -101287,18 +103106,19 @@
     "title": "Set extension panel options for each tab",
     "aliases": [],
     "source_item_ids": [
-      "src-9a8070cafa726d61193f7a9b"
+      "src-9a8070cafa726d61193f7a9b",
+      "src-a58fac226bd2b09bf8844da4"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-19T23:00:00Z",
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
       "status": "in_period",
-      "basis": "publication",
-      "evidence_date": "2026-11-19T12:32:38+00:00",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09T14:08:28+00:00",
       "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
@@ -101309,7 +103129,13 @@
       "src-9a8070cafa726d61193f7a9b": [
         "sr-2e41d8ac684bdd9b5a553982",
         "sr-eb90fe4db9bebec7ea710b1e"
+      ],
+      "src-a58fac226bd2b09bf8844da4": [
+        "sr-9a5b21cda3e7aa91d3d87915"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-9a5b21cda3e7aa91d3d87915": "[Panels][Extensions] Keep extension side panels per tab (VB-133212)"
     }
   },
   {
@@ -101445,6 +103271,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-e7f5b31c49cb11676889b0f6",
+    "browser": "safari",
+    "canonical_key": "safari-webextension-activetab-page-scoped-content-scripts",
+    "title": "activeTab 권한 후 페이지 범위 콘텐츠 스크립트 주입 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-e13a0126aea615d4e29a4509"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e13a0126aea615d4e29a4509": [
+        "sr-a80b319b2475c4be247e188f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a80b319b2475c4be247e188f": "Added support for extensions to inject content scripts scoped to the page after an activeTab permission grant. ( [contact omitted] ) (135441786)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-e13a0126aea615d4e29a4509",
+        "revision_id": "sr-a80b319b2475c4be247e188f",
+        "value": "258"
+      }
     }
   },
   {
@@ -102688,6 +104556,7 @@
     "aliases": [],
     "source_item_ids": [
       "src-04e3916b55e8a51ad173f21e",
+      "src-70d03bb21de85d9fccd15177",
       "src-9a689408749a82b3f883654a",
       "src-aad1faf2445b7a43db7ed778"
     ],
@@ -102696,16 +104565,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-04",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-70d03bb21de85d9fccd15177": [
+        "sr-c0df98b36d65dc1884fde353"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c0df98b36d65dc1884fde353": "Chrome now supports Context-Aware Access (CAA) policy evaluation on desktop devices using Chrome Signal Sharing alone, with no Endpoint Verification (EV) extension installed."
     }
   },
   {
@@ -103180,18 +105057,19 @@
     "title": "관리자가 프로필 선택기 노출 제어",
     "aliases": [],
     "source_item_ids": [
-      "src-4317ce0be7f985aa5ce57ac2"
+      "src-4317ce0be7f985aa5ce57ac2",
+      "src-c387ebc11527fec3113d19c8"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-21T23:00:00Z",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-11-19",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -103201,7 +105079,13 @@
     "source_revision_ids": {
       "src-4317ce0be7f985aa5ce57ac2": [
         "sr-903f16710f43c74d0a677b30"
+      ],
+      "src-c387ebc11527fec3113d19c8": [
+        "sr-7e184e2c04492997a7784eb6"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-7e184e2c04492997a7784eb6": "ProfilePickerAvailability - Profile picker availability"
     }
   },
   {
@@ -103283,6 +105167,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-ec91965f2b4fc06415ec3486",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-radio-web-panel",
+    "title": "웹 패널에 Vivaldi Radio 추가 (Desktop Snapshot)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-7b8b76940774b62701f0cde7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09T14:08:28+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-7b8b76940774b62701f0cde7": [
+        "sr-87f7d376fa03a113e7f4396f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-87f7d376fa03a113e7f4396f": "[Panels] Add Vivaldi Radio to web-panel (VB-134200)"
     }
   },
   {
@@ -103764,6 +105683,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-edd761e2f6fdb808885b8ace",
+    "browser": "safari",
+    "canonical_key": "safari-js-nonextensible-private-fields",
+    "title": "확장 불가 객체에 private 필드·메서드 추가 거부",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ef73f06c7b4aab6567d51c3a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ef73f06c7b4aab6567d51c3a": [
+        "sr-1644e8ef2b4f7671992d28b9"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1644e8ef2b4f7671992d28b9": "Added support for non-extensible objects rejecting the addition of private fields and methods, matching the nonextensible-applies-to-private change. ( [contact omitted] ) (184474484)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-ef73f06c7b4aab6567d51c3a",
+        "revision_id": "sr-1644e8ef2b4f7671992d28b9",
+        "value": "258"
+      }
     }
   },
   {
@@ -107730,23 +109691,32 @@
       "src-9d553d48394c1a3f4cacae65",
       "src-9e0059c411bb3ef41920a17d",
       "src-a1720f1a4519cc7124279635",
-      "src-c1c9e8fe5a9425b8e79d2489"
+      "src-c1c9e8fe5a9425b8e79d2489",
+      "src-fd55207f8bac043d5a48d2ca"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-04",
+      "evidence_date": "2026-12-08",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-fd55207f8bac043d5a48d2ca": [
+        "sr-97993c4d41063d50e31dd0d3"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-97993c4d41063d50e31dd0d3": "In Chrome 154, the new APIs were made available to [Chrome Enterprise Trusted Testers]( and are now generally available in Chrome 160."
     }
   },
   {
@@ -108917,7 +110887,8 @@
     "title": "macOS PWA 코드 서명 끄기 정책 폐지",
     "aliases": [],
     "source_item_ids": [
-      "src-4f3c4a0b86f402fe321f23c0"
+      "src-4f3c4a0b86f402fe321f23c0",
+      "src-8e8ae0d4eac0bdde05b66413"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
@@ -108925,10 +110896,14 @@
     "source_revision_ids": {
       "src-4f3c4a0b86f402fe321f23c0": [
         "sr-b34d8f901818b9556f76a337"
+      ],
+      "src-8e8ae0d4eac0bdde05b66413": [
+        "sr-516cbaeb7c0a1294112c8140"
       ]
     },
     "source_revision_excerpts": {
-      "sr-b34d8f901818b9556f76a337": "AdHocCodeSigningForPWAsEnabled - Native application signing during Progressive Web Application installation (obsolete)"
+      "sr-b34d8f901818b9556f76a337": "AdHocCodeSigningForPWAsEnabled - Native application signing during Progressive Web Application installation (obsolete)",
+      "sr-516cbaeb7c0a1294112c8140": "AdHocCodeSigningForPWAsEnabled - Native application signing during Progressive Web Application installation (obsolete)"
     },
     "feature_facts": {
       "channel": {
@@ -108951,11 +110926,11 @@
     },
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-03",
-      "cutoff": "2026-12-03T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-12-01",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -110171,6 +112146,48 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-fc2a2f89d905a64d78d3fb0e",
+    "browser": "safari",
+    "canonical_key": "safari-css-scroll-snap-margin-alias-removal",
+    "title": "scroll-snap-margin-* 속성 별칭 제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f197e41dc1e6c62d8819ea57"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f197e41dc1e6c62d8819ea57": [
+        "sr-7ac6b2e1ff346a986ada894c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7ac6b2e1ff346a986ada894c": "Removed the scroll-snap-margin-* property aliases, which no other browser supports. ( [contact omitted] ) (192754946)"
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-f197e41dc1e6c62d8819ea57",
+        "revision_id": "sr-7ac6b2e1ff346a986ada894c",
+        "value": "258"
+      }
     }
   },
   {
@@ -111512,6 +113529,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-feb0baec45975916a5844ef0",
+    "browser": "edge",
+    "canonical_key": "edge-policy-blueprint-gwa-availability",
+    "title": "관리자가 Interactive Brief 가용성을 제어하는 정책",
+    "aliases": [],
+    "source_item_ids": [
+      "src-112d693da73fce59dd2d4725"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-08",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-112d693da73fce59dd2d4725": [
+        "sr-82ddc2b9a01c649477de8cab"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-82ddc2b9a01c649477de8cab": "BlueprintGWAAvailability - Control Interactive Brief availability"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-feb290ce138d5a0f4f3cbf03",
     "browser": "chrome",
     "canonical_key": "chromestatus:5746559209701376",
@@ -112595,9 +114647,10 @@
     "feature_id": "opera-vertical-tabs-autohide",
     "browser": "opera",
     "canonical_key": "opera-vertical-tabs-autohide",
-    "title": "Opera 141 Developer에서 세로 탭 자동 숨김 기본 켜짐",
+    "title": "세로 탭 자동 숨김",
     "aliases": [],
     "source_item_ids": [
+      "src-d42d4450f487cf4374e53430",
       "src-legacy-afe124189f7c8a9cca6bad78",
       "src-legacy-ebd186f60e656840ae23e9c4"
     ],
@@ -112608,16 +114661,36 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-12-06",
+      "cutoff": "2026-12-13T10:00:00+09:00",
       "status": "in_period",
-      "basis": "legacy_event",
-      "evidence_date": "2026-11-09",
-      "precision": "day",
+      "basis": "item_change",
+      "evidence_date": "2026-12-07T11:00:05+00:00",
+      "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-d42d4450f487cf4374e53430": [
+        "sr-9c782aa13da3ebe552fde41a"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-9c782aa13da3ebe552fde41a": "Vertical tabs autohide ( #vertical-tabs-autohide ) Love vertical tabs but want more room for the page? The tab strip can now hide itself when you aren’t using it and come back when you need it."
+    },
+    "feature_facts": {
+      "version": {
+        "source_item_id": "src-d42d4450f487cf4374e53430",
+        "revision_id": "sr-9c782aa13da3ebe552fde41a",
+        "value": "142"
+      },
+      "channel": {
+        "source_item_id": "src-d42d4450f487cf4374e53430",
+        "revision_id": "sr-9c782aa13da3ebe552fde41a",
+        "value": "stable_browser_early_preview_feature"
+      }
     }
   },
   {
