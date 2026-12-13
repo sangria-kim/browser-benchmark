@@ -41,4 +41,6 @@ For each daily run, record a separate status for every browser in the daily scop
 
 For every browser update investigation, including daily, weekly and user-requested work, update [the collection status table](reports/collection-status.md) and link it in the results PR. Follow the date and retry rules in [the collection policy](docs/collection-policy.md#조사-완료표와-pr). Count a browser as failed only if its investigation started and did not finish. Append one result line in the same report for every investigation, even if the table stays the same. Include that change in the results PR.
 
+Before retrying a failed source or changing its parser, check the [collection recovery history](docs/collection-recovery/README.md). Append reproducible public-source failure, retry, and verified fix summaries there in sequence. Keep raw logs and private inputs outside the repository.
+
 After you validate the feature catalog and its evidence, record the investigation result in the table. Internal transfer preparation, packaging, import, synchronization and downstream analysis belong to the consumer. Preserve existing historical records and links.
