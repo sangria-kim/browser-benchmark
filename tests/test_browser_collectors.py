@@ -1177,6 +1177,61 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
         self.assertFalse(state['pagination_exhausted'])
         self.assertTrue(any('different lists' in item['reason'] for item in state['errors']))
 
+    def test_vivaldi_category_class_cannot_hide_an_unrecognized_article(self):
+        # Regression for the PR #75 review: the post-categories exemption
+        # covered every link under that class, so an in-window article in
+        # an unrecognized block passed as complete once the class was added.
+        s = source('vivaldi-desktop')
+        recent, hidden = (self.article_url(s, n) for n in ('recent', 'hidden'))
+        base = self.archive(s, 1, [(recent, '2026-12-05')], columns=True).text()
+        for label, block in (
+                ('plain block', '<div class="latest-extra"><h2><a href="' + hidden + '">Hidden</a></h2></div>'),
+                ('category class block', '<div class="post-categories"><h2><a href="' + hidden + '">Hidden</a></h2></div>'),
+                ('category class list', '<ul class="post-categories"><li><h2><a href="' + hidden + '">Hidden</a></h2></li></ul>')):
+            with self.subTest(block=label):
+                html = base.replace('</main>', block + '</main>', 1)
+                state, _ = self.weekly(s, {s['url']: response(s['url'], html),
+                                           recent: self.article(recent)})
+                self.assertEqual('partial', state['status'])
+                self.assertNotIn(hidden, self.transport.calls)
+                self.assertTrue(any('outside the recognized cards' in item['reason']
+                                    for item in state['errors']))
+
+    def test_vivaldi_article_url_inside_card_categories_still_fails(self):
+        # The exemption is for confirmed category URLs only. An article
+        # URL under post-categories inside a recognized card is not one.
+        s = source('vivaldi-desktop')
+        recent, hidden = (self.article_url(s, n) for n in ('recent', 'hidden'))
+        html = self.archive(s, 1, [(recent, '2026-12-05')], columns=True).text()
+        html = html.replace('https://vivaldi.com/blog/desktop/updates/', hidden, 1)
+        state, _ = self.weekly(s, {s['url']: response(s['url'], html),
+                                   recent: self.article(recent)})
+        self.assertEqual('partial', state['status'])
+        self.assertNotIn(hidden, self.transport.calls)
+        self.assertTrue(any('outside the recognized cards' in item['reason']
+                            for item in state['errors']))
+
+    def test_vivaldi_confirmed_category_links_inside_cards_pass(self):
+        # Category archives confirmed on the live desktop list on
+        # 2026-12-13. Each one matches the article pattern and must pass
+        # only from post-categories inside a recognized card.
+        s = source('vivaldi-desktop')
+        recent, old, confirm = (self.article_url(s, n) for n in ('recent', 'old', 'confirm'))
+        html = self.archive(s, 1, [(recent, '2026-12-05'), (old, '2026-11-27')],
+                            next_number=2, columns=True).text()
+        html = html.replace('https://vivaldi.com/blog/desktop/updates/',
+                            'https://vivaldi.com/blog/desktop/snapshots/', 1)
+        html = html.replace('https://vivaldi.com/blog/desktop/updates/',
+                            'https://vivaldi.com/blog/news/', 1)
+        state, rows = self.weekly(s, {
+            s['url']: response(s['url'], html),
+            s['url'] + 'page/2/': self.archive(s, 2, [(confirm, '2026-11-26')],
+                                               next_number=3, columns=True),
+            recent: self.article(recent)})
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([], state['errors'])
+        self.assertEqual({recent}, {row['evidence']['url'] for row in rows})
+
     def test_opera_mobile_and_news_stop_at_the_confirmed_boundary(self):
         # Their WordPress pagination keeps serving empty pages past the last
         # post (mobile 31+, news 57+ on 2026-12-13). The dated latest list
@@ -1207,6 +1262,49 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
         self.assertEqual('partial', state['status'])
         self.assertFalse(state['pagination_exhausted'])
         self.assertTrue(state['errors'])
+
+    def test_opera_backfill_stops_at_the_confirmed_boundary(self):
+        # Manual backfill since 2026-01-01 must not follow next links into
+        # the empty tail pages (mobile 31+, news 57+ on 2026-12-13). The
+        # boundary page plus one whole confirmation page before the lower
+        # bound end pagination; the empty page is never requested.
+        for sid in ('opera-mobile', 'opera-news'):
+            with self.subTest(source=sid):
+                s = source(sid)
+                recent, old, confirm = (self.article_url(s, n) for n in ('recent', 'old', 'confirm'))
+                mapping = {s['url']: self.archive(s, 1, [(recent, '2026-11-10'), (old, '2025-12-20')],
+                                                  next_number=2),
+                           s['url'] + 'page/2/': self.archive(s, 2, [(confirm, '2025-12-10')],
+                                                              next_number=3),
+                           recent: self.article(recent, day='2026-11-10')}
+                state, records = CollectorsTest.collect(self, s, mapping, since='2026-01-01')
+                self.assertEqual('complete', state['status'])
+                self.assertEqual([], state['errors'])
+                self.assertTrue(state['pagination_exhausted'])
+                self.assertNotIn(s['url'] + 'page/3/', self.transport.calls)
+                self.assertEqual('confirmed_before_since', state['archive_boundary']['termination'])
+                self.assertEqual(s['url'], state['archive_boundary']['boundary_page'])
+                self.assertEqual(s['url'] + 'page/2/', state['archive_boundary']['confirmation_page'])
+                self.assertEqual({recent}, {row['evidence']['url'] for row in records})
+
+    def test_opera_backfill_empty_tail_fails_without_a_boundary(self):
+        # An empty page reached before any boundary evidence is still a
+        # failure, not a list end.
+        for sid in ('opera-mobile', 'opera-news'):
+            with self.subTest(source=sid):
+                s = source(sid)
+                recent = self.article_url(s, 'recent')
+                empty = ('<html><body><div id="opera"><div class="posts-wrapper"></div></div>'
+                         '<nav class="pagination"><a class="next page-numbers" href="'
+                         + s['url'] + 'page/3/">Next</a></nav></body></html>')
+                mapping = {s['url']: self.archive(s, 1, [(recent, '2026-11-10')], next_number=2),
+                           s['url'] + 'page/2/': response(s['url'] + 'page/2/', empty),
+                           recent: self.article(recent, day='2026-11-10')}
+                state, _ = CollectorsTest.collect(self, s, mapping, since='2026-01-01')
+                self.assertEqual('partial', state['status'])
+                self.assertFalse(state['pagination_exhausted'])
+                self.assertTrue(any('No registered document links in index' in item['reason']
+                                    for item in state['errors']))
 
     def test_nonrolling_collection_keeps_existing_pagination_behavior(self):
         s = source('vivaldi-desktop')

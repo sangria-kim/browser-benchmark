@@ -456,6 +456,20 @@ def links(tree, base):
                 yield url, n.text(), n
 
 
+# Vivaldi category archives linked from post-categories inside desktop
+# cards. They match the article URL pattern, so only these confirmed
+# taxonomy URLs may skip the registered-link coverage check, and only
+# inside a recognized card. Checked on /blog/desktop/ pages 1-12 on
+# 2026-12-13. A new category must fail coverage until it is confirmed
+# and added here; it must not silently hide an article link.
+VIVALDI_CATEGORY_URLS = frozenset({
+    'https://vivaldi.com/blog/desktop/releases/',
+    'https://vivaldi.com/blog/desktop/snapshots/',
+    'https://vivaldi.com/blog/desktop/updates/',
+    'https://vivaldi.com/blog/news/',
+})
+
+
 def rolling_archive_cards(tree, base, source_id, pattern):
     """Read one recognized latest-post list, never a showcase or sidebar.
 
@@ -522,13 +536,27 @@ def rolling_archive_cards(tree, base, source_id, pattern):
         # A sticky post is still a candidate, but cannot prove chronological
         # order or the lower boundary of the ordinary latest-post list.
         result.append((targets[0][0], targets[0][1], not card.has_class('sticky')))
+    card_ids = {id(card) for card in cards}
+
+    def confirmed_category(node, url):
+        # Only a confirmed Vivaldi category URL, linked from a
+        # post-categories element inside a recognized card, is taxonomy.
+        # The same class anywhere else, or any other URL under it, still
+        # needs card coverage so a hidden article cannot pass as complete.
+        if source_id != 'vivaldi-desktop' or url not in VIVALDI_CATEGORY_URLS:
+            return False
+        in_categories = False
+        for parent in node.ancestors():
+            if id(parent) in card_ids:
+                return in_categories
+            if parent.has_class('post-categories'):
+                in_categories = True
+        return False
+
     for url, _, node in links(check_root, base):
         # New card markup inside the known list must not escape coverage.
         # Outside that list, retain Vivaldi's existing title-link check.
-        # Vivaldi category links inside a recognized card match the article
-        # pattern. They are taxonomy, not a hidden article; any other
-        # registered link still needs card coverage.
-        if any(parent.has_class('post-categories') for parent in node.ancestors()):
+        if confirmed_category(node, url):
             continue
         if (pattern.fullmatch(url) and not outside(node)
                 and (list_root in node.ancestors()
