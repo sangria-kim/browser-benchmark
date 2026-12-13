@@ -16,4 +16,4 @@
 
 - 2026-12-13 주간 대조: [01 최초 실패](2026-12-13-weekly/01-failure.md) → [02 재시도 및 보완 검증](2026-12-13-weekly/02-recheck.md)
 
-- 2026-12-13 후속: [03 PR #75 이후 남은 문제와 검증 기준](2026-12-13-weekly/03-pr75-open-items.md)
+- 2026-12-13 후속: [03 PR #75 이후 남은 문제와 검증 기준](2026-12-13-weekly/03-pr75-open-items.md) → [04 수정 및 재검증](2026-12-13-weekly/04-pr75-followup.md) → [05 Opera 종료 조건 보완](2026-12-13-weekly/05-pr77-opera-boundary.md)
