@@ -67,9 +67,11 @@
       "collected_feature_count": null
     },
     "edge": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "0e52a17517f89aa6ee23f82153fd4658e76e2e1995a85985b4432d65c218d65f",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
     },
     "firefox": {
       "status": "incomplete",
@@ -77,9 +79,48 @@
       "collected_feature_count": null
     },
     "opera": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "437441a2b97bf569ca4062ccddc5f1d1586cb302215c1f54ce1815d9ed287b60",
+      "effects": [
+        {
+          "feature_id": "feature-39857ad0b62ea65c852de6c5",
+          "source_id": "opera-desktop",
+          "item": "src-412b995d7221096d0d6be1eb",
+          "revision": "sr-620bdcb5471cbeed9efa1286",
+          "snapshot": "746f62f4dceabf9d1a8936a8cac21e04985a887d83c305071ee2c258aab49c9e",
+          "quote": "1e1faae22255dfc12bba0f965c6e4e8b82b8e82c155b970d12f3525378f70ef2",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-3e65ff6a3c42523dabb8e8cc",
+          "source_id": "opera-desktop",
+          "item": "src-37ccfd84f35262965e2f91de",
+          "revision": "sr-df0b34afcb18275ae3cd9dfe",
+          "snapshot": "f8fbf4bcb296a70ce4796b1ffab0ae17ed04c4c442645671bbde6f863bf850c2",
+          "quote": "f1db787b49ed6add78b13377d79a4036392891904e941067f57a69371f0c44c2",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6cf2f63c3f90459cd3686c66",
+          "source_id": "opera-news",
+          "item": "src-053cfaae78da2713421bff31",
+          "revision": "sr-0914005871a34294504341e7",
+          "snapshot": "039eee022952acdac74982fa29a4d9f45f5a50c1ef06e3a981ee231fe530ed7d",
+          "quote": "3484c479201d0f3f4f78e6db0928368bcf77f875e67bb4f9f962f901093aece2",
+          "changed": true
+        },
+        {
+          "feature_id": "opera-vertical-tabs-autohide",
+          "source_id": "opera-desktop",
+          "item": "src-d42d4450f487cf4374e53430",
+          "revision": "sr-9c782aa13da3ebe552fde41a",
+          "snapshot": "f51f59fa6c893c08c54b4e899b8aaf61c2aa34d89b7c4a8974a1abb1ee46da77",
+          "quote": "8c44e58b43abaf9cbc7315c9b2c224eee57a1117d14438c791b7c51010efe775",
+          "changed": true
+        }
+      ],
+      "change_count": 4,
+      "collected_feature_count": 4
     },
     "safari": {
       "status": "incomplete",
@@ -87,9 +128,75 @@
       "collected_feature_count": null
     },
     "vivaldi": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "895c5a39b87c45bc3565155826c433a768905cc474978ee416eb84286b0d5fea",
+      "effects": [
+        {
+          "feature_id": "feature-58d4fc2660dd79da6e5d2b5c",
+          "source_id": "vivaldi-desktop",
+          "item": "src-6926367dddd77ad682b3da94",
+          "revision": "sr-ee1f20ff860be9c506c9ed64",
+          "snapshot": "87447d62010577055869e17532419e3b2592295283f9ed6eebc0901c9a0a12e0",
+          "quote": "d679baeb5f7d154547f144de38261a7189a88ee7d061df5022cfcf718d7664b2",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6cd4174032af3118d979e83c",
+          "source_id": "vivaldi-desktop",
+          "item": "src-086e2b75393786d8f6ed296c",
+          "revision": "sr-9de6e15cd92707f3b5de03c2",
+          "snapshot": "ebf9956b9fd539b9586c3d176baba8aa91a0cdf1fa579dfc5f9e214e9aac976f",
+          "quote": "b10281af9b11928cd64e5e777fca16f27d7159a7696678efe2bd5cc46fc8de5f",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-d7a9427a529ef5b114f51ad6",
+          "source_id": "vivaldi-ios",
+          "item": "src-7ebfcd66cd69631a7a2d6214",
+          "revision": "sr-2cabd86a9513491befa123ff",
+          "snapshot": "ca0ae8aad2d5ab937850de591dbc4524679ea8e59b77d47b53c9761d14004873",
+          "quote": "c096948a535017af47ba4d0dcfeae0cf5aeff5cf8b4bec2e13061db14b6ab3cd",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-d7a9427a529ef5b114f51ad6",
+          "source_id": "vivaldi-desktop",
+          "item": "src-8814a5af659e50ef5a8f7d96",
+          "revision": "sr-5cbb7b717247c682ee49336e",
+          "snapshot": "1e143908a538afed8b6d86a142e24594a74a75c0d5181dde2186b4033dcd3232",
+          "quote": "630e13078d9a76e45f704c61c19cc98ce42d262a408b56627cbad5a0ddc25a57",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-dc1e544f8be02f151d86b89c",
+          "source_id": "vivaldi-desktop",
+          "item": "src-5e741bea5f99ae0ce0ffc803",
+          "revision": "sr-1b3d35f683abddce07786fdc",
+          "snapshot": "9f2b40f4875f8b620f60fe4fc476ef4bac192f324c88cd6d8794c0e7ed2c853d",
+          "quote": "e1e62ae8cc2b26bc0a072e9a1f0b223152c62ebe9ce7897c57d30c7e0bd66811",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e780b7c0f3efbce2f71d656b",
+          "source_id": "vivaldi-desktop",
+          "item": "src-a58fac226bd2b09bf8844da4",
+          "revision": "sr-9a5b21cda3e7aa91d3d87915",
+          "snapshot": "c866377b7e8f38350f4ae0e370fdfeed60c6cd6adfdc7206d591574c7defe110",
+          "quote": "3be3cf8694c2fab7993dde01f3bff7f98ce398078c9539c20138cc794a199268",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-ec91965f2b4fc06415ec3486",
+          "source_id": "vivaldi-desktop",
+          "item": "src-7b8b76940774b62701f0cde7",
+          "revision": "sr-87f7d376fa03a113e7f4396f",
+          "snapshot": "e86494ccea29e0e7c8b6931891c2efa4876bc9f2f4f497fbf39bfadb6ed20453",
+          "quote": "c07716eea169a3f8bd7540b0027cfa5cc8550165aa8215df1af9d0856acb0073",
+          "changed": true
+        }
+      ],
+      "change_count": 6,
+      "collected_feature_count": 6
     },
     "whale": {
       "status": "complete",
@@ -99,5 +206,5 @@
       "collected_feature_count": 0
     }
   },
-  "checksum": "053b570b00439b501caed0f32d11ed4ca01a8026fc44cfb792fda1cb3a87f1ac"
+  "checksum": "d3ef50064efb6a8e5dbf47b0847e5cdea9d1456b8e4c17a6924b862a0819fe34"
 }
