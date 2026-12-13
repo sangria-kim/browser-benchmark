@@ -1176,6 +1176,7 @@
     "title": "FedCM passive 로그인에서 처음 정보를 공유하는 계정의 동의 화면을 bubble에서 modal로 옮겨 IdP의 계정관리·개인정보처리방침·약관 링크를 보여줍니다. 기존 재방문 계정은 원래 흐름을 유지합니다.",
     "aliases": [],
     "source_item_ids": [
+      "src-db5f43c8ce6d77f4bf2af171",
       "src-legacy-8275ef206549bf41380c0a66",
       "src-legacy-861674624156d66be8f229d1",
       "src-legacy-cee1e6b6960f5ebadb43462e",
@@ -1189,16 +1190,24 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
-      "status": "unknown",
-      "basis": "unknown",
-      "evidence_date": null,
-      "precision": "unknown",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-02",
+      "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "No supported item date."
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-db5f43c8ce6d77f4bf2af171": [
+        "sr-205d3a2184aa958f806c36bc"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-205d3a2184aa958f806c36bc": "Chrome status: Proposed. Identity providers can provide their privacy policy, terms of service, and account management URLs, and the browser links to them on the sign-up screen for Desktop and Android."
     }
   },
   {
@@ -4240,6 +4249,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-04d39cedf8b4b427de5e45ac",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5168812180766720",
+    "title": "확장 프로그램 사이트별 접근 토글과 chrome.permissions.addHostAccessRequest API 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-23eb873784bf502e4102fc15"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-03",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-23eb873784bf502e4102fc15": [
+        "sr-f755f0dec1ee1fa4f097748b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f755f0dec1ee1fa4f097748b": "Chrome status: Proposed. This launch redesigns the Extensions toolbar menu so users can turn extension site access on or off per site, and adds the chrome.permissions.addHostAccessRequest API. Existing enterprise extension policies (ExtensionSettings, ExtensionInstallForcelist, policy-blocked hosts) remain authoritative: users can't change site access for admin-installed extensions or on policy-blocked sites, consistent with what we approved for Phase 3a (launch/4512317)."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-04d48aa795207486227b46be",
     "browser": "chrome",
     "canonical_key": "chromestatus:5111042975465472",
@@ -4263,6 +4307,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-04e7f24f7430e3f891578594",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5113572475666432",
+    "title": "Chrome 160 온디바이스 AI 설정 페이지 신설",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0733b75508d82f59a5fb2b98"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-0733b75508d82f59a5fb2b98": [
+        "sr-57c48d5caa817ec0aacbbe6d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-57c48d5caa817ec0aacbbe6d": "Starting in Chrome 160, Chrome introduces a new **On-device AI settings** page `chrome://settings/ai` that gives users transparency into the generative AI models stored on their device and lets them turn off on-device AI or remove individual models at any time."
     }
   },
   {
@@ -5067,6 +5146,46 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-06b7d1fda7381a140a221c69",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5149597570826240",
+    "title": "Android 음성 검색에 Google 앱 Voice Plate UI 사용 제안 (Chrome 160 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1ad08425a17d104f08b1bd94",
+      "src-b802f9360bf39a9c9cc21fe8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-1ad08425a17d104f08b1bd94": [
+        "sr-9dfd37dfb91d07e354ef7b22"
+      ],
+      "src-b802f9360bf39a9c9cc21fe8": [
+        "sr-9f7ca52c2348d5af1544ee33"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-9dfd37dfb91d07e354ef7b22": "Chrome status: Proposed. Chrome milestones: Android 160. Chrome on Android is updating its Omnibox and New Tab Page voice search experience to invoke the Google App's Voice Plate UI for speech transcription when Google is the default search engine and the Google App is available, replacing the legacy Android system speech recognizer dialog. Existing enterprise controls continue to apply: the AudioCaptureAllowed policy governs both the new and legacy voice search flows, so no new policy is required.",
+      "sr-9f7ca52c2348d5af1544ee33": "Chrome status: Proposed. Chrome milestones: Android 160. Updates the Omnibox and New Tab Page voice search experience on Chrome for Android to invoke the Google App's Voice Plate UI for speech transcription when Google is the default search engine and the Google App is available. Replaces the legacy Android system speech recognizer dialog for that flow while keeping existing enterprise controls intact. The AudioCaptureAllowed policy continues to govern voice search without requiring a new policy."
     }
   },
   {
@@ -8016,6 +8135,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-0db31f39227bf8b9883a8183",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5195921611685888",
+    "title": "공유 워커에서 전용 워커 시작 제안 (Chrome 163 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0596c7cbe12faf238d41f7c0"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-12",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-0596c7cbe12faf238d41f7c0": [
+        "sr-90b59bbe00286d5ec9605a3c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-90b59bbe00286d5ec9605a3c": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163, WebView 163. A shared worker can use new Worker() to start a dedicated worker. This lets two tabs share a worker that delegates expensive tasks to a child. If one tab closes, the other can keep using the same child worker. This applies to classic and module workers."
     }
   },
   {
@@ -11260,6 +11414,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-168eeaacafe9ee5b36d7ed07",
+    "browser": "safari",
+    "canonical_key": "safari-unload-event-removal",
+    "title": "unload 이벤트 지원 제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-93af02243d1d090be900e27e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-93af02243d1d090be900e27e": [
+        "sr-8e68006d77aa8ea0a1339201"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8e68006d77aa8ea0a1339201": "Removed support for the unload event. ( [contact omitted] ) (191974522)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-16b3c688e067ab47035a8c58",
     "browser": "chrome",
     "canonical_key": "chromestatus:5669602927312896",
@@ -12669,6 +12858,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-1a23d3681726d8a38e8cc20e",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-skill-virustotal-scan",
+    "title": "Gemini in Chrome 스킬 저장 전 VirusTotal 검사",
+    "aliases": [],
+    "source_item_ids": [
+      "src-aae6c9d02f763a1363607563"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-aae6c9d02f763a1363607563": [
+        "sr-a68b82dbc34554967c81fc37"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a68b82dbc34554967c81fc37": "To keep users safe, before skills are saved they’re scanned by VirusTotal for malicious behavior, like prompt injection, and for links to known malware, malicious domains, or phishing sites."
     }
   },
   {
@@ -14810,6 +15034,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-1ecd27a511e6fa1ccb4d7432",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5077578619682816",
+    "title": "Chrome 웹 스토어 아이콘 URL 임시 서명 링크 전환 예고 (2027년 1월~)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4b477da5944cce9ecb9bf4a7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4b477da5944cce9ecb9bf4a7": [
+        "sr-7a2ed0f472fde94c27ee423f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7a2ed0f472fde94c27ee423f": "Starting no earlier than January 2027, Chrome Web Store item icon URLs returned by the [Chrome Management API]( will change from permanent links on `lh3.googleusercontent.com` to temporary signed links on `chromewebstore.fife.usercontent.google.com`."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-1ed4c1757f2fdc563286906e",
     "browser": "chrome",
     "canonical_key": "chromestatus:5729005244252160",
@@ -15636,6 +15895,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-20ea888e075c96128bd4db3a",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-skill-reference-files",
+    "title": "Gemini in Chrome 스킬에 참조 파일 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5b7b46482aa24d3c423fe68f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-5b7b46482aa24d3c423fe68f": [
+        "sr-4f1b8f977f4186c1636e0481"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-4f1b8f977f4186c1636e0481": "Now you can add reference files to a skill alongside your instructions, so Gemini can draw on that context without a long prompt."
     }
   },
   {
@@ -25361,6 +25655,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-36a6437337396179184c5704",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:6259062047113216",
+    "title": "CSS 타임라인 이름을 기본 전역 범위로 변경 제안 (Chrome 161 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-629b614c913b541220cad7da"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-629b614c913b541220cad7da": [
+        "sr-8c0bac91824e00dc88ed3ff1"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8c0bac91824e00dc88ed3ff1": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The currently shipped blink Implementation does not fully follow the spec. The CSS working group resolved to make names global by default along with steps for resolving conflicts. RESOLVED: change timeline scoping to be global by default (like anchor names), and have triggers do the same RESOLVED: change timeline clash resolution to use last in tree order RESOLVED: When multiple elements declare clashing trigger names, the last in tree order wins (matching anchorpos and now timelines) RESOLVED: if a name is multiple in one property, last wins; if a name is defined by both event and timeline, event wins (because it's alphabetically earlier) These issues have been resolved as part of Interop 2026 for scroll-animations, where the implementation is behind a flag (CSSTimelineScopeGlobal) that is currently marked experimental. This feature has a dependency on tree-scoping timeline names ( which is also behind an experimental flag (CSSTreeScopedScrollTimeline)."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-36a8772fa85e022b182a9ab5",
     "browser": "chrome",
     "canonical_key": "chrome-enterprise:5376006333530112",
@@ -28292,6 +28621,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-3e162cea009912c4a2ff9c48",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5143730880380928",
+    "title": "SVG <mpath>가 기본 도형 요소 참조 가능하도록 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-75c4c59af1d462be92dc2212"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-12",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-75c4c59af1d462be92dc2212": [
+        "sr-da95fd245d494c11c3abb05c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-da95fd245d494c11c3abb05c": "Chrome status: Proposed. The href of an SVG <mpath> element can reference any shape element (<circle>, <ellipse>, <line>, <polygon>, <polyline>, <rect>), not only <path>. An <animateMotion> with such an <mpath> moves its target along the shape's equivalent path. Until now Chrome only resolved <path> targets, so an <mpath> pointing at another shape did not define a motion path."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-3e367082b5e8c6d7fd4b1e7e",
     "browser": "chrome",
     "canonical_key": "chromestatus:4680129030651904",
@@ -29062,6 +29426,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-3fe5c657e41a37f838f284ad",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5122368753238016",
+    "title": "HTML 이미지 미리보기(Image Preview) 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ea4890498949769507b38b49"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-04",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-ea4890498949769507b38b49": [
+        "sr-2250a6f5914df054f210b115"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-2250a6f5914df054f210b115": "Chrome status: Proposed. Image Preview lets a page provide a lightweight preview while its main image loads. The browser replaces the preview when the main image would normally be displayed. If the main image is ready first, it skips the preview. The browser manages this lifecycle instead of requiring site-specific code."
     }
   },
   {
@@ -31608,6 +32007,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-46134ead82eeca6e86da86bb",
+    "browser": "safari",
+    "canonical_key": "safari-webextension-extension-types",
+    "title": "웹 확장 extensionTypes 네임스페이스 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8ed925fb765e78cfcb24d06a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8ed925fb765e78cfcb24d06a": [
+        "sr-83363f78f58d68a2ad3c9758"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-83363f78f58d68a2ad3c9758": "Added support for the extensionTypes namespace in Web Extensions, including the types Safari supports such as ImageFormat , RunAt , and CSSOrigin . ( [contact omitted] ) (192093972)"
     }
   },
   {
@@ -35367,6 +35801,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-4e825c70d453e228273ef785",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5115878401245184",
+    "title": "Chrome 160 iOS·iPadOS 기업 워터마크 보호",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1d4334460c8d6ec61e47301e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-1d4334460c8d6ec61e47301e": [
+        "sr-b605eca350f0b9b6377960a4"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b605eca350f0b9b6377960a4": "Starting in Chrome 160 on iOS and iPadOS, admins can apply a custom watermarking layer to web pages that contain sensitive data."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-4e85f56c20dc0ab134ff2b5c",
     "browser": "chrome",
     "canonical_key": "chromestatus:5111031684399104",
@@ -35745,6 +36214,7 @@
     "title": "CSS white-space-trim 지원",
     "aliases": [],
     "source_item_ids": [
+      "src-4d58d5fea67f885f572df5a3",
       "src-6ce891822f9ce5f8460d9ae7"
     ],
     "event_ids": [],
@@ -35752,12 +36222,12 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
-      "basis": "publication",
-      "evidence_date": "2026-12-07",
-      "precision": "day",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
@@ -35766,10 +36236,14 @@
     "source_revision_ids": {
       "src-6ce891822f9ce5f8460d9ae7": [
         "sr-08f4d84213e5ddcf245a5c54"
+      ],
+      "src-4d58d5fea67f885f572df5a3": [
+        "sr-c39f65400a5f4b1cc3af0bf9"
       ]
     },
     "source_revision_excerpts": {
-      "sr-08f4d84213e5ddcf245a5c54": "Added support for the white-space-trim property. (182751076)"
+      "sr-08f4d84213e5ddcf245a5c54": "Added support for the white-space-trim property. (182751076)",
+      "sr-c39f65400a5f4b1cc3af0bf9": "Added support for white-space-trim: discard-inner on block containers. ( [contact omitted] ) (192688807)"
     }
   },
   {
@@ -35996,6 +36470,7 @@
     "title": "DLP copy prevention trigger",
     "aliases": [],
     "source_item_ids": [
+      "src-179a375a610a8a6ab0ffad74",
       "src-251f1173d25e30a7656cbac1",
       "src-565dd33b1fb8f7fc31de9273",
       "src-716a3c4f148f2bffc7575661",
@@ -36010,16 +36485,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-04",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-179a375a610a8a6ab0ffad74": [
+        "sr-8d34f6e4fb690709f31006c7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8d34f6e4fb690709f31006c7": "Chrome Enterprise Premium introduces a new rule trigger for the copy content action for [Data Loss Prevention]( (DLP)."
     }
   },
   {
@@ -37796,6 +38279,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-5310c831f5468fee081bd9d0",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:6207492391567360",
+    "title": "Chrome 160 데스크톱 탭 포커스",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2366e50b52ad07843a70bf19"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-2366e50b52ad07843a70bf19": [
+        "sr-ebc78f0654d3ca0cb4fd9753"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-ebc78f0654d3ca0cb4fd9753": "Starting in Chrome 160 on desktop, users can use **Tab Focus** to reduce visual clutter and stay focused on multi-step workflows without closing their other open tabs."
     }
   },
   {
@@ -40974,6 +41492,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-5b0b407c5acaefe5f433a91f",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5108483996385280",
+    "title": "RTCSessionDescriptionInit.type 필수화 제안 (Chrome 162 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-112ab8e39230913dfdea5350"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-112ab8e39230913dfdea5350": [
+        "sr-03ea5fc3fdd73907349adb1a"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-03ea5fc3fdd73907349adb1a": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. The RTCSessionDescriptionInit.type must be required according to the WebRTC spec, but it is optional in Blink. As part of Interop 2026, we want to make it required to align with the spec and all other major browser engines. Since required-ness cannot be controlled via WebIDL we have implemented it in C++ and guard it with a Runtime Enabled Feature that should act as a kill switch once we ship the change. Arguably, this can also be seen as a bug fix guarded by a kill switch."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-5b25db046eb39c1815101dc4",
     "browser": "chrome",
     "canonical_key": "chromestatus:6548327782940672",
@@ -41604,6 +42157,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-5cb555525faa35eef02b690b",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:6213843624787968",
+    "title": "RTCIceCandidatePair를 사전 객체에서 인터페이스로 전환 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2d364ffd40e7d6a8499a6a3d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-03",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-2d364ffd40e7d6a8499a6a3d": [
+        "sr-7677cb307a44d110792a0ca2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7677cb307a44d110792a0ca2": "Chrome status: Proposed. Converts RTCIceCandidatePair from a plain dictionary object to an interface with stable object identity. Repeated calls to RTCIceTransport.getSelectedCandidatePair() now return the same RTCIceCandidatePair instance while the selected pair is unchanged, enabling direct equality comparisons (===) and instanceof checks across calls and with upcoming ICE candidate pair events. Because local and remote are now prototype getters rather than own properties, Object.keys() returns an empty array and JSON.stringify() returns \"{}\" when called on an RTCIceCandidatePair."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-5cb56a27858f87ef0fc14f65",
     "browser": "chrome",
     "canonical_key": "chromestatus:5688366657961984",
@@ -41870,6 +42458,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-5d57f611b0fb12f2d354b1fe",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5097864555528192",
+    "title": "애니메이션 타임라인 이름의 트리 범위 매칭 제안 (Chrome 161 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c92e213e16f8fa263f389899"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-c92e213e16f8fa263f389899": [
+        "sr-1620f5ebba9f40920c8de07d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1620f5ebba9f40920c8de07d": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The blink implementation of name matches was based on the flat tree. The CSS working group resolved to make it loosely matched (tree-scope based). The rationale is to be consistent with name scoping rules for other features like view transitions, and to reduce opportunities for leaking shadow DOM internals. This was fixed as part of Interop 2026 for scroll-driven animations, but remains behind the experimental flag CSSTreeScopedScrollTimeline. Scroll-driven animations now ship on Firefox and Safari with tree-scoped timelines. There is a low risk of a name that previously matched for a timeline, no longer matching. A usecounter was added (CSSTimelineTreeScopeMismatch) to catch the number of mismatches. This number has remained virtually zero with a brief spike affecting 1.8e-8% of page loads. The mismatch is due a timeline declared inside shadowDOM being used by an animation outside the shadowDOM, which is no longer permitted per spec."
     }
   },
   {
@@ -44759,6 +45382,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-639d97f2f32c4e321ac500a6",
+    "browser": "safari",
+    "canonical_key": "safari-canvas-tone-mapping",
+    "title": "CanvasToneMapping 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-dcbd19816f4f74e7a83ac68d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-dcbd19816f4f74e7a83ac68d": [
+        "sr-5e0809e5ff3fae84c98bd579"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-5e0809e5ff3fae84c98bd579": "Added support for CanvasToneMapping, e.g.: c.getContext(\"2d\", {colorType: \"float16\", toneMapping: {mode: \"extended\"}} . ( [contact omitted] ) (192324836)"
     }
   },
   {
@@ -48055,6 +48713,46 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-6ba42247f6824607a2b34de8",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-auto-apply-skills",
+    "title": "Gemini in Chrome 스킬 자동 적용 켜기·끄기 제어 근거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-7b1bd289d91e2b8ee44a33b4",
+      "src-8fe68e92522978b2de3aaf0a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-7b1bd289d91e2b8ee44a33b4": [
+        "sr-a751aa3a36c9caa1eaadfaa9"
+      ],
+      "src-8fe68e92522978b2de3aaf0a": [
+        "sr-5b8009fb5da6d72113b414eb"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a751aa3a36c9caa1eaadfaa9": "You can turn automatic use on or off for each skill, and you can still run any skill yourself by typing a forward slash (/) or clicking the plus sign (+) in Gemini in Chrome. To keep you in control, Gemini in Chrome asks for your confirmation before sensitive actions, like sending an email or adding a calendar event.",
+      "sr-5b8009fb5da6d72113b414eb": "Gemini in Chrome can now automatically apply your saved skills (whether you built them, imported them, or added them from Chrome's library) when they're relevant to the page you're viewing and what you're trying to get done."
     }
   },
   {
@@ -52932,6 +53630,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-776f442ce6c6d1468f428e3c",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5116347410415616",
+    "title": "RTCError.httpRequestStatusCode 폐지·제거 계획 (162 폐지, 165 제거)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c3f7bdeb02f2067f83fa3a86"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-c3f7bdeb02f2067f83fa3a86": [
+        "sr-0e5787312c6a4bcde6451019"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-0e5787312c6a4bcde6451019": "Chrome status: Proposed. Chrome milestones: Desktop 165, Android 165, WebView 165. Deprecate and Remove the httpRequestStatusCode field from RTCError and RTCErrorInit. RTCError is a DOMException. Instances created by the platform never set the httpRequestStatusCode. Only instances created by the application (we don't have counters, but this should be rare) can set this field. The field does not exist in the WebRTC spec and no other major engines implement this field. Our plan is to deprecate in M162 and remove in M165."
     }
   },
   {
@@ -60639,6 +61372,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-899dbf8e3c8fec2656a88270",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:4924906256072704",
+    "title": "AsyncContext JavaScript API 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8f51da1c157afd95a5f6eb55"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-8f51da1c157afd95a5f6eb55": [
+        "sr-84899c81115fbe45a6e9b016"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-84899c81115fbe45a6e9b016": "Chrome status: Proposed. AsyncContext is a new JavaScript API that allows automatic propagation of state across async code execution flows. It's AsyncVariable objects can be used to store global state that is preserved across operations such as `await`, promise resolution, `setTimeout`, and many other asynchronous web APIs. Unrelated pieces of asynchronous code that are running interleaved see their own AsyncContext.AsyncVariable states, without interfering with each other."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-89a6ece7f19ea8c91d47b45d",
     "browser": "safari",
     "canonical_key": "safari-css-hyphenate-limit-chars",
@@ -61796,6 +62564,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-8c6176b0157f1202dcc68936",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5085863896809472",
+    "title": "Chrome 161 관리 클라이언트 인증서 기기 이름 설정·시크릿 모드 제외 예고",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b1e676628f6324c5fff85231"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b1e676628f6324c5fff85231": [
+        "sr-09852b3d093a97529c97da27"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-09852b3d093a97529c97da27": "Starting in Chrome 161, admins using Chrome Enterprise Premium's Google Certificate Authority connector can configure managed client certificates to use the device's OS hostname as the Subject Common Name (CN) instead of the default virtual device or profile ID."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-8c68a3160f49362af1ad3e6c",
     "browser": "chrome",
     "canonical_key": "chromestatus:6259163214643200",
@@ -62548,6 +63351,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-8e152b62aca981c8b52eb6d4",
+    "browser": "chrome",
+    "canonical_key": "chrome-enterprise:5203082219749376",
+    "title": "chrome.enterprise.policy API 도입",
+    "aliases": [],
+    "source_item_ids": [
+      "src-e40d8b0ac9caf0d97182d55b"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-09",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e40d8b0ac9caf0d97182d55b": [
+        "sr-fe9f81258b107a53b729e7cd"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-fe9f81258b107a53b729e7cd": "Extensions that are force-installed by policy, [ExtensionInstallForcelist]( or [ExtensionSettings]( can now use the new **chrome.enterprise.policy API** to:"
     }
   },
   {
@@ -63448,6 +64286,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-90c1d83709598fffee6a8645",
+    "browser": "chrome",
+    "canonical_key": "gemini-in-chrome-chat-skill-builder",
+    "title": "Gemini in Chrome와 대화해 스킬 만들기",
+    "aliases": [],
+    "source_item_ids": [
+      "src-7d2d1c17ac124d2037ab5090"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-10T18:00:00Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-7d2d1c17ac124d2037ab5090": [
+        "sr-8b74ceef0c0abe50e74ad9c7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8b74ceef0c0abe50e74ad9c7": "You can now chat directly with Gemini in Chrome to build skills. Just explain what you want the skill to do, and Gemini will handle the rest. It will even ask clarifying questions along the way to make sure everything works the way you intended."
     }
   },
   {
@@ -66822,6 +67695,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-98fd6b370badf4dc64f285bd",
+    "browser": "safari",
+    "canonical_key": "safari-webdriver-bidi-dedicated-worker-realm-events",
+    "title": "WebDriver BiDi 전용 워커 realm 수명주기 이벤트 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-a98fdfdface51b8a90ab455f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-a98fdfdface51b8a90ab455f": [
+        "sr-fc3b4013dcd43ba7c3c1de96"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-fc3b4013dcd43ba7c3c1de96": "Added support for dedicated worker realm lifecycle events in WebDriver BiDi. ( [contact omitted] ) (167107006)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-9900c2f4bdb2d0659426fc91",
     "browser": "chrome",
     "canonical_key": "chromestatus:5357329815699456",
@@ -67034,6 +67942,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-9961f2df384dfb7e7bf7677c",
+    "browser": "safari",
+    "canonical_key": "safari-fetch-later-api",
+    "title": "fetchLater() API와 FetchLaterResult 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-80852975e38c25aec40071b9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-80852975e38c25aec40071b9": [
+        "sr-c77f2c88d64c2581c437140f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c77f2c88d64c2581c437140f": "Added support for the fetchLater() API and FetchLaterResult . ( [contact omitted] ) (188015546)"
     }
   },
   {
@@ -67601,6 +68544,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-9a764ef07c57446b7aa4686f",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5121097476472832",
+    "title": "AudioContext 상태 전이를 비동기로 변경 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-91f9a1e3cf2078f6a60808e9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-91f9a1e3cf2078f6a60808e9": [
+        "sr-747867c08f6daaa5ea9cbf5d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-747867c08f6daaa5ea9cbf5d": "Chrome status: Proposed. The Web Audio API spec defines the AudioContext state changes during construction, suspend(), and resume() as asynchronous. As a result, AudioContext.state should read 'suspended' right after an AudioContext is constructed, and 'running' right after suspend() is called on a running context. Firefox and Safari follow the spec, but Chrome changes the state synchronously in the constructor and in suspend(). This feature makes the AudioContext state change asynchronously after construction and after suspend(), matching the spec and the other browsers."
     }
   },
   {
@@ -70962,6 +71940,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-a2bba8ad5a30633c9f6697d5",
+    "browser": "safari",
+    "canonical_key": "safari-css-background-clip-text-border-area",
+    "title": "background-clip: text border-area 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f97391f26e78df4725ba0535"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f97391f26e78df4725ba0535": [
+        "sr-aab4eebc35b6b855a6b43df2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-aab4eebc35b6b855a6b43df2": "Added support for background-clip: text border-area . ( [contact omitted] ) (139394526)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-a2c12a638263bcfa008f7de0",
     "browser": "chrome",
     "canonical_key": "chromestatus:5670121114697728",
@@ -72039,6 +73052,7 @@
       "src-c751a724ef95c73213f0a2b2",
       "src-d4eb1b607975611e3ac66589",
       "src-de6c93fc9212bbc95bd9b9ef",
+      "src-e72fee241e3d50d8e7d5f140",
       "src-f988044ebe89c47d5b11a52e",
       "src-fc662ccb084e270b4d577ef5"
     ],
@@ -72047,16 +73061,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-18",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e72fee241e3d50d8e7d5f140": [
+        "sr-667d73d9ea306eff608c2cc6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-667d73d9ea306eff608c2cc6": "Chrome 152 deprecated the original PDF viewer architecture, including the [PdfViewerOutOfProcessIframeEnabled]( enterprise policy, which allowed admins to temporarily revert to the original architecture. As part of the final rollout, Chrome 160 removes the [PdfViewerOutOfProcessIframeEnabled]( enterprise policy."
     }
   },
   {
@@ -72825,6 +73847,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-a72bacef401f0b44e7cabfaf",
+    "browser": "safari",
+    "canonical_key": "safari-webextension-runtime-platform-arch-arm64",
+    "title": "웹 확장 runtime.PlatformArch.ARM64 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b41e2a327de54834a012bca7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b41e2a327de54834a012bca7": [
+        "sr-cc0e9923babc7a9d5640f682"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-cc0e9923babc7a9d5640f682": "Fixed runtime.getPlatformInfo() to report arm64 as the architecture on 64-bit ARM, and added runtime.PlatformArch.ARM64 . ( [contact omitted] ) (192734251)"
     }
   },
   {
@@ -76851,6 +77908,51 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-afe2a4c652c8c54751fb7371",
+    "browser": "safari",
+    "canonical_key": "safari-css-url-request-modifiers",
+    "title": "CSS URL 요청 수정자 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5f6d0bda54be01ed38c4e081",
+      "src-db494234f8f11a245a8f1f5b",
+      "src-f8507b8dd150fe8fced0c867"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-5f6d0bda54be01ed38c4e081": [
+        "sr-3aaac7defb90b06ad00096a8"
+      ],
+      "src-db494234f8f11a245a8f1f5b": [
+        "sr-6430c3280b24312ade5f1e28"
+      ],
+      "src-f8507b8dd150fe8fced0c867": [
+        "sr-4555a7655c9b61c4b40880e6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-3aaac7defb90b06ad00096a8": "Added support for the integrity() CSS URL request modifier. ( [contact omitted] ) (192593458)",
+      "sr-6430c3280b24312ade5f1e28": "Added support for CSS URL Request Modifiers on SVG filter URLs. ( [contact omitted] ) (192775463)",
+      "sr-4555a7655c9b61c4b40880e6": "Added support for request URL modifiers on @import . ( [contact omitted] ) (192737287)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-afe9167a8477e32f8272daf2",
     "browser": "chrome",
     "canonical_key": "chromestatus:5734273533345792",
@@ -79458,6 +80560,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-b5168cdd5d5226c91f245c0d",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5171292356608000",
+    "title": "웹 알림 클릭 시 열 탐색 URL 지정 제안 (Chrome 163 목표)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-6d3b63e21c7e0c19f90b0cba"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-6d3b63e21c7e0c19f90b0cba": [
+        "sr-c445cfb8a32738a408fa73dd"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c445cfb8a32738a408fa73dd": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163. Web apps can specify the URL to open when a user clicks a notification or one of its action buttons. A notification can take the user directly to an order, a calendar event, or a conversation without running a JavaScript click handler."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-b539dc98a526478647c226e5",
     "browser": "chrome",
     "canonical_key": "chromestatus:5071131271888896",
@@ -80418,16 +81555,25 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-17T23:30:24.003777+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-09-30",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-2aaafe7cc7e4f41b6dea0e38": [
+        "sr-5b760d448ced4d35ad9728e7",
+        "sr-f6026b4243840397e6aa1d0d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f6026b4243840397e6aa1d0d": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and Document so authors can obtain and convert precise DOM geometry using standard DOMPoint, DOMRect, and DOMQuad objects."
     }
   },
   {
@@ -81912,6 +83058,7 @@
     "title": "Level up for Chrome on iOS",
     "aliases": [],
     "source_item_ids": [
+      "src-84edaae1b61f6642fc52e7df",
       "src-df70559149d8eea767d5c532",
       "src-f2b043c6fc8b8d0b4a02b665"
     ],
@@ -81920,16 +83067,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-09",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-84edaae1b61f6642fc52e7df": [
+        "sr-b4fe6555f5922e8c42dd6838"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b4fe6555f5922e8c42dd6838": "As early as Chrome 160, admins can disable the **Level up** promotion screen for their employees using the [PromotionsEnabled]( enterprise policy,"
     }
   },
   {
@@ -85041,6 +86196,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-c23a5a346a24fd4135efc7e1",
+    "browser": "safari",
+    "canonical_key": "safari-input-event-target-ranges",
+    "title": "InputEvent 초기화 사전에 targetRanges 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ddc0b2c9f23752858ea1a103"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ddc0b2c9f23752858ea1a103": [
+        "sr-f32f24529b0da58e2488ebdd"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f32f24529b0da58e2488ebdd": "Added support for targetRanges in the InputEvent initializer dictionary. ( [contact omitted] ) (192577409)"
     }
   },
   {
@@ -91319,6 +92509,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-d00ff16f3d025288da7f917c",
+    "browser": "safari",
+    "canonical_key": "safari-css-half-border-box",
+    "title": "CSS half-border-box 참조 상자 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-aa7b14bba34e367bb65367f8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-aa7b14bba34e367bb65367f8": [
+        "sr-62f84422720489eeb7eaddda"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-62f84422720489eeb7eaddda": "Added support for the half-border-box reference box. ( [contact omitted] ) (192714680)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-d023e0a6c85a0d1d44f4ba7f",
     "browser": "chrome",
     "canonical_key": "chromestatus:5774579609108480",
@@ -91504,6 +92729,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-d06c2cd92d2e57deb69f750a",
+    "browser": "chrome",
+    "canonical_key": "chromestatus:5072678196215808",
+    "title": "로컬 전용 외부 프로토콜의 웹 실행 차단 제안",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0ac32813927521674f35fbdf"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-01",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-0ac32813927521674f35fbdf": [
+        "sr-38cdcd157d4d9e7c59ce0a15"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-38cdcd157d4d9e7c59ce0a15": "Chrome status: Proposed. Blocks web-initiated launches of external protocol URLs that applications have marked as local-only. It recognizes local+ prefixed URL schemes and, on Windows, protocol handlers registered with the LocalOnly marker. This lets native applications expose protocols for trusted local callers without allowing arbitrary websites to invoke them."
     }
   },
   {
@@ -95140,23 +96400,32 @@
       "src-5373eab36ea36b0f6faded2c",
       "src-58f7985097380a502375428d",
       "src-7263cf9a9fd681a40c7d6c06",
-      "src-91f79ffae6b26c42f85052d8"
+      "src-91f79ffae6b26c42f85052d8",
+      "src-b05a31d49274bf4614e530df"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-16",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b05a31d49274bf4614e530df": [
+        "sr-7bc512b01a6eec212a2091fc"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7bc512b01a6eec212a2091fc": "Chrome 160 supports collecting and reporting details of enterprise-issued client certificates as part of its security signal pipeline on Windows, macOS, and Linux."
     }
   },
   {
@@ -101905,6 +103174,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-e7f5b31c49cb11676889b0f6",
+    "browser": "safari",
+    "canonical_key": "safari-webextension-activetab-page-scoped-content-scripts",
+    "title": "activeTab 권한 후 페이지 범위 콘텐츠 스크립트 주입 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-e13a0126aea615d4e29a4509"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e13a0126aea615d4e29a4509": [
+        "sr-a80b319b2475c4be247e188f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a80b319b2475c4be247e188f": "Added support for extensions to inject content scripts scoped to the page after an activeTab permission grant. ( [contact omitted] ) (135441786)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-e7facf51f7e2596cfdc43d9a",
     "browser": "chrome",
     "canonical_key": "chromestatus:5123349239955456",
@@ -103144,6 +104448,7 @@
     "aliases": [],
     "source_item_ids": [
       "src-04e3916b55e8a51ad173f21e",
+      "src-70d03bb21de85d9fccd15177",
       "src-9a689408749a82b3f883654a",
       "src-aad1faf2445b7a43db7ed778"
     ],
@@ -103152,16 +104457,24 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-04",
+      "evidence_date": "2026-12-09",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-70d03bb21de85d9fccd15177": [
+        "sr-c0df98b36d65dc1884fde353"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c0df98b36d65dc1884fde353": "Chrome now supports Context-Aware Access (CAA) policy evaluation on desktop devices using Chrome Signal Sharing alone, with no Endpoint Verification (EV) extension installed."
     }
   },
   {
@@ -104262,6 +105575,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-edd761e2f6fdb808885b8ace",
+    "browser": "safari",
+    "canonical_key": "safari-js-nonextensible-private-fields",
+    "title": "확장 불가 객체에 private 필드·메서드 추가 거부",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ef73f06c7b4aab6567d51c3a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ef73f06c7b4aab6567d51c3a": [
+        "sr-1644e8ef2b4f7671992d28b9"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1644e8ef2b4f7671992d28b9": "Added support for non-extensible objects rejecting the addition of private fields and methods, matching the nonextensible-applies-to-private change. ( [contact omitted] ) (184474484)"
     }
   },
   {
@@ -108228,23 +109576,32 @@
       "src-9d553d48394c1a3f4cacae65",
       "src-9e0059c411bb3ef41920a17d",
       "src-a1720f1a4519cc7124279635",
-      "src-c1c9e8fe5a9425b8e79d2489"
+      "src-c1c9e8fe5a9425b8e79d2489",
+      "src-fd55207f8bac043d5a48d2ca"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-11-04",
+      "evidence_date": "2026-12-08",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
-      "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-fd55207f8bac043d5a48d2ca": [
+        "sr-97993c4d41063d50e31dd0d3"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-97993c4d41063d50e31dd0d3": "In Chrome 154, the new APIs were made available to [Chrome Enterprise Trusted Testers]( and are now generally available in Chrome 160."
     }
   },
   {
@@ -110674,6 +112031,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-fc2a2f89d905a64d78d3fb0e",
+    "browser": "safari",
+    "canonical_key": "safari-css-scroll-snap-margin-alias-removal",
+    "title": "scroll-snap-margin-* 속성 별칭 제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f197e41dc1e6c62d8819ea57"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f197e41dc1e6c62d8819ea57": [
+        "sr-7ac6b2e1ff346a986ada894c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7ac6b2e1ff346a986ada894c": "Removed the scroll-snap-margin-* property aliases, which no other browser supports. ( [contact omitted] ) (192754946)"
     }
   },
   {

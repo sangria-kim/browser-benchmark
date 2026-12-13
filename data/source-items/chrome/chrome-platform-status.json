@@ -10123,6 +10123,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-0596c7cbe12faf238d41f7c0",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5195921611685888",
+    "item_type": "general",
+    "title": "Dedicated workers in shared workers",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163, WebView 163. A shared worker can use new Worker() to start a dedicated worker. This lets two tabs share a worker that delegates expensive tasks to a c",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-08",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5195921611685888",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-12 17:52:17.424267",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163, WebView 163. A shared worker can use new Worker() to start a dedicated worker. This lets two tabs share a worker that delegates expensive tasks to a c"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Dedicated workers in shared workers",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163, WebView 163. A shared worker can use new Worker() to start a dedicated worker. This lets two tabs share a worker that delegates expensive tasks to a c",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5195921611685888",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-12 17:52:17.424267",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163, WebView 163. A shared worker can use new Worker() to start a dedicated worker. This lets two tabs share a worker that delegates expensive tasks to a c"
+        },
+        "published_at": "2026-12-08",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "7b9437b1545d1018bde126ed2f8a97d6f845cfc1d3602b2f5fa1ff192e75b30c",
+        "revision_id": "sr-90b59bbe00286d5ec9605a3c",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-12 17:52:17.424267"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5195921611685888#5195921611685888",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-12",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "7b9437b1545d1018bde126ed2f8a97d6f845cfc1d3602b2f5fa1ff192e75b30c"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-059d5884e0d221239dfae713",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -19023,6 +19096,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "30022b7e9926b1a92148eed51146d7cb21146e80475815ccf6162f16dcff7ddf"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-0ac32813927521674f35fbdf",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5072678196215808",
+    "item_type": "general",
+    "title": "Local only external protocols",
+    "summary": "Chrome status: Proposed. Blocks web-initiated launches of external protocol URLs that applications have marked as local-only. It recognizes local+ prefixed URL schemes and, on Windows, protocol handlers registered with t",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-01",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5072678196215808",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-01 19:09:12.030668",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Blocks web-initiated launches of external protocol URLs that applications have marked as local-only. It recognizes local+ prefixed URL schemes and, on Windows, protocol handlers registered with t"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Local only external protocols",
+        "summary": "Chrome status: Proposed. Blocks web-initiated launches of external protocol URLs that applications have marked as local-only. It recognizes local+ prefixed URL schemes and, on Windows, protocol handlers registered with t",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5072678196215808",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-01 19:09:12.030668",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Blocks web-initiated launches of external protocol URLs that applications have marked as local-only. It recognizes local+ prefixed URL schemes and, on Windows, protocol handlers registered with t"
+        },
+        "published_at": "2026-12-01",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "9c10484b1b9bbcb48248872885371a7c7ffbb3432d70438b665338dbcdb6a1e6",
+        "revision_id": "sr-38cdcd157d4d9e7c59ce0a15",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-01 19:09:12.030668"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5072678196215808#5072678196215808",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-01",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "9c10484b1b9bbcb48248872885371a7c7ffbb3432d70438b665338dbcdb6a1e6"
   },
   {
     "schema_version": 2,
@@ -30157,6 +30303,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "0a252d3501c97ba76941f8f404a4e16d42aed318eec891ebd3919230f948b540"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-112ab8e39230913dfdea5350",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5108483996385280",
+    "item_type": "fix",
+    "title": "Required RTCSessionDescriptionInit.type",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. The RTCSessionDescriptionInit.type must be required according to the WebRTC spec, but it is optional in Blink. As part of Interop 2026, w",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-09",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5108483996385280",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-11 13:31:44.165469",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. The RTCSessionDescriptionInit.type must be required according to the WebRTC spec, but it is optional in Blink. As part of Interop 2026, w"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Required RTCSessionDescriptionInit.type",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. The RTCSessionDescriptionInit.type must be required according to the WebRTC spec, but it is optional in Blink. As part of Interop 2026, w",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5108483996385280",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-11 13:31:44.165469",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. The RTCSessionDescriptionInit.type must be required according to the WebRTC spec, but it is optional in Blink. As part of Interop 2026, w"
+        },
+        "published_at": "2026-12-09",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "fix",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "a1693f5992edbefc014dbb1464fed628357992c1cd6a19a8dde273414c1da284",
+        "revision_id": "sr-03ea5fc3fdd73907349adb1a",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-11 13:31:44.165469"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5108483996385280#5108483996385280",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "a1693f5992edbefc014dbb1464fed628357992c1cd6a19a8dde273414c1da284"
   },
   {
     "schema_version": 2,
@@ -46148,6 +46367,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-1ad08425a17d104f08b1bd94",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5149597570826240",
+    "item_type": "general",
+    "title": "Updated Voice Search UI on Chrome for Android (Google App Voice Plate)",
+    "summary": "Chrome status: Proposed. Chrome milestones: Android 160. Chrome on Android is updating its Omnibox and New Tab Page voice search experience to invoke the Google App's Voice Plate UI for speech transcription when Google i",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-03",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5149597570826240",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-07 22:20:21.959886",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Android 160. Chrome on Android is updating its Omnibox and New Tab Page voice search experience to invoke the Google App's Voice Plate UI for speech transcription when Google i"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Updated Voice Search UI on Chrome for Android (Google App Voice Plate)",
+        "summary": "Chrome status: Proposed. Chrome milestones: Android 160. Chrome on Android is updating its Omnibox and New Tab Page voice search experience to invoke the Google App's Voice Plate UI for speech transcription when Google i",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5149597570826240",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-07 22:20:21.959886",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Android 160. Chrome on Android is updating its Omnibox and New Tab Page voice search experience to invoke the Google App's Voice Plate UI for speech transcription when Google i"
+        },
+        "published_at": "2026-12-03",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "7f0cc04b9dea592a2cad7e2378bc5b5909b529d90fc68f02e21f88f8bb73a653",
+        "revision_id": "sr-9dfd37dfb91d07e354ef7b22",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-07 22:20:21.959886"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5149597570826240#5149597570826240",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-07",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "7f0cc04b9dea592a2cad7e2378bc5b5909b529d90fc68f02e21f88f8bb73a653"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-1ae0aa84b7a6d4f010db3ac0",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -59484,6 +59776,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-23eb873784bf502e4102fc15",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5168812180766720",
+    "item_type": "general",
+    "title": "Chrome Extensions - Click-to-script phase 2b fluid site access",
+    "summary": "Chrome status: Proposed. This launch redesigns the Extensions toolbar menu so users can turn extension site access on or off per site, and adds the chrome.permissions.addHostAccessRequest API. Existing enterprise extensi",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-03",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5168812180766720",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-03 13:06:23.689951",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. This launch redesigns the Extensions toolbar menu so users can turn extension site access on or off per site, and adds the chrome.permissions.addHostAccessRequest API. Existing enterprise extensi"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Chrome Extensions - Click-to-script phase 2b fluid site access",
+        "summary": "Chrome status: Proposed. This launch redesigns the Extensions toolbar menu so users can turn extension site access on or off per site, and adds the chrome.permissions.addHostAccessRequest API. Existing enterprise extensi",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5168812180766720",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-03 13:06:23.689951",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. This launch redesigns the Extensions toolbar menu so users can turn extension site access on or off per site, and adds the chrome.permissions.addHostAccessRequest API. Existing enterprise extensi"
+        },
+        "published_at": "2026-12-03",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "a909cb7b910e43f01aabff07996d9b443502d6c51e2d29c648cfc65c4cbbd299",
+        "revision_id": "sr-f755f0dec1ee1fa4f097748b",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-03 13:06:23.689951"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5168812180766720#5168812180766720",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-03",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "a909cb7b910e43f01aabff07996d9b443502d6c51e2d29c648cfc65c4cbbd299"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-23f42a62e5a7596b2e3c3788",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -70555,21 +70920,21 @@
     "item_key": "6015941766807552",
     "item_type": "general",
     "title": "CSSOM View geometry utilities",
-    "summary": "The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Document, Element, Text, and CSSPseudoElement so authors can obtain and convert precise DOM geometry using standa",
+    "summary": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D",
     "channel": "unknown",
     "platform": [
       "unknown"
     ],
     "version": null,
     "published_at": "2014-06-20",
-    "observed_at": "2026-11-18T01:14:51.580635+00:00",
+    "observed_at": "2026-12-13T09:31:22.164569+00:00",
     "evidence": {
       "url": "https://chromestatus.com/feature/6015941766807552",
-      "section": "feature",
-      "source_revision": "2026-09-30 21:59:33.348550",
-      "content_sha256": "5541f7a243c01cda01d4f5311022fce57e17ad424f3f38b485e22c732104f536",
-      "observed_at": "2026-11-18T01:14:51.580635+00:00",
-      "excerpt": "The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Document, Element, Text, and CSSPseudoElement so authors can obtain and convert precise DOM geometry using standa"
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-10 16:58:55.526962",
+      "content_sha256": "b8b6320858b815baeda3146227ebd02da7ffe537a4c925178c18c46befffbb81",
+      "observed_at": "2026-12-13T09:31:22.164569+00:00",
+      "excerpt": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D"
     },
     "record_status": "parsed",
     "origin": "baseline",
@@ -70626,6 +70991,32 @@
         "revision_id": "sr-5b760d448ced4d35ad9728e7",
         "content_sha256": "5541f7a243c01cda01d4f5311022fce57e17ad424f3f38b485e22c732104f536",
         "source_revision": "2026-09-30 21:59:33.348550"
+      },
+      {
+        "title": "CSSOM View geometry utilities",
+        "summary": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/6015941766807552",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-10 16:58:55.526962",
+          "content_sha256": "b8b6320858b815baeda3146227ebd02da7ffe537a4c925178c18c46befffbb81",
+          "observed_at": "2026-12-13T09:31:22.164569+00:00",
+          "excerpt": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D"
+        },
+        "published_at": "2014-06-20",
+        "observed_at": "2026-12-13T09:31:22.164569+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "df73056716eb9c01d460ecc4872b9cd9d74455b7b12c81831d42afa1ae14b2fa",
+        "revision_id": "sr-f6026b4243840397e6aa1d0d",
+        "content_sha256": "b8b6320858b815baeda3146227ebd02da7ffe537a4c925178c18c46befffbb81",
+        "source_revision": "2026-12-10 16:58:55.526962"
       }
     ],
     "experiment_kind": null,
@@ -70633,18 +71024,18 @@
     "source_symbol": null,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-17T23:30:24.003777+00:00",
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-09-30",
+      "evidence_date": "2026-12-10",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
-    "item_content_sha256": "62cc225915b49e882347c5861e26c1fa78cc5e66902c9c6fe7bcb76b577fcd61"
+    "item_content_sha256": "df73056716eb9c01d460ecc4872b9cd9d74455b7b12c81831d42afa1ae14b2fa"
   },
   {
     "schema_version": 2,
@@ -73333,6 +73724,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "29d138997ebc8db601c58c70786fd71c8734fd69ec009758f74074ab471be995"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-2d364ffd40e7d6a8499a6a3d",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "6213843624787968",
+    "item_type": "general",
+    "title": "Convert RTCIceCandidatePair from dictionary to interface",
+    "summary": "Chrome status: Proposed. Converts RTCIceCandidatePair from a plain dictionary object to an interface with stable object identity. Repeated calls to RTCIceTransport.getSelectedCandidatePair() now return the same RTCIceCan",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-03",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/6213843624787968",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-03 22:37:04.455752",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Converts RTCIceCandidatePair from a plain dictionary object to an interface with stable object identity. Repeated calls to RTCIceTransport.getSelectedCandidatePair() now return the same RTCIceCan"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Convert RTCIceCandidatePair from dictionary to interface",
+        "summary": "Chrome status: Proposed. Converts RTCIceCandidatePair from a plain dictionary object to an interface with stable object identity. Repeated calls to RTCIceTransport.getSelectedCandidatePair() now return the same RTCIceCan",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/6213843624787968",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-03 22:37:04.455752",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Converts RTCIceCandidatePair from a plain dictionary object to an interface with stable object identity. Repeated calls to RTCIceTransport.getSelectedCandidatePair() now return the same RTCIceCan"
+        },
+        "published_at": "2026-12-03",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "8db19f8879916fa1ae881af95f77cbfc02c6544e51ce9405ae879e5a761ab838",
+        "revision_id": "sr-7677cb307a44d110792a0ca2",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-03 22:37:04.455752"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/6213843624787968#6213843624787968",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-03",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "8db19f8879916fa1ae881af95f77cbfc02c6544e51ce9405ae879e5a761ab838"
   },
   {
     "schema_version": 2,
@@ -149474,6 +149938,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-629b614c913b541220cad7da",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "6259062047113216",
+    "item_type": "fix",
+    "title": "Make timeline names global by default",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The currently shipped blink Implementation does not fully follow the spec. The CSS working group resolved to make names global by default",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-02",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/6259062047113216",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-11 13:34:04.660842",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The currently shipped blink Implementation does not fully follow the spec. The CSS working group resolved to make names global by default"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Make timeline names global by default",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The currently shipped blink Implementation does not fully follow the spec. The CSS working group resolved to make names global by default",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/6259062047113216",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-11 13:34:04.660842",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The currently shipped blink Implementation does not fully follow the spec. The CSS working group resolved to make names global by default"
+        },
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "fix",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "2861f4a6d32f68b99b027901af1b58bdf4e7d5b85e3694a4f1afa28c3600805d",
+        "revision_id": "sr-8c0bac91824e00dc88ed3ff1",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-11 13:34:04.660842"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/6259062047113216#6259062047113216",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "2861f4a6d32f68b99b027901af1b58bdf4e7d5b85e3694a4f1afa28c3600805d"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-62a594efab9ae84e53497743",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -165165,6 +165702,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-6d3b63e21c7e0c19f90b0cba",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5171292356608000",
+    "item_type": "general",
+    "title": "Navigation URLs for web notifications",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163. Web apps can specify the URL to open when a user clicks a notification or one of its action buttons. A notification can take the user directly to an o",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-06",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5171292356608000",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-11 16:30:50.991712",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163. Web apps can specify the URL to open when a user clicks a notification or one of its action buttons. A notification can take the user directly to an o"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Navigation URLs for web notifications",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163. Web apps can specify the URL to open when a user clicks a notification or one of its action buttons. A notification can take the user directly to an o",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5171292356608000",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-11 16:30:50.991712",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 163, Android 163. Web apps can specify the URL to open when a user clicks a notification or one of its action buttons. A notification can take the user directly to an o"
+        },
+        "published_at": "2026-12-06",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "aaa06db75332590cfe6f37db0f8e3e90efc419ee737a3236c5a8c4d889a04de0",
+        "revision_id": "sr-c445cfb8a32738a408fa73dd",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-11 16:30:50.991712"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5171292356608000#5171292356608000",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "aaa06db75332590cfe6f37db0f8e3e90efc419ee737a3236c5a8c4d889a04de0"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-6d6e7fa4b8f76407bce77963",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -176998,6 +177608,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "02306802dcf8cd56e9245db383098ce2027efb773050da9d268290390b8e33ea"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-75c4c59af1d462be92dc2212",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5143730880380928",
+    "item_type": "fix",
+    "title": "SVG: <mpath> can reference basic shapes",
+    "summary": "Chrome status: Proposed. The href of an SVG <mpath> element can reference any shape element (<circle>, <ellipse>, <line>, <polygon>, <polyline>, <rect>), not only <path>. An <animateMotion> with such an <mpath> moves its",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-12",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5143730880380928",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-12 12:04:00.810634",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. The href of an SVG <mpath> element can reference any shape element (<circle>, <ellipse>, <line>, <polygon>, <polyline>, <rect>), not only <path>. An <animateMotion> with such an <mpath> moves its"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "SVG: <mpath> can reference basic shapes",
+        "summary": "Chrome status: Proposed. The href of an SVG <mpath> element can reference any shape element (<circle>, <ellipse>, <line>, <polygon>, <polyline>, <rect>), not only <path>. An <animateMotion> with such an <mpath> moves its",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5143730880380928",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-12 12:04:00.810634",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. The href of an SVG <mpath> element can reference any shape element (<circle>, <ellipse>, <line>, <polygon>, <polyline>, <rect>), not only <path>. An <animateMotion> with such an <mpath> moves its"
+        },
+        "published_at": "2026-12-12",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "fix",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "4279b00c1175ff922f936c1c9531f4fdfa06b310811169e0c764b04cd76e8c1c",
+        "revision_id": "sr-da95fd245d494c11c3abb05c",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-12 12:04:00.810634"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5143730880380928#5143730880380928",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-12",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "4279b00c1175ff922f936c1c9531f4fdfa06b310811169e0c764b04cd76e8c1c"
   },
   {
     "schema_version": 2,
@@ -218010,6 +218693,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-8f51da1c157afd95a5f6eb55",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "4924906256072704",
+    "item_type": "general",
+    "title": "AsyncContext",
+    "summary": "Chrome status: Proposed. AsyncContext is a new JavaScript API that allows automatic propagation of state across async code execution flows. It's AsyncVariable objects can be used to store global state that is preserved a",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-10",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/4924906256072704",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-10 18:14:27.274792",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. AsyncContext is a new JavaScript API that allows automatic propagation of state across async code execution flows. It's AsyncVariable objects can be used to store global state that is preserved a"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "AsyncContext",
+        "summary": "Chrome status: Proposed. AsyncContext is a new JavaScript API that allows automatic propagation of state across async code execution flows. It's AsyncVariable objects can be used to store global state that is preserved a",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/4924906256072704",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-10 18:14:27.274792",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. AsyncContext is a new JavaScript API that allows automatic propagation of state across async code execution flows. It's AsyncVariable objects can be used to store global state that is preserved a"
+        },
+        "published_at": "2026-12-10",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "99b4f0b484fec4b0c089451166c3b89f3c8ffc463ab7263cb263ebce7cfe8f72",
+        "revision_id": "sr-84899c81115fbe45a6e9b016",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-10 18:14:27.274792"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/4924906256072704#4924906256072704",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "99b4f0b484fec4b0c089451166c3b89f3c8ffc463ab7263cb263ebce7cfe8f72"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-8f78dd18a688238438698579",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -222926,6 +223682,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "0d290413d554e52ec5b02695229db511757e16f3abb71812a5df053d02a2eae0"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-91f9a1e3cf2078f6a60808e9",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5121097476472832",
+    "item_type": "general",
+    "title": "AudioContext async state transitions",
+    "summary": "Chrome status: Proposed. The Web Audio API spec defines the AudioContext state changes during construction, suspend(), and resume() as asynchronous. As a result, AudioContext.state should read 'suspended' right after an ",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-09",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5121097476472832",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-10 05:31:29.520685",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. The Web Audio API spec defines the AudioContext state changes during construction, suspend(), and resume() as asynchronous. As a result, AudioContext.state should read 'suspended' right after an "
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "AudioContext async state transitions",
+        "summary": "Chrome status: Proposed. The Web Audio API spec defines the AudioContext state changes during construction, suspend(), and resume() as asynchronous. As a result, AudioContext.state should read 'suspended' right after an ",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5121097476472832",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-10 05:31:29.520685",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. The Web Audio API spec defines the AudioContext state changes during construction, suspend(), and resume() as asynchronous. As a result, AudioContext.state should read 'suspended' right after an "
+        },
+        "published_at": "2026-12-09",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "cb8585cefbc3f57462bed22955f0bc88e23b90bf547e671353b7bc9934605cb9",
+        "revision_id": "sr-747867c08f6daaa5ea9cbf5d",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-10 05:31:29.520685"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5121097476472832#5121097476472832",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "cb8585cefbc3f57462bed22955f0bc88e23b90bf547e671353b7bc9934605cb9"
   },
   {
     "schema_version": 2,
@@ -285594,6 +286423,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-b802f9360bf39a9c9cc21fe8",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5124733904486400",
+    "item_type": "general",
+    "title": "Voice search UI on Chrome for Android (Google App Voice Plate)",
+    "summary": "Chrome status: Proposed. Chrome milestones: Android 160. Updates the Omnibox and New Tab Page voice search experience on Chrome for Android to invoke the Google App's Voice Plate UI for speech transcription when Google i",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-10",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5124733904486400",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-10 13:51:01.241778",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Android 160. Updates the Omnibox and New Tab Page voice search experience on Chrome for Android to invoke the Google App's Voice Plate UI for speech transcription when Google i"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Voice search UI on Chrome for Android (Google App Voice Plate)",
+        "summary": "Chrome status: Proposed. Chrome milestones: Android 160. Updates the Omnibox and New Tab Page voice search experience on Chrome for Android to invoke the Google App's Voice Plate UI for speech transcription when Google i",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5124733904486400",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-10 13:51:01.241778",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Android 160. Updates the Omnibox and New Tab Page voice search experience on Chrome for Android to invoke the Google App's Voice Plate UI for speech transcription when Google i"
+        },
+        "published_at": "2026-12-10",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "d39ec56e248f90eca643526895e5646a45c244f44aab445859883b92c45a7b4d",
+        "revision_id": "sr-9f7ca52c2348d5af1544ee33",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-10 13:51:01.241778"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5124733904486400#5124733904486400",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "d39ec56e248f90eca643526895e5646a45c244f44aab445859883b92c45a7b4d"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-b8393538c9df97471786ab91",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -303853,6 +304755,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-c3f7bdeb02f2067f83fa3a86",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5116347410415616",
+    "item_type": "general",
+    "title": "Deprecate and Remove RTCError.httpRequestStatusCode",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 165, Android 165, WebView 165. Deprecate and Remove the httpRequestStatusCode field from RTCError and RTCErrorInit. RTCError is a DOMException. Instances created by the",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-09",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5116347410415616",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-11 21:24:52.074928",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 165, Android 165, WebView 165. Deprecate and Remove the httpRequestStatusCode field from RTCError and RTCErrorInit. RTCError is a DOMException. Instances created by the"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Deprecate and Remove RTCError.httpRequestStatusCode",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 165, Android 165, WebView 165. Deprecate and Remove the httpRequestStatusCode field from RTCError and RTCErrorInit. RTCError is a DOMException. Instances created by the",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5116347410415616",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-11 21:24:52.074928",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 165, Android 165, WebView 165. Deprecate and Remove the httpRequestStatusCode field from RTCError and RTCErrorInit. RTCError is a DOMException. Instances created by the"
+        },
+        "published_at": "2026-12-09",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "b08a2e1bab549c1f0213b8948cab76abb1df871c516cbf96c29407f260674499",
+        "revision_id": "sr-0e5787312c6a4bcde6451019",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-11 21:24:52.074928"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5116347410415616#5116347410415616",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "b08a2e1bab549c1f0213b8948cab76abb1df871c516cbf96c29407f260674499"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-c3f85629131cb8dd359c3c7c",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -313602,6 +314577,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "606cbdbd0beeb456f43acdc38be88c59dd0edec003f4d875f47f7a0c96ed4c1c"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-c92e213e16f8fa263f389899",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5097864555528192",
+    "item_type": "fix",
+    "title": "Tree-scope animation timeline names",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The blink implementation of name matches was based on the flat tree. The CSS working group resolved to make it loosely matched (tree-scop",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-02",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5097864555528192",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-11 13:40:17.785626",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The blink implementation of name matches was based on the flat tree. The CSS working group resolved to make it loosely matched (tree-scop"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Tree-scope animation timeline names",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The blink implementation of name matches was based on the flat tree. The CSS working group resolved to make it loosely matched (tree-scop",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5097864555528192",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-11 13:40:17.785626",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. The blink implementation of name matches was based on the flat tree. The CSS working group resolved to make it loosely matched (tree-scop"
+        },
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "fix",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "410d4a022477e59008cf27bb14a5e1e13bcf2854d9a467d52611b2f7feaf494f",
+        "revision_id": "sr-1620f5ebba9f40920c8de07d",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-11 13:40:17.785626"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5097864555528192#5097864555528192",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-11",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "410d4a022477e59008cf27bb14a5e1e13bcf2854d9a467d52611b2f7feaf494f"
   },
   {
     "schema_version": 2,
@@ -342742,6 +343790,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-db5f43c8ce6d77f4bf2af171",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "6044940529434624",
+    "item_type": "general",
+    "title": "IdP Privacy Policy & Terms of Service in FedCM UIs",
+    "summary": "Chrome status: Proposed. Identity providers can provide their privacy policy, terms of service, and account management URLs, and the browser links to them on the sign-up screen for Desktop and Android.",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-11-10",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/6044940529434624",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-02 20:18:14.777962",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Identity providers can provide their privacy policy, terms of service, and account management URLs, and the browser links to them on the sign-up screen for Desktop and Android."
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "IdP Privacy Policy & Terms of Service in FedCM UIs",
+        "summary": "Chrome status: Proposed. Identity providers can provide their privacy policy, terms of service, and account management URLs, and the browser links to them on the sign-up screen for Desktop and Android.",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/6044940529434624",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-02 20:18:14.777962",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Identity providers can provide their privacy policy, terms of service, and account management URLs, and the browser links to them on the sign-up screen for Desktop and Android."
+        },
+        "published_at": "2026-11-10",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "68720f6dff8d5734edc6e8f4f5c584d5f013c607635e415c190737c2fb15a2ce",
+        "revision_id": "sr-205d3a2184aa958f806c36bc",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-02 20:18:14.777962"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/6044940529434624#6044940529434624",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-02",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "68720f6dff8d5734edc6e8f4f5c584d5f013c607635e415c190737c2fb15a2ce"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-db8c61b01efdb77db931f322",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -364249,6 +365370,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "1dab099a350e63d0a7b557c00b30806da644c42c433ffb4f3f4244a69c85c56d"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-ea4890498949769507b38b49",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5122368753238016",
+    "item_type": "general",
+    "title": "Image Preview for HTML Images",
+    "summary": "Chrome status: Proposed. Image Preview lets a page provide a lightweight preview while its main image loads. The browser replaces the preview when the main image would normally be displayed. If the main image is ready fi",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-02",
+    "observed_at": "2026-12-13T09:29:39.204574+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5122368753238016",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-04 00:58:47.529021",
+      "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+      "observed_at": "2026-12-13T09:29:39.204574+00:00",
+      "excerpt": "Chrome status: Proposed. Image Preview lets a page provide a lightweight preview while its main image loads. The browser replaces the preview when the main image would normally be displayed. If the main image is ready fi"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Image Preview for HTML Images",
+        "summary": "Chrome status: Proposed. Image Preview lets a page provide a lightweight preview while its main image loads. The browser replaces the preview when the main image would normally be displayed. If the main image is ready fi",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5122368753238016",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-04 00:58:47.529021",
+          "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+          "observed_at": "2026-12-13T09:29:39.204574+00:00",
+          "excerpt": "Chrome status: Proposed. Image Preview lets a page provide a lightweight preview while its main image loads. The browser replaces the preview when the main image would normally be displayed. If the main image is ready fi"
+        },
+        "published_at": "2026-12-02",
+        "observed_at": "2026-12-13T09:29:39.204574+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "4060a72b959fd838c43eebd1155ab67b89f53c6364f7113d79856deb539a5dd7",
+        "revision_id": "sr-2250a6f5914df054f210b115",
+        "content_sha256": "9797d3dc5f3d36e4e7082488313d5d29fac05e45d549409f104d6eb32544c973",
+        "source_revision": "2026-12-04 00:58:47.529021"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5122368753238016#5122368753238016",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-13",
+      "cutoff": "2026-12-13T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-04",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "4060a72b959fd838c43eebd1155ab67b89f53c6364f7113d79856deb539a5dd7"
   },
   {
     "schema_version": 2,
