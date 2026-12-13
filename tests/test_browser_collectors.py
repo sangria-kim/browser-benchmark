@@ -50,9 +50,13 @@ class CollectorsTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def collect(self, s, mapping, cutoff=CUTOFF, since='2026-10-28'):
+    def collect(self, s, mapping, cutoff=CUTOFF, since='2026-10-28', *, mode=None):
         self.transport = Transport(mapping)
-        state = BrowserCollector(self.root, self.private, self.transport).collect(s, cutoff, since)
+        collector = BrowserCollector(self.root, self.private, self.transport)
+        collector.collection_mode = mode
+        if mode in ('manual', 'weekly_reconcile'):
+            collector.window_start = since + 'T00:00:00+09:00'
+        state = collector.collect(s, cutoff, since)
         records = json.loads((self.root / 'data/source-items' / s['browser'] / (s['source_id'] + '.json')).read_text())
         validate_dataset({'source_item': records}, {s['source_id']})
         self.assertEqual(state['discovered'], state['processed'] + state['duplicate'] + state['unparsed'])
@@ -1277,7 +1281,7 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
                            s['url'] + 'page/2/': self.archive(s, 2, [(confirm, '2025-12-10')],
                                                               next_number=3),
                            recent: self.article(recent, day='2026-11-10')}
-                state, records = CollectorsTest.collect(self, s, mapping, since='2026-01-01')
+                state, records = CollectorsTest.collect(self, s, mapping, since='2026-01-01', mode='manual')
                 self.assertEqual('complete', state['status'])
                 self.assertEqual([], state['errors'])
                 self.assertTrue(state['pagination_exhausted'])
@@ -1286,6 +1290,67 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
                 self.assertEqual(s['url'], state['archive_boundary']['boundary_page'])
                 self.assertEqual(s['url'] + 'page/2/', state['archive_boundary']['confirmation_page'])
                 self.assertEqual({recent}, {row['evidence']['url'] for row in records})
+
+    def test_opera_backfill_boundary_is_only_used_in_manual_mode(self):
+        s = source('opera-desktop')
+        recent, old, confirm, older = (self.article_url(s, n) for n in ('recent', 'old', 'confirm', 'older'))
+        page2, page3 = (s['url'] + f'page/{n}/' for n in (2, 3))
+        mapping = {
+            s['url']: self.archive(s, 1, [(recent, '2026-11-10'), (old, '2025-12-20')], next_number=2),
+            page2: self.archive(s, 2, [(confirm, '2025-12-10')], next_number=3),
+            page3: self.archive(s, 3, [(older, '2025-12-01')]),
+            recent: self.article(recent, day='2026-11-10'),
+        }
+        for mode in ('manual', 'legacy', 'weekly_reconcile'):
+            with self.subTest(mode=mode):
+                state, records = CollectorsTest.collect(self, s, mapping, since='2026-01-01', mode=mode)
+                self.assertEqual('complete', state['status'])
+                self.assertEqual(mode != 'manual', page3 in self.transport.calls)
+                self.assertEqual(mode == 'manual', 'archive_boundary' in state)
+                self.assertEqual({recent}, {row['evidence']['url'] for row in records})
+
+    def test_opera_backfill_repeated_article_cannot_confirm_boundary(self):
+        for sid in ('opera-mobile', 'opera-news'):
+            with self.subTest(source=sid):
+                s = source(sid)
+                recent, old, unseen = (self.article_url(s, n) for n in ('recent', 'old', 'unseen'))
+                page2, page3 = (s['url'] + f'page/{n}/' for n in (2, 3))
+                mapping = {
+                    s['url']: self.archive(s, 1, [(recent, '2026-11-10'), (old, '2025-12-20')], next_number=2),
+                    page2: self.archive(s, 2, [(old, '2025-12-20')], next_number=3),
+                    page3: self.archive(s, 3, [(unseen, '2026-11-09')]),
+                    recent: self.article(recent, day='2026-11-10'),
+                    unseen: self.article(unseen, day='2026-11-09'),
+                }
+                state, records = CollectorsTest.collect(self, s, mapping, since='2026-01-01', mode='manual')
+                self.assertEqual('partial', state['status'])
+                self.assertNotIn('archive_boundary', state)
+                self.assertTrue(any('Repeated article in Opera backfill' in item['reason']
+                                    for item in state['errors']))
+                self.assertIn(page3, self.transport.calls)
+                self.assertEqual({recent, unseen}, {row['evidence']['url'] for row in records})
+
+    def test_opera_backfill_invalid_pagination_cannot_confirm_boundary(self):
+        s = source('opera-news')
+        recent, old, confirm, unseen = (self.article_url(s, n) for n in ('recent', 'old', 'confirm', 'unseen'))
+        page2, page3, page4 = (s['url'] + f'page/{n}/' for n in (2, 3, 4))
+        for variant, invalid, page in (
+                ('skipped next link', self.archive(s, 2, [(confirm, '2025-12-10')], next_number=4), page4),
+                ('redirected page', response(page3, self.archive(s, 2, [(confirm, '2025-12-10')],
+                                                                next_number=3).text()), page3)):
+            with self.subTest(variant=variant):
+                mapping = {
+                    s['url']: self.archive(s, 1, [(recent, '2026-11-10'), (old, '2025-12-20')], next_number=2),
+                    page2: invalid,
+                    page: self.archive(s, int(page.split('/')[-2]), [(unseen, '2026-11-09')]),
+                    recent: self.article(recent, day='2026-11-10'),
+                    unseen: self.article(unseen, day='2026-11-09'),
+                }
+                state, records = CollectorsTest.collect(self, s, mapping, since='2026-01-01', mode='manual')
+                self.assertEqual('partial', state['status'])
+                self.assertNotIn('archive_boundary', state)
+                self.assertIn(page, self.transport.calls)
+                self.assertEqual({recent, unseen}, {row['evidence']['url'] for row in records})
 
     def test_opera_backfill_empty_tail_fails_without_a_boundary(self):
         # An empty page reached before any boundary evidence is still a
@@ -1300,7 +1365,7 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
                 mapping = {s['url']: self.archive(s, 1, [(recent, '2026-11-10')], next_number=2),
                            s['url'] + 'page/2/': response(s['url'] + 'page/2/', empty),
                            recent: self.article(recent, day='2026-11-10')}
-                state, _ = CollectorsTest.collect(self, s, mapping, since='2026-01-01')
+                state, _ = CollectorsTest.collect(self, s, mapping, since='2026-01-01', mode='manual')
                 self.assertEqual('partial', state['status'])
                 self.assertFalse(state['pagination_exhausted'])
                 self.assertTrue(any('No registered document links in index' in item['reason']

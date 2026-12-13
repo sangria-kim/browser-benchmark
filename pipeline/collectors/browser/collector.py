@@ -861,9 +861,11 @@ class BrowserCollector:
         # termination evidence instead: descending card dates, a boundary
         # page, then one whole confirmation page before the lower bound.
         # Without that evidence the empty page still fails as before.
-        archive_boundary = (not rolling and source['source_id'] in {'opera-desktop', 'opera-mobile', 'opera-news'}
+        archive_boundary = (self.collection_mode == 'manual' and not rolling
+                            and source['source_id'] in {'opera-desktop', 'opera-mobile', 'opera-news'}
                             and source['discovery']['pagination'] == 'next_link')
         archive_previous_date, archive_boundary_page, archive_boundary_disabled = None, None, False
+        archive_expected_page, archive_ordered_urls = source['url'], set()
         if rolling:
             if not self.window_start:
                 raise ValueError('Rolling weekly archive requires its fixed window start')
@@ -935,13 +937,27 @@ class BrowserCollector:
                             cards = None
                             archive_boundary_disabled = True
                         if cards:
-                            dates = [self.index_date(node, doc) for doc, node, ordered in cards if ordered]
+                            ordered_cards = [(doc, node) for doc, node, ordered in cards if ordered]
+                            urls = {doc for doc, _ in ordered_cards}
+                            try:
+                                if response.url != url or url != archive_expected_page:
+                                    raise ValueError('Opera backfill archive page did not advance as expected')
+                                following = rolling_archive_next(root, response.url, source['url'])
+                                if len(urls) != len(ordered_cards) or urls & archive_ordered_urls:
+                                    raise ValueError('Repeated article in Opera backfill archive')
+                                archive_expected_page = following[0] if following else None
+                            except ValueError as error:
+                                self.problem(url, str(error))
+                                enumeration_valid = False
+                                archive_boundary_disabled = True
+                            archive_ordered_urls.update(urls)
+                            dates = [self.index_date(node, doc) for doc, node in ordered_cards]
                             chain = [archive_previous_date] + dates if archive_previous_date else dates
                             if not dates or any(not date for date in dates) or any(
                                     self.weekly_date_increases(chain[i], chain[i + 1])
                                     for i in range(len(chain) - 1)):
                                 archive_boundary_disabled = True
-                            else:
+                            if not archive_boundary_disabled:
                                 archive_previous_date = dates[-1]
                                 if archive_boundary_page is not None and all(
                                         self.before_since(date) for date in dates):
