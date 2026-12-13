@@ -9,7 +9,7 @@ from unittest import TestCase
 from pipeline import browser_status, daily_status
 from pipeline.normalize.storage import load_source_items
 from scripts.build_daily_dashboard import write_home
-from scripts.dashboard_collection import daily_board, effect_facts
+from scripts.dashboard_collection import daily_board, effect_facts, latest_version_scope
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +45,74 @@ class DailyBoardTests(TestCase):
         for bad_url in (url.replace('/162.0/', '/162.0beta/'), url.replace('/162.0/', '/162.0esr/'),
                         url.replace('www.firefox.com', 'www.firefox.com.example.org')):
             self.assertIsNone(effect_facts({}, effect, {'evidence': {'url': bad_url}})['channel'])
+
+    def test_technology_preview_version_requires_official_versioned_webkit_url(self):
+        effect = {'source_id': 'safari-technology-preview', 'item': 'item', 'revision': 'rev'}
+        url = 'https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/'
+        snapshot = {'revision_id': 'rev', 'channel': 'technology_preview', 'evidence': {'url': url}}
+        self.assertEqual('258', effect_facts({}, effect, snapshot)['version'])
+        self.assertEqual('257', effect_facts({}, effect, {**snapshot, 'version': '257'})['version'])
+        for other_effect, other in (
+                ({**effect, 'source_id': 'safari-release-notes'}, snapshot),
+                (effect, {**snapshot, 'channel': 'stable'}),
+                (effect, {**snapshot, 'evidence': {'url': url.replace('webkit.org', 'webkit.org.example.com')}}),
+                (effect, {**snapshot, 'evidence': {'url': url.replace('258/', '258-beta/')}})):
+            with self.subTest(other_effect=other_effect, snapshot=other):
+                self.assertIsNone(effect_facts({}, other_effect, other)['version'])
+
+    def test_technology_preview_number_does_not_outrank_regular_safari(self):
+        preview = {'version': '258', 'channel': 'technology_preview', 'platform': ['macOS']}
+        regular = {'version': '27.3', 'channel': 'beta', 'platform': ['iOS']}
+        self.assertEqual(('258', ['macOS'], False), latest_version_scope([preview]))
+        self.assertEqual(('27.3', ['iOS'], False), latest_version_scope([regular, preview]))
+
+    def test_december_13_safari_preview_cards_keep_receipt_and_have_version_258(self):
+        day = '2026-12-13'
+        features = json.loads((ROOT / browser_status.CATALOG).read_text())
+        payload = dict(events=[], catalog={}, source={'sha': '0' * 40})
+        with TemporaryDirectory() as temp:
+            output = Path(temp)
+            write_home(output, ROOT, payload, [], {}, features=features, sources=load_source_items(ROOT))
+            data = json.loads((output / 'index.html').read_text().split('id="daily-data">')[1].split('</script>')[0])
+        cards = [c for c in data['cards'] if c['day'] == day and c['browser'] == 'safari']
+        self.assertEqual(14, len(cards))
+        self.assertTrue(all(c['version'] == '258' and c['latest_version'] == '258'
+                            and c['stage'] == '기술 미리보기' and
+                            all(r['version'] == '258' and r['channel'] == 'technology_preview'
+                                for r in c['filter_evidence']) for c in cards))
+        receipt = json.loads((ROOT / daily_status.FOLDER / f'{day}.json').read_text())
+        self.assertEqual((71, 63), (receipt['collected_feature_count'], receipt['change_count']))
+        self.assertEqual(receipt, {k: data['daily_status'][day][k] for k in receipt})
+
+    def test_december_13_opera_rollout_facts_only_apply_to_exact_revisions(self):
+        catalog = {f['feature_id']: f for f in json.loads((ROOT / browser_status.CATALOG).read_text())}
+        source = {s['source_item_id']: s for s in json.loads(
+            (ROOT / 'data/source-items/opera/opera-desktop.json').read_text())}
+        rel = browser_status.detail_path('weekly_reconcile', '2026-12-13T10:00:00+09:00')
+        receipt = json.loads((ROOT / rel).read_text())
+        expected = {
+            'feature-3e65ff6a3c42523dabb8e8cc': 'stable',
+            'feature-39857ad0b62ea65c852de6c5': 'stable_browser_early_preview_feature',
+            'opera-vertical-tabs-autohide': 'stable_browser_early_preview_feature',
+        }
+        seen = set()
+        for effect in receipt['browsers']['opera']['effects']:
+            feature_id = effect['feature_id']
+            if feature_id not in expected:
+                continue
+            seen.add(feature_id)
+            snapshot = next(r for r in source[effect['item']]['revisions'] if r['revision_id'] == effect['revision'])
+            self.assertEqual('https://blogs.opera.com/desktop/2026/12/opera-142-stable/', snapshot['evidence']['url'])
+            facts = effect_facts(catalog[feature_id], effect, snapshot)
+            self.assertEqual(('142', expected[feature_id]), (facts['version'], facts['channel']))
+            other = effect_facts(catalog[feature_id], {**effect, 'revision': 'other'}, snapshot)
+            self.assertEqual((None, 'unknown'), (other['version'], other['channel']))
+        self.assertEqual(set(expected), seen)
+        feature = catalog['opera-vertical-tabs-autohide']
+        self.assertEqual('세로 탭 자동 숨김', feature['title'])
+        self.assertTrue({'src-legacy-afe124189f7c8a9cca6bad78', 'src-legacy-ebd186f60e656840ae23e9c4'}
+                        <= set(feature['source_item_ids']))
+        self.assertEqual(4, receipt['browsers']['opera']['change_count'])
 
     def test_safari_beta_correction_requires_the_reviewed_revision_and_url(self):
         effect = {'source_id': 'safari-release-notes', 'item': 'item', 'revision': 'rev'}

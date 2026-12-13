@@ -69,6 +69,15 @@ def release_note_facts(effect, snapshot, reviewed_safari):
         if parsed.scheme == 'https' and parsed.netloc in ('www.firefox.com', 'firefox.com'):
             if match := re.fullmatch(pattern, parsed.path):
                 return {'version': match[1], 'channel': 'beta' if source == 'firefox-beta' else 'stable'}
+    if (source == 'safari-technology-preview' and snapshot.get('channel') == 'technology_preview'
+            and effect.get('revision') and effect['revision'] == snapshot.get('revision_id')
+            and (url := safe_url(url))):
+        parsed = urlsplit(url)
+        if parsed.scheme == 'https' and parsed.netloc == 'webkit.org' and not (parsed.query or parsed.fragment):
+            if match := re.fullmatch(r'/blog/[0-9]+/release-notes-for-safari-technology-preview-([1-9][0-9]*)/?', parsed.path):
+                # An immutable versioned note identifies the Technology Preview
+                # release, not the browser's ordinary Safari product version.
+                return {'version': match[1]}
     # Apple reuses this URL after release. Accept only the reviewed snapshots
     # from the beta collection, never another day or a later snapshot.
     if (source == 'safari-release-notes' and reviewed_safari and
@@ -104,6 +113,8 @@ def latest_version_scope(facts):
     versions = [row for row in facts if row.get('version')]
     observed = [row for row in versions if row.get('rollout_status') != 'announced']
     candidates = observed or versions
+    # Safari and its separate Technology Preview use incomparable version numbers.
+    candidates = [row for row in candidates if row.get('channel') != 'technology_preview'] or candidates
     version = newest_numeric_version([row['version'] for row in candidates])
     if not version:
         return None, None, False
