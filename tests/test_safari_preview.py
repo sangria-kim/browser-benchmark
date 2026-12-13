@@ -482,7 +482,7 @@ class PreviewTests(unittest.TestCase):
             response.headers.update({'Date': 'Wed, 25 Nov 2026 12:00:50 GMT', 'Age': '2', 'Cache-Control': 'public, max-age=300'})
         return since
 
-    def test_release_one_four_live_requests_and_only_daily_coverage(self):
+    def test_release_one_four_live_requests_and_scheduled_coverage(self):
         since = self.configure_release_one()
         state, rows = self.run_cli('old-first')
         self.assertEqual([APPLE_INDEX, CATEGORY, release_url(2)], self.calls)
@@ -493,7 +493,19 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(since, receipt['if_modified_since'])
         self.assertEqual(CUTOFF, receipt['cutoff'])
         self.assertFalse((self.repo / 'data').exists())
-        for mode in ('weekly_reconcile', 'manual', 'legacy'):
+        # The same window-relative proof covers the rolling weekly window:
+        # Last-Modified and the conditional response must predate its start.
+        weekly_since = 'Tue, 17 Nov 2026 21:59:59 GMT'
+        for url in (RELEASE_ONE_MARKDOWN, RELEASE_ONE_DOCC):
+            self.proof[url, weekly_since] = copy.deepcopy(self.proof[url, since])
+        self.proof_calls.clear()
+        state, rows = self.run_cli('mode-weekly_reconcile', 'weekly_reconcile')
+        self.assertEqual([(RELEASE_ONE_MARKDOWN, None), (RELEASE_ONE_DOCC, None),
+                          (RELEASE_ONE_MARKDOWN, weekly_since),
+                          (RELEASE_ONE_DOCC, weekly_since)], self.proof_calls)
+        self.assertEqual(weekly_since,
+                         state['preview_inventory']['release_one_exclusion']['if_modified_since'])
+        for mode in ('manual', 'legacy'):
             self.proof_calls.clear()
             state, _ = self.run_cli('mode-' + mode, mode, expected=2)
             self.assertIn('Missing canonical WebKit release URL', str(state['errors']))
