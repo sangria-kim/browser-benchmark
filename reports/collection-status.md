@@ -68,3 +68,5 @@
 - 2026-12-13 일일 07:00 KST, 5개 브라우저. 부분 검증 2026-12-13 07:33:51 KST. 공식 출처 18/21 확인. Whale 수집 완료, 기능 변경 0건. Edge 후보 판정, Chrome Releases 작성자 표기 검토, Firefox iOS 릴리스 응답, Safari Technology Preview 목록 파싱 확인이 남았습니다. [일일 결과](../data/daily-status/2026-12-13.json)
 
 - 2026-12-13 주간 10:00 KST, 8개 브라우저. 부분 검증 2026-12-13 10:23:05 KST. 공식 출처 30곳 중 24곳을 확인했습니다. Whale 수집 완료, 기능 변경 0건. Edge·Firefox는 후보 판정과 근거 대조가 남았습니다. Chrome·Safari·Brave·Vivaldi·Opera는 필수 출처 검증이 남았습니다. [주간 브라우저별 결과](../data/browser-status/weekly_reconcile/2026-12-13T010000.000000Z.json)
+
+- 2026-12-13 주간 10:00 KST 후속 검증, 미검증 출처 6곳. 검증 종료 2026-12-13 14:53 KST. Chrome Releases·Brave Releases는 출처 진단을 통과했습니다. Safari Technology Preview·Vivaldi Desktop·Opera Mobile·Opera News는 미해결입니다. 브라우저 완료 상태와 기능 건수는 변경하지 않았습니다. [재시도 및 보완 검증](../docs/collection-recovery/2026-12-13-weekly/02-recheck.md)
