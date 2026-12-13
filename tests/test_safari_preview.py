@@ -428,6 +428,28 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual([release_url(1)], [r['evidence']['url'] for r in rows])
         self.assertNotIn('https://webkit.org/blog/999/engine-news/', self.calls)
 
+    def test_empty_spacer_tiles_are_ignored_but_broken_cards_still_fail(self):
+        # Live category page 22 checked 2026-12-13: four release tiles plus
+        # two empty spacer tiles padding the final grid row.
+        first = page([1])
+        spacers = '<div class="tile third-tile spacer"></div>' * 2
+        self.pages[CATEGORY] = first.replace('</div>', spacers + '</div>', 1)
+        state, rows = self.run_cli('spacer-tiles')
+        self.assertEqual([], state['errors'])
+        self.assertEqual([release_url(1)], [r['evidence']['url'] for r in rows])
+        for name, tile in [
+                ('spacer-with-text', '<div class="tile third-tile spacer">Release Notes</div>'),
+                ('spacer-with-link', '<div class="tile third-tile spacer">'
+                                     '<a href="https://webkit.org/blog/999/engine-news/">News</a></div>'),
+                ('card-without-link', '<div class="tile third-tile">'
+                                      'Release Notes for Safari Technology Preview 2</div>'),
+                ('empty-card', '<div class="tile third-tile"></div>')]:
+            with self.subTest(name=name):
+                self.pages[CATEGORY] = first.replace('</div>', tile + '</div>', 1)
+                state, rows = self.run_cli(name, expected=2)
+                self.assertTrue(state['errors'])
+                self.assertEqual([], rows)
+
     def configure_release_one(self):
         self.pages[APPLE_INDEX] = apple([2, 1], year=2016)
         self.pages[CATEGORY] = page([2])

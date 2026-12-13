@@ -845,7 +845,7 @@ class BrowserCollector:
         pending_pages, visited_pages, documents, document_set = [source['url']], set(), [], set()
         primary_documents = set()
         enumeration_valid = True
-        rolling = self.rolling_weekly and source['source_id'] in {'vivaldi-desktop', 'opera-desktop'}
+        rolling = self.rolling_weekly and source['source_id'] in {'vivaldi-desktop', 'opera-desktop', 'opera-mobile', 'opera-news'}
         previous_date, ordered_urls, boundary_page = None, set(), None
         if rolling:
             if not self.window_start:

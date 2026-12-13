@@ -66,8 +66,15 @@ def category_page(response, page, urls, detail_pattern):
     if not cards:
         raise ValueError('WebKit Technology Preview category has no cards')
     for tile in (n for n in posts[0].walk() if n.has_class('tile')):
-        if sum(n.has_class('tile-link') for n in tile.walk()) != 1:
-            raise ValueError('Incomplete WebKit Technology Preview category card')
+        if sum(n.has_class('tile-link') for n in tile.walk()) == 1:
+            continue
+        # WebKit pads the final grid row with empty spacer tiles. Ignore a
+        # tile only when it carries no text and no link at all; a real card
+        # that lost its tile-link must still fail closed.
+        if (tile.has_class('spacer') and not tile.text()
+                and not any(n.tag == 'a' and n.attrs.get('href') for n in tile.walk())):
+            continue
+        raise ValueError('Incomplete WebKit Technology Preview category card')
     page_versions = set()
     for card in cards:
         href = card.attrs.get('href')

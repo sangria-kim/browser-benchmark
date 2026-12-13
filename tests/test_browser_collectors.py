@@ -738,7 +738,8 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
 
     def article_url(self, s, name):
         if s['browser'] == 'opera':
-            return 'https://blogs.opera.com/desktop/2026/11/' + name + '/'
+            section = s['source_id'].removeprefix('opera-')
+            return 'https://blogs.opera.com/' + section + '/2026/11/' + name + '/'
         return 'https://vivaldi.com/blog/' + name + '/'
 
     def article(self, url, day='2026-12-05', *, changed=None, related=None):
@@ -749,7 +750,7 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
         return response(url, metadata + '<div class="entry-content"><h2>Features</h2>'
                         '<p id="tabs">Add tab controls.</p>' + link + '</div>')
 
-    def archive(self, s, number, entries, *, next_number=None, showcase='', footer='', later=None):
+    def archive(self, s, number, entries, *, next_number=None, showcase='', footer='', later=None, columns=False):
         """Reduced publisher markup; dates and titles below are test inputs.
 
         Opera wrappers, article.post, h2.post-title and time[datetime] were
@@ -775,6 +776,16 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
             wrapper = 'posts-wrapper-small' if number == 1 else 'posts-wrapper'
             content = '<div id="opera">' + showcase + '<div class="' + wrapper + '">'
             content += ''.join(cards) + '</div></div>'
+        elif columns:
+            # Live /blog/desktop/ markup checked 2026-12-13: one blogcard per
+            # div.column wrapper, all columns inside a single div.row, with
+            # post-categories links that also match the article pattern.
+            wrapped = ''.join('<div class="column w50 w100-mobile">'
+                              + card.replace('</h2>', '</h2><ul class="post-categories"><li>'
+                                             '<a href="https://vivaldi.com/blog/desktop/updates/">'
+                                             'Desktop Updates</a></li></ul>', 1)
+                              + '</div>' for card in cards)
+            content = '<main><div class="row">' + wrapped + '</div></main>' + showcase
         else:
             content = '<main><div class="posts">' + ''.join(cards) + '</div></main>' + showcase
         next_url = s['url'] + 'page/' + str(next_number) + '/' if next_number else None
@@ -1139,6 +1150,63 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
         state, _ = self.weekly(s, mapping, resume=True, checkpoint=True)
         self.assertEqual('partial', state['status'])
         self.assertTrue(any('Mutable enumeration changed' in item['reason'] for item in state['errors']))
+
+    def test_vivaldi_column_wrappers_form_one_latest_list(self):
+        s = source('vivaldi-desktop')
+        recent, old, confirm = (self.article_url(s, n) for n in ('recent', 'old', 'confirm'))
+        state, rows = self.weekly(s, {
+            s['url']: self.archive(s, 1, [(recent, '2026-12-05'), (old, '2026-11-27')],
+                                   next_number=2, columns=True),
+            s['url'] + 'page/2/': self.archive(s, 2, [(confirm, '2026-11-26')],
+                                               next_number=3, columns=True),
+            recent: self.article(recent)})
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([s['url'], s['url'] + 'page/2/', recent], self.transport.calls)
+        self.assertEqual({recent}, {row['evidence']['url'] for row in rows})
+        self.assertEqual('confirmed_before_window', state['weekly_discovery']['termination'])
+        self.assertEqual([], state['errors'])
+
+    def test_vivaldi_cards_in_different_rows_are_not_one_list(self):
+        s = source('vivaldi-desktop')
+        recent, old = (self.article_url(s, n) for n in ('recent', 'old'))
+        html = self.archive(s, 1, [(recent, '2026-12-05'), (old, '2026-11-27')],
+                            columns=True).text()
+        html = html.replace('</div><div class="column', '</div></div><div class="row"><div class="column', 1)
+        state, _ = self.weekly(s, {s['url']: response(s['url'], html)})
+        self.assertEqual('partial', state['status'])
+        self.assertFalse(state['pagination_exhausted'])
+        self.assertTrue(any('different lists' in item['reason'] for item in state['errors']))
+
+    def test_opera_mobile_and_news_stop_at_the_confirmed_boundary(self):
+        # Their WordPress pagination keeps serving empty pages past the last
+        # post (mobile 31+, news 57+ on 2026-12-13). The dated latest list
+        # must prove the lower boundary before those pages are reached.
+        for sid in ('opera-mobile', 'opera-news'):
+            with self.subTest(source=sid):
+                s = source(sid)
+                recent, old, confirm = (self.article_url(s, n) for n in ('recent', 'old', 'confirm'))
+                state, rows = self.weekly(s, {
+                    s['url']: self.archive(s, 1, [(recent, '2026-12-05'), (old, '2026-11-27')],
+                                           next_number=2),
+                    s['url'] + 'page/2/': self.archive(s, 2, [(confirm, '2026-11-26')],
+                                                       next_number=3),
+                    recent: self.article(recent)})
+                self.assertEqual('complete', state['status'])
+                self.assertEqual([s['url'], s['url'] + 'page/2/', recent], self.transport.calls)
+                self.assertEqual({recent}, {row['evidence']['url'] for row in rows})
+                self.assertEqual('confirmed_before_window', state['weekly_discovery']['termination'])
+                self.assertEqual([], state['errors'])
+
+    def test_opera_empty_tail_page_fails_closed_without_a_boundary(self):
+        s = source('opera-mobile')
+        empty = ('<html><body><div id="opera"><div class="posts-wrapper"></div></div>'
+                 '<nav class="pagination"><a class="next page-numbers" href="'
+                 + s['url'] + 'page/32/">Next</a></nav></body></html>')
+        state, _ = self.weekly(s, {s['url'] + 'page/31/': response(s['url'] + 'page/31/', empty),
+                                   s['url']: response(s['url'], empty.replace('page/32/', 'page/2/'))})
+        self.assertEqual('partial', state['status'])
+        self.assertFalse(state['pagination_exhausted'])
+        self.assertTrue(state['errors'])
 
     def test_nonrolling_collection_keeps_existing_pagination_behavior(self):
         s = source('vivaldi-desktop')

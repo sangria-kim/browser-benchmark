@@ -460,20 +460,23 @@ def rolling_archive_cards(tree, base, source_id, pattern):
     """Read one recognized latest-post list, never a showcase or sidebar.
 
     Opera's first page has a separate chronological list below its two
-    showcases. Archive pages use the other wrapper. Vivaldi uses the article
-    or blogcard containers already supported by its index date reader. An
-    unfamiliar or ambiguous layout must not establish a weekly boundary.
+    showcases. Archive pages use the other wrapper. The desktop, mobile and
+    news lists share that markup. Vivaldi uses the article or blogcard
+    containers already supported by its index date reader, one per column
+    wrapper inside a single row. An unfamiliar or ambiguous layout must not
+    establish a weekly boundary.
     """
     excluded_tags = {'nav', 'footer', 'header', 'aside'}
 
     def outside(node):
         return any(parent.tag in excluded_tags for parent in (node, *node.ancestors()))
 
-    if source_id == 'opera-desktop':
+    opera_paths = {'opera-desktop': '/desktop', 'opera-mobile': '/mobile', 'opera-news': '/news'}
+    if source_id in opera_paths:
         owners = [node for node in tree.walk() if node.attrs.get('id') == 'opera' and not outside(node)]
         if len(owners) != 1:
             raise ValueError('Recognized Opera latest-list owner missing or ambiguous')
-        first = urlsplit(base).path.rstrip('/') == '/desktop'
+        first = urlsplit(base).path.rstrip('/') == opera_paths[source_id]
         name = 'posts-wrapper-small' if first else 'posts-wrapper'
         wrappers = [node for node in owners[0].walk() if node.has_class(name) and not outside(node)]
         if len(wrappers) != 1:
@@ -485,7 +488,17 @@ def rolling_archive_cards(tree, base, source_id, pattern):
         cards = [node for node in tree.walk() if (node.tag == 'article' or node.has_class('blogcard'))
                  and not outside(node) and not any(parent.tag == 'article' or parent.has_class('blogcard')
                                                   for parent in node.ancestors())]
-        if len({id(node.parent) for node in cards}) != 1:
+        parents = {id(node.parent) for node in cards}
+        if len(parents) == 1:
+            list_parent = cards[0].parent if cards else None
+        elif cards and all(node.parent is not None and node.parent.has_class('column')
+                           and node.parent.parent is not None for node in cards) \
+                and len({id(node.parent.parent) for node in cards}) == 1 \
+                and len(parents) == len(cards):
+            # One card per column wrapper, all columns in the same row.
+            # Cards spread over different rows still belong to other lists.
+            list_parent = cards[0].parent.parent
+        else:
             raise ValueError('Vivaldi latest-list cards are missing or belong to different lists')
         check_root = tree
         title_class = None
@@ -493,7 +506,7 @@ def rolling_archive_cards(tree, base, source_id, pattern):
         raise ValueError('Rolling archive adapter is not registered')
     if not cards:
         raise ValueError('Recognized latest-list cards missing')
-    list_root = check_root if source_id == 'opera-desktop' else cards[0].parent
+    list_root = check_root if source_id in opera_paths else list_parent
     result, covered_links = [], set()
     for card in cards:
         targets = [(url, node) for url, _, node in links(card, base)
@@ -512,6 +525,11 @@ def rolling_archive_cards(tree, base, source_id, pattern):
     for url, _, node in links(check_root, base):
         # New card markup inside the known list must not escape coverage.
         # Outside that list, retain Vivaldi's existing title-link check.
+        # Vivaldi category links inside a recognized card match the article
+        # pattern. They are taxonomy, not a hidden article; any other
+        # registered link still needs card coverage.
+        if any(parent.has_class('post-categories') for parent in node.ancestors()):
+            continue
         if (pattern.fullmatch(url) and not outside(node)
                 and (list_root in node.ancestors()
                      or any(parent.tag in {'h2', 'h3'} for parent in node.ancestors()))
