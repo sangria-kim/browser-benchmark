@@ -817,6 +817,14 @@ class BrowserCollector:
                 instant(self.window_start).astimezone(SEOUL).date() - timedelta(days=1))
         return instant(value) < instant(self.window_start)
 
+    def before_since(self, value):
+        # Backfill lower bound, with the same one-day guard for printed
+        # dates as weekly_before_start. The bound day itself stays in scope.
+        if len(value) == 10:
+            return datetime.strptime(value, '%Y-%m-%d').date() < (
+                datetime.strptime(self.since[:10], '%Y-%m-%d').date() - timedelta(days=1))
+        return instant(value) < instant(self.since[:10] + 'T00:00:00+09:00')
+
     @staticmethod
     def weekly_date_increases(previous, value):
         if len(previous) > 10 and len(value) > 10:
@@ -847,6 +855,17 @@ class BrowserCollector:
         enumeration_valid = True
         rolling = self.rolling_weekly and source['source_id'] in {'vivaldi-desktop', 'opera-desktop', 'opera-mobile', 'opera-news'}
         previous_date, ordered_urls, boundary_page = None, set(), None
+        # Opera archive pages past the list end return HTTP 200 with no
+        # registered links, so a manual backfill that follows next links
+        # to the end always fails on the empty tail. Reuse the weekly
+        # termination evidence instead: descending card dates, a boundary
+        # page, then one whole confirmation page before the lower bound.
+        # Without that evidence the empty page still fails as before.
+        archive_boundary = (self.collection_mode == 'manual' and not rolling
+                            and source['source_id'] in {'opera-desktop', 'opera-mobile', 'opera-news'}
+                            and source['discovery']['pagination'] == 'next_link')
+        archive_previous_date, archive_boundary_page, archive_boundary_disabled = None, None, False
+        archive_expected_page, archive_ordered_urls = source['url'], set()
         if rolling:
             if not self.window_start:
                 raise ValueError('Rolling weekly archive requires its fixed window start')
@@ -908,6 +927,47 @@ class BrowserCollector:
                     found = [(doc, node) for doc, node, _ in cards]
                 else:
                     found = [(u, n) for u, text, n in links(root, response.url) if pattern.search(u) and u != source['url'] and self.index_link(n)]
+                    if archive_boundary and not archive_boundary_disabled:
+                        try:
+                            cards = rolling_archive_cards(root, response.url, source['source_id'], pattern)
+                        except ValueError:
+                            # Unrecognized markup gives no boundary evidence.
+                            # Keep legacy pagination; an empty tail page
+                            # reached without evidence still fails below.
+                            cards = None
+                            archive_boundary_disabled = True
+                        if cards:
+                            ordered_cards = [(doc, node) for doc, node, ordered in cards if ordered]
+                            urls = {doc for doc, _ in ordered_cards}
+                            try:
+                                if response.url != url or url != archive_expected_page:
+                                    raise ValueError('Opera backfill archive page did not advance as expected')
+                                following = rolling_archive_next(root, response.url, source['url'])
+                                if len(urls) != len(ordered_cards) or urls & archive_ordered_urls:
+                                    raise ValueError('Repeated article in Opera backfill archive')
+                                archive_expected_page = following[0] if following else None
+                            except ValueError as error:
+                                self.problem(url, str(error))
+                                enumeration_valid = False
+                                archive_boundary_disabled = True
+                            archive_ordered_urls.update(urls)
+                            dates = [self.index_date(node, doc) for doc, node in ordered_cards]
+                            chain = [archive_previous_date] + dates if archive_previous_date else dates
+                            if not dates or any(not date for date in dates) or any(
+                                    self.weekly_date_increases(chain[i], chain[i + 1])
+                                    for i in range(len(chain) - 1)):
+                                archive_boundary_disabled = True
+                            if not archive_boundary_disabled:
+                                archive_previous_date = dates[-1]
+                                if archive_boundary_page is not None and all(
+                                        self.before_since(date) for date in dates):
+                                    stop_at_boundary = True
+                                    self.state['archive_boundary'] = dict(
+                                        termination='confirmed_before_since',
+                                        boundary_page=archive_boundary_page,
+                                        confirmation_page=url)
+                                elif archive_boundary_page is None and self.before_since(dates[-1]):
+                                    archive_boundary_page = url
                 if source['source_id'] == 'whale-notices':
                     found = [(urlparse(u)._replace(query='').geturl(), n) for u, n in found]
                 if not found:
