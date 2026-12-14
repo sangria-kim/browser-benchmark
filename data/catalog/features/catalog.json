@@ -9739,6 +9739,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-11e25333c601b7f0defaea44",
+    "browser": "whale",
+    "canonical_key": "whale-android-bookmark-sort-options",
+    "title": "Whale Android 4.2: 북마크 날짜·최근 열기·이름 기준 정렬",
+    "aliases": [],
+    "source_item_ids": [
+      "src-444e8f8bba01abf7ad558c4e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-444e8f8bba01abf7ad558c4e": [
+        "sr-3852e2ced0f0c576a5099ce7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-3852e2ced0f0c576a5099ce7": "북마크 정렬 방식 추가 기존 정렬 방식인 사용자 지정 방식에 더해 최신순, 오래된 순, 최근 열어본 순, 이름순으로도 북마크를 정렬할 수 있어요. ​"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-1203b7d2d9a41aaf48f21423",
     "browser": "chrome",
     "canonical_key": "chromestatus:5088927692357632",
@@ -10423,6 +10458,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-1373925d73f38865abf1c195",
+    "browser": "whale",
+    "canonical_key": "whale-android-external-password-manager",
+    "title": "Whale Android 4.2: 외부 비밀번호 관리 앱 자동 채우기",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ed149ff4a5f7da2382c656bb"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ed149ff4a5f7da2382c656bb": [
+        "sr-d247ec3ae666f47785d1c918"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-d247ec3ae666f47785d1c918": "외부 비밀번호 관리 앱 지원 1Password, Bitwarden 등 평소 쓰던 비밀번호 관리 앱을 웨일에서도 사용할 수 있어요. 로그인할 때 앱에 저장된 비밀번호를 자동으로 채울 수 있어요."
     }
   },
   {
@@ -16296,6 +16366,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-2183c0aea70917f308c05522",
+    "browser": "whale",
+    "canonical_key": "whale-android-external-app-open-per-app-rules",
+    "title": "Whale Android 4.2: 외부 앱 열기 전 확인 및 앱별 허용·거부",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8b553a21ecae4bf9e9547bc1"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8b553a21ecae4bf9e9547bc1": [
+        "sr-f020e42932c396f7737b5e04"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f020e42932c396f7737b5e04": "외부 앱 열기 설정 외부 앱으로 열기 설정에서 매번 물어보기를 선택하면, 링크를 열기 전에 해당 앱을 실행할지 물어봐요. 앱마다 항상 허용하거나 항상 거부하도록 설정할 수도 있어요. ​"
     }
   },
   {
@@ -30931,6 +31036,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-439704a4699aa3695c05fda9",
+    "browser": "whale",
+    "canonical_key": "whale-android-video-playback-speed-up-to-4x",
+    "title": "Whale Android 4.2: 동영상 3배·4배속 재생",
+    "aliases": [],
+    "source_item_ids": [
+      "src-e2736ec7b935edf479e2185d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e2736ec7b935edf479e2185d": [
+        "sr-8bd3906e2d37b70fe15fe84e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8bd3906e2d37b70fe15fe84e": "동영상 최대 4배속 재생 동영상을 3배속이나 4배속으로도 재생할 수 있어요. 원하는 재생 속도를 선택해 보세요."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-43b2c93050b3feac2652e343",
     "browser": "chrome",
     "canonical_key": "chromestatus:5206373705711616",
@@ -35835,6 +35975,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-4e80c71b4e78c97d65fc631b",
+    "browser": "whale",
+    "canonical_key": "whale-android-tab-search-and-bulk-actions",
+    "title": "Whale Android 4.2: 탭 검색·여러 탭 닫기와 이동·복제",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8c6ac72e2928b2aa6bc3727e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8c6ac72e2928b2aa6bc3727e": [
+        "sr-2892a1d1d47f62220c163c0e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-2892a1d1d47f62220c163c0e": "탭 검색 및 관리 탭 목록에서 원하는 탭을 검색하고, 여러 탭을 선택해 한 번에 닫거나 이동할 수 있어요. 열려 있는 탭을 복제할 수도 있어요."
     }
   },
   {
@@ -41312,6 +41487,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-5a3e3fbda86878875406f6af",
+    "browser": "whale",
+    "canonical_key": "whale-android-recent-tabs-sync-guidance",
+    "title": "Whale Android 4.2: 최근 탭에서 다른 기기의 탭 동기화 안내",
+    "aliases": [],
+    "source_item_ids": [
+      "src-10700531a1f2ffbc8442a424"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-10700531a1f2ffbc8442a424": [
+        "sr-b517aafb0a205f46e279c4f8"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b517aafb0a205f46e279c4f8": "최근 탭 동기화 안내 최근 탭 화면에 다른 기기의 탭이 보이지 않는 경우, 안내에 따라 방문 기록과 탭을 동기화할 수 있도록 개선했어요. ​"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-5a66e112d1436171f87b8bc8",
     "browser": "chrome",
     "canonical_key": "chromestatus:6575974796492800",
@@ -43685,6 +43895,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-5f84b0d056bccd07cd44c1d6",
+    "browser": "whale",
+    "canonical_key": "whale-android-text-size-50-to-300-percent",
+    "title": "Whale Android 4.2: 글자 크기 50~300% 11단계 조절",
+    "aliases": [],
+    "source_item_ids": [
+      "src-34dffeecc74a4756785dd92b"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-34dffeecc74a4756785dd92b": [
+        "sr-20e335b5c90b5c4a8ad3067f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-20e335b5c90b5c4a8ad3067f": "글자 크기 조절 단계 확대 글자 크기를 50%부터 300%까지 11단계로 조절할 수 있어요. 50%, 75%, 85%, 100%, 115%, 125%, 150%, 175%, 200%, 250%, 300% 중에서 선택할 수 있어요."
     }
   },
   {
@@ -53277,6 +53522,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-769f4bb87ad9f78579fef622",
+    "browser": "whale",
+    "canonical_key": "whale-android-long-capture-multiple-images",
+    "title": "Whale Android 4.2: 긴 페이지 캡처를 여러 이미지로 저장",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5cf4e7e43e670e37b29d97a8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-5cf4e7e43e670e37b29d97a8": [
+        "sr-e7c1f314f0275a430aef8f22"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-e7c1f314f0275a430aef8f22": "긴 페이지 캡처 개선 웹툰처럼 긴 페이지도 캡처해 여러 장의 이미지로 나눠 저장할 수 있어요."
     }
   },
   {
@@ -69797,6 +70077,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-9dcd2e6f36b430099063b487",
+    "browser": "whale",
+    "canonical_key": "whale-android-send-to-pc-install-link",
+    "title": "Whale Android 4.2: PC로 보내기에서 웨일 설치 링크 공유",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b0d5d0b48e5610aa2eec21f9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b0d5d0b48e5610aa2eec21f9": [
+        "sr-2d43fddabba1a08f45fe0f21"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-2d43fddabba1a08f45fe0f21": "PC로 보내기 에서 웨일 설치 링크 공유 PC에 웨일이 설치되어 있지 않은 경우, 설치 링크를 메신저로 공유할 수 있어요. PC에서 공유한 링크를 열면 웨일을 바로 설치할 수 있어요."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-9de205ea34fa63243d5810a2",
     "browser": "chrome",
     "canonical_key": "chromestatus:6209615938322432",
@@ -75367,6 +75682,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-a9e4d60e69bcf9072e1c2104",
+    "browser": "whale",
+    "canonical_key": "whale-android-ui-language-korean-independent-of-device",
+    "title": "Whale Android 4.2: 기기 언어와 별개로 웨일을 한국어로 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-505bcb8cad5d2d61bc43c96b"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-505bcb8cad5d2d61bc43c96b": [
+        "sr-57c50a777e7a19d90de97e3e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-57c50a777e7a19d90de97e3e": "기기 언어와 관계없이 한국어 선택 기기 언어가 한국어가 아니어도 웨일의 언어 설정에서 한국어를 선택할 수 있어요."
     }
   },
   {
@@ -103828,6 +104178,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-e9373884c1fa4a0b8a8efffe",
+    "browser": "whale",
+    "canonical_key": "whale-android-background-playback-prompt",
+    "title": "Whale Android 4.2: 동영상 이탈 시 백그라운드 재생 안내",
+    "aliases": [],
+    "source_item_ids": [
+      "src-64410d73b70e6b4d90ce75d7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-64410d73b70e6b4d90ce75d7": [
+        "sr-3401b56db1dd2a47b8846c20"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-3401b56db1dd2a47b8846c20": "백그라운드 재생 안내 동영상을 보다가 다른 탭이나 홈 화면으로 이동하면, 백그라운드 재생 기능을 알림으로 안내해 드려요. 이 기능을 모르고 계셨다면 한 번 사용해 보세요. ​"
     }
   },
   {
