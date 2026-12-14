@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-12-14T22:00:00+00:00",
+    "expected": {
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "daily",
+    "origin": "daily",
+    "registry": "ec8fd38dad6e468ec727d7254b46eea62534a36acbb676ba6d23645aabb9a29c",
+    "start": "2026-11-15T07:00:00+09:00"
+  },
+  "browsers": {
+    "chrome": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "edge": {
+      "status": "complete",
+      "classification": "63cc87fa4eea2dc592f4d00850882fa27a9cc773d69ba72f13d21b1764c1bec0",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "firefox": {
+      "status": "complete",
+      "classification": "da8f8ebab23ffd69ef01ccfed919064b555e26aab028101dd6a17301359b505f",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "safari": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "whale": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    }
+  },
+  "checksum": "a034f54359e6f4976c4f9cce133a245d8b524974d6ec5bfba106f90548d47249"
+}
