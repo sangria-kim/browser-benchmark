@@ -201705,6 +201705,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-840c70ed01087f77742b7569",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5150585446858752",
+    "item_type": "general",
+    "title": "Support SVG and MathML <template for> patch targets",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from ",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-14",
+    "observed_at": "2026-12-14T23:47:31.276090+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5150585446858752",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-14 22:18:12.270374",
+      "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
+      "observed_at": "2026-12-14T23:47:31.276090+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from "
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Support SVG and MathML <template for> patch targets",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from ",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5150585446858752",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-14 22:18:12.270374",
+          "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
+          "observed_at": "2026-12-14T23:47:31.276090+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from "
+        },
+        "published_at": "2026-12-14",
+        "observed_at": "2026-12-14T23:47:31.276090+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "25c3687e36f15fbc48d5d3da784e315c338f9f4c410ced2ea8843914fba8d87b",
+        "revision_id": "sr-f43eb3d14c8811276d5c37a5",
+        "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
+        "source_revision": "2026-12-14 22:18:12.270374"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5150585446858752#5150585446858752",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "25c3687e36f15fbc48d5d3da784e315c338f9f4c410ced2ea8843914fba8d87b"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-841b9ce29ea08de17a1d80c6",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -344683,6 +344756,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "2e916ce62a383cca834817a91e66cae070153e0d93634a3973ef9aadae6c5933"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-dbe3db2d517031c3c7e9b6db",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5142356289519616",
+    "item_type": "general",
+    "title": "SVG image sizing with preserveAspectRatio=\"none\"",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. This feature uses the width and height of an SVG image for its natural size, and its viewBox for its aspect ratio, even when the root <sv",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-14",
+    "observed_at": "2026-12-14T23:47:31.276090+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5142356289519616",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-14 19:36:41.937593",
+      "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
+      "observed_at": "2026-12-14T23:47:31.276090+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. This feature uses the width and height of an SVG image for its natural size, and its viewBox for its aspect ratio, even when the root <sv"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "SVG image sizing with preserveAspectRatio=\"none\"",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. This feature uses the width and height of an SVG image for its natural size, and its viewBox for its aspect ratio, even when the root <sv",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5142356289519616",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-14 19:36:41.937593",
+          "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
+          "observed_at": "2026-12-14T23:47:31.276090+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. This feature uses the width and height of an SVG image for its natural size, and its viewBox for its aspect ratio, even when the root <sv"
+        },
+        "published_at": "2026-12-14",
+        "observed_at": "2026-12-14T23:47:31.276090+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "24f24831bd4e3b9330b3aba2ed2776c30d82c4ae106be9112cdcc2f93db276da",
+        "revision_id": "sr-e2ad40d517b9bd539d7bfa31",
+        "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
+        "source_revision": "2026-12-14 19:36:41.937593"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5142356289519616#5142356289519616",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "24f24831bd4e3b9330b3aba2ed2776c30d82c4ae106be9112cdcc2f93db276da"
   },
   {
     "schema_version": 2,

@@ -15362,6 +15362,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-1f2cea6a9d4347f22ce2f2e3",
+    "browser": "chrome",
+    "canonical_key": "chrome-svg-mathml-template-patch",
+    "title": "Chrome 제안: SVG·MathML 요소에 템플릿 패치 적용",
+    "aliases": [],
+    "source_item_ids": [
+      "src-840c70ed01087f77742b7569"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-840c70ed01087f77742b7569": [
+        "sr-f43eb3d14c8811276d5c37a5"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f43eb3d14c8811276d5c37a5": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from its patch target (HTML, SVG, or MathML), per WHATWG HTML PR #13389. Replaces the temporary HTMLPatchingOnlyHTMLTarget restriction with spec-defined parser safety boundaries (disallowing customized built-in <template> elements, MathML <annotation-xml> targets, and MathML text integration points; ignoring foreign HTML breakout tokens without popping open elements; and stopping foreign end-tag recovery at <template> boundaries)."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-1f3635f2de6e7d82099c0eec",
     "browser": "chrome",
     "canonical_key": "chromestatus:5755326842273792",
@@ -58276,6 +58311,41 @@
     },
     "source_revision_excerpts": {
       "sr-4f1405cfda5a9d883cd6a3a8": "Protected Sessions (Preview) . Users can summarize, rewrite, and ask questions about supported protected content in Microsoft Copilot in Edge for Business. During preview, sessions are temporary and block actions that move responses outside the session. Administrators can enable this capability through the Microsoft Edge management service. For more information, see Microsoft Edge Protected Session ."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-8105bf2375b5104498d1efb0",
+    "browser": "chrome",
+    "canonical_key": "chrome-svg-preserve-aspect-ratio-none-sizing",
+    "title": "Chrome 제안: preserveAspectRatio가 none인 SVG 이미지 크기 계산",
+    "aliases": [],
+    "source_item_ids": [
+      "src-dbe3db2d517031c3c7e9b6db"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-15",
+      "cutoff": "2026-12-15T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-dbe3db2d517031c3c7e9b6db": [
+        "sr-e2ad40d517b9bd539d7bfa31"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-e2ad40d517b9bd539d7bfa31": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. This feature uses the width and height of an SVG image for its natural size, and its viewBox for its aspect ratio, even when the root <svg> element has preserveAspectRatio=\"none\". This follows what Firefox and Safari already do. Previously, if the width or height was missing, or it was a percentage, Chrome did not give these images a natural size or aspect ratio: background-size: contain stretched them over the whole area, and an <img> without a size got the default size of 300x150. After this change, pages that want these images to stretch over the whole background area, as before, can set background-size: 100% 100%. Inline <svg> elements are not affected."
     }
   },
   {

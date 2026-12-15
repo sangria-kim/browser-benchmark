@@ -42,9 +42,30 @@
   },
   "browsers": {
     "chrome": {
-      "status": "incomplete",
-      "change_count": null,
-      "collected_feature_count": null
+      "status": "complete",
+      "classification": "fc232423bb4dc3093f405e6d5b0747e95973ef4ea139e76f30f0081b558549b0",
+      "effects": [
+        {
+          "feature_id": "feature-1f2cea6a9d4347f22ce2f2e3",
+          "source_id": "chrome-platform-status",
+          "item": "src-840c70ed01087f77742b7569",
+          "revision": "sr-f43eb3d14c8811276d5c37a5",
+          "snapshot": "c733e1dc70e653356f1bbdc879f763baf7cb2967521511e1cb1d48a80214ddc1",
+          "quote": "ee4cd912d782ecafdac4d06cc5c05b573e2e243e80286bdf9ed706fd5f6312a2",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-8105bf2375b5104498d1efb0",
+          "source_id": "chrome-platform-status",
+          "item": "src-dbe3db2d517031c3c7e9b6db",
+          "revision": "sr-e2ad40d517b9bd539d7bfa31",
+          "snapshot": "de06d398c16a727444b5b1e1610841899534726ee94bc89c4ed976722660d62f",
+          "quote": "1f7fd68d2f93c89c43dfced9f6ca27a61a54f6b962c96a37ef9854e95af4da87",
+          "changed": true
+        }
+      ],
+      "change_count": 2,
+      "collected_feature_count": 2
     },
     "edge": {
       "status": "complete",
@@ -173,5 +194,5 @@
       "collected_feature_count": 11
     }
   },
-  "checksum": "627cf33ff029493416752a16f02265be37d84caaef1894850b18ed758893dc7a"
+  "checksum": "29e38f0d0b4d11718b8e86f38e61b86cd5c7d94630045eedb25fd58d2bc603de"
 }
