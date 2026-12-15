@@ -15375,11 +15375,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-15",
-      "cutoff": "2026-12-15T07:00:00+09:00",
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -15388,11 +15388,13 @@
     },
     "source_revision_ids": {
       "src-840c70ed01087f77742b7569": [
-        "sr-f43eb3d14c8811276d5c37a5"
+        "sr-f43eb3d14c8811276d5c37a5",
+        "sr-8fbea35b43868dfc59322c86"
       ]
     },
     "source_revision_excerpts": {
-      "sr-f43eb3d14c8811276d5c37a5": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from its patch target (HTML, SVG, or MathML), per WHATWG HTML PR #13389. Replaces the temporary HTMLPatchingOnlyHTMLTarget restriction with spec-defined parser safety boundaries (disallowing customized built-in <template> elements, MathML <annotation-xml> targets, and MathML text integration points; ignoring foreign HTML breakout tokens without popping open elements; and stopping foreign end-tag recovery at <template> boundaries)."
+      "sr-f43eb3d14c8811276d5c37a5": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from its patch target (HTML, SVG, or MathML), per WHATWG HTML PR #13389. Replaces the temporary HTMLPatchingOnlyHTMLTarget restriction with spec-defined parser safety boundaries (disallowing customized built-in <template> elements, MathML <annotation-xml> targets, and MathML text integration points; ignoring foreign HTML breakout tokens without popping open elements; and stopping foreign end-tag recovery at <template> boundaries).",
+      "sr-8fbea35b43868dfc59322c86": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from its patch target (HTML, SVG, or MathML), per WHATWG HTML PR #13389. Replaces the temporary HTMLPatchingOnlyHTMLTarget restriction with spec-defined parser safety boundaries (disallowing customized built-in <template> elements, MathML <annotation-xml> targets, and MathML text integration points; ignoring foreign HTML breakout tokens without popping open elements; and stopping foreign end-tag recovery at <template> boundaries)."
     }
   },
   {
@@ -54549,6 +54551,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-78d8174458c2e0c662e85a75",
+    "browser": "chrome",
+    "canonical_key": "chrome-css-url-referrer-policy-upper-bound",
+    "title": "Chrome 제안: CSS URL의 리퍼러 정책 완화 제한",
+    "aliases": [],
+    "source_item_ids": [
+      "src-598475ffbd7047bb22d8bf29"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-598475ffbd7047bb22d8bf29": [
+        "sr-665c2669d1bf3f42dfb0f76e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-665c2669d1bf3f42dfb0f76e": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Restricts the CSS url() referrer-policy() request URL modifier so that it can only make a subresource request's referrer policy stricter than (or as strict as) the base referrer policy (the referrer policy that would be applied without referrer-policy()) and can never loosen it. Modifiers that tighten the base policy (such as referrer-policy(no-referrer)) continue to work as before."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-78dae03de9c0c43e5a8c98f3",
     "browser": "chrome",
     "canonical_key": "chromestatus:6750456638341120",
@@ -65713,6 +65750,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-9326b4c2f00be4766e354ab0",
+    "browser": "chrome",
+    "canonical_key": "chrome-css-border-shape-rendering-adjustments",
+    "title": "Chrome 실험: CSS border-shape 렌더링 방식 조정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0117147433d3b7fb37b3e662"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-0117147433d3b7fb37b3e662": [
+        "sr-9b4d7f734281f328d68688d6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-9b4d7f734281f328d68688d6": "Chrome status: In developer trial (Behind a flag). Chrome milestones: Desktop 162, Android 162, WebView 162. Aligns border-shape behavior with CSS Borders and Box Decoration Level 4 across backdrop-filter/filter bounds, dashed/dotted/double border-style, background-clip (border-box/padding-box/content-box with border-radius ignored), scrollable overflow, protrusion hit-testing, and getBoundingClientRect()."
     }
   },
   {
@@ -82079,11 +82151,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-13",
-      "cutoff": "2026-12-13T07:00:00+09:00",
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-15",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -82093,11 +82165,13 @@
     "source_revision_ids": {
       "src-2aaafe7cc7e4f41b6dea0e38": [
         "sr-5b760d448ced4d35ad9728e7",
-        "sr-f6026b4243840397e6aa1d0d"
+        "sr-f6026b4243840397e6aa1d0d",
+        "sr-e6c819dd8dab73b5a9f8fe6d"
       ]
     },
     "source_revision_excerpts": {
-      "sr-f6026b4243840397e6aa1d0d": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and Document so authors can obtain and convert precise DOM geometry using standard DOMPoint, DOMRect, and DOMQuad objects."
+      "sr-f6026b4243840397e6aa1d0d": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and Document so authors can obtain and convert precise DOM geometry using standard DOMPoint, DOMRect, and DOMQuad objects.",
+      "sr-e6c819dd8dab73b5a9f8fe6d": "Chrome status: Enabled by default. Chrome milestones: Desktop 161, Android 161, WebView 161. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and Document so authors can obtain and convert precise DOM geometry using standard DOMPoint, DOMRect, and DOMQuad objects."
     }
   },
   {
@@ -83321,6 +83395,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-ba159ba0c1517b52289d877a",
+    "browser": "chrome",
+    "canonical_key": "chrome-cssom-geometryutils-pseudo-elements",
+    "title": "Chrome 제안: CSS 가상 요소의 위치와 크기 조회",
+    "aliases": [],
+    "source_item_ids": [
+      "src-57bd898b4a1b91492b559720"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "source_revision_ids": {
+      "src-57bd898b4a1b91492b559720": [
+        "sr-774c8574be36e600d1293cc3"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-774c8574be36e600d1293cc3": "Chrome status: Proposed. Developers can use getBoxQuads() to measure transformed pseudo-elements such as ::before and ::after. The three GeometryUtils conversion methods map points, rectangles and quads between coordinate systems. Authors can also pass a CSSPseudoElement as relativeTo or from."
     }
   },
   {

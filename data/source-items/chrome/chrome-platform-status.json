@@ -1366,6 +1366,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-0117147433d3b7fb37b3e662",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5137293731037184",
+    "item_type": "general",
+    "title": "CSS border-shape rendering adjustments",
+    "summary": "Chrome status: In developer trial (Behind a flag). Chrome milestones: Desktop 162, Android 162, WebView 162. Aligns border-shape behavior with CSS Borders and Box Decoration Level 4 across backdrop-filter/filter bounds, ",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-15",
+    "observed_at": "2026-12-15T22:48:33.345673+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5137293731037184",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-15 12:49:52.069726",
+      "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+      "observed_at": "2026-12-15T22:48:33.345673+00:00",
+      "excerpt": "Chrome status: In developer trial (Behind a flag). Chrome milestones: Desktop 162, Android 162, WebView 162. Aligns border-shape behavior with CSS Borders and Box Decoration Level 4 across backdrop-filter/filter bounds, "
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "CSS border-shape rendering adjustments",
+        "summary": "Chrome status: In developer trial (Behind a flag). Chrome milestones: Desktop 162, Android 162, WebView 162. Aligns border-shape behavior with CSS Borders and Box Decoration Level 4 across backdrop-filter/filter bounds, ",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5137293731037184",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-15 12:49:52.069726",
+          "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+          "observed_at": "2026-12-15T22:48:33.345673+00:00",
+          "excerpt": "Chrome status: In developer trial (Behind a flag). Chrome milestones: Desktop 162, Android 162, WebView 162. Aligns border-shape behavior with CSS Borders and Box Decoration Level 4 across backdrop-filter/filter bounds, "
+        },
+        "published_at": "2026-12-15",
+        "observed_at": "2026-12-15T22:48:33.345673+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "8b7116e7917ffd78c335160e5def2f3269571bc1124aa80d2b8d610978449340",
+        "revision_id": "sr-9b4d7f734281f328d68688d6",
+        "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+        "source_revision": "2026-12-15 12:49:52.069726"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5137293731037184#5137293731037184",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "8b7116e7917ffd78c335160e5def2f3269571bc1124aa80d2b8d610978449340"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-011a80ef9ddd96736e6ec98d",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -70920,21 +70993,21 @@
     "item_key": "6015941766807552",
     "item_type": "general",
     "title": "CSSOM View geometry utilities",
-    "summary": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D",
+    "summary": "Chrome status: Enabled by default. Chrome milestones: Desktop 161, Android 161, WebView 161. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D",
     "channel": "unknown",
     "platform": [
       "unknown"
     ],
     "version": null,
     "published_at": "2014-06-20",
-    "observed_at": "2026-12-13T09:31:22.164569+00:00",
+    "observed_at": "2026-12-15T22:49:20.894008+00:00",
     "evidence": {
       "url": "https://chromestatus.com/feature/6015941766807552",
       "section": "ChromeStatus feature",
-      "source_revision": "2026-12-10 16:58:55.526962",
-      "content_sha256": "b8b6320858b815baeda3146227ebd02da7ffe537a4c925178c18c46befffbb81",
-      "observed_at": "2026-12-13T09:31:22.164569+00:00",
-      "excerpt": "Chrome status: Enabled by default. Chrome milestones: Desktop 162, Android 162, WebView 162. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D"
+      "source_revision": "2026-12-15 13:44:34.083149",
+      "content_sha256": "fb2a816da735c312968032fb4e669dedbd69df389567b5993b490f235736a54e",
+      "observed_at": "2026-12-15T22:49:20.894008+00:00",
+      "excerpt": "Chrome status: Enabled by default. Chrome milestones: Desktop 161, Android 161, WebView 161. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D"
     },
     "record_status": "parsed",
     "origin": "baseline",
@@ -71017,6 +71090,32 @@
         "revision_id": "sr-f6026b4243840397e6aa1d0d",
         "content_sha256": "b8b6320858b815baeda3146227ebd02da7ffe537a4c925178c18c46befffbb81",
         "source_revision": "2026-12-10 16:58:55.526962"
+      },
+      {
+        "title": "CSSOM View geometry utilities",
+        "summary": "Chrome status: Enabled by default. Chrome milestones: Desktop 161, Android 161, WebView 161. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/6015941766807552",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-15 13:44:34.083149",
+          "content_sha256": "fb2a816da735c312968032fb4e669dedbd69df389567b5993b490f235736a54e",
+          "observed_at": "2026-12-15T22:49:20.894008+00:00",
+          "excerpt": "Chrome status: Enabled by default. Chrome milestones: Desktop 161, Android 161, WebView 161. The API exposes getBoxQuads(), convertQuadFromNode(), convertRectFromNode(), and convertPointFromNode() on Element, Text, and D"
+        },
+        "published_at": "2014-06-20",
+        "observed_at": "2026-12-15T22:49:20.894008+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "187886e342e31262a0edc8f237ab03d31a2223752631eb91838e3efb21b32cf3",
+        "revision_id": "sr-e6c819dd8dab73b5a9f8fe6d",
+        "content_sha256": "fb2a816da735c312968032fb4e669dedbd69df389567b5993b490f235736a54e",
+        "source_revision": "2026-12-15 13:44:34.083149"
       }
     ],
     "experiment_kind": null,
@@ -71024,18 +71123,18 @@
     "source_symbol": null,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-13",
-      "cutoff": "2026-12-13T07:00:00+09:00",
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-15",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
-    "item_content_sha256": "df73056716eb9c01d460ecc4872b9cd9d74455b7b12c81831d42afa1ae14b2fa"
+    "item_content_sha256": "187886e342e31262a0edc8f237ab03d31a2223752631eb91838e3efb21b32cf3"
   },
   {
     "schema_version": 2,
@@ -134309,6 +134408,79 @@
   },
   {
     "schema_version": 2,
+    "source_item_id": "src-57bd898b4a1b91492b559720",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5174563445538816",
+    "item_type": "general",
+    "title": "CSSOM View GeometryUtils for CSSPseudoElement",
+    "summary": "Chrome status: Proposed. Developers can use getBoxQuads() to measure transformed pseudo-elements such as ::before and ::after. The three GeometryUtils conversion methods map points, rectangles and quads between coordinat",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-15",
+    "observed_at": "2026-12-15T22:48:33.345673+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5174563445538816",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-15 08:53:19.484301",
+      "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+      "observed_at": "2026-12-15T22:48:33.345673+00:00",
+      "excerpt": "Chrome status: Proposed. Developers can use getBoxQuads() to measure transformed pseudo-elements such as ::before and ::after. The three GeometryUtils conversion methods map points, rectangles and quads between coordinat"
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "CSSOM View GeometryUtils for CSSPseudoElement",
+        "summary": "Chrome status: Proposed. Developers can use getBoxQuads() to measure transformed pseudo-elements such as ::before and ::after. The three GeometryUtils conversion methods map points, rectangles and quads between coordinat",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5174563445538816",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-15 08:53:19.484301",
+          "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+          "observed_at": "2026-12-15T22:48:33.345673+00:00",
+          "excerpt": "Chrome status: Proposed. Developers can use getBoxQuads() to measure transformed pseudo-elements such as ::before and ::after. The three GeometryUtils conversion methods map points, rectangles and quads between coordinat"
+        },
+        "published_at": "2026-12-15",
+        "observed_at": "2026-12-15T22:48:33.345673+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "59262b78ad15680192268c389e88a7939724e738452a0d14180f5e3ac354c1b3",
+        "revision_id": "sr-774c8574be36e600d1293cc3",
+        "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+        "source_revision": "2026-12-15 08:53:19.484301"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5174563445538816#5174563445538816",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "59262b78ad15680192268c389e88a7939724e738452a0d14180f5e3ac354c1b3"
+  },
+  {
+    "schema_version": 2,
     "source_item_id": "src-57e9a63ef6f12ceca9c77618",
     "source_id": "chrome-platform-status",
     "browser": "chrome",
@@ -137135,6 +137307,79 @@
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
     "item_content_sha256": "458a4d8baad7f8e804bade22ab3d49503bc699fc3a49e859fc14241162b84b52"
+  },
+  {
+    "schema_version": 2,
+    "source_item_id": "src-598475ffbd7047bb22d8bf29",
+    "source_id": "chrome-platform-status",
+    "browser": "chrome",
+    "item_key": "5161680020045824",
+    "item_type": "general",
+    "title": "Restrict CSS url() referrer-policy() modifier by the base referrer policy",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Restricts the CSS url() referrer-policy() request URL modifier so that it can only make a subresource request's referrer policy stricter ",
+    "channel": "unknown",
+    "platform": [
+      "unknown"
+    ],
+    "version": null,
+    "published_at": "2026-12-15",
+    "observed_at": "2026-12-15T22:48:33.345673+00:00",
+    "evidence": {
+      "url": "https://chromestatus.com/feature/5161680020045824",
+      "section": "ChromeStatus feature",
+      "source_revision": "2026-12-15 01:37:43.373831",
+      "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+      "observed_at": "2026-12-15T22:48:33.345673+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Restricts the CSS url() referrer-policy() request URL modifier so that it can only make a subresource request's referrer policy stricter "
+    },
+    "record_status": "parsed",
+    "origin": "daily",
+    "lifecycle": "unknown",
+    "revisions": [
+      {
+        "title": "Restrict CSS url() referrer-policy() modifier by the base referrer policy",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Restricts the CSS url() referrer-policy() request URL modifier so that it can only make a subresource request's referrer policy stricter ",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5161680020045824",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-15 01:37:43.373831",
+          "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+          "observed_at": "2026-12-15T22:48:33.345673+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Restricts the CSS url() referrer-policy() request URL modifier so that it can only make a subresource request's referrer policy stricter "
+        },
+        "published_at": "2026-12-15",
+        "observed_at": "2026-12-15T22:48:33.345673+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "1c89f5fc74f6da8e13f7b81852965b0f416629434735dbd2a812bdaec1fcfd1c",
+        "revision_id": "sr-665c2669d1bf3f42dfb0f76e",
+        "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+        "source_revision": "2026-12-15 01:37:43.373831"
+      }
+    ],
+    "experiment_kind": null,
+    "source_location": "https://chromestatus.com/feature/5161680020045824#5161680020045824",
+    "source_symbol": null,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    },
+    "item_content_sha256": "1c89f5fc74f6da8e13f7b81852965b0f416629434735dbd2a812bdaec1fcfd1c"
   },
   {
     "schema_version": 2,
@@ -201711,21 +201956,21 @@
     "item_key": "5150585446858752",
     "item_type": "general",
     "title": "Support SVG and MathML <template for> patch targets",
-    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from ",
+    "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from ",
     "channel": "unknown",
     "platform": [
       "unknown"
     ],
     "version": null,
     "published_at": "2026-12-14",
-    "observed_at": "2026-12-14T23:47:31.276090+00:00",
+    "observed_at": "2026-12-15T22:48:33.345673+00:00",
     "evidence": {
       "url": "https://chromestatus.com/feature/5150585446858752",
       "section": "ChromeStatus feature",
-      "source_revision": "2026-12-14 22:18:12.270374",
-      "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
-      "observed_at": "2026-12-14T23:47:31.276090+00:00",
-      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 161, Android 161, WebView 161. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from "
+      "source_revision": "2026-12-15 17:14:54.430834",
+      "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+      "observed_at": "2026-12-15T22:48:33.345673+00:00",
+      "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from "
     },
     "record_status": "parsed",
     "origin": "daily",
@@ -201756,6 +202001,32 @@
         "revision_id": "sr-f43eb3d14c8811276d5c37a5",
         "content_sha256": "08ab0b4967f65b42ecf4ed1087cf256adcc7b8bf3d2b03518a806229ad99f317",
         "source_revision": "2026-12-14 22:18:12.270374"
+      },
+      {
+        "title": "Support SVG and MathML <template for> patch targets",
+        "summary": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from ",
+        "evidence": {
+          "url": "https://chromestatus.com/feature/5150585446858752",
+          "section": "ChromeStatus feature",
+          "source_revision": "2026-12-15 17:14:54.430834",
+          "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+          "observed_at": "2026-12-15T22:48:33.345673+00:00",
+          "excerpt": "Chrome status: Proposed. Chrome milestones: Desktop 162, Android 162, WebView 162. Allow <template for> content patching to target SVG and MathML elements by parsing the template contents in the namespace inherited from "
+        },
+        "published_at": "2026-12-14",
+        "observed_at": "2026-12-15T22:48:33.345673+00:00",
+        "channel": "unknown",
+        "platform": [
+          "unknown"
+        ],
+        "version": null,
+        "item_type": "general",
+        "record_status": "parsed",
+        "lifecycle": "unknown",
+        "item_content_sha256": "22eb59a7434c1e910c72f979311bacb040738778bbb431b105de293f0721a610",
+        "revision_id": "sr-8fbea35b43868dfc59322c86",
+        "content_sha256": "ff6f40003d4dc4fd598b5630912f8521fad535880806b2f8d08dc117752b0a6a",
+        "source_revision": "2026-12-15 17:14:54.430834"
       }
     ],
     "experiment_kind": null,
@@ -201763,18 +202034,18 @@
     "source_symbol": null,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-15",
-      "cutoff": "2026-12-15T07:00:00+09:00",
+      "since": "2026-11-16",
+      "cutoff": "2026-12-16T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
     },
-    "item_content_sha256": "25c3687e36f15fbc48d5d3da784e315c338f9f4c410ced2ea8843914fba8d87b"
+    "item_content_sha256": "22eb59a7434c1e910c72f979311bacb040738778bbb431b105de293f0721a610"
   },
   {
     "schema_version": 2,
