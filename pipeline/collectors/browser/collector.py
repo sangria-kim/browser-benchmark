@@ -18,6 +18,7 @@ from urllib.error import HTTPError
 
 from schemas.validate import validate_record, validate_transition, validate_dataset
 from .html import Node, Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys, rolling_archive_cards, rolling_archive_next
+from .body_store import read_body, shared_run, store_body
 from .firefox_ios import collect_firefox_ios
 from .safari_preview import collect_safari_preview, safari_request
 from .transport import HTTPTransport, Response
@@ -386,11 +387,7 @@ class BrowserCollector:
             return self.cache[url]
         cached = self.progress['responses'].get(url)
         if cached and not refresh:
-            if not re.fullmatch(r'[0-9a-f]{64}', cached['sha256']):
-                raise ValueError('Invalid cached response checksum')
-            raw = (self.private_dir / 'cache' / cached['sha256']).read_bytes()
-            if digest(raw) != cached['sha256']:
-                raise ValueError('Cached response checksum mismatch')
+            raw = read_body(self.private_dir, cached['sha256'])
             response = Response(cached['url'], raw, 200, cached['headers'], cached.get('observed_at'))
             self.cache[url] = response
             return response
@@ -421,7 +418,10 @@ class BrowserCollector:
         # the serializable header view used by ordinary response replay.
         headers = {key.lower(): value for key, value in response.headers.items()}
         self.progress['responses'][url] = {'url': response.url, 'sha256': digest(response.body), 'headers': headers}
-        if self.checkpoint_context or self.source['source_id'] == 'edge-policies':
+        shared = shared_run(self.private_dir) is not None
+        if shared:
+            self.progress['responses'][url].update(status=response.status, length=len(response.body))
+        if shared or self.checkpoint_context or self.source['source_id'] == 'edge-policies':
             response.observed_at = response.observed_at or datetime.now(timezone.utc).isoformat()
             self.progress['responses'][url]['observed_at'] = response.observed_at
         self.write_progress()
@@ -429,13 +429,8 @@ class BrowserCollector:
         return response
 
     def cache_body(self, body, *, verify=False):
-        checksum = digest(body)
-        path = self.private_dir / 'cache' / checksum
-        if not path.exists():
-            atomic_bytes(path, body)
-        elif verify and path.read_bytes() != body:
-            raise ValueError('Cached response checksum mismatch')
-        return checksum
+        # Existing responses are now verified for every caller.
+        return store_body(self.private_dir, body)
 
     def budget(self, url, kind):
         self.check_time()

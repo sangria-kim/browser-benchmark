@@ -8,6 +8,7 @@ from urllib.error import HTTPError
 from urllib.parse import urljoin
 
 from pipeline.temporal import instant
+from .body_store import read_body
 from .html import Tree, boundary, next_links, publication_value, reconcile_modification
 
 
@@ -417,9 +418,7 @@ def exclude_old_apple_release_one(collector):
     journal = collector.progress.setdefault('apple_release_one', {}).setdefault('requests', {})
     for prior in journal.values():
         checksum = prior['sha256']
-        if (not re.fullmatch(r'[a-f0-9]{64}', checksum)
-                or hashlib.sha256((collector.private_dir / 'cache' / checksum).read_bytes()).hexdigest() != checksum):
-            raise ValueError('Apple release-1 cached proof checksum mismatch')
+        read_body(collector.private_dir, checksum)
     documents = []
     for url, media, parse in ((RELEASE_ONE_MARKDOWN, 'text/markdown', release_one_markdown),
                               (RELEASE_ONE_DOCC, 'application/json', release_one_docc)):

@@ -278,19 +278,27 @@ def publish_source(work, state, state_path, sid, status):
 def collect_one(collector, source, state, private):
     if source['source_id'] == 'chrome-platform-status':
         # The first comparison facts for legacy summary-only records survive run cleanup.
-        folder = private.parent / ('.browser-benchmark-comparison-' + str(os.getuid()))
-        folder.mkdir(mode=0o700, exist_ok=True)
-        if folder.is_symlink() or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077:
-            raise ValueError('Unsafe private comparison directory')
-        baseline = folder / (digest(state['repository'].encode()) + '.json')
-        if baseline.is_symlink():
-            raise ValueError('Linked ChromeStatus comparison file')
-        initial = read(baseline) if baseline.exists() else {}
+        from pipeline.comparison_state import snapshot
+        managed = snapshot(private)
+        if managed:
+            initial = managed.initial['chrome']
+        else:
+            folder = private.parent / ('.browser-benchmark-comparison-' + str(os.getuid()))
+            folder.mkdir(mode=0o700, exist_ok=True)
+            if folder.is_symlink() or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077:
+                raise ValueError('Unsafe private comparison directory')
+            baseline = folder / (digest(state['repository'].encode()) + '.json')
+            if baseline.is_symlink():
+                raise ValueError('Linked ChromeStatus comparison file')
+            initial = read(baseline) if baseline.exists() else {}
         collector.chrome_status_baselines = dict(initial)
     result = collector.collect(source, state['cutoff'], policy_day(state['start']), state['origin'])
     if (source['source_id'] == 'chrome-platform-status' and result['status'] == 'complete'
             and collector.chrome_status_baselines != initial):
-        durable(baseline, encoded(collector.chrome_status_baselines))
+        if managed:
+            managed.record_chrome(collector.chrome_status_baselines)
+        else:
+            durable(baseline, encoded(collector.chrome_status_baselines))
     return result
 
 

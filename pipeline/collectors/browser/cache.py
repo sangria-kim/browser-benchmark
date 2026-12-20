@@ -7,9 +7,12 @@ import shutil
 import tempfile
 
 from .collector import atomic_json
+from .body_store import read_body, store_body
 
 
 def seed_cache(source, destination, cutoff):
+    if Path(source).is_symlink() or Path(destination).is_symlink():
+        raise ValueError('Linked cache handoff directory')
     source, destination = Path(source).resolve(), Path(destination).resolve()
     if destination.exists():
         raise ValueError('Cache handoff requires a new destination')
@@ -17,7 +20,7 @@ def seed_cache(source, destination, cutoff):
     provenance = {'cutoff': cutoff, 'sources': {}, 'blobs': {}}
     with tempfile.TemporaryDirectory(prefix='.cache-handoff-', dir=destination.parent) as temp:
         stage = Path(temp) / 'browser'
-        (stage / 'cache').mkdir(parents=True)
+        stage.mkdir()
         for path in sorted(source.glob('*-progress.json')):
             if path.is_symlink():
                 raise ValueError('Cache progress must be a regular file')
@@ -26,17 +29,12 @@ def seed_cache(source, destination, cutoff):
             if data['cutoff'] != cutoff:
                 raise ValueError('Cache handoff cutoff mismatch')
             responses = data['responses']
-            for url, entry in responses.items():
+            for entry in responses.values():
                 sha = entry['sha256']
                 if not isinstance(sha, str) or not re.fullmatch('[0-9a-f]{64}', sha):
                     raise ValueError('Invalid cached response hash')
-                blob = source / 'cache' / sha
-                if blob.is_symlink() or not blob.is_file():
-                    raise ValueError('Cache blob must be a regular file')
-                raw = blob.read_bytes()
-                if hashlib.sha256(raw).hexdigest() != sha:
-                    raise ValueError('Cache handoff checksum mismatch')
-                (stage / 'cache' / sha).write_bytes(raw)
+                raw = read_body(source, sha)
+                store_body(destination, raw, stage=stage)
                 provenance['blobs'][sha] = len(raw)
             # Every document is re-parsed by the new frozen code. Completion,
             # errors, public records, and prior parser judgments are not copied.
