@@ -136,13 +136,15 @@ def load_ledger(work, state, identity):
     return value
 
 
-def verified_sources(root, work, state, identity, *, cleaned=False):
+def verified_sources(root, work, state, identity, *, cleaned=False, browser=None):
     from pipeline import collect
     from pipeline.item_publication import checked_source
     sources, _ = collect.registered_sources(root, None, mode=state['mode'])
     states, inventory, candidates = {}, set(), {}
     attempted = state.get('attempted_sources')
     for source in sources:
+        if browser is not None and source['browser'] != browser:
+            continue
         sid = source['source_id']
         result = state.get('source_results', {}).get(sid)
         if cleaned or not state.get('browser_pin'):
@@ -165,17 +167,31 @@ def verified_sources(root, work, state, identity, *, cleaned=False):
     return states, inventory, candidates
 
 
-def active_entries(ledger, inventory, candidates, browser=None):
+def existing_feature_keys(root):
+    from pipeline.collect import FEATURE_CATALOG
+    path = root / FEATURE_CATALOG
+    return {(row['browser'], row['canonical_key']) for row in read(path)} if path.exists() else set()
+
+
+def has_missing_evidence_target(choices, browser, features):
+    return any(choice['change_kind'] == 'evidence_only'
+               and (browser, choice['canonical_key']) not in features for choice in choices)
+
+
+def active_entries(ledger, inventory, candidates, browser=None, *, features=None):
     active, excluded = [], []
     for row in ledger['entries']:
         if browser is not None and row['browser'] != browser:
             continue
-        if key(row) in inventory:
-            validate_choices(row['decisions'], candidates)
-            active.append(row)
+        if key(row) not in inventory:
+            reason = 'Latest verified source revision does not match'
         else:
-            excluded.append(dict(browser=row['browser'], **{field: row[field] for field in FIELDS},
-                                 reason='Latest verified source revision does not match'))
+            validate_choices(row['decisions'], candidates)
+            if features is None or not has_missing_evidence_target(row['decisions'], row['browser'], features):
+                active.append(row)
+                continue
+            reason = 'Evidence-only decisions require an existing feature'
+        excluded.append(dict(browser=row['browser'], **{field: row[field] for field in FIELDS}, reason=reason))
     return active, excluded
 
 
@@ -184,11 +200,11 @@ def complete_classification(root, private, state, work, browser):
     _, _, pin, identity, cleaned = context(root, private)
     if pin is None or cleaned or browser not in identity['scope']['expected']:
         raise ValueError('Saved decisions require a pinned scheduled browser')
-    states, inventory, candidates = verified_sources(root, work, state, identity)
+    states, inventory, candidates = verified_sources(root, work, state, identity, browser=browser)
     if any(states[sid] != 'complete' for sid in identity['scope']['expected'][browser]):
         raise ValueError('Browser requires every pinned source complete at this cutoff')
     ledger = load_ledger(work, state, identity)
-    active, _ = active_entries(ledger, inventory, candidates, browser)
+    active, _ = active_entries(ledger, inventory, candidates, browser, features=existing_feature_keys(root))
     value = classification(active)
     expected = {entry for entry in inventory if entry[0] in identity['scope']['expected'][browser]}
     daily_status.classified_decisions(value, expected)
@@ -201,7 +217,8 @@ def record(repository, private_dir, browser, input_path):
         state, work, pin, identity, cleaned = context(root, private)
         if pin is None or cleaned or browser not in identity['scope']['expected']:
             raise ValueError('Private decisions require a pinned scheduled browser')
-        states, inventory, candidates = verified_sources(root, work, state, identity)
+        _, inventory, candidates = verified_sources(root, work, state, identity, browser=browser)
+        features = existing_feature_keys(root)
         expected = {entry for entry in inventory if entry[0] in identity['scope']['expected'][browser]}
         ledger = load_ledger(work, state, identity)
         path = Path(input_path).absolute()
@@ -220,14 +237,17 @@ def record(repository, private_dir, browser, input_path):
                 if old_cleaned or old_pin is None or old_identity != identity:
                     raise ValueError('Imported ledger scope differs from this collection')
                 old = load_ledger(old_work, old_state, old_identity)
-                old_states, old_inventory, old_candidates = verified_sources(root, old_work, old_state, old_identity)
+                _, old_inventory, old_candidates = verified_sources(
+                    root, old_work, old_state, old_identity, browser=browser)
                 rows, stale = active_entries(old, old_inventory, old_candidates, browser)
                 excluded.extend(stale)
-                entries, stale = active_entries(dict(entries=rows), expected, candidates, browser)
+                entries, stale = active_entries(dict(entries=rows), expected, candidates, browser, features=features)
                 excluded.extend(stale)
         else:
             daily_status.classified_decisions(incoming, expected, complete=False)
             validate_choices(incoming['decisions'], candidates)
+            if has_missing_evidence_target(incoming['decisions'], browser, features):
+                raise ValueError('Evidence-only decisions require an existing feature')
             entries = [dict(row, browser=browser, decisions=sorted(
                 [choice for choice in incoming['decisions']
                  if (choice['source_item_id'], choice['revision_id']) == (row['source_item_id'], row['revision_id'])],
@@ -258,7 +278,7 @@ def progress(repository, private_dir):
         state, work, pin, identity, cleaned = context(root, private)
         states, inventory, candidates = verified_sources(root, work, state, identity, cleaned=cleaned)
         ledger = load_ledger(work, state, identity) if not cleaned else dict(entries=[])
-        active, excluded = active_entries(ledger, inventory, candidates)
+        active, excluded = active_entries(ledger, inventory, candidates, features=existing_feature_keys(root))
         scope = identity['scope']
         from pipeline import receipt_history
         detail_path = browser_status.detail_path(state['mode'], state['cutoff'])

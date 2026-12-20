@@ -149,6 +149,62 @@ class ProgressTests(unittest.TestCase):
             self.record('edge', first)
         self.assertEqual(before, ledger.read_bytes())
 
+    def test_unknown_evidence_only_target_is_rejected_before_commit_to_private_ledger(self):
+        private = self.start()
+        value = self.browser_choices('day', 'firefox')
+        self.record('firefox', self.part(value, 0))
+        ledger = private / 'work' / progress.LEDGER
+        before = self.public(), ledger.read_bytes()
+        invalid = copy.deepcopy(self.part(value, 1))
+        invalid['decisions'][0]['change_kind'] = 'evidence_only'
+        with self.assertRaisesRegex(ValueError, 'Evidence-only decisions require an existing feature'):
+            self.record('firefox', invalid)
+        self.assertEqual(before, (self.public(), ledger.read_bytes()))
+        status = progress.progress(self.repo, private)['browsers']['firefox']
+        self.assertFalse(status['classification_complete'])
+        self.assertEqual(1, status['remaining_known_candidates'])
+        self.record('firefox', self.part(value, 1))
+        collect.save_features(self.repo, private, browser='firefox')
+        self.assertTrue(progress.progress(self.repo, private)['browsers']['firefox']['published'])
+
+    def test_import_skips_legacy_evidence_only_decision_for_missing_feature(self):
+        private = self.start()
+        value = self.browser_choices('day', 'firefox')
+        self.record('firefox', value)
+        ledger = private / 'work' / progress.LEDGER
+        older = read(ledger)
+        older['entries'][0]['decisions'][0]['change_kind'] = 'evidence_only'
+        del older['checksum']
+        older['checksum'] = run_daily.digest(encoded(older))
+        original = encoded(older)
+        ledger.write_bytes(original)
+        self.assertFalse(progress.progress(self.repo, private)['browsers']['firefox']['classification_complete'])
+        self.cli('fresh', cutoff=fixtures.STATUS_CUTOFF, extra=['--daily-status'])
+        fresh = self.folder / 'runs/fresh'
+        result = progress.record(self.repo, fresh, 'firefox', ledger)
+        self.assertEqual(1, result['recorded'])
+        self.assertEqual('Evidence-only decisions require an existing feature', result['excluded'][0]['reason'])
+        self.assertEqual(original, ledger.read_bytes())
+        self.record('firefox', self.browser_choices('fresh', 'firefox'), name='fresh')
+        collect.save_features(self.repo, fresh, browser='firefox')
+        self.assertTrue(progress.progress(self.repo, fresh)['browsers']['firefox']['published'])
+
+    def test_unrelated_browser_artifact_does_not_block_scoped_record_and_save(self):
+        private = self.start()
+        state = self.state('day')
+        manifest = private / 'work/generations/edge-beta' / state['generations']['edge-beta'] / 'manifest.json'
+        manifest.unlink()
+        with self.assertRaises((OSError, ValueError)):
+            progress.progress(self.repo, private)
+        with self.assertRaises((OSError, ValueError)):
+            self.record('edge', self.browser_choices('day', 'edge'))
+        self.record('firefox', self.browser_choices('day', 'firefox'))
+        self.assertEqual(2, collect.save_features(self.repo, private, browser='firefox'))
+        result = read(self.repo / browser_status.detail_path('daily', fixtures.STATUS_CUTOFF))
+        self.assertEqual('complete', result['browsers']['firefox']['status'])
+        self.assertEqual('incomplete', result['browsers']['edge']['status'])
+        self.assertFalse(manifest.exists())
+
     def test_corrupt_ledger_and_source_artifacts_are_not_repaired(self):
         private = self.start()
         self.record('firefox', self.browser_choices('day', 'firefox'))
@@ -225,6 +281,7 @@ class ProgressTests(unittest.TestCase):
         request = dict(browser='firefox', source_id='firefox-beta',
             **{k: v for k, v in chosen.items() if k != 'change_kind'})
         effect = save_item(self.repo, private, request)
+        choices['decisions'][1]['change_kind'] = 'evidence_only'
         self.record('firefox', choices)
         collect.save_features(self.repo, private, browser='firefox')
         detail = read(self.repo / browser_status.detail_path('daily', fixtures.STATUS_CUTOFF))
