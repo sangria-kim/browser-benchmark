@@ -163,7 +163,9 @@ def classified_decisions(classification, inventory, *, accepted=(), complete=Tru
         if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k] for k in fields[1:]):
             raise ValueError('Invalid daily feature decision identity')
         included.add((row['source_item_id'], row['revision_id']))
-    already = {(item, revision) for sid, item, revision in accepted if (sid, item, revision) in inventory}
+    # A partial input can omit previously selected candidates, but cannot change their disposition.
+    checked = inventory if complete else dispositions
+    already = {(item, revision) for sid, item, revision in accepted if (sid, item, revision) in checked}
     if not already <= selected:
         raise ValueError('Previously selected candidates must retain their final disposition')
     if included | already != selected:

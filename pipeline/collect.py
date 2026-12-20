@@ -608,6 +608,26 @@ def candidate_inventory(work, state, sources, *, checkpointed=False):
     return inventory
 
 
+def browser_classified_decisions(classification, inventory, previous_effects, *, complete=True):
+    accepted = {(e['source_id'], e['item'], e['revision']) for e in previous_effects}
+    decisions = classified_decisions(classification, inventory, accepted=accepted, complete=complete)
+    allowed = {'source_item_id', 'revision_id', 'canonical_key', 'title', 'change_kind', 'evidence_quote'}
+    if any(set(choice) - allowed for choice in decisions):
+        raise ValueError('Unexpected browser classification fields')
+    return decisions
+
+
+def browser_classified_delta(root, work, state, sources, browser, decisions, previous_effects, inventory, *, complete=True):
+    """Compute and validate the scoped publication delta without writing it."""
+    changes, before, _, _, effects = classified_delta(root, work, state, sources, decisions,
+                                                       daily_status=True, browser=browser)
+    effects = browser_status.merge_effects(previous_effects, effects)
+    if complete and previous_effects:
+        from pipeline.item_publication import check_prior_item_windows
+        check_prior_item_windows(root, work, state, browser, previous_effects, inventory, effects)
+    return changes, before, effects
+
+
 def save_browser(root, work, state, browser, classification, writer):
     pin = collection_pin(root, work, state)
     scope, baseline = browser_baseline(root, work, state, pin)
@@ -633,23 +653,15 @@ def save_browser(root, work, state, browser, classification, writer):
             raise ValueError('Cannot change data after the daily status is complete')
     outcome = detail['browsers'][browser]
     previous_effects = outcome.get('effects', [])
-    accepted = {(e['source_id'], e['item'], e['revision']) for e in previous_effects}
     if outcome['status'] == 'complete' and outcome['classification'] != signature:
         raise ValueError('This browser already has a different final classification')
-    decisions = classified_decisions(classification, inventory, accepted=accepted)
-    allowed = {'source_item_id', 'revision_id', 'canonical_key', 'title', 'change_kind', 'evidence_quote'}
-    if any(set(choice) - allowed for choice in decisions):
-        raise ValueError('Unexpected browser classification fields')
+    decisions = browser_classified_decisions(classification, inventory, previous_effects)
     if outcome['status'] == 'complete':
         from pipeline.normalize import validate_graph
         browser_status.check_effects(detail, browser_status.effect_index(validate_graph(root)))
         return len(decisions)
-    changes, before, changed, collected, effects = classified_delta(root, work, state, sources, decisions,
-                                                                   daily_status=True, browser=browser)
-    effects = browser_status.merge_effects(previous_effects, effects)
-    if previous_effects:
-        from pipeline.item_publication import check_prior_item_windows
-        check_prior_item_windows(root, work, state, browser, previous_effects, inventory, effects)
+    changes, before, effects = browser_classified_delta(root, work, state, sources, browser, decisions,
+                                                         previous_effects, inventory)
     changed = {e['feature_id'] for e in effects if e['changed']}
     collected = {e['feature_id'] for e in effects}
     include_baseline(before, baseline)

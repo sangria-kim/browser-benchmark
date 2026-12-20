@@ -205,6 +205,58 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual('incomplete', result['browsers']['edge']['status'])
         self.assertFalse(manifest.exists())
 
+    def test_partial_record_rejects_changed_quote_for_accepted_effect(self):
+        from pipeline.item_publication import save_item
+        private = self.start()
+        value = self.browser_choices('day', 'firefox')
+        chosen = value['decisions'][0]
+        excerpt = next(row['evidence']['excerpt'] for row in self.candidates('day', 'firefox-beta')
+                       if row['source_item_id'] == chosen['source_item_id'])
+        self.assertGreater(len(excerpt), 12)
+        chosen['evidence_quote'] = excerpt[:12]
+        request = dict(browser='firefox', source_id='firefox-beta',
+                       **{k: v for k, v in chosen.items() if k != 'change_kind'})
+        effect = save_item(self.repo, private, request)
+        before = self.public()
+        invalid = copy.deepcopy(value)
+        invalid['decisions'][0]['evidence_quote'] = excerpt[-12:]
+        self.assertNotEqual(chosen['evidence_quote'], invalid['decisions'][0]['evidence_quote'])
+        with self.assertRaisesRegex(ValueError, 'Cannot overwrite a prior evidence quote'):
+            self.record('firefox', invalid)
+        self.assertFalse((private / 'work' / progress.LEDGER).exists())
+        self.assertEqual(before, self.public())
+        self.assertEqual(2, self.record('firefox', value)['recorded'])
+        original = (private / 'work' / progress.LEDGER).read_bytes()
+        self.assertEqual(2, self.record('firefox', value)['reused'])
+        self.assertEqual(original, (private / 'work' / progress.LEDGER).read_bytes())
+        collect.save_features(self.repo, private, browser='firefox')
+        detail = read(self.repo / browser_status.detail_path('daily', fixtures.STATUS_CUTOFF))
+        self.assertIn(effect, detail['browsers']['firefox']['effects'])
+
+    def test_partial_record_cannot_exclude_an_accepted_effect(self):
+        from pipeline.item_publication import save_item
+        private = self.start()
+        value = self.browser_choices('day', 'firefox')
+        chosen = value['decisions'][0]
+        request = dict(browser='firefox', source_id='firefox-beta',
+                       **{k: v for k, v in chosen.items() if k != 'change_kind'})
+        effect = save_item(self.repo, private, request)
+        first_index = next(i for i, row in enumerate(value['dispositions'])
+                           if row['source_item_id'] == chosen['source_item_id'])
+        self.record('firefox', self.part(value, 1 - first_index))
+        ledger = private / 'work' / progress.LEDGER
+        before = ledger.read_bytes(), self.public()
+        invalid = copy.deepcopy(self.part(value, first_index))
+        invalid['dispositions'][0]['disposition'] = 'excluded'
+        invalid['decisions'] = []
+        with self.assertRaisesRegex(ValueError, 'Previously selected candidates must retain their final disposition'):
+            self.record('firefox', invalid)
+        self.assertEqual(before, (ledger.read_bytes(), self.public()))
+        self.record('firefox', self.part(value, first_index))
+        collect.save_features(self.repo, private, browser='firefox')
+        detail = read(self.repo / browser_status.detail_path('daily', fixtures.STATUS_CUTOFF))
+        self.assertIn(effect, detail['browsers']['firefox']['effects'])
+
     def test_corrupt_ledger_and_source_artifacts_are_not_repaired(self):
         private = self.start()
         self.record('firefox', self.browser_choices('day', 'firefox'))

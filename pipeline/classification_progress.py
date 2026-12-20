@@ -195,6 +195,28 @@ def active_entries(ledger, inventory, candidates, browser=None, *, features=None
     return active, excluded
 
 
+def preflight(root, work, state, scope, browser, states, inventory, entries, detail):
+    """Apply deterministic publication checks to available decisions without publishing."""
+    from pipeline import collect
+    if detail is not None:
+        browser_status.check_continuation(root, detail['scope'], scope)
+        browser_status.check_aggregate(root, detail, {})
+    outcome = (detail or {}).get('browsers', {}).get(browser, {})
+    previous = outcome.get('effects', [])
+    value = classification(entries)
+    source_ids = [sid for sid in scope['expected'][browser] if states[sid] == 'complete']
+    complete = len(source_ids) == len(scope['expected'][browser]) and len(entries) == len(inventory)
+    decisions = collect.browser_classified_decisions(value, inventory, previous, complete=complete)
+    if outcome.get('status') == 'complete':
+        if complete and outcome['classification'] != browser_status.value_hash(value):
+            raise ValueError('This browser already has a different final classification')
+        return
+    if decisions or complete:
+        sources, _ = collect.registered_sources(root, source_ids, mode=state['mode'])
+        collect.browser_classified_delta(root, work, state, sources, browser, decisions, previous, inventory,
+                                         complete=complete)
+
+
 def complete_classification(root, private, state, work, browser):
     """Called under the existing private/repository writer locks, before finalization."""
     _, _, pin, identity, cleaned = context(root, private)
@@ -204,7 +226,7 @@ def complete_classification(root, private, state, work, browser):
     if any(states[sid] != 'complete' for sid in identity['scope']['expected'][browser]):
         raise ValueError('Browser requires every pinned source complete at this cutoff')
     ledger = load_ledger(work, state, identity)
-    active, _ = active_entries(ledger, inventory, candidates, browser, features=existing_feature_keys(root))
+    active, _ = active_entries(ledger, inventory, candidates, browser)
     value = classification(active)
     expected = {entry for entry in inventory if entry[0] in identity['scope']['expected'][browser]}
     daily_status.classified_decisions(value, expected)
@@ -213,12 +235,20 @@ def complete_classification(root, private, state, work, browser):
 
 def record(repository, private_dir, browser, input_path):
     """Merge explicit partial decisions or an explicit, verified earlier-run ledger."""
+    from pipeline import collect
     with locked(repository, private_dir) as (root, private):
         state, work, pin, identity, cleaned = context(root, private)
         if pin is None or cleaned or browser not in identity['scope']['expected']:
             raise ValueError('Private decisions require a pinned scheduled browser')
-        _, inventory, candidates = verified_sources(root, work, state, identity, browser=browser)
-        features = existing_feature_keys(root)
+        states, inventory, candidates = verified_sources(root, work, state, identity, browser=browser)
+        try:
+            collect.browser_baseline(root, work, state, pin)
+        except ValueError:
+            # Preserve old pinned candidates and private work; publication still requires a fresh baseline.
+            bound = False
+        else:
+            bound = True
+        features = existing_feature_keys(root) if bound else None
         expected = {entry for entry in inventory if entry[0] in identity['scope']['expected'][browser]}
         ledger = load_ledger(work, state, identity)
         path = Path(input_path).absolute()
@@ -246,8 +276,6 @@ def record(repository, private_dir, browser, input_path):
         else:
             daily_status.classified_decisions(incoming, expected, complete=False)
             validate_choices(incoming['decisions'], candidates)
-            if has_missing_evidence_target(incoming['decisions'], browser, features):
-                raise ValueError('Evidence-only decisions require an existing feature')
             entries = [dict(row, browser=browser, decisions=sorted(
                 [choice for choice in incoming['decisions']
                  if (choice['source_item_id'], choice['revision_id']) == (row['source_item_id'], row['revision_id'])],
@@ -264,6 +292,11 @@ def record(repository, private_dir, browser, input_path):
         ledger = dict(version=VERSION, identity=identity, producer=producer(state),
                       entries=[merged[ident] for ident in sorted(merged)])
         validate_entries(ledger['entries'], identity)
+        if bound:
+            active, _ = active_entries(ledger, expected, candidates, browser)
+            detail_path = browser_status.detail_path(state['mode'], state['cutoff'])
+            detail = browser_status.read_current(root, detail_path)
+            preflight(root, work, state, identity['scope'], browser, states, expected, active, detail)
         path = private_file(work, LEDGER)
         ledger['checksum'] = digest(encoded(ledger))
         if not path.exists() or read(path) != ledger:
@@ -278,7 +311,6 @@ def progress(repository, private_dir):
         state, work, pin, identity, cleaned = context(root, private)
         states, inventory, candidates = verified_sources(root, work, state, identity, cleaned=cleaned)
         ledger = load_ledger(work, state, identity) if not cleaned else dict(entries=[])
-        active, excluded = active_entries(ledger, inventory, candidates, features=existing_feature_keys(root))
         scope = identity['scope']
         from pipeline import receipt_history
         detail_path = browser_status.detail_path(state['mode'], state['cutoff'])
@@ -304,6 +336,8 @@ def progress(repository, private_dir):
                 blocked.append(str(error))
         else:
             blocked.append('No active pinned publication workspace')
+        active, excluded = active_entries(ledger, inventory, candidates,
+                                          features=existing_feature_keys(root) if not blocked else None)
         rows = {}
         for browser, sources in scope['expected'].items():
             known = {entry for entry in inventory if entry[0] in sources}
@@ -317,6 +351,12 @@ def progress(repository, private_dir):
                 reasons.append('Required sources are not all verified')
             if not published and not classified:
                 reasons.append('Candidate classification is incomplete')
+            if not published and classified and not blocked:
+                try:
+                    preflight(root, work, state, scope, browser, states, known, decisions, detail)
+                except ValueError as error:
+                    reasons.append(str(error))
+                    classified = False
             exact_count = len(decisions) if classified or not published else None
             rows[browser] = dict(sources={sid: states[sid] for sid in sources},
                 known_candidates=len(known), total_candidates=len(known) if complete else None,
