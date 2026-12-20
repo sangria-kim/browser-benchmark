@@ -45,10 +45,41 @@ def locked(repository, private_dir):
         yield root, private
 
 
-def context(root, private):
+def _ledger_origin(root, private, previous, state):
+    """Only the direct managed parent can supply decisions from another worktree."""
+    from pipeline.comparison_state import MARKER
+    from pipeline.worktree_pool import verify_import_base
+    if not os.path.lexists(private / MARKER):
+        return root
+    managed = private.parent.parent
+    pool = managed / 'pool'
+    if (private.parent != managed / 'runs' or previous.parent != private.parent
+            or root != pool / 'trees' / private.name
+            or private_file(previous, MARKER).read_bytes() != b'1\n'
+            or private_file(private, MARKER).read_bytes() != b'1\n'):
+        raise ValueError('Ledger is outside the managed collection')
+    current = read(private_file(managed / 'records', private.name + '.json'))
+    parent = read(private_file(managed / 'records', previous.name + '.json'))
+    origin = pool / 'trees' / previous.name
+    old_state = read(private_file(previous, 'feature-run.json'))
+    if (current.get('parent') != previous.name or current.get('repository') != str(root)
+            or parent.get('repository') != str(origin)):
+        raise ValueError('Use the direct parent ledger for this managed run')
+    for descriptor, checkpoint in ((current, state), (parent, old_state)):
+        if (descriptor['commit'] != checkpoint['base_commit'] or descriptor['commit'] != checkpoint['code_commit']
+                or any(descriptor[k] != v for k, v in producer(checkpoint).items())):
+            raise ValueError('Changed managed ledger producer')
+    # The parent may already have been returned. Only use the child to read
+    # config and policy once their pinned Git versions have been compared.
+    verify_import_base(root, pool / 'store.git', private.name, previous.name,
+                       current['commit'], parent['commit'])
+    return origin
+
+
+def context(root, private, *, origin=None):
     from pipeline import collect
     state = read(private_file(private, 'feature-run.json'))
-    if state.get('repository') != str(root) or state.get('run_id') != private.name:
+    if state.get('repository') != str(origin or root) or state.get('run_id') != private.name:
         raise ValueError('Different private collection identity')
     if state.get('mode') not in browser_status.MODES:
         raise ValueError('Stage progress requires a scheduled collection')
@@ -263,7 +294,8 @@ def record(repository, private_dir, browser, input_path):
             if old_private == private:
                 raise ValueError('Import requires a different verified run')
             with run_lock(old_private):
-                old_state, old_work, old_pin, old_identity, old_cleaned = context(root, old_private)
+                origin = _ledger_origin(root, private, old_private, state)
+                old_state, old_work, old_pin, old_identity, old_cleaned = context(root, old_private, origin=origin)
                 if old_cleaned or old_pin is None or old_identity != identity:
                     raise ValueError('Imported ledger scope differs from this collection')
                 old = load_ledger(old_work, old_state, old_identity)

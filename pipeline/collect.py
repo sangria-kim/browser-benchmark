@@ -126,6 +126,9 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
             state = dict(**inputs, repository=str(root), run_id=private.name, timezone='Asia/Seoul',
                          manual_since=since, config_hash=config_hash, workspace_id=uuid.uuid4().hex,
                          observed={}, source_results={}, generations={}, attempted_sources=[])
+            from pipeline.collectors.browser.body_store import shared_run
+            if shared_run(work / 'browser') is not None:
+                state['response_digests'] = {}
             if daily_status:
                 enabled, _ = registered_sources(root, None, mode=mode)
                 state['daily_status'] = dict(enabled=sorted(s['source_id'] for s in enabled),
@@ -199,7 +202,13 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                 collector.attempt_seconds = policy.get('source_attempt_seconds', 900)
                 collector.fact_index = fact_index
                 collector.pending_selections = pending_selections[sid]
+                pinned_responses = None
                 if review_only:
+                    if 'response_digests' in state:
+                        progress = browser_status.safe_path(work, 'browser/' + sid + '-progress.json')
+                        if not progress.is_file() or file_digest(progress) != state['response_digests'][sid]:
+                            raise ValueError('Changed response inventory before feature review')
+                        pinned_responses = response_keys(read(progress))
                     collector.collect(source, cutoff, policy_day(start), origin, review_only=True)
                     result = previous
                 else:
@@ -212,6 +221,8 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                             row = dict(row, classification_text=collector.classification_text[ident])
                         rows.append(row)
                 jobs = collector.fact_review.run(prior_jobs, review_only=review_only) if collector.fact_review is not None else []
+                if pinned_responses is not None and not pinned_responses <= response_keys(read(progress)):
+                    raise ValueError('Feature review lost prior response evidence')
                 status = {k: result[k] for k in ('source_id', 'status', 'cutoff')}
                 if result.get('errors'):
                     status['errors'] = result['errors']
@@ -265,9 +276,20 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
     return {'browser': statuses, 'complete': complete}
 
 
+def response_keys(checkpoint):
+    proofs = checkpoint.get('apple_release_one', {}).get('requests', {})
+    return {(url, entry['sha256']) for group in (checkpoint['responses'], proofs)
+            for url, entry in group.items()}
+
+
 def publish_source(work, state, state_path, sid, status):
     from pipeline.item_publication import seal_source
     state['source_results'][sid] = status
+    # Commit the last response inventory together with its candidate generation.
+    # A previously valid page checkpoint must not replace the completed one.
+    if 'response_digests' in state:
+        path = browser_status.safe_path(work, 'browser/' + sid + '-progress.json')
+        state['response_digests'][sid] = file_digest(path)
     if 'generations' in state:
         state['generations'][sid] = seal_source(work, state, sid)
     if state.get('browser_pin'):
@@ -278,19 +300,27 @@ def publish_source(work, state, state_path, sid, status):
 def collect_one(collector, source, state, private):
     if source['source_id'] == 'chrome-platform-status':
         # The first comparison facts for legacy summary-only records survive run cleanup.
-        folder = private.parent / ('.browser-benchmark-comparison-' + str(os.getuid()))
-        folder.mkdir(mode=0o700, exist_ok=True)
-        if folder.is_symlink() or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077:
-            raise ValueError('Unsafe private comparison directory')
-        baseline = folder / (digest(state['repository'].encode()) + '.json')
-        if baseline.is_symlink():
-            raise ValueError('Linked ChromeStatus comparison file')
-        initial = read(baseline) if baseline.exists() else {}
+        from pipeline.comparison_state import snapshot
+        managed = snapshot(private)
+        if managed:
+            initial = managed.initial['chrome']
+        else:
+            folder = private.parent / ('.browser-benchmark-comparison-' + str(os.getuid()))
+            folder.mkdir(mode=0o700, exist_ok=True)
+            if folder.is_symlink() or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077:
+                raise ValueError('Unsafe private comparison directory')
+            baseline = folder / (digest(state['repository'].encode()) + '.json')
+            if baseline.is_symlink():
+                raise ValueError('Linked ChromeStatus comparison file')
+            initial = read(baseline) if baseline.exists() else {}
         collector.chrome_status_baselines = dict(initial)
     result = collector.collect(source, state['cutoff'], policy_day(state['start']), state['origin'])
     if (source['source_id'] == 'chrome-platform-status' and result['status'] == 'complete'
             and collector.chrome_status_baselines != initial):
-        durable(baseline, encoded(collector.chrome_status_baselines))
+        if managed:
+            managed.record_chrome(collector.chrome_status_baselines)
+        else:
+            durable(baseline, encoded(collector.chrome_status_baselines))
     return result
 
 
@@ -326,6 +356,8 @@ def browser_scope(root, state):
 
 def source_checkpoint(state, sid):
     result = dict(pin=state['browser_pin'], result=state['source_results'][sid], observed=state['observed'].get(sid))
+    if 'response_digests' in state:
+        result['response_digest'] = state['response_digests'][sid]
     if sid in state.get('generations', {}):
         result['generation'] = state['generations'][sid]
     return result

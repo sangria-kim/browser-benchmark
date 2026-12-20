@@ -35,6 +35,8 @@ Use clear, short sentences in repository documents and pull requests. Follow ASD
 
 ## Collection scope
 
+After the owner enables [managed scheduling](docs/scheduled-storage.md) for a schedule, use `pipeline.scheduled` for that schedule and its retries. Reuse the managed root and original cutoff. Do not create independent clones, parallel schedules, or bypass the existing publication and PR rules.
+
 Collect browser updates from enabled entries in `config/sources.yml`. Classify each item using `docs/collection-policy.md`. Save browser features, their official evidence and the required collection status records. Keep other candidates and operational files outside the repository.
 
 For each daily run, record a separate status for every browser in the daily scope. Save each browser with `--save-browser` as soon as its required sources, classifications and evidence pass validation. Keep unfinished browsers incomplete. Mark the day complete only after every browser in scope is complete.

@@ -13,6 +13,8 @@
 
 공개 화면의 `조사 미완료`는 저장된 기능만 표시한다는 뜻이며 출처 수집 실패를 단정하지 않습니다. 전체 기능 합계 `null`은 미확정이고, `0`은 검증을 마친 0건입니다.
 
+정기 수집 운영자는 [저장 공간 관리와 재개 절차](docs/scheduled-storage.md)를 따릅니다.
+
 ## 수집 결과
 
 - [기능 목록](data/catalog/features/catalog.json)에서 브라우저와 기능 이름을 찾습니다. 각 기능의 `source_item_ids`는 [공식 출처 근거](data/source-items/)로 연결됩니다.
