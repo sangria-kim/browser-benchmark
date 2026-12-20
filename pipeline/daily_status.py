@@ -131,7 +131,7 @@ def add_receipt(root, changes, before, cutoff, count, collected_count):
     changes[rel] = value
 
 
-def classified_decisions(classification, inventory, *, accepted=()):
+def classified_decisions(classification, inventory, *, accepted=(), complete=True):
     """Require a final disposition for each exact observed candidate revision."""
     if (not isinstance(classification, dict) or set(classification) != {'decisions', 'dispositions'}
             or not all(isinstance(value, list) for value in classification.values())):
@@ -151,7 +151,7 @@ def classified_decisions(classification, inventory, *, accepted=()):
         if kind not in ('selected', 'excluded', 'unchanged'):
             raise ValueError('Daily candidate disposition is not final')
         dispositions[key] = kind
-    if dispositions.keys() != inventory:
+    if complete and dispositions.keys() != inventory:
         raise ValueError('Daily classification does not cover all observed candidates')
 
     eligible = {(item, revision) for _, item, revision in inventory}

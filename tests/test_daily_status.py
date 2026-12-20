@@ -19,6 +19,18 @@ REL = 'data/daily-status/2026-11-17.json'
 
 
 class StatusTests(unittest.TestCase):
+    def test_partial_validation_is_explicit_and_does_not_weaken_full_default(self):
+        from pipeline.daily_status import classified_decisions
+        inventory = {('source', 'item-a', 'revision-a'), ('source', 'item-b', 'revision-b')}
+        partial = dict(decisions=[], dispositions=[dict(source_id='source', source_item_id='item-a',
+            revision_id='revision-a', disposition='excluded')])
+        with self.assertRaisesRegex(ValueError, 'cover all'):
+            classified_decisions(partial, inventory)
+        self.assertEqual([], classified_decisions(partial, inventory, complete=False))
+        partial['dispositions'][0]['revision_id'] = 'wrong'
+        with self.assertRaisesRegex(ValueError, 'Unknown'):
+            classified_decisions(partial, inventory, complete=False)
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

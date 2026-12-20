@@ -154,7 +154,7 @@ function archive() {
     const url = href(layout, section, i.day, i.revision);
     const label = i.day + (i.revision > 1 ? ' · r' + i.revision : '');
     const receipt = dailyStatus[i.day];
-    const status = !receipt ? '미반영' : receipt.status === 'incomplete' ? '미완료' : '';
+    const status = !receipt ? '미반영' : receipt.status === 'incomplete' ? '조사 미완료' : '';
     const update = section === 'updates';
     const optionLabel = update && status ? label + ' · ' + status : label;
     const countLabel = !update ? i.count + '건'
@@ -298,7 +298,7 @@ function boardReceiptText() {
   if (!results) return '브라우저별 수집 상태 미확인';
   const outcome = results[state.browser];
   if (!outcome) return '이 날짜의 일일 수집 대상 아님';
-  if (outcome.status !== 'complete') return '수집 미완료 · 저장된 기능만 표시';
+  if (outcome.status !== 'complete') return '조사 미완료 · 저장된 기능만 표시';
   const evidence = outcome.collected_feature_count - outcome.change_count;
   return '수집 완료 · ' + (outcome.change_count ? '기능 변경 ' + outcome.change_count + '건'
     : '기능 변경 없음') + (evidence > 0 ? ' · 근거 보강 ' + evidence + '건' : '');
@@ -376,7 +376,7 @@ function updates() {
   const rows = byDay.get(state.day) || [];
   const receipt = dailyStatus[state.day];
   const status = !receipt ? '결과 미반영' : receipt.status === 'incomplete'
-    ? '수집 미완료 · 저장된 기능만 표시'
+    ? '조사 미완료 · 저장된 기능만 표시'
     : receipt.change_count === 0
       ? '수집 완료 · 오늘 업데이트 없음'
       : '수집 완료 · 기능 변경 ' + receipt.change_count + '건';
