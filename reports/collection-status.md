@@ -99,3 +99,5 @@
 - 2026-12-20 일일 07:00 KST, 5개 브라우저. 부분 검증 07:42:16 KST. 공식 출처 21/21 확인(Chrome 별도 보충 확인 포함). Edge·Firefox·Whale은 각각 기능 변경 0건. Chrome 후보 판정과 Safari Technology Preview 259 및 기존 기능 이력 분류가 남았습니다. 일일 전체 합계는 미확정입니다. [브라우저별 결과](../data/browser-status/daily/2026-12-19T220000.000000Z.json) · [일일 전체 상태](../data/daily-status/2026-12-20.json)
 
 - 2026-12-20 주간 10:00 KST, 8개 브라우저. 공식 출처 30곳 중 28곳 확인. Edge·Firefox·Whale은 기존 기록 대조 완료, 추가 기능 변경 각각 0건. Chrome Releases·Brave Releases 출처 재확인 필요. Safari·Opera·Vivaldi는 출처 확인 완료, 기능 판정과 기존 이력 대조는 미완료. [주간 브라우저별 결과](../data/browser-status/weekly_reconcile/2026-12-20T010000.000000Z.json)
+
+- 2026-12-20 주간 10:00 KST 후속. 동일 마감의 공식 출처 30곳 확인. Chrome Releases 작성자 표기 재검증과 Brave Releases 공개 릴리스 목록 재수집 완료. Opera 10건(PC 세로 탭 개선 및 Android 탭 관리), Vivaldi 1건(Desktop 8.3 User-Agent 버전 위장 동작 변경) 추가 확인. 기존 Edge·Firefox·Whale 결과 보존. Chrome·Safari·Brave 기능 판정 및 전체 집계 미완료. [주간 브라우저별 결과](../data/browser-status/weekly_reconcile/2026-12-20T010000.000000Z.json)
