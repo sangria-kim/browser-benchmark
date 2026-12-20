@@ -9,10 +9,11 @@ import shutil
 import stat
 import subprocess
 import sys
+import uuid
 
 from pipeline import browser_status, collect, comparison_state, daily_status, receipt_history, weekly_status
 from pipeline.collectors.browser import body_store
-from pipeline.run_daily import CODE_REPOSITORY, digest, durable, encoded, git, require_external, run_lock
+from pipeline.run_daily import CODE_REPOSITORY, digest, durable, encoded, git, require_external, run_lock, sync_dir
 from pipeline.storage_report import GIB, budget, report
 from pipeline.temporal import SEOUL, instant
 from pipeline.worktree_pool import Pool, PoolFull
@@ -117,11 +118,15 @@ def _verify_publication_bodies(tree, run, state, action, options):
     for source in sources:
         sid = source['source_id']
         path = browser / (sid + '-progress.json')
+        expected = state.get('response_digests', {}).get(sid)
         if not os.path.lexists(path):
-            _check(state['source_results'].get(sid, {}).get('status') != 'complete',
-                   'Missing completed response checkpoint: ' + sid)
+            _check(action == 'incomplete' and expected is None
+                   and state['source_results'].get(sid, {}).get('status') != 'complete',
+                   'Missing response checkpoint: ' + sid)
             continue
-        data = json.loads(_raw(path))
+        raw = _raw(path)
+        _check(expected and digest(raw) == expected, 'Response inventory changed: ' + sid)
+        data = json.loads(raw)
         checksum = data.pop('checkpoint_sha256', None)
         _check(checksum == digest(canonical(data)) and data['cutoff'] == state['cutoff']
                and data.get('context') == digest(encoded([state['workspace_id'], state['config_hash'], sid])),
@@ -255,6 +260,8 @@ class Schedule:
                 rec = self._load(name)
                 _check(all(rec[k] == value for k, value in request.items()),
                        'Changed inputs require an explicit follow-up at the same cutoff')
+                if rec['phase'] == 'settling':
+                    return self._settle(rec)
                 if rec['phase'] in ('retired', 'settled'):
                     return dict(run=rec, duplicate=True)
             else:
@@ -268,10 +275,52 @@ class Schedule:
                 self._initialize_run(rec, payloads)
             return self._execute(rec, 'collect', [], keep)
 
+    def _settle(self, rec):
+        # Persist the verified disposition before a potentially interrupted return.
+        self._store(rec, 'settling')
+        self.pool.release(rec['run_id'], rec['commit'])
+        self._store(rec, 'settled')
+        return dict(run=rec, already_published=True)
+
+    def _save_during_collection(self, rec, options):
+        # Only the single-item writer can run alongside collection. It verifies
+        # the sealed source generation again under the repository writer lock.
+        name = rec['run_id']
+        run = _folder(self.runs / name)
+        tree = self.pool.tree(name)
+        _check(len(options) == 2 and options[0] == '--save-item', 'Expected one item input')
+        try:
+            with run_lock(tree / '.collector-owner'):
+                raise PoolFull('Collector has stopped. Retry through the normal writer')
+        except RuntimeError as error:
+            if not isinstance(error.__cause__, BlockingIOError):
+                raise
+        state = self._state(rec, run)
+        if not state or state['status'] != 'collecting':
+            raise PoolFull('Wait for a verified source checkpoint')
+        if shutil.disk_usage(self.root).free < GIB:
+            raise PoolFull('Leave space for recovery before continuing')
+        _check(tree.is_dir() and self.pool.prepare() == rec['commit'], 'Collection base changed')
+        self.pool.acquire(name, rec['commit'])
+        _check(not git(tree, 'status', '--porcelain', '--ignored', '--untracked-files=all', '--',
+                       'pipeline', 'schemas', 'config', 'docs/collection-policy.md'),
+               'Managed collector or policy was edited')
+        _check(_raw(run / body_store.MARKER) == b'1\n' and comparison_state.pin(run) == rec['baseline'],
+               'Comparison or cache marker changed')
+        _verify_publication_bodies(tree, run, state, 'save-item', options)
+        self._claim_publication(rec)
+        result = _invoke(tree, run, options)
+        return dict(run=rec, result=result, collecting=True, checkout_count=self.pool.count())
+
     def action(self, name, action, options=(), *, keep=False):
         self.check()
         rec = self._load(name)
         prefix, _ = scope(rec['mode'], rec['cutoff'])
+        if action == 'save-item' and rec['phase'] in ('starting', 'resuming'):
+            with run_lock(self.root / 'publication'):
+                rec = self._load(name)
+                if rec['phase'] in ('starting', 'resuming'):
+                    return self._save_during_collection(rec, list(options))
         with run_lock(self.root / prefix):
             rec = self._load(name)
             if action == 'inspect':
@@ -287,7 +336,7 @@ class Schedule:
                         rec['exported'] = True
                         self._store(rec, rec['phase'])
                     return dict(exported=count)
-            _check(rec['phase'] not in ('retired', 'settled'), 'Closed run. Inspect or start a follow-up')
+            _check(rec['phase'] not in ('retired', 'settled', 'settling'), 'Closed run. Inspect or start a follow-up')
             if action == 'retire':
                 return self._retire(rec)
             return self._execute(rec, action, list(options), keep)
@@ -323,7 +372,7 @@ class Schedule:
                 if other.get('publication_open') and other['phase'] not in ('retired', 'parked'):
                     raise PoolFull('Unresolved publication for this cutoff: ' + path.stem)
         rec['publication_open'] = True
-        self._store(rec, 'active')
+        self._store(rec, rec['phase'])
 
     def _collection_flags(self, rec, tree, run):
         options = ['--mode', rec['mode'], '--cutoff', rec['cutoff']]
@@ -341,6 +390,22 @@ class Schedule:
             _check(digest(_raw(path)) == checksum, 'Pinned input changed')
             options.extend(['--' + key, str(path)])
         return options
+
+    @staticmethod
+    def _preserve_setup(rec, run):
+        # Only before the very first feature-run.json can the collector write
+        # pins without having issued any requests. Keep those files for audit.
+        work = run / 'work'
+        if not os.path.lexists(work):
+            return
+        _check(rec['phase'] == 'starting' and not rec.get('workspace_id')
+               and not os.path.lexists(run / 'feature-run.json'), 'Missing run checkpoint')
+        allowed = {'.owner', 'browser-pin.json', 'item-pin.json', 'chrome-review-ledger.json'}
+        for item in _folder(work).iterdir():
+            _check(item.name in allowed or item.name.startswith('.pending-'), 'Unknown interrupted setup')
+            _raw(item)
+        work.rename(run / ('.interrupted-setup-' + uuid.uuid4().hex))
+        sync_dir(run)
 
     def _state(self, rec, run):
         path = run / 'feature-run.json'
@@ -384,6 +449,10 @@ class Schedule:
         _raw(run / comparison_state.SNAPSHOT)
         _check(_raw(run / body_store.MARKER) == b'1\n' and comparison_state.pin(run) == rec['baseline'],
                'Comparison or cache marker changed')
+        if rec['phase'] == 'starting' and not os.path.lexists(run / 'feature-run.json'):
+            with run_lock(run):
+                self._preserve_setup(rec, run)
+                self._store(rec, 'pending')
         state = self._state(rec, run)
         before = self._budget()
         tree = self.pool.tree(name)
@@ -433,13 +502,20 @@ class Schedule:
                 if state is None:
                     _check(action == 'collect', 'Nothing to resume')
                     if _published(tree, rec['mode'], rec['cutoff'], rec['browsers']):
-                        self.pool.release(name, base)
-                        self._store(rec, 'settled')
-                        return dict(run=rec, already_published=True)
+                        return self._settle(rec)
                 if state is None or (action == 'resume' and _needs_resume(run, state)):
                     if state is not None:
                         flags.append('--resume')
-                    result = _invoke(tree, run, flags)
+                    self._store(rec, 'starting' if state is None else 'resuming')
+                    try:
+                        result = _invoke(tree, run, flags)
+                    finally:
+                        # Join any in-flight item save before inspecting or returning this tree.
+                        with run_lock(self.root / 'publication', wait=True):
+                            if self._load(name).get('publication_open'):
+                                rec['publication_open'] = True
+                            if os.path.lexists(run / 'feature-run.json'):
+                                self._store(rec, 'active')
                     progress = None
                 else:
                     result = dict(duplicate=True, collection_complete=state['complete'])
@@ -459,7 +535,8 @@ class Schedule:
             progress = progress or _invoke(tree, run, ['--progress'])
             rec.update(body_store.cache_stats(run))
             rec.update(collection_status=state['status'], head=git(tree, 'rev-parse', 'HEAD'))
-            if keep or action in WRITES or state['status'] == 'collecting':
+            if (keep or action in WRITES or state['status'] == 'collecting'
+                    or rec.get('publication_open') and action != 'park'):
                 self._store(rec, 'held')
             else:
                 try:
@@ -471,15 +548,15 @@ class Schedule:
             return dict(run=rec, result=result, progress=progress, budget=self._budget(),
                         checkout_count=self.pool.count())
         except Exception as error:
-            if tree.exists():
-                self._store(rec, 'held', str(error))
-                if (not os.path.lexists(run / 'feature-run.json') and not os.path.lexists(run / 'work')
-                        and state is None):
-                    # Bad input before the first checkpoint must not consume a slot forever.
+            if tree.exists() and rec['phase'] != 'settling':
+                if state is None and not os.path.lexists(run / 'feature-run.json'):
                     with run_lock(run):
                         self._check_journals(run)
-                        self.pool.release(name, base)
+                        self._preserve_setup(rec, run)
                         self._store(rec, 'pending', str(error))
+                        self.pool.release(name, base)
+                else:
+                    self._store(rec, 'held', str(error))
             raise
 
 

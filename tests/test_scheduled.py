@@ -292,3 +292,39 @@ class ScheduledTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'direct parent'):
             cp._ledger_origin(self.s.pool.tree(grandchild['run_id']), self.s.runs / grandchild['run_id'],
                               self.s.runs / name, data.state(grandchild['run_id']))
+
+    def test_first_checkpoint_failure_preserves_setup_and_releases_slot(self):
+        def fail_state(path, raw):
+            if path.name == 'feature-run.json':
+                raise OSError('full disk before any HTTP')
+            run_daily.durable(path, raw)
+        with patch.object(collect, 'durable', side_effect=fail_state), self.assertRaises(OSError):
+            self.s.collect('daily', DAY)
+        self.assertEqual([], self.calls)
+        self.assertEqual(0, self.s.pool.count())
+        name = scheduled.scope('daily', DAY)[0]
+        self.assertEqual('pending', self.s.action(name, 'inspect')['run']['phase'])
+        backups = list((self.s.runs / name).glob('.interrupted-setup-*'))
+        self.assertEqual(1, len(backups))
+        self.assertTrue((backups[0] / '.owner').is_file())
+        self.assertEqual('parked', self.s.collect('daily', DAY)['run']['phase'])
+        self.assertEqual(0, self.s.pool.count())
+
+    def test_killed_setup_is_retried_without_discarding_unknown_data(self):
+        def abort(path, raw):
+            if path.name == 'feature-run.json':
+                raise KeyboardInterrupt()
+            run_daily.durable(path, raw)
+        with patch.object(collect, 'durable', side_effect=abort), self.assertRaises(KeyboardInterrupt):
+            self.s.collect('daily', DAY)
+        self.assertEqual(1, self.s.pool.count())
+        work = self.s.runs / scheduled.scope('daily', DAY)[0] / 'work'
+        extra = work / 'manual-note'
+        extra.write_text('important')
+        with self.assertRaisesRegex(ValueError, 'Unknown interrupted setup'):
+            self.s.collect('daily', DAY)
+        self.assertEqual('important', extra.read_text())
+        self.assertEqual([], self.calls)
+        extra.unlink()
+        self.assertEqual('parked', self.s.collect('daily', DAY)['run']['phase'])
+        self.assertEqual(0, self.s.pool.count())

@@ -126,6 +126,9 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
             state = dict(**inputs, repository=str(root), run_id=private.name, timezone='Asia/Seoul',
                          manual_since=since, config_hash=config_hash, workspace_id=uuid.uuid4().hex,
                          observed={}, source_results={}, generations={}, attempted_sources=[])
+            from pipeline.collectors.browser.body_store import shared_run
+            if shared_run(work / 'browser') is not None:
+                state['response_digests'] = {}
             if daily_status:
                 enabled, _ = registered_sources(root, None, mode=mode)
                 state['daily_status'] = dict(enabled=sorted(s['source_id'] for s in enabled),
@@ -268,6 +271,11 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
 def publish_source(work, state, state_path, sid, status):
     from pipeline.item_publication import seal_source
     state['source_results'][sid] = status
+    # Commit the last response inventory together with its candidate generation.
+    # A previously valid page checkpoint must not replace the completed one.
+    if 'response_digests' in state:
+        path = browser_status.safe_path(work, 'browser/' + sid + '-progress.json')
+        state['response_digests'][sid] = file_digest(path)
     if 'generations' in state:
         state['generations'][sid] = seal_source(work, state, sid)
     if state.get('browser_pin'):
@@ -334,6 +342,8 @@ def browser_scope(root, state):
 
 def source_checkpoint(state, sid):
     result = dict(pin=state['browser_pin'], result=state['source_results'][sid], observed=state['observed'].get(sid))
+    if 'response_digests' in state:
+        result['response_digest'] = state['response_digests'][sid]
     if sid in state.get('generations', {}):
         result['generation'] = state['generations'][sid]
     return result
