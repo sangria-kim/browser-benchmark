@@ -202,7 +202,13 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                 collector.attempt_seconds = policy.get('source_attempt_seconds', 900)
                 collector.fact_index = fact_index
                 collector.pending_selections = pending_selections[sid]
+                pinned_responses = None
                 if review_only:
+                    if 'response_digests' in state:
+                        progress = browser_status.safe_path(work, 'browser/' + sid + '-progress.json')
+                        if not progress.is_file() or file_digest(progress) != state['response_digests'][sid]:
+                            raise ValueError('Changed response inventory before feature review')
+                        pinned_responses = response_keys(read(progress))
                     collector.collect(source, cutoff, policy_day(start), origin, review_only=True)
                     result = previous
                 else:
@@ -215,6 +221,8 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                             row = dict(row, classification_text=collector.classification_text[ident])
                         rows.append(row)
                 jobs = collector.fact_review.run(prior_jobs, review_only=review_only) if collector.fact_review is not None else []
+                if pinned_responses is not None and not pinned_responses <= response_keys(read(progress)):
+                    raise ValueError('Feature review lost prior response evidence')
                 status = {k: result[k] for k in ('source_id', 'status', 'cutoff')}
                 if result.get('errors'):
                     status['errors'] = result['errors']
@@ -266,6 +274,12 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
         state.update(status='complete' if complete else 'partial', complete=complete)
         durable(state_path, encoded(state))
     return {'browser': statuses, 'complete': complete}
+
+
+def response_keys(checkpoint):
+    proofs = checkpoint.get('apple_release_one', {}).get('requests', {})
+    return {(url, entry['sha256']) for group in (checkpoint['responses'], proofs)
+            for url, entry in group.items()}
 
 
 def publish_source(work, state, state_path, sid, status):

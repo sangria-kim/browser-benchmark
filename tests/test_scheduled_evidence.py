@@ -79,12 +79,19 @@ class ScheduledEvidenceTests(unittest.TestCase):
         self.registry.write_bytes(run_daily.encoded(registry))
         return registry['sources']
 
-    def chrome_article(self, *, partial):
-        self.configure_chrome()
+    def chrome_article(self, *, partial, failed_review=False):
+        registry = self.configure_chrome()
+        if failed_review:
+            data = enrichment.FeatureReviewTests()
+            data.root, data.sources = self.repo, registry
+            data.select('Toolbar color')
         run_daily.commit_candidate(self.repo)
         url = enrichment.HOME + '2026/11/release.html'
         self.payloads[enrichment.HOME] = windows.WindowTests.card(url, '2026-11-14')
         self.payloads[url] = windows.WindowTests.article('2026-11-14')
+        if failed_review:
+            self.payloads[enrichment.HOME] += enrichment.card(enrichment.URL)
+            self.payloads[enrichment.URL] = TimeoutError('synthetic detail outage')
         if partial:
             other = enrichment.HOME + '2026/11/other.html'
             self.payloads[enrichment.HOME] += windows.WindowTests.card(other, '2026-11-14')
@@ -180,3 +187,24 @@ class ScheduledEvidenceTests(unittest.TestCase):
         self.calls.clear()
         self.s.action(name, 'resume')
         self.assertEqual([], self.calls)
+
+    def test_enrichment_resume_cannot_replace_the_primary_inventory(self):
+        name, _, progress, blob, earlier, url = self.chrome_article(partial=False, failed_review=True)
+        state = self.s.runs / name / 'feature-run.json'
+        original = state.read_bytes()
+        checkpoint, raw = progress.read_bytes(), blob.read_bytes()
+        self.payloads[enrichment.URL] = enrichment.article()
+        run_daily.durable(progress, earlier)
+        blob.unlink()
+        with self.assertRaisesRegex(ValueError, 'inventory'):
+            self.s.action(name, 'resume', keep=True)
+        run_daily.durable(progress, checkpoint)
+        with self.assertRaises(ValueError):
+            self.s.action(name, 'resume', keep=True)
+        self.assertFalse(self.calls)
+        self.assertEqual(original, state.read_bytes())
+        run_daily.durable(blob, raw)
+        result = self.s.action(name, 'resume', keep=True)
+        self.assertTrue(result['result']['collection_complete'])
+        self.assertEqual([enrichment.URL], self.calls)
+        self.assertEqual(run_daily.digest(raw), run_daily.read(progress)['responses'][url]['sha256'])

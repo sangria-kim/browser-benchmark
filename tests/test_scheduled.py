@@ -328,3 +328,20 @@ class ScheduledTests(unittest.TestCase):
         extra.unlink()
         self.assertEqual('parked', self.s.collect('daily', DAY)['run']['phase'])
         self.assertEqual(0, self.s.pool.count())
+
+    def test_interrupted_baseline_temp_is_preserved_but_never_used(self):
+        with patch.object(scheduled.comparison_state, 'pin', side_effect=OSError('interrupt')):
+            with self.assertRaises(OSError):
+                self.s.collect('daily', DAY)
+        folder = self.s.runs / scheduled.scope('daily', DAY)[0]
+        pending = folder / '.pending-1abc23xy'
+        pending.symlink_to(folder / scheduled.body_store.MARKER)
+        with self.assertRaises(ValueError):
+            self.s.collect('daily', DAY)
+        pending.unlink()
+        run_daily.durable(pending, b'uncommitted')
+        self.assertFalse(self.calls)
+        result = self.s.collect('daily', DAY)
+        self.assertTrue(result['result']['collection_complete'])
+        self.assertEqual(b'uncommitted', pending.read_bytes())
+        self.assertEqual('parked', result['run']['phase'])

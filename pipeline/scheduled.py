@@ -98,7 +98,7 @@ def _fingerprint(run):
     return digest(encoded(files))
 
 
-def _verify_publication_bodies(tree, run, state, action, options):
+def _verify_source_bodies(tree, run, state, action, options):
     """Validate the selected writer's real responses even if its tree stayed open."""
     from pipeline.collectors.browser.collector import canonical
     sources, _ = collect.registered_sources(tree, state['sources'], mode=state['mode'])
@@ -119,8 +119,11 @@ def _verify_publication_bodies(tree, run, state, action, options):
         sid = source['source_id']
         path = browser / (sid + '-progress.json')
         expected = state.get('response_digests', {}).get(sid)
+        if action == 'resume' and sid not in state['source_results']:
+            # The collector validates in-flight responses for a first attempt.
+            continue
         if not os.path.lexists(path):
-            _check(action == 'incomplete' and expected is None
+            _check(action in ('incomplete', 'resume') and expected is None
                    and state['source_results'].get(sid, {}).get('status') != 'complete',
                    'Missing response checkpoint: ' + sid)
             continue
@@ -230,8 +233,14 @@ class Schedule:
         run = _folder(self.runs / rec['run_id'], True)
         expected = {comparison_state.MARKER: b'1\n', body_store.MARKER: b'1\n'}
         expected.update({key + '.json': value for key, value in payloads.items()})
-        _check(all(p.name in expected or p.name == comparison_state.SNAPSHOT for p in run.iterdir()),
-               'Unknown data in unfinished setup')
+        for path in run.iterdir():
+            if path.name in expected or path.name == comparison_state.SNAPSHOT:
+                continue
+            # A killed durable() can leave its private mkstemp file. Preserve
+            # it without treating it as a committed input or following links.
+            _check(re.fullmatch(r'\.pending-[a-zA-Z0-9_-]+', path.name)
+                   and not path.lstat().st_mode & 0o077, 'Unknown data in unfinished setup')
+            _raw(path)
         for key, raw in expected.items():
             if os.path.lexists(run / key):
                 _check(_raw(run / key) == raw, 'Setup input changed')
@@ -307,7 +316,7 @@ class Schedule:
                'Managed collector or policy was edited')
         _check(_raw(run / body_store.MARKER) == b'1\n' and comparison_state.pin(run) == rec['baseline'],
                'Comparison or cache marker changed')
-        _verify_publication_bodies(tree, run, state, 'save-item', options)
+        _verify_source_bodies(tree, run, state, 'save-item', options)
         self._claim_publication(rec)
         result = _invoke(tree, run, options)
         return dict(run=rec, result=result, collecting=True, checkout_count=self.pool.count())
@@ -505,6 +514,8 @@ class Schedule:
                         return self._settle(rec)
                 if state is None or (action == 'resume' and _needs_resume(run, state)):
                     if state is not None:
+                        # Do not let a retry bless a rolled-back inventory.
+                        _verify_source_bodies(tree, run, state, 'resume', ())
                         flags.append('--resume')
                     self._store(rec, 'starting' if state is None else 'resuming')
                     try:
@@ -526,7 +537,7 @@ class Schedule:
                     if action in WRITES:
                         _check(self.pool.prepare() == base,
                                'Remote main advanced. Preserve this run and use a same-cutoff follow-up')
-                        _verify_publication_bodies(tree, run, state, action, options)
+                        _verify_source_bodies(tree, run, state, action, options)
                         self._claim_publication(rec)
                     result = _invoke(tree, run, options)
                 progress = None
