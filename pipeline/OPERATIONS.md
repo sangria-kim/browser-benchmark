@@ -307,3 +307,26 @@ python -m pipeline.weekly_evidence --audit 1d38f6d421258d871fb28212849015aed50e0
 분류 대기 중 다른 수집이 자료를 변경했으면 같은 마감으로 새 실행을 수집하고 분류합니다.
 Git이 없는 데이터 폴더에서도 수집 때 기록한 파일 해시를 검사합니다.
 이 기준을 남기지 않은 이전 형식의 비공개 실행으로는 전환 이후의 새 전역 건수를 확정할 수 없습니다.
+
+## 출처·판정·발행 진행 확인
+
+출처 검증은 원문과 후보의 checkpoint·generation을 확인하는 단계입니다. 후보 판정은 각 최신 revision을 `selected`, `excluded`, `unchanged`로 결정하는 단계입니다. 발행은 검증된 기능과 근거를 저장소 파일에 확정하는 단계입니다. 세 단계의 완료 여부는 서로 다릅니다.
+
+기존 private 실행을 다음 명령으로 조회합니다. 조회는 HTTP 요청, 자동 복구, 원장 생성 또는 공개 파일 쓰기를 하지 않습니다.
+
+```sh
+python -m pipeline.collect --repository "$REPO" --private-dir "$RUN" --progress
+python -m pipeline.collect --repository "$REPO" --private-dir "$RUN" \
+  --record-decisions "$PARTIAL_JSON" --browser firefox
+python -m pipeline.collect --repository "$REPO" --private-dir "$RUN" --save-browser firefox
+```
+
+`$RUN`은 저장소 밖의 기존 실행 디렉터리입니다. `pipeline.run_daily`에서는 기존 `--private-dir`와 `--run-id` 조합에 같은 옵션을 사용합니다. 부분 입력은 기존 `decisions`와 `dispositions` 형식이며 이번에 판정한 후보만 포함합니다. 선택한 후보에는 기능 결정과 유효한 근거가 필요합니다. 같은 입력의 재전송은 변화가 없고, 기존 판정과 충돌하는 입력은 거절합니다. 한 후보에서 여러 기능을 선택할 수 있습니다.
+
+판정은 `$RUN/work/classification-progress.json`에 비공개로 저장됩니다. 같은 브라우저의 다른 출처가 미완료여도 검증된 출처의 후보 판정은 저장할 수 있습니다. `known_candidates`는 확인된 후보 수이고, `total_candidates`는 모든 필수 출처가 검증될 때만 확정됩니다. `unattempted`와 시도 기록이 없는 `unknown`은 구분합니다. 공개 완료 영수증은 브라우저 완료의 정본입니다. 원장이 없는 공개 완료의 후보별 판정 수는 `null`이며 `classification_basis`는 `public_receipt`입니다. `recorded_candidates`는 원장에서 확인한 수만 셉니다. 후보 판정 수는 공개 기능 건수가 아닙니다.
+
+`--save-browser`는 모든 필수 출처와 모든 후보 판정을 요구합니다. 기존 `--save-browser BROWSER --save-features FILE`과 `--save-item FILE`도 유지합니다. 건별로 저장한 기능은 기존 효과와 대조하므로 중복 집계하지 않습니다. 판정 저장만으로 공개 결과는 바뀌지 않습니다. 일일 전체 기능 합계는 마지막 필수 브라우저를 완료할 때까지 `null`이며, 검증을 마친 0건만 `0`입니다.
+
+HEAD가 달라져도 기존 수집 자료와 원장의 무결성이 맞으면 조회와 판정 저장을 계속할 수 있습니다. 발행은 원래 commit 검사를 유지하므로 같은 cutoff의 새 실행이 필요합니다. 새 실행에서 실제 수집과 검증을 마친 뒤에만 `--record-decisions "$OLD_RUN/work/classification-progress.json" --browser firefox`로 이전 원장을 명시적으로 가져옵니다. 같은 mode·cutoff·시작 범위·출처·등록소·정책과 최신 source/item/revision이 일치하는 판정만 가져옵니다. 변경 revision은 제외 이유를 반환하고 다시 판정합니다. 원본 원장은 보존합니다. 다음 cutoff나 다른 실행에서 자동 재사용하지 않으며, pin과 commit을 현재 값으로 바꾸는 오프라인 재바인딩은 지원하지 않습니다.
+
+공개 화면의 `조사 미완료 · 저장된 기능만 표시`는 출처 수집 실패를 뜻하지 않습니다. 단계 근거가 없는 과거 기록은 `단계 미확인`으로 읽습니다. 비공개 진행 원장과 후보 내용은 공개 대시보드에 넣지 않습니다.

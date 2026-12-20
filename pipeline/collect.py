@@ -130,6 +130,8 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                 enabled, _ = registered_sources(root, None, mode=mode)
                 state['daily_status'] = dict(enabled=sorted(s['source_id'] for s in enabled),
                                              registry=inputs['registry'], catalog=file_digest(root / FEATURE_CATALOG))
+            from pipeline.classification_progress import policy_fingerprint
+            state['classification_policy'] = policy_fingerprint(root)
             work.mkdir(mode=0o700)
             if chrome_review_ledger is not None:
                 raw_ledger = encoded(chrome_review_ledger)
@@ -470,7 +472,7 @@ def mark_incomplete(repository, private_dir):
             store_changes(root, private / 'status-transaction', changes, before, writer)
 
 
-def save_features(repository, private_dir, decisions, *, allow_partial=False, browser=None):
+def save_features(repository, private_dir, decisions=None, *, allow_partial=False, browser=None):
     """Close a classified run after its evidence and catalog are durable."""
     root, private = Path(repository).resolve(), Path(private_dir).resolve()
     require_external(root, private)
@@ -489,6 +491,9 @@ def save_features(repository, private_dir, decisions, *, allow_partial=False, br
                     or state['run_id'] != private.name or state['status'] not in ('collecting', 'partial', 'complete')):
                 raise ValueError('Browser save requires a pinned daily status or weekly reconciliation run')
             verify_workspace(work, state)
+            if decisions is None:
+                from pipeline.classification_progress import complete_classification
+                decisions = complete_classification(root, private, state, work, browser)
             return save_browser(root, work, state, browser, decisions, writer)
         if not (daily_status or weekly) and not isinstance(decisions, list):
             raise ValueError('Expected a list of classified features')
@@ -603,6 +608,26 @@ def candidate_inventory(work, state, sources, *, checkpointed=False):
     return inventory
 
 
+def browser_classified_decisions(classification, inventory, previous_effects, *, complete=True):
+    accepted = {(e['source_id'], e['item'], e['revision']) for e in previous_effects}
+    decisions = classified_decisions(classification, inventory, accepted=accepted, complete=complete)
+    allowed = {'source_item_id', 'revision_id', 'canonical_key', 'title', 'change_kind', 'evidence_quote'}
+    if any(set(choice) - allowed for choice in decisions):
+        raise ValueError('Unexpected browser classification fields')
+    return decisions
+
+
+def browser_classified_delta(root, work, state, sources, browser, decisions, previous_effects, inventory, *, complete=True):
+    """Compute and validate the scoped publication delta without writing it."""
+    changes, before, _, _, effects = classified_delta(root, work, state, sources, decisions,
+                                                       daily_status=True, browser=browser)
+    effects = browser_status.merge_effects(previous_effects, effects)
+    if complete and previous_effects:
+        from pipeline.item_publication import check_prior_item_windows
+        check_prior_item_windows(root, work, state, browser, previous_effects, inventory, effects)
+    return changes, before, effects
+
+
 def save_browser(root, work, state, browser, classification, writer):
     pin = collection_pin(root, work, state)
     scope, baseline = browser_baseline(root, work, state, pin)
@@ -628,23 +653,15 @@ def save_browser(root, work, state, browser, classification, writer):
             raise ValueError('Cannot change data after the daily status is complete')
     outcome = detail['browsers'][browser]
     previous_effects = outcome.get('effects', [])
-    accepted = {(e['source_id'], e['item'], e['revision']) for e in previous_effects}
     if outcome['status'] == 'complete' and outcome['classification'] != signature:
         raise ValueError('This browser already has a different final classification')
-    decisions = classified_decisions(classification, inventory, accepted=accepted)
-    allowed = {'source_item_id', 'revision_id', 'canonical_key', 'title', 'change_kind', 'evidence_quote'}
-    if any(set(choice) - allowed for choice in decisions):
-        raise ValueError('Unexpected browser classification fields')
+    decisions = browser_classified_decisions(classification, inventory, previous_effects)
     if outcome['status'] == 'complete':
         from pipeline.normalize import validate_graph
         browser_status.check_effects(detail, browser_status.effect_index(validate_graph(root)))
         return len(decisions)
-    changes, before, changed, collected, effects = classified_delta(root, work, state, sources, decisions,
-                                                                   daily_status=True, browser=browser)
-    effects = browser_status.merge_effects(previous_effects, effects)
-    if previous_effects:
-        from pipeline.item_publication import check_prior_item_windows
-        check_prior_item_windows(root, work, state, browser, previous_effects, inventory, effects)
+    changes, before, effects = browser_classified_delta(root, work, state, sources, browser, decisions,
+                                                         previous_effects, inventory)
     changed = {e['feature_id'] for e in effects if e['changed']}
     collected = {e['feature_id'] for e in effects}
     include_baseline(before, baseline)
@@ -845,6 +862,9 @@ def main(*, daily=False):
         parser.add_argument('--record-incomplete', action='store_true', help='Publish only the incomplete receipt')
     parser.add_argument('--save-browser', metavar='BROWSER',
                         help='Save all classified candidates of one complete browser in a scheduled run')
+    parser.add_argument('--progress', action='store_true', help='Read verified private collection stages')
+    parser.add_argument('--record-decisions', type=Path, help='Record partial decisions or explicitly import a private ledger')
+    parser.add_argument('--browser', help='Browser for --record-decisions')
     parser.add_argument('--save-item', type=Path, help='Publish one confirmed feature from a JSON object')
     parser.add_argument('--allow-partial', action='store_true')
     parser.add_argument('--source', action='append')
@@ -863,6 +883,19 @@ def main(*, daily=False):
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}', args.run_id):
             parser.error('Invalid run ID')
         args.private_dir = args.private_dir / args.run_id
+    if args.progress or args.record_decisions or args.browser:
+        if (args.progress and args.record_decisions or args.browser and not args.record_decisions
+                or args.record_decisions and not args.browser or args.progress and args.browser
+                or args.save_item or args.save_features or args.save_browser or args.resume or args.source
+                or args.cutoff or args.allow_partial or args.origin or args.since or args.mode
+                or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger
+                or daily and (args.daily_status or args.record_incomplete)):
+            parser.error('--progress or --record-decisions FILE --browser BROWSER uses only the existing run')
+        from pipeline.classification_progress import progress, record
+        result = (progress(args.repository, args.private_dir) if args.progress else
+                  record(args.repository, args.private_dir, args.browser, args.record_decisions))
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
     if args.save_item:
         if (args.save_features or args.save_browser or args.resume or args.source or args.cutoff or args.allow_partial
                 or args.origin or args.since or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger
@@ -873,9 +906,10 @@ def main(*, daily=False):
                            standalone=not daily or args.mode == 'manual', manual=args.mode == 'manual')
         print(json.dumps({'feature_id': effect['feature_id'], 'changed': effect['changed']}))
         return 0
-    if args.save_browser is not None and (not args.save_features or args.resume or args.source or args.cutoff
-            or args.allow_partial or args.origin or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger):
-        parser.error('--save-browser requires --save-features and uses the existing run scope')
+    if args.save_browser is not None and (args.resume or args.source or args.cutoff
+            or args.allow_partial or args.origin or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger
+            or daily and (args.daily_status or args.record_incomplete)):
+        parser.error('--save-browser uses the existing run scope')
     if args.chrome_review_ledger is not None:
         require_external(args.repository.resolve(), args.chrome_review_ledger.resolve())
         if args.save_features or daily and args.record_incomplete:
@@ -886,14 +920,14 @@ def main(*, daily=False):
         mark_incomplete(args.repository, args.private_dir)
         print('Recorded incomplete daily status (or preserved an existing complete result).')
         return 0
-    if args.save_features:
+    if args.save_features or args.save_browser:
         if args.mode or args.since:
             parser.error('Save uses the pinned collection mode and range')
         if daily and args.daily_status:
             parser.error('--daily-status is set when collecting, not when saving')
-        if (args.private_dir / 'work').resolve() in args.save_features.resolve().parents:
+        if args.save_features and (args.private_dir / 'work').resolve() in args.save_features.resolve().parents:
             parser.error('Keep the final classification outside the temporary work directory')
-        count = save_features(args.repository, args.private_dir, load_config(args.save_features),
+        count = save_features(args.repository, args.private_dir, load_config(args.save_features) if args.save_features else None,
                               allow_partial=args.allow_partial, browser=args.save_browser)
         print(f'Saved evidence for {count} classified items.')
         return 0

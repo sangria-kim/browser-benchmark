@@ -65,7 +65,7 @@ test('board uses browser receipts and retains verified zero days without assigni
       })();
     `, context);
   }
-  assert.match(render(day,'edge'), /수집 미완료.*탭 꾸미기.*근거 보강/);
+  assert.match(render(day,'edge'), /조사 미완료.*탭 꾸미기.*근거 보강/);
   assert.match(render(day,'firefox'), /수집 완료 · 기능 변경 없음/);
   assert.match(render(zero,'edge'), /수집 완료 · 기능 변경 없음 · 근거 보강 1건/);
   assert.match(render(zero,'brave'), /일일 수집 대상 아님/);
@@ -111,7 +111,7 @@ test('board preserves a requested unpublished date and does not show it as zero'
   assert.equal(absent.count,'');
   assert.equal(fallback,'2026-12-05');
   assert.equal(completeInPartial,'수집 완료 · 기능 변경 2건');
-  assert.match(incomplete,/수집 미완료/);
+  assert.match(incomplete,/조사 미완료/);
   assert.equal(zero,'수집 완료 · 기능 변경 없음');
 });
 
@@ -137,9 +137,9 @@ test('observatory archive distinguishes unpublished, incomplete and zero days on
     return {updates, letter:nodes.archive.innerHTML};
   })())`, context));
   assert.match(result.updates, /2026-12-07 · 미반영<[/]option>/);
-  assert.match(result.updates, /2026-12-05 · 미완료<[/]option>/);
+  assert.match(result.updates, /2026-12-05 · 조사 미완료<[/]option>/);
   assert.match(result.updates, /2026-12-07<[/]span><small>미반영<[/]small>/);
-  assert.match(result.updates, /2026-12-05<[/]span><small>미완료<[/]small>/);
+  assert.match(result.updates, /2026-12-05<[/]span><small>조사 미완료<[/]small>/);
   assert.match(result.updates, /2026-12-04<[/]span><small>카드 0건<[/]small>/);
   assert.match(result.letter, /2026-12-04<[/]span><small>2건<[/]small>/);
 });

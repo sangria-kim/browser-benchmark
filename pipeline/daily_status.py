@@ -131,7 +131,7 @@ def add_receipt(root, changes, before, cutoff, count, collected_count):
     changes[rel] = value
 
 
-def classified_decisions(classification, inventory, *, accepted=()):
+def classified_decisions(classification, inventory, *, accepted=(), complete=True):
     """Require a final disposition for each exact observed candidate revision."""
     if (not isinstance(classification, dict) or set(classification) != {'decisions', 'dispositions'}
             or not all(isinstance(value, list) for value in classification.values())):
@@ -151,7 +151,7 @@ def classified_decisions(classification, inventory, *, accepted=()):
         if kind not in ('selected', 'excluded', 'unchanged'):
             raise ValueError('Daily candidate disposition is not final')
         dispositions[key] = kind
-    if dispositions.keys() != inventory:
+    if complete and dispositions.keys() != inventory:
         raise ValueError('Daily classification does not cover all observed candidates')
 
     eligible = {(item, revision) for _, item, revision in inventory}
@@ -163,7 +163,9 @@ def classified_decisions(classification, inventory, *, accepted=()):
         if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k] for k in fields[1:]):
             raise ValueError('Invalid daily feature decision identity')
         included.add((row['source_item_id'], row['revision_id']))
-    already = {(item, revision) for sid, item, revision in accepted if (sid, item, revision) in inventory}
+    # A partial input can omit previously selected candidates, but cannot change their disposition.
+    checked = inventory if complete else dispositions
+    already = {(item, revision) for sid, item, revision in accepted if (sid, item, revision) in checked}
     if not already <= selected:
         raise ValueError('Previously selected candidates must retain their final disposition')
     if included | already != selected:

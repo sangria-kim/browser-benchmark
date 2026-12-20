@@ -23,7 +23,10 @@ class DailyBoardTests(TestCase):
         with TemporaryDirectory() as temp:
             output = Path(temp)
             write_home(output, ROOT, payload, [], {}, features=features, sources=load_source_items(ROOT))
-            data = json.loads((output / 'index.html').read_text().split('id="daily-data">')[1].split('</script>')[0])
+            html = (output / 'index.html').read_text()
+            for private_field in ('classification-progress.json', 'recorded_candidates', 'publication_blockers', 'workspace_id'):
+                self.assertNotIn(private_field, html)
+            data = json.loads(html.split('id="daily-data">')[1].split('</script>')[0])
         cards = [c for c in data['cards'] if c['day'] == '2026-12-09']
         for browser, version, channel, count in [('firefox', '162.0', 'stable', 15),
                                                  ('safari', '27.3', 'beta', 87)]:
