@@ -261,3 +261,34 @@ class ScheduledTests(unittest.TestCase):
         self.assertEqual(1, self.s.pool.count())
         outside.unlink()
         self.assertEqual('parked', self.s.action(name, 'park')['run']['phase'])
+
+    def test_import_from_parked_parent_only_reuses_identical_revisions(self):
+        url = self.sources['firefox-beta']['url']
+        self.payloads[url] = self.payloads[url].replace(
+            '</div>', '<p id="colors">Toolbar colors added.</p></div>')
+        name = self.s.collect('daily', DAY)['run']['run_id']
+        data = fixtures.WindowTests()
+        data.folder, data.sources = self.s.root, self.sources
+        path = self.folder / 'choices.json'
+        path.write_bytes(run_daily.encoded(data.browser_choices(name, 'firefox')))
+        def record(run, file):
+            return self.s.action(run, 'record', ['--browser', 'firefox', '--record-decisions', str(file)])
+        self.assertEqual(2, record(name, path)['result']['recorded'])
+        ledger = self.s.runs / name / 'work/classification-progress.json'
+        original = ledger.read_bytes()
+        run_daily.commit_candidate(self.repo)
+        child = self.s.collect('daily', DAY, parent=name, reason='updated main')['run']
+        self.assertFalse(self.s.pool.tree(name).exists())
+        self.assertEqual(2, record(child['run_id'], ledger)['result']['recorded'])
+        self.payloads[url] = self.payloads[url].replace('Toolbar colors added.', 'Toolbar colors and gradients added.')
+        child_ledger = self.s.runs / child['run_id'] / 'work/classification-progress.json'
+        grandchild = self.s.collect('daily', DAY, parent=child['run_id'], reason='corrected source')['run']
+        result = record(grandchild['run_id'], child_ledger)['result']
+        self.assertEqual(0, result['recorded'])
+        self.assertEqual(2, len(result['excluded']))
+        self.assertEqual(0, self.s.pool.count())
+        self.assertEqual(original, ledger.read_bytes())
+        from pipeline import classification_progress as cp
+        with self.assertRaisesRegex(ValueError, 'direct parent'):
+            cp._ledger_origin(self.s.pool.tree(grandchild['run_id']), self.s.runs / grandchild['run_id'],
+                              self.s.runs / name, data.state(grandchild['run_id']))

@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from pipeline import collect
 from pipeline import comparison_state as store
@@ -76,6 +76,36 @@ class ComparisonStateTests(unittest.TestCase):
         self.assertIn('new', new.managed.latest()['chrome'])
         with self.assertRaisesRegex(ValueError, 'No comparison inputs'):
             store.initialize(self.runs, legacy_private=self.legacy, legacy_repository=self.root / 'absent')
+
+    def test_interrupted_initial_save_allows_retry_from_original_seed(self):
+        source = self.seed()
+        opts = dict(legacy_private=self.legacy, legacy_repository=self.repo)
+        with patch.object(store, '_save', side_effect=OSError('disk full')):
+            with self.assertRaisesRegex(OSError, 'disk full'):
+                store.initialize(self.runs, **opts)
+        self.assertFalse((self.runs / store.STORE).exists())
+        self.assertFalse(list(self.runs.glob('.pending-comparison-*')))
+        self.assertEqual(read(source), {'revision': FIRST})
+        store.initialize(self.runs, **opts)
+        run = self.run_dir('daily')
+        store.pin(run)
+        self.assertEqual(self.observe(run, self.repo, {}), {'revision': FIRST})
+
+    def test_lost_history_cannot_be_reinitialized_over_an_existing_snapshot(self):
+        store.initialize(self.runs)
+        run = self.run_dir('daily')
+        frozen = store.pin(run)
+        self.observe(run, self.repo, {'new': FIRST})
+        live = self.runs / store.STORE
+        for lost in (live, live / 'current.json'):
+            with self.subTest(lost=lost):
+                backup = lost.rename(self.root / 'backup')
+                with self.assertRaisesRegex(ValueError, 'Restore missing'):
+                    store.initialize(self.runs)
+                self.assertFalse(lost.exists())
+                backup.rename(lost)
+                self.assertEqual(store.pin(run), frozen)
+                self.assertEqual(store.snapshot(run).latest()['chrome'], {'new': FIRST})
 
     def test_later_run_shares_first_facts_but_resume_uses_frozen_input(self):
         store.initialize(self.runs)

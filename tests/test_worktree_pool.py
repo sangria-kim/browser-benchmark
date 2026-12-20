@@ -4,8 +4,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from pipeline.run_daily import commit_candidate, git, run_lock
+from pipeline.run_daily import commit_candidate, durable, git, run_lock
 from pipeline.worktree_pool import Pool, PoolFull
 
 
@@ -93,6 +94,8 @@ class WorktreePoolTests(unittest.TestCase):
         admin = Path(git(tree, 'rev-parse', '--absolute-git-dir'))
         (admin / 'benchmark-owner.json').unlink()
         with self.assertRaises(ValueError):
+            self.pool.acquire('daily', self.base)
+        with self.assertRaises(ValueError):
             self.pool.release('daily', self.base)
         self.assertTrue(tree.exists())
         user = self.folder / 'external'
@@ -100,6 +103,46 @@ class WorktreePoolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.pool.acquire('more', self.base)
         self.assertTrue(user.exists())
+
+    def interrupted_add(self):
+        def interrupted(path, data):
+            if path.name == 'benchmark-owner.json':
+                raise OSError('interrupted owner write')
+            durable(path, data)
+
+        with patch('pipeline.worktree_pool.durable', side_effect=interrupted):
+            with self.assertRaisesRegex(OSError, 'interrupted owner write'):
+                self.pool.acquire('daily', self.base)
+        tree = self.pool.tree('daily')
+        marker = Path(git(tree, 'rev-parse', '--absolute-git-dir')) / 'benchmark-owner.json'
+        self.assertFalse(marker.exists())
+        self.assertEqual(self.pool.count(), 1)
+        return tree, marker
+
+    def test_retry_finalizes_interrupted_owner_write_without_another_checkout(self):
+        tree, marker = self.interrupted_add()
+        inode = tree.stat().st_ino
+        self.assertEqual(self.pool.acquire('daily', self.base), tree)
+        self.assertEqual(tree.stat().st_ino, inode)
+        self.assertTrue(marker.is_file())
+        self.assertTrue(self.pool.release('daily', self.base))
+        self.assertEqual(self.pool.count(), 0)
+
+    def test_interrupted_registration_preserves_dirty_tree_and_missing_pin(self):
+        tree, marker = self.interrupted_add()
+        extra = tree / 'ignored'
+        extra.write_text('keep')
+        with self.assertRaises(ValueError):
+            self.pool.acquire('daily', self.base)
+        self.assertFalse(marker.exists())
+        self.assertEqual(extra.read_text(), 'keep')
+        extra.unlink()
+        ref = git(self.pool.store, 'for-each-ref', '--format=%(refname)', 'refs/benchmark-runs/')
+        git(self.pool.store, 'update-ref', '-d', ref, self.base)
+        with self.assertRaises(ValueError):
+            self.pool.acquire('daily', self.base)
+        self.assertFalse(marker.exists())
+        self.assertTrue(tree.is_dir())
 
     def test_release_guards_local_files_and_git_state(self):
         tree = self.pool.acquire('daily', self.base)

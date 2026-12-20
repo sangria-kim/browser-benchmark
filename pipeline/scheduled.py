@@ -97,6 +97,51 @@ def _fingerprint(run):
     return digest(encoded(files))
 
 
+def _verify_publication_bodies(tree, run, state, action, options):
+    """Validate the selected writer's real responses even if its tree stayed open."""
+    from pipeline.collectors.browser.collector import canonical
+    sources, _ = collect.registered_sources(tree, state['sources'], mode=state['mode'])
+    browser = run / 'work/browser'
+    if action == 'save-browser':
+        selected = options[options.index('--save-browser') + 1]
+        sources = [s for s in sources if s['browser'] == selected]
+    elif action == 'save-item':
+        item = collect.load_config(Path(options[options.index('--save-item') + 1]))
+        if item.get('source_id') is None:
+            from pipeline.feature_item import selected_source
+            sources = [selected_source(sources, item, None)[0]]
+        else:
+            sources = [s for s in sources if s['source_id'] == item['source_id']]
+        _check(sources, 'Source outside the scheduled run')
+    seen = {}
+    for source in sources:
+        sid = source['source_id']
+        path = browser / (sid + '-progress.json')
+        if not os.path.lexists(path):
+            _check(state['source_results'].get(sid, {}).get('status') != 'complete',
+                   'Missing completed response checkpoint: ' + sid)
+            continue
+        data = json.loads(_raw(path))
+        checksum = data.pop('checkpoint_sha256', None)
+        _check(checksum == digest(canonical(data)) and data['cutoff'] == state['cutoff']
+               and data.get('context') == digest(encoded([state['workspace_id'], state['config_hash'], sid])),
+               'Invalid response checkpoint: ' + sid)
+        proofs = data.get('apple_release_one', {}).get('requests', {})
+        for entries in (data['responses'], proofs):
+            for row in entries.values():
+                key = row['sha256']
+                if key not in seen:
+                    seen[key] = len(body_store.read_body(browser, key))
+                _check(row.get('length', seen[key]) == seen[key], 'Invalid checkpoint body length')
+
+
+def _needs_resume(run, state):
+    if state['status'] != 'complete':
+        return True
+    return any('error' in job for sid in state['sources']
+               for job in collect.read_jobs(run / 'work', state, sid))
+
+
 def _published(tree, mode, cutoff, browsers):
     rel = browser_status.detail_path(mode, cutoff)
     receipt_history.verify_publication(tree, rel)
@@ -391,7 +436,7 @@ class Schedule:
                         self.pool.release(name, base)
                         self._store(rec, 'settled')
                         return dict(run=rec, already_published=True)
-                if state is None or action == 'resume' and state['status'] != 'complete':
+                if state is None or (action == 'resume' and _needs_resume(run, state)):
                     if state is not None:
                         flags.append('--resume')
                     result = _invoke(tree, run, flags)
@@ -405,6 +450,7 @@ class Schedule:
                     if action in WRITES:
                         _check(self.pool.prepare() == base,
                                'Remote main advanced. Preserve this run and use a same-cutoff follow-up')
+                        _verify_publication_bodies(tree, run, state, action, options)
                         self._claim_publication(rec)
                     result = _invoke(tree, run, options)
                 progress = None

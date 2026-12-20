@@ -58,7 +58,7 @@ scheduled progress "$RUN"
 scheduled resume "$RUN"
 ```
 
-`inspect`는 checkout을 복원하지 않습니다. `resume`은 수집 재개가 필요할 때만 호출합니다. 출처 수집이 끝났다면 남은 판정과 저장만 진행합니다. `collect`, `resume`, `progress`, `record`는 안전하게 중단된 실행의 깨끗한 checkout을 자동 반환할 수 있습니다. 직접 확인할 때는 `scheduled progress "$RUN" --keep`으로 복원한 checkout을 유지합니다. 작업 후 `scheduled park "$RUN"`으로 반환합니다. 복원 시 같은 경로와 commit, 비공개 입력, 본문, 진행 상태를 검증합니다.
+`inspect`는 checkout을 복원하지 않습니다. `resume`은 수집 재개가 필요할 때만 호출합니다. 출처 수집이 끝나도 근거 보강에 실패한 URL이 있으면 명시적 `resume`으로 해당 요청만 재시도합니다. 단순 중복 호출은 HTTP 요청을 보내지 않습니다. `collect`, `resume`, `progress`, `record`는 안전하게 중단된 실행의 깨끗한 checkout을 자동 반환할 수 있습니다. 직접 확인할 때는 `scheduled progress "$RUN" --keep`으로 복원한 checkout을 유지합니다. 작업 후 `scheduled park "$RUN"`으로 반환합니다. 복원 시 같은 경로와 commit, 비공개 입력, 본문, 진행 상태를 검증합니다.
 
 ## 판정과 공개 파일 저장
 
@@ -84,9 +84,17 @@ scheduled collect --mode daily --cutoff 2027-01-03T07:00:00+09:00 \
   --parent "$RUN" --reason "main advanced"
 ```
 
-후속 실행의 `run.run_id`를 새 작업 ID로 사용합니다. SHA가 다시 바뀌면 **가장 최근 자식의 ID**를 다음 `--parent`에 넣습니다. 같은 부모와 입력에 사유만 바꾸면 동일 요청입니다. 새 실행의 실제 수집과 검증 후 기존 `work/classification-progress.json`을 `record --file`로 명시해 일치하는 판정만 가져옵니다. 바뀐 revision은 다시 판정합니다.
+후속 실행의 `run.run_id`를 새 작업 ID로 사용합니다. SHA가 다시 바뀌면 **가장 최근 자식의 ID**를 다음 `--parent`에 넣습니다. 같은 부모와 입력에 사유만 바꾸면 동일 요청입니다. 부모와 자식이 같은 기간·출처 목록·정책으로 조사했다면 자식의 실제 수집과 검증 후 아래 명령으로 직전 부모의 판정을 가져옵니다. 부모 checkout이 반환된 경우에도 보존된 Git ref와 원장, 실행 식별자를 검증합니다. 다른 출처 목록으로 범위를 좁힌 실행에는 원장을 이관하지 않습니다. 바뀐 revision은 다시 판정합니다.
+
+```sh
+scheduled record "${CHILD:?}" --browser firefox --file "$ROOT/runs/$RUN/work/classification-progress.json"
+```
 
 ## 용량 확인과 복구
+
+- `--keep`으로 작업 사본을 유지했더라도 공개 자료를 저장하기 직전에 해당 출처의 체크포인트와 참조, 원문 크기와 SHA-256을 다시 확인합니다. 검증이 실패하면 그 실행의 저장을 중단하고 원문을 복구합니다.
+- 첫 비교 기준을 쓰다가 중단되면 같은 초기화 인자로 재시도합니다. 이전에 쓰던 기준이 손실된 경우에는 백업 복원이 먼저입니다.
+- 작업 사본 할당 직후 중단되면 같은 실행을 재시도합니다. 할당 기록과 경로, 고정된 Git ref, 깨끗한 작업 상태가 확인돼야 소유권 기록을 복원합니다. 확인되지 않는 작업 폴더는 유지합니다.
 
 전용 Git 객체 저장소 하나와 최대 3개의 detached worktree를 사용합니다. 본문은 `runs/.bodies-v1`에서 SHA-256별로 한 번 저장하고 실행별 참조와 관측 기록을 유지합니다. 다른 마감의 수집 검증을 생략하지 않습니다.
 

@@ -4,8 +4,9 @@ import json
 import os
 from pathlib import Path
 import stat
+import tempfile
 
-from pipeline.run_daily import digest, durable, encoded, run_lock
+from pipeline.run_daily import digest, durable, encoded, run_lock, sync_dir
 from pipeline.temporal import instant
 
 MARKER = '.managed-baselines-v1'
@@ -91,14 +92,21 @@ def initialize(runs, *, legacy_private=None, legacy_repository=None):
                 initial = _legacy(Path(legacy_private).absolute(), legacy_repository)
         seed = digest(encoded([str(runs), initial]))
         if os.path.lexists(runs / STORE):
-            current = _load(_current(runs))
+            path = _current(runs)
+            if not os.path.lexists(path):
+                raise ValueError('Restore missing comparison history before initialization')
+            current = _load(path)
             if legacy_private is not None and current['seed'] != seed:
                 raise ValueError('Conflicting comparison seed')
             return
         if any(runs.glob('*/' + SNAPSHOT)):
             raise ValueError('Restore missing comparison history before initialization')
-        (runs / STORE).mkdir(mode=0o700)
-        _save(_current(runs), dict(initial, seed=seed))
+        # Publish only a complete seed. An interrupted write must not claim STORE.
+        with tempfile.TemporaryDirectory(dir=runs, prefix='.pending-comparison-') as stage:
+            folder = Path(stage)
+            _save(folder / 'current.json', dict(initial, seed=seed))
+            folder.rename(runs / STORE)
+            sync_dir(runs)
 
 
 def _enabled(run):

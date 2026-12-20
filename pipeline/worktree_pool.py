@@ -10,7 +10,7 @@ import re
 import subprocess
 import tempfile
 
-from pipeline.run_daily import digest, durable, encoded, read, run_lock
+from pipeline.run_daily import digest, durable, encoded, read, run_lock, sync_dir
 
 
 class PoolFull(RuntimeError):
@@ -43,6 +43,18 @@ def _sha(value):
 
 def _pin(run_id):
     return 'refs/benchmark-runs/' + digest(run_id.encode())
+
+
+def verify_import_base(tree, store, name, parent, commit, previous):
+    """Read the two pinned objects without restoring the old checkout or trusting a path in a ledger."""
+    _directory(store)
+    if (_git(tree, 'rev-parse', '--path-format=absolute', '--git-common-dir') != str(store)
+            or _git(tree, 'rev-parse', 'HEAD') != _sha(commit)
+            or _git(store, 'rev-parse', '--verify', _pin(name)) != commit
+            or _git(store, 'rev-parse', '--verify', _pin(parent)) != _sha(previous)
+            or _git(store, 'diff', '--name-only', previous, commit, '--',
+                    'config/sources.yml', 'docs/collection-policy.md')):
+        raise ValueError('Incompatible pinned repositories for ledger import')
 
 
 class Pool:
@@ -148,25 +160,46 @@ class Pool:
     def acquire(self, run_id, commit):
         tree = self.tree(run_id)
         ref = _pin(run_id)
+        intent = self.root / ('allocating-' + digest(run_id.encode()) + '.json')
+        owner = dict(tree=str(tree), base=commit)
         _sha(commit)
         with run_lock(self.root, wait=True):
             self._check_store()
             names = self._occupied()
+            pinned = _git(self.store, 'rev-parse', '--verify', '--quiet', ref, allow_missing=True)
+            allocating = os.path.lexists(intent)
+            if allocating and (pinned != commit or intent.is_symlink() or not intent.is_file()
+                               or read(intent) != owner):
+                raise ValueError('Invalid worktree allocation intent or recovery pin')
             if run_id in names or os.path.lexists(tree):
+                if allocating:
+                    # Git may have finished the checkout before the owner write.
+                    # Recheck the detached registration and all return guards.
+                    with run_lock(tree / '.collector-owner'), run_lock(tree) as writer:
+                        marker = self._admin(tree, commit) / 'benchmark-owner.json'
+                        if not os.path.lexists(marker):
+                            self._check_return(tree, writer, commit)
+                            durable(marker, encoded(owner))
+                        self._owner(tree, commit, commit)
+                        intent.unlink()
+                        sync_dir(self.root)
+                    return tree
                 self._owner(tree, commit, commit)
                 return tree
             if len(names) >= self.LIMIT:
                 raise PoolFull('All worktree slots are in use')
             if _git(self.store, 'rev-parse', '--verify', commit + '^{commit}') != commit:
                 raise ValueError('Pool needs a commit, not a tag')
-            pinned = _git(self.store, 'rev-parse', '--verify', '--quiet', ref, allow_missing=True)
             if pinned is not None and pinned != commit:
                 raise ValueError('Cannot change the base of an existing run')
             if pinned is None:
                 _git(self.store, 'update-ref', ref, commit, '0' * len(commit))
+            durable(intent, encoded(owner))
             _git(self.store, 'worktree', 'add', '--quiet', '--detach', tree, commit)
             admin = self._admin(tree, commit)
-            durable(admin / 'benchmark-owner.json', encoded(dict(tree=str(tree), base=commit)))
+            durable(admin / 'benchmark-owner.json', encoded(owner))
+            intent.unlink()
+            sync_dir(self.root)
             return tree
 
     def _merged(self, commit, main_sha):
