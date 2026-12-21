@@ -6973,6 +6973,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-0af5711bbbb257d483ddbfda",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-font-computed-css-variables",
+    "title": "Web Inspector에서 CSS 변수를 쓴 글꼴의 계산값 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-81d71e77cae95024f2863d10"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-81d71e77cae95024f2863d10": [
+        "sr-85d5804d7e500e996380424f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-85d5804d7e500e996380424f": "Fixed the Font section in the Elements tab to show computed values for font properties that reference a CSS variable."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-0b1680e8fca3454487c516d2",
     "browser": "safari",
     "canonical_key": "safari-css-wrap-inside",
@@ -8724,6 +8759,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-0f314deb2a8a280683b24438",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-snapshotrect-options",
+    "title": "Web Inspector 스냅샷의 배율·형식·품질 설정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-12e4a3106bd41f265cb625ca"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-12e4a3106bd41f265cb625ca": [
+        "sr-b085565c674e2fd095f4530f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b085565c674e2fd095f4530f": "Added support for a scale, an image format and a quality to Page.snapshotRect in the Web Inspector protocol."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-0f3d0a2eff5e6612885ab64d",
     "browser": "chrome",
     "canonical_key": "chromestatus:5071680358842368",
@@ -9217,6 +9287,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-107b4ae44574cc1f507daeae",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-resource-parent-folder",
+    "title": "Web Inspector에서 같은 파일명의 상위 폴더 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-9fbd19a82cb156ea32225a3c"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-9fbd19a82cb156ea32225a3c": [
+        "sr-2f6a60f84fd1036e37729747"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-2f6a60f84fd1036e37729747": "Fixed an issue where resources with the same file name in different folders appeared identical in Web Inspector, which now shows the parent folder to tell them apart."
     }
   },
   {
@@ -12147,6 +12252,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-1816e7063749f2fb64a4a5f0",
+    "browser": "safari",
+    "canonical_key": "safari-css-system-accentcolor-element-value",
+    "title": "CSS AccentColor에 요소의 accent-color 적용",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4237361d9c03c18630fe46e9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4237361d9c03c18630fe46e9": [
+        "sr-fcc4dcfd47a4005b5babcb1b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-fcc4dcfd47a4005b5babcb1b": "Added support for AccentColor system color using the element’s accent-color value when one is set."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-182440a64d910b9b03d1bbfe",
     "browser": "chrome",
     "canonical_key": "chromestatus:5671807392677888",
@@ -12278,6 +12418,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-186872331e6776b39b15286a",
+    "browser": "safari",
+    "canonical_key": "safari-media-element-lazy-loading",
+    "title": "미디어 요소 지연 로딩",
+    "aliases": [],
+    "source_item_ids": [
+      "src-28b2f711c2f64bd293479d29"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-28b2f711c2f64bd293479d29": [
+        "sr-892b2c5e507d2611cd2020a1"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-892b2c5e507d2611cd2020a1": "Added support for lazy loading of <audio> and <video> elements using the loading attribute."
     }
   },
   {
@@ -15791,6 +15966,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-2069bff5c5f45a24b2ece8cb",
+    "browser": "safari",
+    "canonical_key": "safari-siri-ai-full-page-context",
+    "title": "Siri AI의 Safari 전체 페이지 내용 활용",
+    "aliases": [],
+    "source_item_ids": [
+      "src-3f6ec2559c4997514aa1e655"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-3f6ec2559c4997514aa1e655": [
+        "sr-547183d01c48336ef1d92117"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-547183d01c48336ef1d92117": "Siri can also draw on the entire content of a web page — even content that is not currently in view — to answer a question or take action on a user’s behalf."
     }
   },
   {
@@ -20397,6 +20607,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-2b25b7d40af46bae8300c7b1",
+    "browser": "safari",
+    "canonical_key": "safari-webcodecs-high-bit-depth-video",
+    "title": "WebCodecs의 채널당 8비트 초과 동영상 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c7d9833e8e59f64e4c69ef6f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c7d9833e8e59f64e4c69ef6f": [
+        "sr-c66a113a1b0d20de676d0c00"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c66a113a1b0d20de676d0c00": "Added support for video with more than 8 bits per channel in WebCodecs."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-2b261955c339a7240456f59d",
     "browser": "chrome",
     "canonical_key": "chromestatus:5082085060509696",
@@ -20774,6 +21019,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-2be21f387522273a089c42ed",
+    "browser": "safari",
+    "canonical_key": "safari-webgpu-pipeline-errors-workers",
+    "title": "Worker에서 WebGPU GPUPipelineError 사용",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f64248010a3f9dcef08488ba"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f64248010a3f9dcef08488ba": [
+        "sr-92a890e237599fcb2852100e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-92a890e237599fcb2852100e": "Fixed WebGPU validation of texture views created from destroyed textures and of buffer mapping, exposed GPUPipelineError to workers, and improved conformance of 4:2:0 external video textures."
     }
   },
   {
@@ -22977,6 +23257,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-30e3b1c29403ee63a62fae6b",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-timelines-finish-now",
+    "title": "Web Inspector 녹화 강제 종료 버튼",
+    "aliases": [],
+    "source_item_ids": [
+      "src-787025420139a37ebed47578"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-787025420139a37ebed47578": [
+        "sr-071f9b993db6591051157545"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-071f9b993db6591051157545": "Fixed Timelines recordings not being able to finish stopping when a target doesn’t report that it stopped, by adding a “Finish Now” button to the Timelines tab."
     }
   },
   {
@@ -25474,6 +25789,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-36206307f801112ded7402f4",
+    "browser": "safari",
+    "canonical_key": "safari-css-indexed-env",
+    "title": "인덱스가 있는 CSS env() 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c754a0a14b2dfa8c4d42cc3f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c754a0a14b2dfa8c4d42cc3f": [
+        "sr-9517cdf92791bc3521d1cfb8"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-9517cdf92791bc3521d1cfb8": "Added support for indexed env() , such as env(name 0 1, fallback) ."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-36303e561d12e2445eee7c46",
     "browser": "chrome",
     "canonical_key": "chromestatus:5637509807603712",
@@ -26781,6 +27131,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-38f85a553ace180340752700",
+    "browser": "safari",
+    "canonical_key": "safari-siri-ai-tab-management",
+    "title": "Siri AI로 Safari 탭 관리",
+    "aliases": [],
+    "source_item_ids": [
+      "src-3f6ec2559c4997514aa1e655"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-3f6ec2559c4997514aa1e655": [
+        "sr-547183d01c48336ef1d92117"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-547183d01c48336ef1d92117": "Added support for new actions in Safari that let you ask Siri AI to move, sort, organize, and close tabs."
     }
   },
   {
@@ -29030,6 +29415,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-3ed992fe6156feed3300d517",
+    "browser": "safari",
+    "canonical_key": "safari-cookie-expiry-policy-scope-adjustment",
+    "title": "Safari 쿠키 만료 정책의 적용 범위 변경",
+    "aliases": [],
+    "source_item_ids": [
+      "src-9ea49bd38b5d583f9b479867"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-9ea49bd38b5d583f9b479867": [
+        "sr-df6951c0b9473d71f4685578"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-df6951c0b9473d71f4685578": "Fixed the third-party IP address cloaking defense capping the lifetime of cookies set by google.com subdomains. (191056176)"
     }
   },
   {
@@ -31837,6 +32257,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-45320c2218b989351bb99788",
+    "browser": "safari",
+    "canonical_key": "safari-css-d-property",
+    "title": "CSS d 속성 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-d7a538149f66c5e4e08ecfb7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-d7a538149f66c5e4e08ecfb7": [
+        "sr-20dcdfc5e9daf28b8f00215b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-20dcdfc5e9daf28b8f00215b": "Added support for the CSS d property."
     }
   },
   {
@@ -40362,19 +40817,20 @@
     "aliases": [],
     "source_item_ids": [
       "src-547452365f9df16cec2c5a52",
-      "src-9c24ddee3f1e9e4e97715ea2"
+      "src-9c24ddee3f1e9e4e97715ea2",
+      "src-c067666a32d556751e545712"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
       "status": "in_period",
-      "basis": "publication",
-      "evidence_date": "2026-12-07",
-      "precision": "day",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
@@ -40386,11 +40842,15 @@
       ],
       "src-9c24ddee3f1e9e4e97715ea2": [
         "sr-72732e79d4cd304bb8324571"
+      ],
+      "src-c067666a32d556751e545712": [
+        "sr-06daa279d56a7aee2ef2804e"
       ]
     },
     "source_revision_excerpts": {
       "sr-401486852fca246b914b3385": "Added support for property-scoped and property-index-scoped caching keywords in random() . (176395332)",
-      "sr-72732e79d4cd304bb8324571": "Added support for random() in custom properties. (184715508)"
+      "sr-72732e79d4cd304bb8324571": "Added support for random() in custom properties. (184715508)",
+      "sr-06daa279d56a7aee2ef2804e": "Added support for ua-early- random caching names in random() ."
     }
   },
   {
@@ -40790,6 +41250,41 @@
     },
     "source_revision_excerpts": {
       "sr-c2ad9cb9bb7af3ce76834202": "Added support for creating dedicated workers from shared workers. (182181082)"
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-5821134bca32b0663fd8733c",
+    "browser": "safari",
+    "canonical_key": "safari-webcodecs-alpha-video-pixel-formats",
+    "title": "WebCodecs 알파 채널 픽셀 형식 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0f685f5fd297d769ddb0b035"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-0f685f5fd297d769ddb0b035": [
+        "sr-6a675cca3944278de110bfe7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-6a675cca3944278de110bfe7": "Added support for the I420AP10 , I420AP12 , I422A , I422AP10 , I422AP12 , I444A , I444AP10 , I444AP12 VideoPixelFormat values."
     }
   },
   {
@@ -46605,6 +47100,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-6559f0fc8053e2a54c441081",
+    "browser": "safari",
+    "canonical_key": "safari-webcodecs-videoframe-rotation",
+    "title": "WebCodecs VideoFrame 회전 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-e82b7745f636522106cb4811"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-e82b7745f636522106cb4811": [
+        "sr-7e9be1529af3323faf1447db"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7e9be1529af3323faf1447db": "Added support for the rotation attribute and init members of WebCodecs VideoFrame on Cocoa platforms."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-655bcee5aa8bb65688eedd12",
     "browser": "chrome",
     "canonical_key": "chromestatus:5164535504437248",
@@ -49191,6 +49721,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-6ba276f96806ade324b109d9",
+    "browser": "safari",
+    "canonical_key": "safari-custom-select-press-drag-release",
+    "title": "사용자 지정 선택 목록의 드래그 선택 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-7bf01978b3cc32b6f5da105a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-7bf01978b3cc32b6f5da105a": [
+        "sr-77be773c93577fae60d205d7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-77be773c93577fae60d205d7": "Fixed customizable <select> picking an option on mousedown and keypress , so you can now press, drag to an option, and release to choose it. (188830823)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-6ba42247f6824607a2b34de8",
     "browser": "chrome",
     "canonical_key": "gemini-in-chrome-auto-apply-skills",
@@ -50275,6 +50840,61 @@
     },
     "source_revision_excerpts": {
       "sr-a3c9f6f05aa43a23122ea073": "Firefox View and the History sidebar now show which container each history entry belongs to, and deleting a container offers to also delete its browsing history, which is otherwise kept."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-6dc4a295a1e33c06d0e6e95d",
+    "browser": "safari",
+    "canonical_key": "safari-webgpu-wgsl-language-extensions",
+    "title": "WebGPU WGSL 언어 확장 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-99b777fbf800c0fb48020f8f",
+      "src-9bb48e22f8e23e8928e6c4ff",
+      "src-9c09eaebe31c8e71e5278391",
+      "src-a48b0fcd119c0bb35df17017",
+      "src-dbe2eeea86cce41b1d4b2d81"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-99b777fbf800c0fb48020f8f": [
+        "sr-76cc47d567e9004bc35bd399"
+      ],
+      "src-9bb48e22f8e23e8928e6c4ff": [
+        "sr-1a04292e086b451603501271"
+      ],
+      "src-9c09eaebe31c8e71e5278391": [
+        "sr-37e024bbb55474980980468d"
+      ],
+      "src-a48b0fcd119c0bb35df17017": [
+        "sr-1667b5d8a4b9dd6e6955d599"
+      ],
+      "src-dbe2eeea86cce41b1d4b2d81": [
+        "sr-8506e5165c9797b6e28c7ff9"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-76cc47d567e9004bc35bd399": "Added support for the WGSL swizzle_assignment language extension.",
+      "sr-1a04292e086b451603501271": "Added support for the WGSL buffer_view language extension.",
+      "sr-37e024bbb55474980980468d": "Added support for the WGSL linear_indexing language extension.",
+      "sr-1667b5d8a4b9dd6e6955d599": "Added support for the WGSL texture_and_sampler_let , uniform_buffer_standard_layout , and fragment_depth language extensions, and increased the maximum combined size of function and private variables from 8 KB to 32 KB.",
+      "sr-8506e5165c9797b6e28c7ff9": "Added support for the WGSL immediate_address_space language extension, setImmediates() , and GPUSupportedLimits.maxImmediateSize ."
     }
   },
   {
@@ -55114,6 +55734,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-796d4cc8a13bcf250537972f",
+    "browser": "safari",
+    "canonical_key": "safari-fingerprinting-hardwareconcurrency-protection",
+    "title": "알려진 핑거프린팅 스크립트의 CPU 코어 수 보고 동작 변경",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ee84c0c63a03183d12f7951c"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ee84c0c63a03183d12f7951c": [
+        "sr-775647052694e399504bb751"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-775647052694e399504bb751": "Fixed randomized navigator.hardwareConcurrency values in known fingerprinting scripts, which now alternate between 4 and 8. (190053521)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-7984a173e9c778147dc98e16",
     "browser": "chrome",
     "canonical_key": "chromestatus:5715015369752576",
@@ -57410,6 +58065,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-7e86a8cfe84ad06098c8e17f",
+    "browser": "safari",
+    "canonical_key": "safari-css-stretch-fit-content-sizing-functions",
+    "title": "CSS stretch()·fit-content() 크기 함수 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4476f45083be5545c6d530f1"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4476f45083be5545c6d530f1": [
+        "sr-e87aa9c09f8d670ffa053383"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-e87aa9c09f8d670ffa053383": "Added support for the CSS stretch() and fit-content() sizing functions."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-7e91168ee3ce84f61ccc9e72",
     "browser": "chrome",
     "canonical_key": "chromestatus:6242983812268032",
@@ -57784,6 +58474,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-7fa6d60b1533a96b31ffea72",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-elements-multi-select-operations",
+    "title": "Web Inspector에서 선택한 여러 요소 일괄 조작",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2741f66fe9908e34fc2066b7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-2741f66fe9908e34fc2066b7": [
+        "sr-cc612887aa9b32631c769f4f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-cc612887aa9b32631c769f4f": "Added support for performing more operations on multiple selected nodes in the Elements tab of Web Inspector, including toggling pseudo-classes, setting DOM breakpoints, copying selector paths and XPaths, logging nodes to the Console, and taking screenshots."
     }
   },
   {
@@ -60183,6 +60908,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-851ef26f519e7e9198b3d032",
+    "browser": "safari",
+    "canonical_key": "safari-macos-clipboard-original-image-format",
+    "title": "macOS 이미지 붙여넣기 시 PNG·JPEG 원본 형식 유지",
+    "aliases": [],
+    "source_item_ids": [
+      "src-a0b52468f46423ea00fe77ff"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-a0b52468f46423ea00fe77ff": [
+        "sr-b5d781a713c9e665eefa5d07"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b5d781a713c9e665eefa5d07": "Fixed copying and pasting images on macOS to preserve the original image format, such as PNG or JPEG, instead of always producing TIFF."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-8520130c43c4b0663e52db42",
     "browser": "chrome",
     "canonical_key": "chromestatus:4529989986811904",
@@ -61324,6 +62084,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-87d00d78811314258d8a6a4e",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-layers-compositing-reasons",
+    "title": "Web Inspector 3D 레이어 합성 이유 표시 확대",
+    "aliases": [],
+    "source_item_ids": [
+      "src-548a75e6aaf41b192440f0e8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-548a75e6aaf41b192440f0e8": [
+        "sr-554ce91b0a07c63d1706971c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-554ce91b0a07c63d1706971c": "Fixed the Layers tab 3D view not listing the backdrop root compositing reason, and added five compositing reasons that were never reported."
     }
   },
   {
@@ -68647,6 +69442,7 @@
     "title": "fetchLater() API와 FetchLaterResult 지원",
     "aliases": [],
     "source_item_ids": [
+      "src-1fcba7c005a8a03cf9a7ff33",
       "src-80852975e38c25aec40071b9"
     ],
     "event_ids": [],
@@ -68654,11 +69450,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-13",
-      "cutoff": "2026-12-13T07:00:00+09:00",
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
       "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
@@ -68668,10 +69464,14 @@
     "source_revision_ids": {
       "src-80852975e38c25aec40071b9": [
         "sr-c77f2c88d64c2581c437140f"
+      ],
+      "src-1fcba7c005a8a03cf9a7ff33": [
+        "sr-40da779bb0ba39b35a020a8b"
       ]
     },
     "source_revision_excerpts": {
-      "sr-c77f2c88d64c2581c437140f": "Added support for the fetchLater() API and FetchLaterResult . ( [contact omitted] ) (188015546)"
+      "sr-c77f2c88d64c2581c437140f": "Added support for the fetchLater() API and FetchLaterResult . ( [contact omitted] ) (188015546)",
+      "sr-40da779bb0ba39b35a020a8b": "Added support for fetchLater() , which queues a request to be sent when the page is closed or after a specified delay."
     },
     "feature_facts": {
       "version": {
@@ -70626,6 +71426,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-9e0f20f34562f8fed7ce7a14",
+    "browser": "safari",
+    "canonical_key": "safari-web-animations-custom-effect",
+    "title": "웹 애니메이션 CustomEffect 인터페이스 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-50a62feec5ee858a273cb90f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-50a62feec5ee858a273cb90f": [
+        "sr-4681a87255b4aa649a6f7a7c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-4681a87255b4aa649a6f7a7c": "Added support for the CustomEffect interface in Safari Technology Preview."
     }
   },
   {
@@ -74585,6 +75420,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-a71208e023d1b996c2306fa8",
+    "browser": "safari",
+    "canonical_key": "safari-webextension-message-structured-clone",
+    "title": "웹 확장 메시지의 구조화 복제 직렬화",
+    "aliases": [],
+    "source_item_ids": [
+      "src-de61b0677b586213bea4753a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-de61b0677b586213bea4753a": [
+        "sr-6348ac34ceb6fa29c3f6a2b9"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-6348ac34ceb6fa29c3f6a2b9": "Added a serialization option to runtime.sendMessage() , runtime.connect() , tabs.sendMessage() and tabs.connect() that lets a message use either json or structured-clone serialization, including from web pages that opt in through externally_connectable ."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-a715cea2b210a9ff38052b1e",
     "browser": "chrome",
     "canonical_key": "chromestatus:5729982653399040",
@@ -74734,6 +75604,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-a7541009946f8754ba9eea90",
+    "browser": "safari",
+    "canonical_key": "safari-decode-audio-heaac-v2-stereo",
+    "title": "HE-AAC v2의 스테레오·대역 복원 계층 디코딩",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8129500b95a6e8f3639a7fd0"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8129500b95a6e8f3639a7fd0": [
+        "sr-da85e65263f9742e7dac82fa"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-da85e65263f9742e7dac82fa": "Fixed decodeAudioData() decoding HE-AAC v2 MP4 audio as mono and band-limited by now decoding the SBR and Parametric Stereo layers."
     }
   },
   {
@@ -75119,6 +76024,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-a7d1ce804674b65a08bed890",
+    "browser": "safari",
+    "canonical_key": "safari-svg-link-download-attribute",
+    "title": "SVG 링크의 download 속성 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c3272d345d1c90ed0bd8d073"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c3272d345d1c90ed0bd8d073": [
+        "sr-d3fcb918cb600346dcf8ddaf"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-d3fcb918cb600346dcf8ddaf": "Added support for the download attribute on SVG <a> elements."
     }
   },
   {
@@ -76019,6 +76959,46 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-a9c1c9e759fddcfd66bb6a7e",
+    "browser": "safari",
+    "canonical_key": "safari-scoped-custom-element-registry-attribute",
+    "title": "사용자 지정 요소 레지스트리 속성과 XML 직렬화",
+    "aliases": [],
+    "source_item_ids": [
+      "src-6921ed8f53fa82e6c2c5a756",
+      "src-ed41cd819009ba232c9a1953"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-6921ed8f53fa82e6c2c5a756": [
+        "sr-af8fb655bc3bc4d0ce280eb4"
+      ],
+      "src-ed41cd819009ba232c9a1953": [
+        "sr-37bf56aca1c8088a2689d8fb"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-af8fb655bc3bc4d0ce280eb4": "Fixed the customelementregistry attribute to match the latest HTML proposal, reflecting it as htmlCustomElementRegistry and keeping a parser-created null registry when cloning, importing, or adopting.",
+      "sr-37bf56aca1c8088a2689d8fb": "Fixed XML serialization to include the customelementregistry attribute."
     }
   },
   {
@@ -77279,6 +78259,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-ac83c1faa7fa20404696a168",
+    "browser": "safari",
+    "canonical_key": "safari-css-grid-lanes-self-alignment",
+    "title": "CSS grid-lanes 쌓임 방향 자기 정렬",
+    "aliases": [],
+    "source_item_ids": [
+      "src-22772bd99982c368b240fb33"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-22772bd99982c368b240fb33": [
+        "sr-7d13cff35b5d0422936e15f7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7d13cff35b5d0422936e15f7": "Added support for start , center , end , and stretch self-alignment in the stacking axis of display: grid-lanes containers."
     }
   },
   {
@@ -78744,6 +79759,7 @@
     "title": "CSS URL 요청 수정자 지원",
     "aliases": [],
     "source_item_ids": [
+      "src-0676c985054e5d285cab985d",
       "src-5f6d0bda54be01ed38c4e081",
       "src-db494234f8f11a245a8f1f5b",
       "src-f8507b8dd150fe8fced0c867"
@@ -78753,11 +79769,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-13",
-      "cutoff": "2026-12-13T07:00:00+09:00",
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
       "status": "in_period",
       "basis": "item_change",
-      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
       "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
@@ -78773,12 +79789,16 @@
       ],
       "src-f8507b8dd150fe8fced0c867": [
         "sr-4555a7655c9b61c4b40880e6"
+      ],
+      "src-0676c985054e5d285cab985d": [
+        "sr-1cd69b8e3d314319ff7b31e2"
       ]
     },
     "source_revision_excerpts": {
       "sr-3aaac7defb90b06ad00096a8": "Added support for the integrity() CSS URL request modifier. ( [contact omitted] ) (192593458)",
       "sr-6430c3280b24312ade5f1e28": "Added support for CSS URL Request Modifiers on SVG filter URLs. ( [contact omitted] ) (192775463)",
-      "sr-4555a7655c9b61c4b40880e6": "Added support for request URL modifiers on @import . ( [contact omitted] ) (192737287)"
+      "sr-4555a7655c9b61c4b40880e6": "Added support for request URL modifiers on @import . ( [contact omitted] ) (192737287)",
+      "sr-1cd69b8e3d314319ff7b31e2": "Added support for the cross-origin() , integrity() , and referrer-policy() URL request modifiers on font URLs in @font-face ."
     },
     "feature_facts": {
       "version": {
@@ -82583,6 +83603,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-b77e57601331c2a4131981a1",
+    "browser": "safari",
+    "canonical_key": "safari-color-input-gesture-console-warning",
+    "title": "색상 입력의 사용자 제스처 누락 콘솔 경고",
+    "aliases": [],
+    "source_item_ids": [
+      "src-96630cd05db47ed1dec3766e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-96630cd05db47ed1dec3766e": [
+        "sr-1180549b9b878e4afefe566d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1180549b9b878e4afefe566d": "Added a console warning when <input type=\"color\"> is clicked without a user gesture."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-b7a479d3b67fdf782f597d83",
     "browser": "chrome",
     "canonical_key": "chromestatus:5139978918821888",
@@ -84638,6 +85693,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-bc500c99e5183c72ce66e2df",
+    "browser": "safari",
+    "canonical_key": "safari-css-print-page-names",
+    "title": "인쇄에서 CSS page 이름 변경 시 페이지 분리",
+    "aliases": [],
+    "source_item_ids": [
+      "src-58296e8b38185c300b900c22"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-58296e8b38185c300b900c22": [
+        "sr-79a3f05ba9dbebf864141554"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-79a3f05ba9dbebf864141554": "Added support for the page property so a change of page name between adjacent blocks starts a new page when printing."
     }
   },
   {
@@ -87934,6 +89024,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-c422392a579d21dcd1922da7",
+    "browser": "safari",
+    "canonical_key": "safari-importnode-doctype",
+    "title": "document.importNode()의 DocumentType 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-85807aaed4633a3a1d6d6341"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-10T15:18:13-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-85807aaed4633a3a1d6d6341": [
+        "sr-7b229b43b934d4af3052d5c1"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7b229b43b934d4af3052d5c1": "Fixed document.importNode() to accept DocumentType nodes."
     }
   },
   {
@@ -91608,6 +92733,8 @@
     "title": "웹 확장 프로그램 Offscreen API 지원",
     "aliases": [],
     "source_item_ids": [
+      "src-5c3757fe545e060f7c276733",
+      "src-828a1800a93453a734bac026",
       "src-fc9ad2e3dd441af36f8a6e7f"
     ],
     "event_ids": [],
@@ -91615,12 +92742,12 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
       "status": "in_period",
-      "basis": "publication",
-      "evidence_date": "2026-12-07",
-      "precision": "day",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
@@ -91629,10 +92756,18 @@
     "source_revision_ids": {
       "src-fc9ad2e3dd441af36f8a6e7f": [
         "sr-4af11a744e8c7b011e0e090b"
+      ],
+      "src-5c3757fe545e060f7c276733": [
+        "sr-a1f47cca3dd2eb0eae1525ee"
+      ],
+      "src-828a1800a93453a734bac026": [
+        "sr-a6369b14d3ba836c06508919"
       ]
     },
     "source_revision_excerpts": {
-      "sr-4af11a744e8c7b011e0e090b": "Added support for the offscreen API. (184269255)"
+      "sr-4af11a744e8c7b011e0e090b": "Added support for the offscreen API. (184269255)",
+      "sr-a1f47cca3dd2eb0eae1525ee": "Fixed browser.runtime.connect() and browser.runtime.sendMessage() failing when called from an iframe in an offscreen document, and cleared tab parameters in browser.runtime APIs when there is no tab.",
+      "sr-a6369b14d3ba836c06508919": "Fixed browser.runtime messaging APIs to allow sending a message from an iframe in an offscreen page to the offscreen page."
     }
   },
   {
@@ -96397,6 +97532,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-d791ff773d286e527f6344f5",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-edit-breakpoint-triggers",
+    "title": "Web Inspector 중단점 트리거 편집",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c9a07ea53580048224bc1786"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c9a07ea53580048224bc1786": [
+        "sr-c85a97aa2016175728d40ec2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c85a97aa2016175728d40ec2": "Added support for editing breakpoint triggers."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-d7961b23e32d640c5b460f6b",
     "browser": "chrome",
     "canonical_key": "chromestatus:4964279606312960",
@@ -97385,6 +98555,41 @@
     "source_revision_excerpts": {
       "sr-c83ead2ac20bf73e192b7110": "[UA] Disable Chrome version Spoofing due to various site compatibility issues",
       "sr-5e528e771b9ccd8db401a9c9": "[UA] Set Chrome spoof version to 159.0.8154.108"
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-d957a4ef4d333e2c7e286dfe",
+    "browser": "safari",
+    "canonical_key": "safari-speculation-rules-prefetch",
+    "title": "Speculation Rules 프리페치 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1c9cc5a319da5ccacabf41c7"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-1c9cc5a319da5ccacabf41c7": [
+        "sr-1f8eb645a14efa6a11c23e0b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1f8eb645a14efa6a11c23e0b": "Added support for the prefetch action in Speculation Rules, allowing pages to declare in a <script type=\"speculationrules\"> block which URLs the browser may fetch ahead of navigation. (181844786)"
     }
   },
   {
@@ -102981,6 +104186,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-e5013eee4dbeae5cc81052de",
+    "browser": "safari",
+    "canonical_key": "safari-webcodecs-videoframe-planar-formats",
+    "title": "WebCodecs VideoFrame 평면 형식 확장",
+    "aliases": [],
+    "source_item_ids": [
+      "src-3b4b32a41c995d9b64a57c4a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-3b4b32a41c995d9b64a57c4a": [
+        "sr-f08753060cdc98b8cfe71c4f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f08753060cdc98b8cfe71c4f": "Added support for constructing and copying VideoFrame objects in the I422 and I444 formats and the 10-bit and 12-bit planar formats."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-e510c0b55e102d740227400f",
     "browser": "chrome",
     "canonical_key": "chromestatus:6259891077120000",
@@ -103139,6 +104379,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-e5778d785fb728001ccd5937",
+    "browser": "safari",
+    "canonical_key": "safari-css-print-page-percentage-margins",
+    "title": "CSS 인쇄 페이지 백분율 여백 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8ba1984c75c6590e0113b4ac"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8ba1984c75c6590e0113b4ac": [
+        "sr-44ac08ca211eb0ecad4b6550"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-44ac08ca211eb0ecad4b6550": "Added support for percentage @page margins when printing, resolving left and right percentages against the page box width and top and bottom percentages against its height."
     }
   },
   {
@@ -104694,6 +105969,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-e93137443a20a84798272ba2",
+    "browser": "safari",
+    "canonical_key": "safari-css-position-visibility-anchor-visible",
+    "title": "CSS position-visibility 초기값 변경",
+    "aliases": [],
+    "source_item_ids": [
+      "src-84a3899dcd9acf596e0aa29a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-84a3899dcd9acf596e0aa29a": [
+        "sr-90f45bd15ac809c4897142d5"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-90f45bd15ac809c4897142d5": "Fixed the initial value of position-visibility to be anchor-visible . (189049110)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-e9373884c1fa4a0b8a8efffe",
     "browser": "whale",
     "canonical_key": "whale-android-background-playback-prompt",
@@ -105426,6 +106736,7 @@
     "title": "CSS attr() 함수 지원 확대",
     "aliases": [],
     "source_item_ids": [
+      "src-483cf8280c1a7057dd86fb70",
       "src-b2873540d442101fbb7ec983"
     ],
     "event_ids": [],
@@ -105433,12 +106744,12 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
       "status": "in_period",
-      "basis": "publication",
-      "evidence_date": "2026-12-07",
-      "precision": "day",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
@@ -105447,10 +106758,14 @@
     "source_revision_ids": {
       "src-b2873540d442101fbb7ec983": [
         "sr-dce4b50e73c5c9803dab72cc"
+      ],
+      "src-483cf8280c1a7057dd86fb70": [
+        "sr-d64ec88daf194ddf6d9aaa1d"
       ]
     },
     "source_revision_excerpts": {
-      "sr-dce4b50e73c5c9803dab72cc": "Added support for the attr() function. (173992627)"
+      "sr-dce4b50e73c5c9803dab72cc": "Added support for the attr() function. (173992627)",
+      "sr-d64ec88daf194ddf6d9aaa1d": "Added support for wrapping the attr() fallback argument in braces."
     }
   },
   {
@@ -113125,6 +114440,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-fc3b7d7c3c1baaff31bf752b",
+    "browser": "safari",
+    "canonical_key": "safari-css-scroll-timelines-outside-hierarchy",
+    "title": "계층 밖에 정의한 CSS 스크롤 타임라인 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f6179653ccaeb9057c23cea6"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f6179653ccaeb9057c23cea6": [
+        "sr-da8dc61db075e66a9f0ddd71"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-da8dc61db075e66a9f0ddd71": "Fixed style-originated scroll timelines to match globally, allowing them to be defined outside of the target’s hierarchy or that of an element with a timeline-scope property. (186261285)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-fc53afd00f20a309cf01076e",
     "browser": "chrome",
     "canonical_key": "chromestatus:5829906369871872",
@@ -113202,6 +114552,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-fc5b2af18c0db14f9e48be66",
+    "browser": "safari",
+    "canonical_key": "safari-web-inspector-user-timing-timeline",
+    "title": "Web Inspector의 User Timing 타임라인",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b09fe117d94aab8a6790c9aa"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-18T07:10:10-08:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b09fe117d94aab8a6790c9aa": [
+        "sr-5cf7e389384a3b4952ff4ed7"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-5cf7e389384a3b4952ff4ed7": "Added a dedicated timeline in the Timelines tab that shows User Timing entries."
     }
   },
   {
@@ -115654,6 +117039,7 @@
     "aliases": [],
     "source_item_ids": [
       "src-0b780e187f0d7fcea799e970",
+      "src-76852001c12724b40a828fec",
       "src-legacy-04adeb9049e62659ad528779"
     ],
     "event_ids": [
@@ -115663,11 +117049,11 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-14",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -115677,10 +117063,14 @@
     "source_revision_ids": {
       "src-0b780e187f0d7fcea799e970": [
         "sr-20ff1549e9b0185398f243f8"
+      ],
+      "src-76852001c12724b40a828fec": [
+        "sr-4130c6daad9ea9d3e9d7f418"
       ]
     },
     "source_revision_excerpts": {
-      "sr-20ff1549e9b0185398f243f8": "Added support for opting out of Adaptive Dark Mode when color-scheme: only light is specified. (191328852)"
+      "sr-20ff1549e9b0185398f243f8": "Added support for opting out of Adaptive Dark Mode when color-scheme: only light is specified. (191328852)",
+      "sr-4130c6daad9ea9d3e9d7f418": "Added Adaptive Dark Mode, which automatically adapts bright web pages that don’t natively support dark mode, giving users an optimized viewing experience when browsing at night or in dark environments. (189226811)"
     }
   },
   {
@@ -115691,6 +117081,7 @@
     "title": "Safari 27.3 beta 세로 탭",
     "aliases": [],
     "source_item_ids": [
+      "src-dea955f2dabd833769eeff9c",
       "src-legacy-f690c6caf7cc98ce51b62656"
     ],
     "event_ids": [
@@ -115700,16 +117091,24 @@
     "legacy": true,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-18T23:38:06.026986+00:00",
+      "since": "2026-11-21",
+      "cutoff": "2026-12-21T07:00:00+09:00",
       "status": "in_period",
-      "basis": "legacy_event",
-      "evidence_date": "2026-11-03",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-dea955f2dabd833769eeff9c": [
+        "sr-9c45792c1adccebe077dec46"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-9c45792c1adccebe077dec46": "Vertical Tabs introduces a new vertical layout for navigating and managing tabs with a space-efficient design that maximizes webpage content. (188851209)"
     }
   },
   {
