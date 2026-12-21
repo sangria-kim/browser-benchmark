@@ -30420,9 +30420,10 @@
     "feature_id": "feature-40ca85b24ac4b6e71531dcb4",
     "browser": "firefox",
     "canonical_key": "firefox-fetch-streaming-uploads",
-    "title": "Firefox Beta: Fetch API에서 요청 본문 스트리밍 업로드",
+    "title": "Fetch 스트리밍 업로드 임시 비활성",
     "aliases": [],
     "source_item_ids": [
+      "src-04e1a8195ec7a64dcbb7cf08",
       "src-9b314640aba27447eadd78a6",
       "src-ea2ba939c53a2f1262649713"
     ],
@@ -30435,20 +30436,24 @@
       ],
       "src-ea2ba939c53a2f1262649713": [
         "sr-fccf83b5de27f85e33ef58a5"
+      ],
+      "src-04e1a8195ec7a64dcbb7cf08": [
+        "sr-8217a1c1fdba6d7b648cf0a6"
       ]
     },
     "source_revision_excerpts": {
       "sr-71a2bbc2038c2d8cd7ef1f59": "Firefox now supports streaming uploads with the Fetch API , allowing web applications to send request bodies incrementally using a ReadableStream without buffering the entire body first.",
-      "sr-fccf83b5de27f85e33ef58a5": "Firefox now supports streaming uploads with the Fetch API , allowing web applications to send request bodies incrementally using a ReadableStream without buffering the entire body first."
+      "sr-fccf83b5de27f85e33ef58a5": "Firefox now supports streaming uploads with the Fetch API , allowing web applications to send request bodies incrementally using a ReadableStream without buffering the entire body first.",
+      "sr-8217a1c1fdba6d7b648cf0a6": "Streaming uploads with the Fetch API are temporarily disabled because some uploads could arrive empty. ( Bug 2106544 )"
     },
     "feature_facts": {},
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-22",
+      "cutoff": "2026-12-22T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-12-08",
+      "evidence_date": "2026-12-21",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
