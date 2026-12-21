@@ -107,4 +107,4 @@
 
 - 2026-12-21 일일 07:00 KST, 5개 브라우저. 부분 검증 07:33:19 KST. 운영 수집 기준 공식 출처 20/21 확인. Edge·Firefox·Whale은 각각 기능 변경 0건. Chrome Releases는 작성자 표기 5건의 판정 적용 대기. Safari는 공식 출처 3/3 확인, 후보와 기존 기능 이력 대조 대기. 일일 전체 합계 미확정. [브라우저별 결과](../data/browser-status/daily/2026-12-20T220000.000000Z.json) · [일일 전체 상태](../data/daily-status/2026-12-21.json)
 
-- 2026-12-21 일일 07:00 KST 후속 검증. 종료 2026-12-21 12:24:40 KST. 5개 브라우저 및 공식 출처 21곳 확인 완료. Chrome·Edge·Firefox·Whale 기능 변경 각 0건. Safari 기능 변경 44건(27.3 정식 10건, macOS Technology Preview 259에서 34건). Fetch Later는 기존 기능의 근거만 보강해 변경 건수에서 제외. [브라우저별 결과](../data/browser-status/daily/2026-12-20T220000.000000Z.json) · [일일 전체 상태](../data/daily-status/2026-12-21.json)
+- 2026-12-21 일일 07:00 KST 후속 검증. 종료 2026-12-21 12:24:40 KST. 5개 브라우저 및 공식 출처 21곳 확인 완료. Chrome·Edge·Firefox·Whale 기능 변경 각 0건. Safari 기능 변경 44건(27.3 정식 릴리스 노트 10건, macOS Technology Preview 258·259 합계 34건, 버전 간 중복 제외). 27.3의 Siri AI 기능 2건은 베타. Fetch Later는 기존 기능의 근거만 보강해 변경 건수에서 제외. [브라우저별 결과](../data/browser-status/daily/2026-12-20T220000.000000Z.json) · [일일 전체 상태](../data/daily-status/2026-12-21.json)
