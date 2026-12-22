@@ -2773,6 +2773,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-01d586192237de562776238c",
+    "browser": "safari",
+    "canonical_key": "safari-css-ruby-overhang-spaces",
+    "title": "CSS ruby-overhang의 spaces 값 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-520b2aa6a6187218c0127969"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-520b2aa6a6187218c0127969": [
+        "sr-6a4875bd63c81d0630e9af7c"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-6a4875bd63c81d0630e9af7c": "Added support for the spaces value of the ruby-overhang property, which limits annotation overhang to adjacent spaces and punctuation, with none now an alias for spaces . (181808420)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-01ee3b25e55734bffa20b769",
     "browser": "chrome",
     "canonical_key": "chromestatus:5637291280171008",
@@ -13959,6 +13994,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-1bcb5de13e6d3bf6940c4f61",
+    "browser": "safari",
+    "canonical_key": "safari-clipboard-svg-image",
+    "title": "Clipboard API SVG 이미지 복사·붙여넣기",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2ef7ec23e152f7c0e05e377d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-2ef7ec23e152f7c0e05e377d": [
+        "sr-e7e7e10e8ee92e5ff2270aef"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-e7e7e10e8ee92e5ff2270aef": "Added support for copying and pasting image/svg+xml data with the Clipboard API, sanitizing the markup on both read and write. (137553836)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-1bdc0b73fcb03f9381065bd2",
     "browser": "chrome",
     "canonical_key": "chromestatus:6001211660566528",
@@ -16962,6 +17032,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-221bd77a92247a86704019a1",
+    "browser": "safari",
+    "canonical_key": "safari-css-text-color-value-removal",
+    "title": "비표준 CSS text 색상 값 제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-26ee3f588f10b48cb7f81d18"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-26ee3f588f10b48cb7f81d18": [
+        "sr-841bd39cb0901c83ea1f541d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-841bd39cb0901c83ea1f541d": "Removed support for the non-standard text color value; use canvastext instead. (100364547)"
     }
   },
   {
@@ -29788,6 +29893,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-3f63b7bc8fcda6233f6c33de",
+    "browser": "safari",
+    "canonical_key": "safari-regexp-buffer-boundaries",
+    "title": "정규식 Buffer Boundaries 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1f49c055bb8faec1ab504645"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-1f49c055bb8faec1ab504645": [
+        "sr-675bf3cbd25a1ededa760e5f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-675bf3cbd25a1ededa760e5f": "Added support for the RegExp Buffer Boundaries proposal. (178287060)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-3f71fc6a41aa56c7ff8aa449",
     "browser": "chrome",
     "canonical_key": "chromestatus:4891189287321600",
@@ -35794,18 +35934,19 @@
     "title": "Temporal 날짜·시간 API",
     "aliases": [],
     "source_item_ids": [
-      "src-0809135b336b06c2bf6e44da"
+      "src-0809135b336b06c2bf6e44da",
+      "src-f0eb9e58bd998e6083c5134f"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-14",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -35815,10 +35956,14 @@
     "source_revision_ids": {
       "src-0809135b336b06c2bf6e44da": [
         "sr-5dfafba2d74cf237d6ee4517"
+      ],
+      "src-f0eb9e58bd998e6083c5134f": [
+        "sr-eda5ebaf54fcbd8b2435ee75"
       ]
     },
     "source_revision_excerpts": {
-      "sr-5dfafba2d74cf237d6ee4517": "Added support for Temporal , a modern API for working with dates and times. (181723535)"
+      "sr-5dfafba2d74cf237d6ee4517": "Added support for Temporal , a modern API for working with dates and times. (181723535)",
+      "sr-eda5ebaf54fcbd8b2435ee75": "Added support for era and monthCode fields in Intl and Temporal calendars. (182753821)"
     }
   },
   {
@@ -36995,19 +37140,20 @@
     "aliases": [],
     "source_item_ids": [
       "src-4d58d5fea67f885f572df5a3",
-      "src-6ce891822f9ce5f8460d9ae7"
+      "src-6ce891822f9ce5f8460d9ae7",
+      "src-9015ea89e5e306aa6ad841cb"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-13",
-      "cutoff": "2026-12-13T07:00:00+09:00",
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
       "status": "in_period",
-      "basis": "item_change",
-      "evidence_date": "2026-12-10T15:18:13-08:00",
-      "precision": "timestamp",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
@@ -37019,11 +37165,15 @@
       ],
       "src-4d58d5fea67f885f572df5a3": [
         "sr-c39f65400a5f4b1cc3af0bf9"
+      ],
+      "src-9015ea89e5e306aa6ad841cb": [
+        "sr-582c5a130c99827192daee1a"
       ]
     },
     "source_revision_excerpts": {
       "sr-08f4d84213e5ddcf245a5c54": "Added support for the white-space-trim property. (182751076)",
-      "sr-c39f65400a5f4b1cc3af0bf9": "Added support for white-space-trim: discard-inner on block containers. ( [contact omitted] ) (192688807)"
+      "sr-c39f65400a5f4b1cc3af0bf9": "Added support for white-space-trim: discard-inner on block containers. ( [contact omitted] ) (192688807)",
+      "sr-582c5a130c99827192daee1a": "Added support for white-space-trim in the white-space shorthand. (182739052)"
     },
     "feature_facts": {
       "version": {
@@ -37590,6 +37740,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-50245cf15a51537e6923fa8d",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-webgpu-content-preview",
+    "title": "Canvas 탭 WebGPU 콘텐츠 미리 보기",
+    "aliases": [],
+    "source_item_ids": [
+      "src-ad26d90266e0051c191a43e3"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-ad26d90266e0051c191a43e3": [
+        "sr-417fab9b0ef9dbe8b51ceb19"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-417fab9b0ef9dbe8b51ceb19": "Added support for WebGPU content previews in the Canvas tab. (183785306)"
     }
   },
   {
@@ -49668,6 +49853,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-6b401df1358bfb142d40a015",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-webgl-extension-recording",
+    "title": "Canvas 탭 WebGL 확장 동작 녹화",
+    "aliases": [],
+    "source_item_ids": [
+      "src-9aaf787c0330b55c1748062c"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-9aaf787c0330b55c1748062c": [
+        "sr-a0c4cd7e33f32e0ac76213f5"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a0c4cd7e33f32e0ac76213f5": "Added support for recording WebGL extension actions in the Canvas tab. (183945866)"
     }
   },
   {
@@ -65596,6 +65816,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-9092e98f3130de94799b5112",
+    "browser": "safari",
+    "canonical_key": "safari-wasm-exception-trace-stack",
+    "title": "WebAssembly 예외의 스택 추적 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-41533028587da78d3fcc1172"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-41533028587da78d3fcc1172": [
+        "sr-6c6f0732835deaa77600f1f8"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-6c6f0732835deaa77600f1f8": "Added support for the traceStack option on WebAssembly.Exception and for Exception.stack . (183342491)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-909dd24f6ed3045f915cbc28",
     "browser": "chrome",
     "canonical_key": "chromestatus:6439734029058048",
@@ -77692,6 +77947,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-ab8107458f55dc6d8d2afaac",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-canvas-gpu-action-icons",
+    "title": "Canvas 녹화에서 WebGL·WebGPU 동작 아이콘 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f4c74f12b2abb498225c10c5"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-f4c74f12b2abb498225c10c5": [
+        "sr-47dc656b94683004cc695f7a"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-47dc656b94683004cc695f7a": "Added icons for recorded WebGL and WebGPU actions in the Canvas tab. (42777850)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-ab8b518f76acda780af14bd8",
     "browser": "chrome",
     "canonical_key": "chromestatus:4552801607483392",
@@ -84565,6 +84855,46 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-b9b30a64a42587284066cb19",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-wasm-source-mapping",
+    "title": "Web Inspector에서 WebAssembly 모듈·소스 매핑 확인",
+    "aliases": [],
+    "source_item_ids": [
+      "src-55ba66bb8335ce86fe67b88b",
+      "src-9c129e46a106a8067f7972dc"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-55ba66bb8335ce86fe67b88b": [
+        "sr-a435d51be7080e0a4b4a25f0"
+      ],
+      "src-9c129e46a106a8067f7972dc": [
+        "sr-b28179082685af03f458628b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a435d51be7080e0a4b4a25f0": "Added support for showing WebAssembly modules in the Sources tab. (182605814)",
+      "sr-b28179082685af03f458628b": "Added support for mapping WebAssembly byte offsets to original sources with source maps. (184017160)"
     }
   },
   {
@@ -100471,6 +100801,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-ddac930e7ac2a73d601a046e",
+    "browser": "safari",
+    "canonical_key": "safari-svgmatrix-dommatrix2dinit",
+    "title": "SVGMatrix.multiply()에 DOMMatrix2DInit 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-881ac631043541e88842fb53"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-881ac631043541e88842fb53": [
+        "sr-f40da8a9181c344d4c3885f2"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f40da8a9181c344d4c3885f2": "Added support for passing a DOMMatrix2DInit dictionary to SVGMatrix.multiply() . (180896205)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-ddae2cc6801d62244bf117d5",
     "browser": "chrome",
     "canonical_key": "chromestatus:5637562412564480",
@@ -101599,6 +101964,46 @@
       "current_revision": null,
       "change": null,
       "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-df9258c6ddbb25478dcfc609",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-webgpu-instrumentation",
+    "title": "Canvas 탭 WebGPU 디바이스·파이프라인 계측",
+    "aliases": [],
+    "source_item_ids": [
+      "src-8f82800f32a9889a5f772130",
+      "src-f730f34ade75a16a9f7d7a00"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-8f82800f32a9889a5f772130": [
+        "sr-2e4301b5dd3a7ae6041b637a"
+      ],
+      "src-f730f34ade75a16a9f7d7a00": [
+        "sr-1629845ad4910205ced60dfb"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-2e4301b5dd3a7ae6041b637a": "Added support for instrumenting WebGPU pipelines in the Canvas tab. (183790749)",
+      "sr-1629845ad4910205ced60dfb": "Added support for instrumenting WebGPU devices in the Canvas tab. (183757645)"
     }
   },
   {
@@ -105050,6 +105455,9 @@
     "title": "SVG 외부 리소스 참조 지원",
     "aliases": [],
     "source_item_ids": [
+      "src-0f6b9984c2fdfbeb6891d300",
+      "src-78d8a66007453b2823e454e0",
+      "src-9acc6d2729b66fe988febdf8",
       "src-be3f409cb3e863f2ecac8fe2"
     ],
     "event_ids": [],
@@ -105057,11 +105465,11 @@
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-14",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -105071,10 +105479,22 @@
     "source_revision_ids": {
       "src-be3f409cb3e863f2ecac8fe2": [
         "sr-94316ff28918e62c4471f683"
+      ],
+      "src-0f6b9984c2fdfbeb6891d300": [
+        "sr-472e9f92eb6ede658fc7f3df"
+      ],
+      "src-78d8a66007453b2823e454e0": [
+        "sr-f8cb22f87d3f8872d0089827"
+      ],
+      "src-9acc6d2729b66fe988febdf8": [
+        "sr-7f2701b9d868bd7e90cfb013"
       ]
     },
     "source_revision_excerpts": {
-      "sr-94316ff28918e62c4471f683": "Added support for SVG external resources, allowing url() references to SVG resources such as filters, masks, and gradients in external documents. (183940963)"
+      "sr-94316ff28918e62c4471f683": "Added support for SVG external resources, allowing url() references to SVG resources such as filters, masks, and gradients in external documents. (183940963)",
+      "sr-472e9f92eb6ede658fc7f3df": "Added support for external SVG resource references, including clip-path , marker , and paint servers. (183941298)",
+      "sr-f8cb22f87d3f8872d0089827": "Added support for external and data: URL filter references on SVG elements. (114823248)",
+      "sr-7f2701b9d868bd7e90cfb013": "Added support for external and data: URL filter references on HTML elements. (183059589)"
     }
   },
   {
@@ -105501,6 +105921,46 @@
       "current_revision": null,
       "change": null,
       "reason": "Official public enterprise-feature update; timezone-unspecified API timestamp retains its printed day."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-e801cac0c125cdd7c9bc431f",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-webgpu-device-recording",
+    "title": "Canvas 탭에서 WebGPU 디바이스 녹화 및 이름 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-4bd04e7b7d3e6488592d9bc0",
+      "src-9aa7aded7806fa427d9e409b"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-4bd04e7b7d3e6488592d9bc0": [
+        "sr-8300e214848b44d31e7761d4"
+      ],
+      "src-9aa7aded7806fa427d9e409b": [
+        "sr-74930a308f2ff970f97728da"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8300e214848b44d31e7761d4": "Added support for recording WebGPU devices in the Canvas tab. (183538409)",
+      "sr-74930a308f2ff970f97728da": "Added support for using the WebGPU label of devices and pipelines as their name in the Canvas tab. (183876768)"
     }
   },
   {
@@ -107029,6 +107489,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-eb53183e71b14711751e48f0",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-webgpu-client-metadata",
+    "title": "Web Inspector WebGPU 디바이스 클라이언트 메타데이터 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-5fd5b650bb63ed8785f8227c"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-5fd5b650bb63ed8785f8227c": [
+        "sr-c199f605a97c93256238fc09"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-c199f605a97c93256238fc09": "Added support for exposing client metadata for WebGPU devices. (183939079)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-eb90f7abdd9cbe5b86d394a0",
     "browser": "chrome",
     "canonical_key": "chromestatus:5666302446272512",
@@ -107576,6 +108071,41 @@
         "source_item_id": "src-bbd7ea23354b20f47739a443",
         "revision_id": "sr-c02fc987371bc12e08a90d3e"
       }
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-ecf24f052eba1e9c6b803365",
+    "browser": "safari",
+    "canonical_key": "safari-css-font-metric-overrides",
+    "title": "CSS 글꼴 높이·행간 재정의 지원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-bc6c26fd373bfd3a9c1bf362"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-bc6c26fd373bfd3a9c1bf362": [
+        "sr-43cb5474fd7c18f53d2c5ccf"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-43cb5474fd7c18f53d2c5ccf": "Added support for the ascent-override , descent-override , and line-gap-override descriptors in @font-face , and the matching ascentOverride , descentOverride , and lineGapOverride attributes on FontFace ."
     }
   },
   {
@@ -114961,18 +115491,21 @@
     "title": "Fetch 요청 본문 스트리밍",
     "aliases": [],
     "source_item_ids": [
-      "src-277dbd480476da1c7277e86a"
+      "src-224cf9f0b39801c7e8e60f0b",
+      "src-277dbd480476da1c7277e86a",
+      "src-358be896781d6b2ecd6d012e",
+      "src-cc0e7b4eb97470a385b8d85b"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-11-09",
-      "cutoff": "2026-12-09T07:00:00+09:00",
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
       "status": "in_period",
       "basis": "publication",
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-14",
       "precision": "day",
       "baseline_revision": null,
       "current_revision": null,
@@ -114982,10 +115515,22 @@
     "source_revision_ids": {
       "src-277dbd480476da1c7277e86a": [
         "sr-01de824321aac3a419c1cd67"
+      ],
+      "src-224cf9f0b39801c7e8e60f0b": [
+        "sr-6bfd0c029951611f5bb0156a"
+      ],
+      "src-358be896781d6b2ecd6d012e": [
+        "sr-27ca9d5b6e051feb885e679d"
+      ],
+      "src-cc0e7b4eb97470a385b8d85b": [
+        "sr-52d67646c48b841b3f588c10"
       ]
     },
     "source_revision_excerpts": {
-      "sr-01de824321aac3a419c1cd67": "Added support for streaming request bodies in fetch() by passing a ReadableStream as the body . (183714274)"
+      "sr-01de824321aac3a419c1cd67": "Added support for streaming request bodies in fetch() by passing a ReadableStream as the body . (183714274)",
+      "sr-6bfd0c029951611f5bb0156a": "Added support for backpressure when uploading a stream request body with fetch() . (183400867)",
+      "sr-27ca9d5b6e051feb885e679d": "Added support for the duplex option on Request , which is required when uploading a ReadableStream body. (182802330)",
+      "sr-52d67646c48b841b3f588c10": "Added support for service workers reading stream upload data from a fetch event request body. (183108477)"
     }
   },
   {
@@ -115320,6 +115865,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-fd90f8bcfc78dfba1eb54f99",
+    "browser": "safari",
+    "canonical_key": "safari-inspector-webgpu-disable-render-pipeline",
+    "title": "Canvas 탭 WebGPU 렌더 파이프라인 비활성화",
+    "aliases": [],
+    "source_item_ids": [
+      "src-d781298262f02e9163956bb1"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-23",
+      "cutoff": "2026-12-23T07:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-14",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-d781298262f02e9163956bb1": [
+        "sr-37026530a08d9853fa035ca3"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-37026530a08d9853fa035ca3": "Added support for disabling WebGPU render pipelines in the Canvas tab. (183857257)"
     }
   },
   {
