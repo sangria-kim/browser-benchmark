@@ -1083,7 +1083,7 @@ body[data-layout='board'][data-section='updates'] {
   background: var(--ink);
   font-weight: bold;
 }
-#calendar-days [aria-pressed='true'] i {
+#calendar-days [aria-pressed='true'] i:not(.archived) {
   background: white;
 }
 .calendar-actions {
