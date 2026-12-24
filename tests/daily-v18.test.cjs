@@ -1,0 +1,186 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const day = '2028-02-29';
+const older = '2028-02-28';
+const base = {
+  day, browser: 'chrome', title: '탭 <설정>', original: 'Tab options', brief: '화면 정리',
+  stage: '정식판', version: '159 / 158', platform: ['Windows', 'Android'],
+  latest_version: '159', latest_platform: ['Android'], latest_is_target: true,
+  collection_kind: '기능 변경', media: [],
+  filter_evidence: [{version:'158', channel:'stable'}, {version:'159', channel:'beta'}],
+};
+const complete = (changes, total) =>
+  ({status:'complete', change_count:changes, collected_feature_count:total});
+function board(hash = '') {
+  const handlers = {};
+  const nodes = {};
+  let focus;
+  function node(id) {
+    return nodes[id] ||= {
+      id, dataset:{}, hidden:true, addEventListener(){}, select(){}, setAttribute(){},
+      focus() { focus = id; }, closest() { return null; },
+      querySelector(selector) { return node(selector); },
+    };
+  }
+  node('daily-data').textContent = JSON.stringify({
+    drafts:[], issues:[],
+    cards:[
+      {...base, id:'one'}, {...base, id:'two', browser:'edge', title:'메뉴', brief:'창 관리',
+        original:'Menu', collection_kind:'근거 보강', stage:'단계 미확인'},
+      {...base, id:'older', day:older},
+      {...base, id:'archived', day:'2028-02-22', brief:base.title, delta:'원문 <발췌>'},
+    ],
+    daily_status:{
+      [day]:{...complete(1,2), browser_results:{chrome:complete(1,1), edge:complete(0,1)}},
+      [older]:{status:'incomplete', change_count:null,
+        browser_results:{chrome:complete(1,1), edge:{status:'incomplete'}}},
+      '2028-02-27':complete(0,0),
+    },
+  });
+  const addEventListener = (event, fn) => { handlers[event] = fn; };
+  const context = vm.createContext({
+    location:{protocol:'https:', hash}, window:{addEventListener},
+    localStorage:{getItem(){},setItem(){}},
+    document:{body:{dataset:{}}, getElementById:node, addEventListener, querySelector(){return null;}},
+  });
+  vm.runInContext(fs.readFileSync('dashboard/daily/app.js','utf8'), context);
+  function input(id, value, event = 'input') {
+    node(id).value = value;
+    handlers[event]({target:node(id)});
+  }
+  function go(next) {
+    context.location.hash = next;
+    handlers.hashchange();
+  }
+  return {context, node, input, go, handlers, focus:()=>focus,
+    panel:()=>node('panel').innerHTML, cards:()=>node('results').innerHTML};
+}
+
+test('board opens on all browsers and preserves explicit and legacy date routes', () => {
+  const view = board();
+  assert.match(view.panel(), /data-board-browser="all" aria-pressed="true"/);
+  assert.equal(view.panel().match(/data-board-browser=/g).length, 9);
+  assert.equal(view.panel().match(/<svg aria-hidden="true"/g).length, 9);
+  assert.match(view.panel(), /기능 변경 1건 · 근거 보강 1건/);
+  assert.match(view.panel(), /Edge<\/b><small>변경 0건/);
+  assert.match(view.panel(), /Brave<\/b><small>대상 아님/);
+  assert.match(view.cards(), /탭 &lt;설정&gt;/);
+  assert.match(view.cards(), /목표 159/);
+  assert.doesNotMatch(view.cards(), /data-card="older"/);
+  assert.match(board('#board/updates/'+day).panel(), /data-board-browser="chrome" aria-pressed="true"/);
+  view.go('#board/updates/'+day+'/edge');
+  view.go('#board/updates/'+older);
+  assert.match(view.panel(), /data-board-browser="edge" aria-pressed="true"/);
+  assert.match(view.panel(), /조사 미완료/);
+  view.go('#board/updates/2028-02-27/all');
+  assert.match(view.panel(), /브라우저별 수집 상태 미확인/);
+  assert.match(view.panel(), /Chrome<\/b><small>상태 미확인/);
+});
+
+test('board search intersects date, browser and same-row filters without changing receipts', () => {
+  const view = board();
+  for (const term of ['크롬', 'tab OPTIONS', '화면 정리', '탭', '기능 변경']) {
+    view.input('board-query',term);
+    assert.deepEqual(view.cards().match(/data-card="[^"]+"/g), ['data-card="one"']);
+  }
+  view.input('board-query','android');
+  view.input('board-release','stable','change');
+  view.input('board-version','version:159','change');
+  assert.doesNotMatch(view.cards(), /data-card=/);
+  assert.match(view.cards(), /조건에 맞는 기능 카드가 없습니다/);
+  view.input('board-version','version:158','change');
+  assert.equal(view.node('result-count').textContent,'카드 2건');
+  view.input('board-query','창 관리');
+  view.go('#board/updates/'+day+'/chrome');
+  assert.doesNotMatch(view.cards(), /data-card=/);
+  assert.match(view.panel(), /기능 변경 1건/);
+  view.go('#board/updates/'+day+'/all');
+  assert.match(view.cards(), /data-card="two"/);
+  assert.doesNotMatch(view.cards(), /data-card="one"/);
+  view.go('#board/updates/'+older+'/all');
+  assert.doesNotMatch(view.cards(), /data-card=/);
+  view.input('board-query','');
+  assert.match(view.cards(), /data-card="older"/);
+});
+
+test('calendar starts Monday and distinguishes incomplete, verified zero and unpublished dates', () => {
+  const {context} = board();
+  const html = context.calendarCells('2028-02-01',day,older);
+  assert.equal(html.match(/data-date=/g).length,42);
+  assert.match(html,/^<button data-date="2028-01-31"/);
+  assert.equal(html.match(/tabindex="0"/g).length,1);
+  assert.equal(html.match(/<i><\/i>/g).length,2);
+  assert.match(html,/2028-02-28 · 오늘 · 조사 미완료 · 확인된 변경 1건/);
+  assert.match(html,/2028-02-29 · 변경 1건" aria-pressed="true"/);
+  assert.match(html,/2028-02-27 · 변경 0건/);
+  assert.match(html,/2028-02-26 · 미반영/);
+  assert.equal(context.calendarShift('2028-12-01',1),'2029-01-01');
+  assert.equal(context.calendarShift('2028-01-01',-1),'2027-12-01');
+});
+
+test('calendar edits stay provisional until Apply, including keyboard and outside dismissal', () => {
+  const view = board();
+  const {context, node, input, handlers} = view;
+  const click = id => context.calendarClick(node(id));
+  click('board-day');
+  assert.equal(view.focus(),'calendar-date');
+  click('calendar-today');
+  assert.equal(node('calendar-date').value,context.todayKST());
+  click('calendar-cancel');
+  assert.equal(view.focus(),'board-day');
+  assert.equal(context.location.hash,'');
+  click('board-day');
+  handlers.keydown({target:{dataset:{date:day}},key:'ArrowRight',preventDefault(){}});
+  assert.equal(view.focus(),'[data-date="2028-03-01"]');
+  handlers.keydown({key:'Escape',preventDefault(){}});
+  assert.equal(node('calendar').hidden,true);
+  click('board-day');
+  input('calendar-date',older);
+  handlers.click({target:node('outside')});
+  assert.equal(node('calendar').hidden,true);
+  assert.equal(context.location.hash,'');
+  click('board-day');
+  for (const invalid of ['2028-02-30','2027-02-29','2028-2-1','2028-02-01x','0000-01-01','']) {
+    input('calendar-date',invalid);
+    click('calendar-apply');
+    assert.equal(node('calendar-date').value,day);
+    assert.equal(context.location.hash,'');
+  }
+  input('calendar-date','2032-02-29');
+  assert.equal(context.location.hash,'');
+  click('calendar-apply');
+  assert.equal(context.location.hash,'#board/updates/2032-02-29/all');
+});
+
+test('archived cards can be found without presenting them as verified daily changes', () => {
+  const view = board('#board/updates/2028-02-22/all');
+  assert.match(view.panel(), /결과 미반영 · 보관 카드 1건/);
+  assert.match(view.panel(), /Chrome<\/b><small>보관 카드 1건/);
+  assert.match(view.panel(), /Safari<\/b><small>미반영/);
+  assert.doesNotMatch(view.panel(), /수집 완료|변경 1건/);
+  const html = view.context.calendarCells('2028-02-01',day,older);
+  assert.match(html,/2028-02-22 · 보관 카드 1건[^>]*>22<i class="archived">/);
+  assert.equal(html.match(/<i><\/i>/g).length,2);
+});
+
+test('duplicate titles fall back to searchable escaped evidence excerpts', () => {
+  const view = board('#board/updates/2028-02-22/all');
+  view.input('board-query','발췌');
+  assert.match(view.cards(), /board-brief">원문 &lt;발췌&gt;/);
+  assert.equal(view.cards().match(/탭 &lt;설정&gt;/g).length,1);
+  assert.equal(view.context.boardBrief({...base,brief:base.title,delta:base.title}), '');
+  assert.equal(view.context.boardBrief({...base,brief:base.title}), '');
+});
+
+test('only an explicit stable release uses the stable color and all stages keep their text', () => {
+  const {context} = board();
+  const render = stage => context.boardCard({...base,id:'stage',stage});
+  assert.match(render('정식판'), /class="stable" title="정식판">정식판</);
+  for (const stage of ['제안', '계획', '소스 관찰', '변경 예고', '소스 실험', '단계 미확인',
+    '베타', '정식·베타', '정식판 내 초기 미리보기', '정식판 / 계획']) {
+    assert.ok(render(stage).includes(`class="pending" title="${stage}">${stage}</b>`), stage);
+  }
+});
