@@ -2258,6 +2258,60 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-00a273ec80a5d630b57a03ce",
+    "browser": "brave",
+    "canonical_key": "brave-wallet-nft-collection-approval-warning",
+    "title": "Wallet: NFT 컬렉션 전체 승인 요청 경고 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-2cb33c2eab488f9afa706e69"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-2cb33c2eab488f9afa706e69": [
+        "sr-512ffff52e4f080ffc3910d1"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-512ffff52e4f080ffc3910d1": "[Security] Added a warning in Brave Wallet when a site requests approval to manage all NFTs (\"setApprovalForAll\") in a collection."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-2cb33c2eab488f9afa706e69",
+        "revision_id": "sr-512ffff52e4f080ffc3910d1"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-2cb33c2eab488f9afa706e69",
+        "revision_id": "sr-512ffff52e4f080ffc3910d1"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-2cb33c2eab488f9afa706e69",
+        "revision_id": "sr-512ffff52e4f080ffc3910d1"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-00b9db9e6b9861e6a7609637",
     "browser": "chrome",
     "canonical_key": "chromestatus:5159639697850368",
@@ -8209,6 +8263,65 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-0db2a76a0f8cb2e2a5429327",
+    "browser": "brave",
+    "canonical_key": "brave-android-onboarding-customization",
+    "title": "Android 초기 설정에서 개인화 화면 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-216bacbe772fd8f0066c690f",
+      "src-ce8626b19c61eccd83425f9f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-216bacbe772fd8f0066c690f": [
+        "sr-b92a5beb8762c6447da2110a"
+      ],
+      "src-ce8626b19c61eccd83425f9f": [
+        "sr-686121f14f78d2c74df62a2b"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b92a5beb8762c6447da2110a": "Added customization screen to onboarding flow.",
+      "sr-686121f14f78d2c74df62a2b": "Added customization screen to onboarding flow."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-216bacbe772fd8f0066c690f",
+        "revision_id": "sr-b92a5beb8762c6447da2110a"
+      },
+      "platform": {
+        "value": [
+          "Android"
+        ],
+        "source_item_id": "src-216bacbe772fd8f0066c690f",
+        "revision_id": "sr-b92a5beb8762c6447da2110a"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-216bacbe772fd8f0066c690f",
+        "revision_id": "sr-b92a5beb8762c6447da2110a"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-0db31f39227bf8b9883a8183",
     "browser": "chrome",
     "canonical_key": "chromestatus:5195921611685888",
@@ -8267,6 +8380,65 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-0df40b2f7e1e2b541bcc069f",
+    "browser": "brave",
+    "canonical_key": "brave-on-device-webspeech-english",
+    "title": "영어 온디바이스 WebSpeech API 지원 단계적 배포",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c7a6e55c95dd33760db56919"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-c7a6e55c95dd33760db56919": [
+        "sr-7c52cfc14f6c245abd8693c1"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-7c52cfc14f6c245abd8693c1": "Added support for on-device WebSpeech API for English (being rolled out in phases using Griffin starting at 25%)."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-c7a6e55c95dd33760db56919",
+        "revision_id": "sr-7c52cfc14f6c245abd8693c1"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-c7a6e55c95dd33760db56919",
+        "revision_id": "sr-7c52cfc14f6c245abd8693c1"
+      },
+      "rollout_status": {
+        "value": "phased",
+        "source_item_id": "src-c7a6e55c95dd33760db56919",
+        "revision_id": "sr-7c52cfc14f6c245abd8693c1"
+      },
+      "version": {
+        "value": "1.100.58",
+        "source_item_id": "src-c7a6e55c95dd33760db56919",
+        "revision_id": "sr-7c52cfc14f6c245abd8693c1"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-11-24T00:50:43Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -12376,6 +12548,65 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-1846e3faf21286ec9f1cf3ef",
+    "browser": "brave",
+    "canonical_key": "brave-android-add-to-home-screen",
+    "title": "Android PWA 설치 및 바로가기 추가를 홈 화면에 추가 메뉴로 통합",
+    "aliases": [],
+    "source_item_ids": [
+      "src-60d058015ce803b8060f371b",
+      "src-c2a3443862590e7d7438cfb4"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-60d058015ce803b8060f371b": [
+        "sr-89c58aac67cb82e09c887d11"
+      ],
+      "src-c2a3443862590e7d7438cfb4": [
+        "sr-5bad3ce37a728493b1aca1aa"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-89c58aac67cb82e09c887d11": "Updated main menu to combine PWA installation and shortcut creation into a single \"Add to Home screen\" option.",
+      "sr-5bad3ce37a728493b1aca1aa": "Updated main menu to combine PWA installation and shortcut creation into a single \"Add to Home screen\" option."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-60d058015ce803b8060f371b",
+        "revision_id": "sr-89c58aac67cb82e09c887d11"
+      },
+      "platform": {
+        "value": [
+          "Android"
+        ],
+        "source_item_id": "src-60d058015ce803b8060f371b",
+        "revision_id": "sr-89c58aac67cb82e09c887d11"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-60d058015ce803b8060f371b",
+        "revision_id": "sr-89c58aac67cb82e09c887d11"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-1846e733c1426f6e2b16a74b",
     "browser": "chrome",
     "canonical_key": "chromestatus:5683408571203584",
@@ -12976,6 +13207,65 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-1967c496cfed84dea1256bb6",
+    "browser": "brave",
+    "canonical_key": "brave-search-engine-icon-proxy",
+    "title": "검색 엔진 아이콘 요청 프록시 처리",
+    "aliases": [],
+    "source_item_ids": [
+      "src-d6185fe62c6d259fb536e6e4",
+      "src-f579d78a29fcafb144101cec"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-d6185fe62c6d259fb536e6e4": [
+        "sr-8fead474311ea293a17b8fb5"
+      ],
+      "src-f579d78a29fcafb144101cec": [
+        "sr-de1b65a3049c3a2f2cdb0c07"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8fead474311ea293a17b8fb5": "Improved privacy by proxying requests for search engine icons.",
+      "sr-de1b65a3049c3a2f2cdb0c07": "Improved privacy by proxying requests for search engine icons."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-d6185fe62c6d259fb536e6e4",
+        "revision_id": "sr-8fead474311ea293a17b8fb5"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-d6185fe62c6d259fb536e6e4",
+        "revision_id": "sr-8fead474311ea293a17b8fb5"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-d6185fe62c6d259fb536e6e4",
+        "revision_id": "sr-8fead474311ea293a17b8fb5"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -17715,6 +18005,65 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-2418207d5d84b809b54d9797",
+    "browser": "brave",
+    "canonical_key": "brave-container-open-new-tabs-in",
+    "title": "Containers: 새 탭을 열 위치 설정 추가",
+    "aliases": [],
+    "source_item_ids": [
+      "src-412e8cdb4af64462619b910a",
+      "src-f821f5f002f62c33a1f8f8c4"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-412e8cdb4af64462619b910a": [
+        "sr-6f203024aa454a91eac78719"
+      ],
+      "src-f821f5f002f62c33a1f8f8c4": [
+        "sr-26cb235d636b9a3d6eb10e69"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-6f203024aa454a91eac78719": "Added an \"Open new tabs in\" setting for Containers under brave://settings/braveContent.",
+      "sr-26cb235d636b9a3d6eb10e69": "Added an \"Open new tabs in\" setting for Containers under brave://settings/braveContent."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-412e8cdb4af64462619b910a",
+        "revision_id": "sr-6f203024aa454a91eac78719"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-412e8cdb4af64462619b910a",
+        "revision_id": "sr-6f203024aa454a91eac78719"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-412e8cdb4af64462619b910a",
+        "revision_id": "sr-6f203024aa454a91eac78719"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -37995,6 +38344,60 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-508e5ffd82b48a394ea2fc5f",
+    "browser": "brave",
+    "canonical_key": "brave-wallet-full-origin-panels",
+    "title": "Wallet: 동일 eTLD+1 반복 시 서명·거래·연결 패널에 전체 사이트 Origin 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-911f45197f95201e234e197a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-911f45197f95201e234e197a": [
+        "sr-1afea8838193a91bbd2575f6"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1afea8838193a91bbd2575f6": "Improved the \"Sign\", \"Transaction\", and \"Connect\" panels for Brave Wallet so they show the full site origin when its eTLD+1 repeats as reported on HackerOne by lvalx0."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-911f45197f95201e234e197a",
+        "revision_id": "sr-1afea8838193a91bbd2575f6"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-911f45197f95201e234e197a",
+        "revision_id": "sr-1afea8838193a91bbd2575f6"
+      },
+      "version": {
+        "value": "1.101.66",
+        "source_item_id": "src-911f45197f95201e234e197a",
+        "revision_id": "sr-1afea8838193a91bbd2575f6"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-17T20:33:05Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-50a81600f8f6a091a5657c46",
     "browser": "chrome",
     "canonical_key": "chromestatus:5161240576393216",
@@ -41807,6 +42210,58 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-5935289e0fafbcc64e0a7594",
+    "browser": "brave",
+    "canonical_key": "brave-forget-site-startup-tabs",
+    "title": "Forget me 설정 사이트의 시작 시 자동 탭 닫기 동작 철회",
+    "aliases": [],
+    "source_item_ids": [
+      "src-be1b089cf172bcbb8230a50c",
+      "src-d1fc168d44fb52e4f155771e"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-d1fc168d44fb52e4f155771e": [
+        "sr-5f17a67b6c4173f42d1a13ae"
+      ],
+      "src-be1b089cf172bcbb8230a50c": [
+        "sr-78aa037f92c31e77f8f7a181"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-5f17a67b6c4173f42d1a13ae": "Reverted the automatic closing of tabs on browser startup when \"Forget me when I close this site\" is enabled.",
+      "sr-78aa037f92c31e77f8f7a181": "Reverted the automatic closing of tabs on browser startup when \"Forget me when I close this site\" is enabled."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-d1fc168d44fb52e4f155771e",
+        "revision_id": "sr-5f17a67b6c4173f42d1a13ae"
+      },
+      "version": {
+        "value": "1.101.68",
+        "source_item_id": "src-d1fc168d44fb52e4f155771e",
+        "revision_id": "sr-5f17a67b6c4173f42d1a13ae"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-22T17:57:35Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -46981,6 +47436,53 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-6485ab58fd7f661cf49b7770",
+    "browser": "brave",
+    "canonical_key": "brave-search-default-subdomains",
+    "title": "No-AI·Safe·School 검색을 기본 검색 엔진 선택지로 추가 예고",
+    "aliases": [],
+    "source_item_ids": [
+      "src-479a58fefa3d849797843d2d"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-479a58fefa3d849797843d2d": [
+        "sr-b0092f5fbdee19bbd2570d8e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-b0092f5fbdee19bbd2570d8e": "We are also planning to add these as options as default search engines for Brave in a future release."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "announcement",
+        "source_item_id": "src-479a58fefa3d849797843d2d",
+        "revision_id": "sr-b0092f5fbdee19bbd2570d8e"
+      },
+      "rollout_status": {
+        "value": "announced",
+        "source_item_id": "src-479a58fefa3d849797843d2d",
+        "revision_id": "sr-b0092f5fbdee19bbd2570d8e"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-07T00:00:00+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -63409,6 +63911,60 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-8a956a9435066b1a2dfbf6f2",
+    "browser": "brave",
+    "canonical_key": "brave-tor-onion-cross-origin-header",
+    "title": "Tor .onion 출처의 교차 출처 요청에서 HTTP Origin 헤더 제거 지원 확대",
+    "aliases": [],
+    "source_item_ids": [
+      "src-284d5fb7faf9f5df21015b14"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-284d5fb7faf9f5df21015b14": [
+        "sr-28af2f7dcf3e90dcf48e888f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-28af2f7dcf3e90dcf48e888f": "[Security] Extended support to remove the HTTP origin header for cross-origin requests from an \".onion\" origin as reported on HackerOne by miauuu."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-284d5fb7faf9f5df21015b14",
+        "revision_id": "sr-28af2f7dcf3e90dcf48e888f"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-284d5fb7faf9f5df21015b14",
+        "revision_id": "sr-28af2f7dcf3e90dcf48e888f"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-284d5fb7faf9f5df21015b14",
+        "revision_id": "sr-28af2f7dcf3e90dcf48e888f"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-8a97432d17f5abdb5ac79983",
     "browser": "edge",
     "canonical_key": "edge-android-app-signing-fingerprint-diagnostics",
@@ -63459,6 +64015,60 @@
       "basis": "publication",
       "evidence_date": "2026-12-14",
       "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-8a9df25143ed5572c70d0162",
+    "browser": "brave",
+    "canonical_key": "brave-tor-onion-only-setting-removal",
+    "title": "Tor 창에서 .onion 주소만 해석하는 설정 제거",
+    "aliases": [],
+    "source_item_ids": [
+      "src-f596bba4db050032bac5e9b6"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-f596bba4db050032bac5e9b6": [
+        "sr-a2bf804fd2c7c801a7636c7d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-a2bf804fd2c7c801a7636c7d": "[Security] Removed \"Only resolve .onion addresses in Tor Windows\" setting from brave://settings/privacy."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-f596bba4db050032bac5e9b6",
+        "revision_id": "sr-a2bf804fd2c7c801a7636c7d"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-f596bba4db050032bac5e9b6",
+        "revision_id": "sr-a2bf804fd2c7c801a7636c7d"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-f596bba4db050032bac5e9b6",
+        "revision_id": "sr-a2bf804fd2c7c801a7636c7d"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
       "change": null,
@@ -69318,6 +69928,65 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-988660a0ba76f88e025a5c82",
+    "browser": "brave",
+    "canonical_key": "brave-android-top-sites-switcher",
+    "title": "Android 새 탭 페이지 상위 사이트 전환 옵션과 안내 개선",
+    "aliases": [],
+    "source_item_ids": [
+      "src-29264d69a13e6a64cb8f2332",
+      "src-42768a26889a87e88b3e03c0"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-29264d69a13e6a64cb8f2332": [
+        "sr-4c42d5adc91d5b36be095b3d"
+      ],
+      "src-42768a26889a87e88b3e03c0": [
+        "sr-4a850b844e8ad3f4a67a4d55"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-4c42d5adc91d5b36be095b3d": "Improved New Tab Page top sites switcher with new tooltip and streamlined options.",
+      "sr-4a850b844e8ad3f4a67a4d55": "Improved New Tab Page top sites switcher with new tooltip and streamlined options."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-29264d69a13e6a64cb8f2332",
+        "revision_id": "sr-4c42d5adc91d5b36be095b3d"
+      },
+      "platform": {
+        "value": [
+          "Android"
+        ],
+        "source_item_id": "src-29264d69a13e6a64cb8f2332",
+        "revision_id": "sr-4c42d5adc91d5b36be095b3d"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-29264d69a13e6a64cb8f2332",
+        "revision_id": "sr-4c42d5adc91d5b36be095b3d"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -92110,6 +92779,65 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-ca1745fb02f51bacb0044b05",
+    "browser": "brave",
+    "canonical_key": "brave-private-tor-new-tab-design",
+    "title": "Private 및 Tor 창의 새 탭 페이지 디자인 변경",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1fe8564bda8ba6972d4f3f52",
+      "src-3054ff1fd5c4f2a95db8d468"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-1fe8564bda8ba6972d4f3f52": [
+        "sr-d538f019336c36497d022ec9"
+      ],
+      "src-3054ff1fd5c4f2a95db8d468": [
+        "sr-e538396f209ef8f58639765e"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-d538f019336c36497d022ec9": "Updated the tab page design for Private and Tor windows.",
+      "sr-e538396f209ef8f58639765e": "Updated the tab page design for Private windows."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-1fe8564bda8ba6972d4f3f52",
+        "revision_id": "sr-d538f019336c36497d022ec9"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-1fe8564bda8ba6972d4f3f52",
+        "revision_id": "sr-d538f019336c36497d022ec9"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-1fe8564bda8ba6972d4f3f52",
+        "revision_id": "sr-d538f019336c36497d022ec9"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-ca2167a43f2b6e5b01b955fb",
     "browser": "chrome",
     "canonical_key": "chromestatus:5090980649238528",
@@ -99506,6 +100234,65 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-da79334622306fa9433229cf",
+    "browser": "brave",
+    "canonical_key": "brave-focus-mode",
+    "title": "Focus Mode: 새 창 및 브라우저 재시작 시 선택 상태 유지",
+    "aliases": [],
+    "source_item_ids": [
+      "src-3a3666fa55fb594d26288f3a",
+      "src-dbc27b01994bbbba98437ebf"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-dbc27b01994bbbba98437ebf": [
+        "sr-1c1ac7965d25277b2fd99fdd"
+      ],
+      "src-3a3666fa55fb594d26288f3a": [
+        "sr-7f328c1e5567ffbe63312666"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-1c1ac7965d25277b2fd99fdd": "Improved \"Focus Mode\" by persisting selection across new windows and browser restart.",
+      "sr-7f328c1e5567ffbe63312666": "Improved \"Focus Mode\" by persisting selection across new windows and browser restart."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-dbc27b01994bbbba98437ebf",
+        "revision_id": "sr-1c1ac7965d25277b2fd99fdd"
+      },
+      "platform": {
+        "value": [
+          "Desktop"
+        ],
+        "source_item_id": "src-dbc27b01994bbbba98437ebf",
+        "revision_id": "sr-1c1ac7965d25277b2fd99fdd"
+      },
+      "version": {
+        "value": "1.101.63",
+        "source_item_id": "src-dbc27b01994bbbba98437ebf",
+        "revision_id": "sr-1c1ac7965d25277b2fd99fdd"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-11-24",
+      "cutoff": "2026-12-24T10:45:20+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-15T19:26:26Z",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
