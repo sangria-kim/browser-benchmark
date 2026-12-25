@@ -4,10 +4,15 @@ on:
     branches: [main, work/browser-benchmark]
   pull_request:
     branches: [main]
+  workflow_run:
+    workflows: ["Browser dashboard"]
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
 jobs:
   validate:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -47,3 +52,36 @@ jobs:
             esac
             python -m unittest discover -s tests -p "$(basename "$suite")" -v
           done
+
+  verify-pages:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.path == '.github/workflows/dashboard.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DEPLOYED: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r schemas/requirements.txt
+      - name: Compare published board with deployed receipts
+        run: |
+          test "$(git rev-parse HEAD)" = "$DEPLOYED"
+          for delay in 0 15 30 60; do
+            sleep "$delay"
+            if python scripts/check_collection_delivery.py live --sha "$DEPLOYED"; then
+              exit 0
+            fi
+          done
+          exit 1

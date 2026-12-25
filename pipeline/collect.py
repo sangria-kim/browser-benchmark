@@ -961,6 +961,15 @@ def main(*, daily=False):
             parser.error('Keep the final classification outside the temporary work directory')
         count = save_features(args.repository, args.private_dir, load_config(args.save_features) if args.save_features else None,
                               allow_partial=args.allow_partial, browser=args.save_browser)
+        if args.save_browser:
+            # save_features has released both writer locks. Keep the CLI output unchanged.
+            root = args.repository.resolve()
+            paths = ('reports/collection-status.md', 'scripts/check_collection_delivery.py')
+            from pipeline.run_daily import git
+            if (any(os.path.lexists(root / rel) for rel in paths)
+                    or (root / '.git').exists() and git(root, 'ls-tree', 'HEAD', '--', *paths)):
+                from scripts.check_collection_delivery import record_after_save
+                record_after_save(root, args.private_dir, args.save_browser)
         print(f'Saved evidence for {count} classified items.')
         return 0
     result = collect_sources(args.repository, args.private_dir, source_ids=args.source, cutoff=args.cutoff,

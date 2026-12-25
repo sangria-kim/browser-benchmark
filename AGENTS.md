@@ -47,4 +47,6 @@ For every browser update investigation, including daily, weekly and user-request
 
 Before retrying a failed source or changing its parser, check the [collection recovery history](docs/collection-recovery/README.md). Append reproducible public-source failure, retry, and verified fix summaries there in sequence. Keep raw logs and private inputs outside the repository.
 
+For scheduled daily and weekly runs, the final selected browser save updates the report automatically. If the report write fails, keep the published receipts and repeat the same save. For an investigation that ends before all selected browsers are complete, run the [partial result command](docs/scheduled-storage.md#정기-조사-종료-기록) once. Review the row and entry before commit. Each changed receipt requires a new entry for its KST date.
+
 After you validate the feature catalog and its evidence, record the investigation result in the table. Internal transfer preparation, packaging, import, synchronization and downstream analysis belong to the consumer. Preserve existing historical records and links.
