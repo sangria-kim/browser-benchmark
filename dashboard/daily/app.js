@@ -90,11 +90,7 @@ function updateDays(today = todayKST()) {
 }
 function parseRoute() {
   const [mode, tab, date, revision] = location.hash.slice(1).split('/');
-  let saved;
-  try {
-    saved = localStorage.getItem('browser-benchmark:layout');
-  } catch {}
-  const layout = Object.hasOwn(layoutNames, mode) ? mode : saved === 'observatory' ? saved : 'board';
+  const layout = Object.hasOwn(layoutNames, mode) ? mode : 'board';
   const section = tab === 'letter' ? 'letter' : 'updates';
   const dates = section === 'letter' ? issueDays : days;
   const day = (section === 'updates' && validDay(date)) || dates.includes(date)
@@ -420,10 +416,20 @@ function drawCalendar(month, focusDay) {
     day.focus();
   }
 }
-function selectCalendarDate(day, focus = false) {
+function setCalendarDraft(day) {
   calendarDraft = day;
   $('calendar-date').value = day;
-  drawCalendar(day, focus ? day : null);
+  drawCalendar(day);
+}
+function applyCalendarDate(day) {
+  if (!validDay(day)) {
+    setCalendarDraft(state.day);
+    $('calendar-date').focus();
+    $('calendar-date').select();
+    return;
+  }
+  closeCalendar();
+  if (day !== state.day) location.hash = href('board', 'updates', day, state.browser);
 }
 function closeCalendar(restore = true) {
   $('calendar').hidden = true;
@@ -437,29 +443,24 @@ function calendarClick(button) {
     calendar.innerHTML = $('calendar-template').innerHTML;
     calendar.hidden = false;
     button.setAttribute('aria-expanded', 'true');
-    selectCalendarDate(state.day);
+    setCalendarDraft(state.day);
     $('calendar-date').focus();
     $('calendar-date').select();
   } else if (button.dataset.month) {
     const month = calendarShift(calendarMonth, Number(button.dataset.month));
     if (month) drawCalendar(month);
-  } else if (button.dataset.date) selectCalendarDate(button.dataset.date, true);
-  else if (button.id === 'calendar-today') selectCalendarDate(todayKST());
+  } else if (button.dataset.date) applyCalendarDate(button.dataset.date);
+  else if (button.id === 'calendar-today') applyCalendarDate(todayKST());
   else if (button.id === 'calendar-cancel') closeCalendar();
-  else if (button.id === 'calendar-apply') {
-    const day = $('calendar-date').value;
-    if (!validDay(day)) {
-      selectCalendarDate(state.day);
-      $('calendar-date').focus();
-      $('calendar-date').select();
-      return;
-    }
-    closeCalendar();
-    if (day !== state.day) location.hash = href('board', 'updates', day, state.browser);
-  }
+  else if (button.id === 'calendar-apply') applyCalendarDate($('calendar-date').value);
 }
 document.addEventListener('keydown', (e) => {
   if (!$('calendar') || $('calendar').hidden) return;
+  if (e.key === 'Enter' && e.target.id === 'calendar-date' && !e.isComposing) {
+    e.preventDefault();
+    applyCalendarDate(e.target.value);
+    return;
+  }
   if (e.key === 'Escape') {
     e.preventDefault();
     closeCalendar();
@@ -642,17 +643,7 @@ function render() {
   const board = isBoardUpdates();
   if (board) lastBoardBrowser = state.browser;
   $('archive').hidden = board;
-  const letterLink = $('board-letter');
-  if (letterLink) {
-    letterLink.hidden = !board;
-    letterLink.href = href('board', 'letter', issueDays.includes(day) ? day : issueDays[0]);
-  }
   document.title = layoutNames[layout] + ' · ' + (board ? boardName(state.browser) : sections[section]) + ' · 브라우저 벤치마크';
-  $('layouts').innerHTML = Object.entries(layoutNames)
-    .map(([id, label]) =>
-      navLink(href(id, section, day, section === 'letter' ? issue?.revision : id === 'board' ? state.browser : null), label, id === layout),
-    )
-    .join('');
   $('hero').innerHTML = board ? '' :
     layout === 'board'
       ? '<div class="hero-name"><p class="kicker">BROWSER BOARD</p><h1>브라우저 보드</h1><p>날짜별 브라우저 기능 변화와 공식 근거</p></div>'
@@ -1109,17 +1100,10 @@ window.addEventListener('hashchange', () => {
     boardRelease = '';
   }
   render();
-  try {
-    localStorage.setItem('browser-benchmark:layout', state.layout);
-  } catch {}
-  const target =
-    old.layout !== state.layout
-      ? '#layouts [aria-current]'
-      : old.section !== state.section
-        ? isBoardUpdates() ? '#board-day' : '#switcher [aria-current]'
-        : isBoardUpdates()
-          ? old.browser !== state.browser ? '.board-tabs [aria-pressed="true"]' : '#board-day'
-          : '.dates [aria-current]';
+  const target = isBoardUpdates()
+    ? old.browser !== state.browser ? '.board-tabs [aria-pressed="true"]' : '#board-day'
+    : old.layout !== state.layout || old.section !== state.section
+      ? '#switcher [aria-current]' : '.dates [aria-current]';
   const dest = document.querySelector(target);
   if (dest?.getClientRects().length) dest.focus({ preventScroll: true });
   else $('compact-day')?.focus({ preventScroll: true });

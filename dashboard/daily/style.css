@@ -93,7 +93,6 @@ button:disabled {
 .top-inner {
   display: flex;
   align-items: center;
-  gap: 32px;
   min-height: 65px;
 }
 .brand {
@@ -127,26 +126,6 @@ button:disabled {
 }
 .brand b:last-child {
   height: 8px;
-}
-#layouts {
-  display: flex;
-  gap: 2px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 3px;
-}
-#layouts a {
-  font-size: 12px;
-  text-decoration: none;
-  color: var(--muted);
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-weight: 700;
-}
-#layouts [aria-current] {
-  background: var(--accent);
-  color: var(--invert);
 }
 .research-link {
   margin-left: auto;
@@ -777,8 +756,6 @@ figure video,
     width: calc(100% - 28px);
   }
   .top-inner {
-    gap: 8px;
-    flex-wrap: wrap;
     min-height: 60px;
     padding: 9px 0;
   }
@@ -788,16 +765,6 @@ figure video,
   .brand i {
     width: 22px;
     height: 22px;
-  }
-  #layouts {
-    margin-left: auto;
-  }
-  #layouts a {
-    font-size: 11px;
-    padding: 4px 8px;
-  }
-  .top-inner > .research-link {
-    display: none;
   }
   #hero {
     padding: 25px 0 18px;
@@ -917,17 +884,7 @@ figure video,
 }
 
 /* Daily browser board. The Observatory and newsletter retain their archives. */
-#board-letter {
-  color: var(--accent);
-  background: var(--paper, white);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 7px 12px;
-  text-decoration: none;
-  white-space: nowrap;
-  font-weight: 700;
-}
-#archive[hidden], #board-letter[hidden] {
+#archive[hidden] {
   display: none;
 }
 body[data-layout='board'][data-section='updates'] {
@@ -941,9 +898,6 @@ body[data-layout='board'][data-section='updates'] {
 }
 [data-layout='board'][data-section='updates'] .shell {
   max-width: 1080px;
-}
-[data-layout='board'][data-section='updates'] .top-inner {
-  flex-wrap: wrap;
 }
 [data-layout='board'][data-section='updates'] #content {
   width: min(1080px, 100%);
@@ -1277,8 +1231,4 @@ body[data-layout='board'][data-section='updates'] {
 }
 @media (max-height: 800px), (max-width: 400px) {
   #calendar { position: fixed; inset: 0; margin: auto; height: fit-content; padding: 14px; }
-}
-@media (max-width: 680px) {
-  #board-letter { margin-left: auto; }
-  [data-layout='board'][data-section='updates'] #layouts { order: 3; margin-left: 0; }
 }

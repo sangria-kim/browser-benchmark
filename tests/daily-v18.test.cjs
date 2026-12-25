@@ -14,7 +14,7 @@ const base = {
 };
 const complete = (changes, total) =>
   ({status:'complete', change_count:changes, collected_feature_count:total});
-function board(hash = '') {
+function board(hash = '', savedLayout) {
   const handlers = {};
   const nodes = {};
   let focus;
@@ -43,7 +43,7 @@ function board(hash = '') {
   const addEventListener = (event, fn) => { handlers[event] = fn; };
   const context = vm.createContext({
     location:{protocol:'https:', hash}, window:{addEventListener},
-    localStorage:{getItem(){},setItem(){}},
+    localStorage:{getItem(){return savedLayout;},setItem(){}},
     document:{body:{dataset:{}}, getElementById:node, addEventListener, querySelector(){return null;}},
   });
   vm.runInContext(fs.readFileSync('dashboard/daily/app.js','utf8'), context);
@@ -121,14 +121,60 @@ test('calendar starts Monday and distinguishes incomplete, verified zero and unp
   assert.equal(context.calendarShift('2028-01-01',-1),'2027-12-01');
 });
 
-test('calendar edits stay provisional until Apply, including keyboard and outside dismissal', () => {
+test('header shows only the brand and stale layout preferences cannot hide the board', () => {
+  const header = fs.readFileSync('dashboard/daily/page.html','utf8').match(/<header[\s\S]*?<\/header>/)[0];
+  assert.match(header, /Browser Benchmark/);
+  assert.doesNotMatch(header, /<nav|<a |<button/);
+  const view = board('', 'observatory');
+  assert.match(view.panel(), /id="board-day"/);
+  view.go('#observatory/updates/'+day);
+  assert.equal(view.context.document.body.dataset.layout, 'observatory');
+});
+
+test('day and Today clicks commit immediately and keep the current browser', () => {
+  const view = board('#board/updates/'+day+'/chrome');
+  const {context, node, handlers} = view;
+  context.calendarClick(node('board-day'));
+  const cell = {
+    dataset:{date:older},
+    closest(selector) { return selector === 'a,button' || selector.includes('#calendar') ? this : null; },
+  };
+  handlers.click({target:cell});
+  assert.equal(node('calendar').hidden,true);
+  assert.equal(context.location.hash,'#board/updates/'+older+'/chrome');
+  handlers.hashchange();
+  assert.match(view.panel(), /2028-02-28/);
+  assert.match(view.panel(), /수집 완료 · 기능 변경 1건/);
+  assert.match(view.cards(), /data-card="older"/);
+  assert.equal(node('result-count').textContent,'카드 1건');
+  context.calendarClick(node('board-day'));
+  context.calendarClick(node('calendar-today'));
+  assert.equal(node('calendar').hidden,true);
+  assert.equal(context.location.hash,'#board/updates/'+context.todayKST()+'/chrome');
+});
+
+test('Enter commits a typed day and refreshes the receipt, tabs and results', () => {
+  const view = board();
+  const {context, node, input, handlers} = view;
+  context.calendarClick(node('board-day'));
+  input('calendar-date','2028-02-27');
+  assert.equal(context.location.hash,'');
+  handlers.keydown({key:'Enter',target:node('calendar-date'),preventDefault(){}});
+  assert.equal(context.location.hash,'#board/updates/2028-02-27/all');
+  handlers.hashchange();
+  assert.match(view.panel(), /기능 변경 없음/);
+  assert.match(view.panel(), /전체<\/b><small>변경 0건/);
+  assert.equal(node('result-count').textContent,'카드 0건');
+  assert.doesNotMatch(view.cards(), /data-card=/);
+});
+
+test('calendar navigation and typed edits can be cancelled before confirmation', () => {
   const view = board();
   const {context, node, input, handlers} = view;
   const click = id => context.calendarClick(node(id));
   click('board-day');
   assert.equal(view.focus(),'calendar-date');
-  click('calendar-today');
-  assert.equal(node('calendar-date').value,context.todayKST());
+  input('calendar-date',older);
   click('calendar-cancel');
   assert.equal(view.focus(),'board-day');
   assert.equal(context.location.hash,'');
