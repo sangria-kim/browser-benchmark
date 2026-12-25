@@ -26,3 +26,11 @@ test('preserve board cards, details and media references from the pinned base', 
   assert.equal(sha(JSON.stringify(data)), '5221ed304da865d529a8258f64754583ab4a6af965aa110675ae31fe1577aa3e');
   assert.ok(read('research.html').includes('src="app.js"'));
 });
+
+test('published decision example returns the exact reviewed HTML', async () => {
+  const response = await fetch('https://sangria-kim.github.io/browser-benchmark/decision-topics.html',
+    { redirect: 'error', credentials: 'omit', signal: AbortSignal.timeout(20000) });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type') || '', /^text\/html\b/i);
+  assert.equal(sha(await response.text()), sha(read('decision-topics.html')));
+});
