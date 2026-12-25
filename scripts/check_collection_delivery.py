@@ -34,7 +34,13 @@ def check_report(before, after):
     def history(text):
         for line in text.splitlines():
             if match := re.match(r'^\|\s*(\d{4}-\d\d-\d\d)\s*\|', line):
-                yield match[1]
+                day = match[1]
+                yield day
+                for column, value in enumerate(line[match.end():].split('|'), 1):
+                    if value.strip() in ('수집 완료', '수집 실패'):
+                        yield f'{day} column {column}'
+            elif line.startswith('| 날짜 |'):
+                yield line  # Keep each browser in its original column.
             elif re.match(r'^- \d{4}-\d\d-\d\d\b', line):
                 yield line
     missing = Counter(history(before)) - Counter(history(after))
@@ -76,7 +82,9 @@ def check_pr(root, base, head):
         old, new, _, _, status = header[1:].split()
         if status not in ('A', 'M') or new != '100644' or old not in ('000000', new):
             raise ValueError(f'{rel}: deletion, move, link or mode change ({status} {old} -> {new})')
-        public = rel.startswith(OUTPUTS) and any(Path(rel).match(PATHS[k]) for k in ('feature', 'source_item'))
+        # Anchor both paths. Path.match with a relative pattern matches suffixes.
+        public = rel.startswith(OUTPUTS) and any(
+            Path('/', rel).match('/' + PATHS[k]) for k in ('feature', 'source_item'))
         if rel == REPORT or public:
             if status == 'M':
                 before = git(root, 'show', f'{base}:{rel}')
@@ -135,12 +143,24 @@ def card_index(page):
     return cards
 
 
+def receipt_fields(status):
+    """Compare published receipt fields independently of extra display metadata."""
+    fields = {k: status[k] for k in ('date', 'cutoff', 'has_detail', *RESULT) if k in status}
+    if 'browser_results' in status:
+        fields['browser_results'] = {
+            name: {k: row[k] for k in RESULT if k in row}
+            for name, row in status['browser_results'].items()
+        }
+    return fields
+
+
 def preserve_history(previous, current):
     missing = card_index(previous).keys() - card_index(current).keys()
     if missing:
         raise ValueError(f'Missing historical card: {min(missing)}')
     for day, old in previous['daily_status'].items():
-        new = current['daily_status'].get(day)
+        new = receipt_fields(current['daily_status'].get(day, {}))
+        old = receipt_fields(old)
         if (not new or old['cutoff'] != new['cutoff'] or old['status'] == 'complete' and old != new
                 or any(name not in new.get('browser_results', {}) or
                        result['status'] == 'complete' and result != new['browser_results'][name]
@@ -170,6 +190,7 @@ def expected_board(root, sha, weekly_dates):
         statuses[day] = dict(whole, has_detail=detail is not None)
         if detail is None:
             continue
+        statuses[day]['start'] = detail['scope']['start']
         results = statuses[day]['browser_results'] = {}
         for name, row in detail['browsers'].items():
             results[name] = {k: row[k] for k in RESULT}
@@ -190,7 +211,9 @@ def compare_board(page, expected, days, label):
     if statuses.keys() != actual.keys():
         raise ValueError(f'{label}: differing daily dates: {sorted(statuses.keys() ^ actual.keys())}')
     for day, wanted in statuses.items():
-        if json.dumps(wanted, sort_keys=True) != json.dumps(actual[day], sort_keys=True):
+        if 'start' in actual[day] and ('start' not in wanted or actual[day]['start'] != wanted['start']):
+            raise ValueError(f"{label} {day}: expected start {wanted.get('start')}, got {actual[day]['start']}")
+        if json.dumps(receipt_fields(wanted), sort_keys=True) != json.dumps(receipt_fields(actual[day]), sort_keys=True):
             raise ValueError(f'{label} {day}: expected {wanted}, got {actual[day]}')
     observed = {k: v for k, v in index.items() if statuses.get(k[0], {}).get('has_detail')}
     if cards != observed:

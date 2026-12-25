@@ -100,6 +100,24 @@ class PullRequest(Repository):
                 self.write(REPORT, text)
                 self.check()
 
+    def test_preserve_attempted_cells_and_allow_retries(self):
+        before = '| 2026-12-23 | 수집 실패 | 수집 완료 | - |'
+        delivery.check_report(before, '| 2026-12-23 | 수집 완료 | 수집 실패 | 수집 완료 |')
+        for row in ('| 2026-12-23 | - | 수집 완료 | 수집 실패 |',
+                    '| 2026-12-23 | 수집 실패 | - | - |',
+                    '| 2026-12-23 | 수집 실패 | 무효 | - |',
+                    '| 2026-12-23 | 수집 실패 |'):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, 'column'):
+                delivery.check_report(before, row)
+
+    def test_nested_output_paths(self):
+        for rel in ('data/source-items/brave/data/source-items/brave/notes.json',
+                    'data/catalog/features/_backup/data/catalog/features/temp.json'):
+            with self.subTest(rel=rel), self.assertRaisesRegex(ValueError, 'unexpected path'):
+                self.write(rel, 'not JSON')
+                self.check()
+            (self.root / rel).unlink()
+
     def test_evidence_history(self):
         for rows in ([], [dict(FEATURE, source_item_ids=[])], [dict(FEATURE, source_revision_ids={})]):
             with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, 'one'):
@@ -175,6 +193,28 @@ class Pages(Repository):
                 delivery.compare_board(page, expected, [DAY], 'actual')
         with self.assertRaisesRegex(ValueError, 'unknown'):
             delivery.compare_board(self.page, expected, ['2026-12-24'], 'actual')
+
+    def test_optional_start_matches_receipt_across_dashboard_versions(self):
+        expected = delivery.expected_board(self.root, self.args.sha, [])
+        current = deepcopy(self.page)
+        status = current['daily_status'][DAY]
+        status['start'] = '2026-11-23T07:00:00+09:00'
+        delivery.compare_board(current, expected, [], 'build')
+        delivery.compare_board(deepcopy(current), expected, [], 'actual')
+        status['start'] = '2026-11-24T07:00:00+09:00'
+        with self.assertRaisesRegex(ValueError, 'expected start'):
+            delivery.compare_board(current, expected, [], 'actual')
+
+        # Completed dates retain their receipts when a newer UI adds start.
+        previous = deepcopy(self.page)
+        previous['daily_status'][DAY].update(status='complete', collected_feature_count=1, change_count=0)
+        updated = deepcopy(previous)
+        updated['daily_status'][DAY]['start'] = '2026-11-23T07:00:00+09:00'
+        delivery.preserve_history(previous, updated)
+        delivery.preserve_history(updated, deepcopy(updated))
+        updated['daily_status'][DAY]['change_count'] = 1
+        with self.assertRaisesRegex(ValueError, 'prior status'):
+            delivery.preserve_history(previous, updated)
 
     def test_history_allows_additions_but_keeps_prior_results(self):
         current = deepcopy(self.page)
