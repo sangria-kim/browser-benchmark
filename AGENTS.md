@@ -11,6 +11,8 @@ These rules apply to all agents that work in this repository, including Podo and
 - Keep the work branch after a merge. Reuse it for later work.
 - Do not force-push, rewrite shared history, or delete shared branches.
 
+For collection results, follow the [collection handoff and Pages checks](docs/scheduled-storage.md#수집-결과-인계). Keep UI and collection changes in separate PRs. If the work branch is in use, preserve the run and wait. Check the pinned base again before delivery.
+
 ## Before work
 
 1. Read this file from `work/browser-benchmark`.
@@ -44,5 +46,7 @@ For each daily run, record a separate status for every browser in the daily scop
 For every browser update investigation, including daily, weekly and user-requested work, update [the collection status table](reports/collection-status.md) and link it in the results PR. Follow the date and retry rules in [the collection policy](docs/collection-policy.md#조사-완료표와-pr). Count a browser as failed only if its investigation started and did not finish. Append one result line in the same report for every investigation, even if the table stays the same. Include that change in the results PR.
 
 Before retrying a failed source or changing its parser, check the [collection recovery history](docs/collection-recovery/README.md). Append reproducible public-source failure, retry, and verified fix summaries there in sequence. Keep raw logs and private inputs outside the repository.
+
+For scheduled daily and weekly runs, the final selected browser save updates the report automatically. If the report write fails, keep the published receipts and repeat the same save. For an investigation that ends before all selected browsers are complete, run the [partial result command](docs/scheduled-storage.md#정기-조사-종료-기록) once. Review the row and entry before commit. Each changed receipt requires a new entry for its KST date.
 
 After you validate the feature catalog and its evidence, record the investigation result in the table. Internal transfer preparation, packaging, import, synchronization and downstream analysis belong to the consumer. Preserve existing historical records and links.
