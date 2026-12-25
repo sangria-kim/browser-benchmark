@@ -19,3 +19,5 @@
 - 2026-12-13 후속: [03 PR #75 이후 남은 문제와 검증 기준](2026-12-13-weekly/03-pr75-open-items.md) → [04 수정 및 재검증](2026-12-13-weekly/04-pr75-followup.md) → [05 Opera 종료 조건 보완](2026-12-13-weekly/05-pr77-opera-boundary.md) → [06 일일·주간 완료 처리](2026-12-13-weekly/06-daily-weekly-completion.md) → [07 버전·공개 단계 보완](2026-12-13-weekly/07-pr78-release-facts.md)
 
 - 2026-12-26 일일 조사: [01 최초 실패와 재개](2026-12-26-daily/01-failure.md)
+
+- 2026-12-26 일일 조사 후속: [02 Chrome 복구 및 Safari 미완료](2026-12-26-daily/02-recheck.md)
