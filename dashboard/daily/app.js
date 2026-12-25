@@ -90,11 +90,7 @@ function updateDays(today = todayKST()) {
 }
 function parseRoute() {
   const [mode, tab, date, revision] = location.hash.slice(1).split('/');
-  let saved;
-  try {
-    saved = localStorage.getItem('browser-benchmark:layout');
-  } catch {}
-  const layout = Object.hasOwn(layoutNames, mode) ? mode : saved === 'observatory' ? saved : 'board';
+  const layout = Object.hasOwn(layoutNames, mode) ? mode : 'board';
   const section = tab === 'letter' ? 'letter' : 'updates';
   const dates = section === 'letter' ? issueDays : days;
   const day = (section === 'updates' && validDay(date)) || dates.includes(date)
@@ -420,10 +416,20 @@ function drawCalendar(month, focusDay) {
     day.focus();
   }
 }
-function selectCalendarDate(day, focus = false) {
+function setCalendarDraft(day) {
   calendarDraft = day;
   $('calendar-date').value = day;
-  drawCalendar(day, focus ? day : null);
+  drawCalendar(day);
+}
+function applyCalendarDate(day) {
+  if (!validDay(day)) {
+    setCalendarDraft(state.day);
+    $('calendar-date').focus();
+    $('calendar-date').select();
+    return;
+  }
+  closeCalendar();
+  if (day !== state.day) location.hash = href('board', 'updates', day, state.browser);
 }
 function closeCalendar(restore = true) {
   $('calendar').hidden = true;
@@ -437,29 +443,24 @@ function calendarClick(button) {
     calendar.innerHTML = $('calendar-template').innerHTML;
     calendar.hidden = false;
     button.setAttribute('aria-expanded', 'true');
-    selectCalendarDate(state.day);
+    setCalendarDraft(state.day);
     $('calendar-date').focus();
     $('calendar-date').select();
   } else if (button.dataset.month) {
     const month = calendarShift(calendarMonth, Number(button.dataset.month));
     if (month) drawCalendar(month);
-  } else if (button.dataset.date) selectCalendarDate(button.dataset.date, true);
-  else if (button.id === 'calendar-today') selectCalendarDate(todayKST());
+  } else if (button.dataset.date) applyCalendarDate(button.dataset.date);
+  else if (button.id === 'calendar-today') applyCalendarDate(todayKST());
   else if (button.id === 'calendar-cancel') closeCalendar();
-  else if (button.id === 'calendar-apply') {
-    const day = $('calendar-date').value;
-    if (!validDay(day)) {
-      selectCalendarDate(state.day);
-      $('calendar-date').focus();
-      $('calendar-date').select();
-      return;
-    }
-    closeCalendar();
-    if (day !== state.day) location.hash = href('board', 'updates', day, state.browser);
-  }
+  else if (button.id === 'calendar-apply') applyCalendarDate($('calendar-date').value);
 }
 document.addEventListener('keydown', (e) => {
   if (!$('calendar') || $('calendar').hidden) return;
+  if (e.key === 'Enter' && e.target.id === 'calendar-date' && !e.isComposing) {
+    e.preventDefault();
+    applyCalendarDate(e.target.value);
+    return;
+  }
   if (e.key === 'Escape') {
     e.preventDefault();
     closeCalendar();
@@ -489,9 +490,11 @@ function boardCard(c) {
   const tags = boardTags(c).map((tag) => `<span title="${esc(tag)}">${esc(tag)}</span>`).join('');
   const stage = c.stage || '단계 미확인';
   return `<button class="board-card" data-card="${esc(c.id)}" aria-haspopup="dialog" style="--brand:${color}">
-    <span class="board-card-head">${boardIcon(c.browser)}<b>${esc(boardName(c.browser))}</b>
-      <time datetime="${esc(c.day)}">${esc(c.day.slice(5, 7))}월 ${esc(c.day.slice(8))}일</time></span>
-    <strong>${esc(c.title)}</strong>
+    <span class="board-card-head">
+      <strong>${esc(c.title)}</strong>
+      <span class="board-browser">${boardIcon(c.browser)}${esc(boardName(c.browser))}</span>
+    </span>
+    <time datetime="${esc(c.day)}">${esc(c.day.slice(5, 7))}월 ${esc(c.day.slice(8))}일</time>
     <span class="board-brief">${esc(boardBrief(c))}</span>
     <span class="board-tags">${tags}</span>
     <span class="board-state"><span>${esc([c.collection_kind, mediaLabel(c)].filter(Boolean).join(' · '))}</span>
@@ -642,17 +645,7 @@ function render() {
   const board = isBoardUpdates();
   if (board) lastBoardBrowser = state.browser;
   $('archive').hidden = board;
-  const letterLink = $('board-letter');
-  if (letterLink) {
-    letterLink.hidden = !board;
-    letterLink.href = href('board', 'letter', issueDays.includes(day) ? day : issueDays[0]);
-  }
   document.title = layoutNames[layout] + ' · ' + (board ? boardName(state.browser) : sections[section]) + ' · 브라우저 벤치마크';
-  $('layouts').innerHTML = Object.entries(layoutNames)
-    .map(([id, label]) =>
-      navLink(href(id, section, day, section === 'letter' ? issue?.revision : id === 'board' ? state.browser : null), label, id === layout),
-    )
-    .join('');
   $('hero').innerHTML = board ? '' :
     layout === 'board'
       ? '<div class="hero-name"><p class="kicker">BROWSER BOARD</p><h1>브라우저 보드</h1><p>날짜별 브라우저 기능 변화와 공식 근거</p></div>'
@@ -804,9 +797,57 @@ async function previewOfficial(form, card, box) {
   }
 }
 
+function webtoonHTML(item) {
+  const labels = { done: '작업 완료', todo: '작업 전', excluded: '작업 대상 아님' };
+  const status = item && Object.hasOwn(labels, item.status) ? labels[item.status] : '기록 미연결';
+  return '<h3>모찌 &amp; 푸딩 웹툰</h3>' + chip(status) +
+    (item?.note ? '<p>' + esc(item.note) + '</p>' : '') +
+    (item?.scope ? '<p>제작 범위 · ' + esc(item.scope) + '</p>' : '') +
+    (item?.url ? external(item.url, '최종 웹툰 열기') : '');
+}
+function detailTime(value) {
+  if (!value) return '미확인';
+  if (validDay(value) || !Number.isFinite(Date.parse(value))) return esc(value);
+  return esc(new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short',
+  }).format(new Date(value))) + ' KST';
+}
+function decisionHTML(c, context) {
+  const labels = { selected: '분석 선정', watch: '관찰 중', pending_verification: '검증 대기', excluded: '분석 제외' };
+  const status = Object.hasOwn(labels, context.status) ? labels[context.status] : '판단 기록 없음';
+  const scope = c.collection_kind ? dailyStatus[c.day] : context.temporal_scope;
+  const start = scope?.since || scope?.start;
+  const period = start || scope?.cutoff ? detailTime(start) + ' ~ ' + detailTime(scope?.cutoff) : '기록 없음';
+  return '<p>현재 판단 · ' + status + (context.assessed_at ? ' · ' + detailTime(context.assessed_at) : '') +
+    '</p><p>수집 기간 · ' + period + '</p>' +
+    (scope?.evidence_date ? '<p>근거 날짜 · ' + detailTime(scope.evidence_date) + '</p>' : '') +
+    (scope?.reason ? '<p>' + esc(scope.reason) + '</p>' : '');
+}
+function observationHTML({ first_observed_at: first, observed_at: current }) {
+  if (!first) return current ? '<p>근거 확인 · ' + detailTime(current) + '</p>' : '';
+  return '<p>최초 수집 · ' + detailTime(first) + '</p>' +
+    (Date.parse(current) > Date.parse(first) ? '<p>최근 재확인 · ' + detailTime(current) + '</p>' : '');
+}
+function comparisonHTML(c, context) {
+  if (context.before == null && context.after == null) {
+    const isEvent = Object.hasOwn(context, 'event_title');
+    const title = isEvent ? context.event_title : c.original;
+    const note = isEvent
+      ? '<small>기록된 요약</small><pre>' + esc(c.original || '기록 없음') + '</pre>'
+      : '<small>전후 비교</small><pre>별도 기록 없음</pre>';
+    return '<div class="source-compare"><div><small>원제목</small><pre>' +
+      esc(title || '기록 없음') + '</pre></div><div>' + note + '</div></div>';
+  }
+  const value = v => esc(typeof v === 'object' ? JSON.stringify(v, null, 2) : v);
+  return '<div class="source-compare"><div><small>BEFORE · 변경 전</small><pre>' +
+    value(context.before ?? '별도 변경 전 기록 없음') +
+    '</pre></div><div><small>AFTER · 변경 후</small><pre>' +
+    value(context.after ?? '별도 변경 후 기록 없음') + '</pre></div></div>';
+}
 function showDetails(c, button) {
   if (button) opener = button;
   opened = c;
+  const context = data.card_context?.[c.id] || {};
   const local = localMedia(c);
   const media = evidenceMedia(c);
   const facts = [
@@ -815,7 +856,7 @@ function showDetails(c, button) {
     ['확인 단계', c.stage],
     ...(c.collection_kind ? [['수집 구분', c.collection_kind]] : []),
     ['실기 검증', c.device_test],
-    ['수집일 (KST)', c.day],
+    ...(context.first_observed_at ? [] : [['수집일 (KST)', c.day]]),
     ['발표일', c.announced || '미확인'],
     ['적용일', c.effective || '미확인'],
   ];
@@ -895,27 +936,28 @@ function showDetails(c, button) {
         esc(c.title_id || c.id) +
         '</code></p>'
       : '') +
+    '<div class="source-grid"><section><h3>보존된 원천 사실</h3>' +
+    comparisonHTML(c, context) +
+    (c.delta ? '<p>' + esc(c.delta) + '</p>' : '') +
+    observationHTML(context) +
     '<dl>' +
     facts.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') +
     '</dl>' +
     (c.condition ? '<p>' + esc(c.condition) + '</p>' : '') +
-    '<section class="evidence"><h3>실제 화면</h3>' +
+    '</section><section class="evidence"><h3>실제 예시 · 공식 화면</h3>' +
     (figures || '<p class="unavailable">실제 화면 미확보</p>') +
-    officialForm(c) +
+    webtoonHTML(context.webtoon) + officialForm(c) +
     (c.media.length ? '' : attach) +
-    '</section>' +
+    '</section></div>' +
     '<section class="detail-question"><h3>삼성 브라우저 검토 질문</h3><p>' +
     esc(c.title_pending ? '한글 요약과 함께 검토 질문을 정리할 예정입니다.' : c.question) +
-    '</p></section><section><h3>근거와 변경 내용</h3>' +
-    (c.delta ? '<p>' + esc(c.delta) + '</p>' : '') +
-    '<ul>' +
+    '</p></section><section class="detail-sources"><h3>판단 시점 · 수집 기간과 근거</h3>' +
+    decisionHTML(c, context) +
+    '<h4>공식 근거 · 원천 링크</h4><ul>' +
     c.sources.map((url) => '<li>' + sourceLink(url) + '</li>').join('') +
-    records
-      .map(
-        (path, n) =>
-          '<li>' + originalLink(path, '수집 기록' + (records.length > 1 ? ' ' + (n + 1) : '')) + '</li>',
-      )
-      .join('') +
+    records.map((path, n) =>
+      '<li>' + originalLink(path, '수집 기록' + (records.length > 1 ? ' ' + (n + 1) : '')) + '</li>',
+    ).join('') +
     '</ul></section>';
   if (!$('detail').open) $('detail').showModal();
   $('detail').scrollTop = 0;
@@ -1109,17 +1151,10 @@ window.addEventListener('hashchange', () => {
     boardRelease = '';
   }
   render();
-  try {
-    localStorage.setItem('browser-benchmark:layout', state.layout);
-  } catch {}
-  const target =
-    old.layout !== state.layout
-      ? '#layouts [aria-current]'
-      : old.section !== state.section
-        ? isBoardUpdates() ? '#board-day' : '#switcher [aria-current]'
-        : isBoardUpdates()
-          ? old.browser !== state.browser ? '.board-tabs [aria-pressed="true"]' : '#board-day'
-          : '.dates [aria-current]';
+  const target = isBoardUpdates()
+    ? old.browser !== state.browser ? '.board-tabs [aria-pressed="true"]' : '#board-day'
+    : old.layout !== state.layout || old.section !== state.section
+      ? '#switcher [aria-current]' : '.dates [aria-current]';
   const dest = document.querySelector(target);
   if (dest?.getClientRects().length) dest.focus({ preventScroll: true });
   else $('compact-day')?.focus({ preventScroll: true });

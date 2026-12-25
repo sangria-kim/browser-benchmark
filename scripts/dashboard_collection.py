@@ -141,6 +141,7 @@ def daily_board(root, features, sources):
             continue
         browser_status.check_aggregate(root.resolve(), detail, {})
         browser_status.check_effects(detail, (feature_map, source_map))
+        statuses[day]['start'] = detail['scope']['start']
         statuses[day]['browser_results'] = {
             name: {key: outcome[key] for key in ('status', 'change_count', 'collected_feature_count')}
             for name, outcome in detail['browsers'].items()
