@@ -419,6 +419,8 @@ def build(output):
                'built_at': datetime.now(timezone.utc).isoformat(),
                'updated_at': max(d.get('assessed_at') or d.get('observed_at') or '' for d in events)}
     payload['research'] = build_research(output, payload, base)
+    from scripts.decision_topics import example_html
+    (output / 'decision-topics.html').write_text(example_html(), encoding='utf-8')
     (output / '.nojekyll').touch()
     print(f'Built {len(events)} events, {len(set(d["feature_id"] for d in events))} features, {len(flags)} flags → {output}')
     return payload
