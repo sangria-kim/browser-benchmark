@@ -37,6 +37,19 @@ class DashboardDataTests(unittest.TestCase):
             if entry.get('webtoon', {}).get('status') == 'done':
                 self.assertTrue(entry['webtoon']['url'].startswith('https://'))
 
+    def test_board_detail_preserves_event_comparison_and_webtoon(self):
+        html = (self.output / 'index.html').read_text()
+        data = json.loads(html.split('id="daily-data">')[1].split('</script>')[0])
+        event_id = 'firefox-pip-playback-speed-stable-160-20261110'
+        original = self.data['catalog']['events'][event_id]
+        context = data['card_context'][event_id]
+        self.assertEqual(original['webtoon'], context['webtoon'])
+        for field in ('before', 'after'):
+            self.assertEqual(original['comparison'][field], context[field])
+        source = data['card_context']['src-82284d6c37170a8065617d7d']
+        self.assertIsNone(source['webtoon'])
+        self.assertTrue(source['temporal_scope']['since'])
+
     def test_flag_timelines_and_relative_deployment(self):
         flag = next(f for f in self.data['flags'] if f['id']=='android-vertical-tabs')
         self.assertTrue(any(h['date']=='2026-07-21' for h in flag['history']))

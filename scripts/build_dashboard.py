@@ -341,9 +341,30 @@ def build_research(output, legacy, base):
         source = ROOT / 'data/reports/history' / entry['date'] / f"revision-{entry['revision']}.json"
         if read_resource(output / entry['path']) != read_json(source):
             raise ValueError('Dashboard differs from report ' + entry['report_id'])
+
+    def board_context(card):
+        # Only connect the exact preserved subject. Never infer a match from a title or browser.
+        event = key('feature_event', card['id'])
+        subject = event if event in objects else key('source_item', card['id'])
+        if subject not in objects:
+            return {}
+        fact = objects[subject]
+        assessment = heads.get(subject, {})
+        extra = legacy['catalog']['events'].get(card['id'], {}) if subject == event else {}
+        comparison = extra.get('comparison') or {}
+        delta = fact.get('delta') if isinstance(fact.get('delta'), dict) else {}
+
+        def change(field):
+            return next((item[field] for item in (fact, delta, comparison) if item.get(field) is not None), None)
+
+        return dict(before=change('before'), after=change('after'),
+                    webtoon=extra.get('webtoon'), status=assessment.get('status'),
+                    assessed_at=assessment.get('assessed_at'), observed_at=fact.get('observed_at'),
+                    temporal_scope=brief(subject)['temporal_scope'])
+
     from scripts.build_daily_dashboard import write_home
     write_home(output, ROOT, legacy, reports, projections.get('features', {}),
-               features=groups['feature'], sources=groups['source_item'])
+               features=groups['feature'], sources=groups['source_item'], board_context=board_context)
     return initial
 
 

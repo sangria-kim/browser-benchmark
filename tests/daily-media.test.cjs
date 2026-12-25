@@ -289,3 +289,34 @@ test('manual official media export binds the real image bytes to the exact card 
   await assert.rejects(context.officialSubmission(card,fields,{size:2*1024*1024+1}));
   await assert.rejects(context.officialSubmission(card,fields,{size:3,arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer}));
 });
+
+test('daily card keeps title beside the browser chip and connects only its own details', () => {
+  const day = '2026-12-23';
+  const card = {id:'event-1', browser:'firefox', day, title:'단축키', original:'Source shortcut',
+    stage:'베타', version:'161', platform:['macOS'], media:[], record:'data/events/event-1.json',
+    sources:['https://www.firefox.com/en-US/firefox/161.0beta/releasenotes/']};
+  const context = loadDaily([card], new Map(), {
+    [day]:{start:'2026-11-23T07:00:00+09:00',cutoff:'2026-12-23T07:00:00+09:00'},
+  }, {source:{sha:'1'.repeat(40)},card_context:{'event-1':{
+    before:'기존 <조합>', after:'새 조합', status:'selected', assessed_at:'2026-11-17',
+    webtoon:{status:'done',url:'https://www.notion.so/example',note:'완료 <확인>'},
+    temporal_scope:{since:'2026-01-01',cutoff:'2026-11-19',evidence_date:'2026-11-09'},
+  }}});
+  const tile = context.boardCard(card);
+  assert.match(tile, /board-card-head[^]*?<strong>단축키<\/strong>\s*<span class="board-browser">[^]*?Firefox<\/span>\s*<\/span>\s*<time/);
+  const nodes = {};
+  context.document.getElementById = id => nodes[id] ||= {open:true,querySelectorAll:()=>[]};
+  context.showDetails(card);
+  const html = nodes['detail-body'].innerHTML;
+  assert.match(html,/보존된 원천 사실[^]*기존 &lt;조합&gt;[^]*새 조합/);
+  assert.match(html,/실제 예시 · 공식 화면[^]*모찌 &amp; 푸딩 웹툰[^]*완료 &lt;확인&gt;/);
+  assert.match(html,/href="https:\/\/www.notion.so\/example"/);
+  const section = html.match(/<section class="detail-sources">[^]*?<\/section>/)[0];
+  assert.match(section,/분석 선정 · 2026-11-17[^]*2026-01-01[^]*2026-11-09[^]*공식 근거 · 원천 링크/);
+  assert.ok(section.includes(card.sources[0]));
+  context.showDetails({...card,id:'other',collection_kind:'기능 변경'});
+  const other = nodes['detail-body'].innerHTML;
+  assert.match(other,/기록 미연결/);
+  assert.match(other,/2026-11-23 07:00 KST ~ 2026-12-23 07:00 KST/);
+  assert.doesNotMatch(other,/notion.so|분석 선정/);
+});

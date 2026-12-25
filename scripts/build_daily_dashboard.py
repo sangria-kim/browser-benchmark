@@ -4,7 +4,7 @@ import json
 from pipeline.reporting.newsletter import DASHBOARD, latest_reports, make_cards, make_issue, read, source_owners
 
 
-def write_home(output, root, payload, reports, selection, *, features=(), sources=()):
+def write_home(output, root, payload, reports, selection, *, features=(), sources=(), board_context=None):
     cards = make_cards(payload['events'], reports, payload['catalog'], source_owners(selection), root / 'dashboard')
     daily = DASHBOARD / 'daily'
     current = latest_reports(reports)
@@ -34,7 +34,9 @@ def write_home(output, root, payload, reports, selection, *, features=(), source
             board_cards.append(card)
     from scripts.official_screenshots import attach_screenshots
     attach_screenshots(root, output, board_cards + collected_cards + detail_cards)
-    data = dict(cards=board_cards + collected_cards, detail_cards=detail_cards,
+    # Context is separate from daily cards and frozen newsletter stories.
+    context = {card['id']: board_context(card) for card in cards} if board_context else {}
+    data = dict(card_context=context, cards=board_cards + collected_cards, detail_cards=detail_cards,
                 daily_status=statuses, drafts=drafts,
                 issues=sorted(editions.values(), key=lambda i: (i['day'], i['revision']), reverse=True),
                 source=payload['source'])

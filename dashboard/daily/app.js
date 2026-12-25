@@ -490,9 +490,11 @@ function boardCard(c) {
   const tags = boardTags(c).map((tag) => `<span title="${esc(tag)}">${esc(tag)}</span>`).join('');
   const stage = c.stage || '단계 미확인';
   return `<button class="board-card" data-card="${esc(c.id)}" aria-haspopup="dialog" style="--brand:${color}">
-    <span class="board-card-head">${boardIcon(c.browser)}<b>${esc(boardName(c.browser))}</b>
-      <time datetime="${esc(c.day)}">${esc(c.day.slice(5, 7))}월 ${esc(c.day.slice(8))}일</time></span>
-    <strong>${esc(c.title)}</strong>
+    <span class="board-card-head">
+      <strong>${esc(c.title)}</strong>
+      <span class="board-browser">${boardIcon(c.browser)}${esc(boardName(c.browser))}</span>
+    </span>
+    <time datetime="${esc(c.day)}">${esc(c.day.slice(5, 7))}월 ${esc(c.day.slice(8))}일</time>
     <span class="board-brief">${esc(boardBrief(c))}</span>
     <span class="board-tags">${tags}</span>
     <span class="board-state"><span>${esc([c.collection_kind, mediaLabel(c)].filter(Boolean).join(' · '))}</span>
@@ -795,6 +797,39 @@ async function previewOfficial(form, card, box) {
   }
 }
 
+function webtoonHTML(item) {
+  const labels = { done: '작업 완료', todo: '작업 전', excluded: '작업 대상 아님' };
+  const status = item && Object.hasOwn(labels, item.status) ? labels[item.status] : '기록 미연결';
+  return '<h3>모찌 &amp; 푸딩 웹툰</h3>' + chip(status) +
+    (item?.note ? '<p>' + esc(item.note) + '</p>' : '') +
+    (item?.scope ? '<p>제작 범위 · ' + esc(item.scope) + '</p>' : '') +
+    (item?.url ? external(item.url, '최종 웹툰 열기') : '');
+}
+function detailTime(value) {
+  if (!value) return '미확인';
+  if (validDay(value) || !Number.isFinite(Date.parse(value))) return esc(value);
+  return esc(new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short',
+  }).format(new Date(value))) + ' KST';
+}
+function decisionHTML(c, context) {
+  const labels = { selected: '분석 선정', watch: '관찰 중', pending_verification: '검증 대기', excluded: '분석 제외' };
+  const status = Object.hasOwn(labels, context.status) ? labels[context.status] : '판단 기록 없음';
+  const scope = c.collection_kind ? dailyStatus[c.day] : context.temporal_scope;
+  const start = scope?.since || scope?.start;
+  const period = start || scope?.cutoff ? detailTime(start) + ' ~ ' + detailTime(scope?.cutoff) : '기록 없음';
+  return '<p>현재 판단 · ' + status + (context.assessed_at ? ' · ' + detailTime(context.assessed_at) : '') +
+    '</p><p>수집 기간 · ' + period + '</p>' +
+    (scope?.evidence_date ? '<p>근거 날짜 · ' + detailTime(scope.evidence_date) + '</p>' : '') +
+    (scope?.reason ? '<p>' + esc(scope.reason) + '</p>' : '');
+}
+function comparisonHTML(c, context) {
+  const value = v => esc(typeof v === 'object' ? JSON.stringify(v, null, 2) : v);
+  return '<div class="source-compare"><div><small>BEFORE · 변경 전</small><pre>' +
+    value(context.before ?? '별도 변경 전 기록 없음') +
+    '</pre></div><div><small>AFTER · 변경 후</small><pre>' +
+    value(context.after ?? (c.original || c.brief || c.title)) + '</pre></div></div>';
+}
 function showDetails(c, button) {
   if (button) opener = button;
   opened = c;
@@ -866,6 +901,7 @@ function showDetails(c, button) {
     '</code></p>' +
     '</details>';
   const records = c.records || [c.record];
+  const context = data.card_context?.[c.id] || {};
   $('detail-body').innerHTML =
     '<p class="detail-brand">' +
     mark(c.browser) +
@@ -886,27 +922,28 @@ function showDetails(c, button) {
         esc(c.title_id || c.id) +
         '</code></p>'
       : '') +
+    '<div class="source-grid"><section><h3>보존된 원천 사실</h3>' +
+    comparisonHTML(c, context) +
+    (c.delta ? '<p>' + esc(c.delta) + '</p>' : '') +
+    (context.observed_at ? '<p>근거 확인 · ' + detailTime(context.observed_at) + '</p>' : '') +
     '<dl>' +
     facts.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') +
     '</dl>' +
     (c.condition ? '<p>' + esc(c.condition) + '</p>' : '') +
-    '<section class="evidence"><h3>실제 화면</h3>' +
+    '</section><section class="evidence"><h3>실제 예시 · 공식 화면</h3>' +
     (figures || '<p class="unavailable">실제 화면 미확보</p>') +
-    officialForm(c) +
+    webtoonHTML(context.webtoon) + officialForm(c) +
     (c.media.length ? '' : attach) +
-    '</section>' +
+    '</section></div>' +
     '<section class="detail-question"><h3>삼성 브라우저 검토 질문</h3><p>' +
     esc(c.title_pending ? '한글 요약과 함께 검토 질문을 정리할 예정입니다.' : c.question) +
-    '</p></section><section><h3>근거와 변경 내용</h3>' +
-    (c.delta ? '<p>' + esc(c.delta) + '</p>' : '') +
-    '<ul>' +
+    '</p></section><section class="detail-sources"><h3>판단 시점 · 수집 기간과 근거</h3>' +
+    decisionHTML(c, context) +
+    '<h4>공식 근거 · 원천 링크</h4><ul>' +
     c.sources.map((url) => '<li>' + sourceLink(url) + '</li>').join('') +
-    records
-      .map(
-        (path, n) =>
-          '<li>' + originalLink(path, '수집 기록' + (records.length > 1 ? ' ' + (n + 1) : '')) + '</li>',
-      )
-      .join('') +
+    records.map((path, n) =>
+      '<li>' + originalLink(path, '수집 기록' + (records.length > 1 ? ' ' + (n + 1) : '')) + '</li>',
+    ).join('') +
     '</ul></section>';
   if (!$('detail').open) $('detail').showModal();
   $('detail').scrollTop = 0;
