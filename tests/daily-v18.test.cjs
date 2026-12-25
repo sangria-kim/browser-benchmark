@@ -123,7 +123,7 @@ test('calendar starts Monday and distinguishes incomplete, verified zero and unp
 
 test('header shows only the brand and stale layout preferences cannot hide the board', () => {
   const header = fs.readFileSync('dashboard/daily/page.html','utf8').match(/<header[\s\S]*?<\/header>/)[0];
-  assert.match(header, /Browser Benchmark/);
+  assert.equal(header.replace(/<[^>]+>/g, '').trim(), 'BrowserBenchmark');
   assert.doesNotMatch(header, /<nav|<a |<button/);
   const view = board('', 'observatory');
   assert.match(view.panel(), /id="board-day"/);

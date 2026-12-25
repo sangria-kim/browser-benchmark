@@ -96,36 +96,33 @@ button:disabled {
   min-height: 65px;
 }
 .brand {
+  --mark: url("<!--LOGO_LIGHT-->");
+  --point: #1D4BFF;
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.6px;
+  gap: 0.48em;
+  color: #171A21;
+  font: 800 25px/1.2 -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.brand i {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  background: var(--accent);
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+.brand::before {
+  content: '';
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  background: var(--mark) center / contain no-repeat;
 }
-.brand b {
-  display: block;
-  width: 3px;
-  height: 12px;
-  border-radius: 2px;
-  background: var(--invert);
+.brand span span {
+  color: var(--point);
 }
-.brand b:nth-child(2) {
-  height: 18px;
+[data-layout='observatory'] .top {
+  background: #101216;
 }
-.brand b:last-child {
-  height: 8px;
+[data-layout='observatory'] .brand {
+  --mark: url("<!--LOGO_DARK-->");
+  --point: #7AA2FF;
+  color: #F2F4F8;
 }
 .research-link {
   margin-left: auto;
@@ -760,11 +757,7 @@ figure video,
     padding: 9px 0;
   }
   .brand {
-    font-size: 13px;
-  }
-  .brand i {
-    width: 22px;
-    height: 22px;
+    font-size: 22.5px;
   }
   #hero {
     padding: 25px 0 18px;

@@ -1,4 +1,5 @@
 """Build a portable homepage while preserving the full research explorer."""
+from base64 import b64encode
 import json
 from pipeline.reporting.newsletter import DASHBOARD, latest_reports, make_cards, make_issue, read, source_owners
 
@@ -40,5 +41,9 @@ def write_home(output, root, payload, reports, selection, *, features=(), source
     encoded = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     html = (daily / 'page.html').read_text()
     html = html.replace('<!--STYLE-->', (daily / 'style.css').read_text())
+    # Keep both header themes and the light favicon in the standalone preview.
+    for theme in ('light', 'dark'):
+        logo = b64encode((daily / f'logo-{theme}.svg').read_bytes()).decode('ascii')
+        html = html.replace(f'<!--LOGO_{theme.upper()}-->', 'data:image/svg+xml;base64,' + logo)
     html = html.replace('<!--APP-->', (daily / 'app.js').read_text())
     (output / 'index.html').write_text(html.replace('<!--DATA-->', encoded))

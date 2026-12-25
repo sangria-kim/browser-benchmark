@@ -1,3 +1,4 @@
+from base64 import b64encode
 import json
 import unittest
 from pathlib import Path
@@ -54,6 +55,19 @@ class DailyNewsletterTests(unittest.TestCase):
                 self.assertIn(story['id'], {c['id'] for c in rows})
                 self.assertTrue(story['question'] and story['platform'])
         self.assertEqual('2026-11-19', read(DASHBOARD/'daily/initial-issues.json')[0]['generated'])
+
+    def test_portable_home_embeds_both_marks_and_light_favicon(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            write_home(root, root, dict(events=[], catalog={}, source={}), [], {})
+            html = (root / 'index.html').read_text()
+        self.assertNotIn('<!--LOGO_', html)
+        for theme in ('light', 'dark'):
+            svg = (DASHBOARD / 'daily' / f'logo-{theme}.svg').read_bytes()
+            uri = 'data:image/svg+xml;base64,' + b64encode(svg).decode('ascii')
+            self.assertIn(f'url("{uri}")', html)
+            if theme == 'light':
+                self.assertIn(f'<link rel="icon" type="image/svg+xml" href="{uri}">', html)
 
     def test_archive_revision_and_inert_embedded_source_text(self):
         with TemporaryDirectory() as temp:
