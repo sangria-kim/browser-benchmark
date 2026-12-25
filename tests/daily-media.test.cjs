@@ -349,3 +349,14 @@ test('evidence additions never invent a comparison or a source title', () => {
   assert.match(partial, /false[^]*별도 변경 후 기록 없음/);
   assert.doesNotMatch(partial, /Decoder/);
 });
+
+test('archived event summaries are never used as original titles', () => {
+  const context = loadDaily([]);
+  const card = {original:'Preserved <summary>', title:'편집한 제목'};
+  const absent = context.comparisonHTML(card, {event_title:null});
+  assert.match(absent, /원제목<\/small><pre>기록 없음<\/pre>/);
+  assert.match(absent, /기록된 요약[^]*Preserved &lt;summary&gt;/);
+  const titled = context.comparisonHTML(card, {event_title:'Recorded <title>'});
+  assert.match(titled, /원제목<\/small><pre>Recorded &lt;title&gt;<\/pre>/);
+  assert.doesNotMatch(titled, /편집한 제목/);
+});

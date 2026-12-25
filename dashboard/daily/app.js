@@ -830,9 +830,13 @@ function observationHTML({ first_observed_at: first, observed_at: current }) {
 }
 function comparisonHTML(c, context) {
   if (context.before == null && context.after == null) {
+    const isEvent = Object.hasOwn(context, 'event_title');
+    const title = isEvent ? context.event_title : c.original;
+    const note = isEvent
+      ? '<small>기록된 요약</small><pre>' + esc(c.original || '기록 없음') + '</pre>'
+      : '<small>전후 비교</small><pre>별도 기록 없음</pre>';
     return '<div class="source-compare"><div><small>원제목</small><pre>' +
-      esc(c.original || '기록 없음') +
-      '</pre></div><div><small>전후 비교</small><pre>별도 기록 없음</pre></div></div>';
+      esc(title || '기록 없음') + '</pre></div><div>' + note + '</div></div>';
   }
   const value = v => esc(typeof v === 'object' ? JSON.stringify(v, null, 2) : v);
   return '<div class="source-compare"><div><small>BEFORE · 변경 전</small><pre>' +

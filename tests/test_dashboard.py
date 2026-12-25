@@ -48,6 +48,10 @@ class DashboardDataTests(unittest.TestCase):
             self.assertEqual(original['comparison'][field], context[field])
         source = data['card_context']['src-82284d6c37170a8065617d7d']
         self.assertIsNone(source['webtoon'])
+        self.assertNotIn('event_title', source)
+        for event in self.data['events']:
+            context = data['card_context'][event['event_id']]
+            self.assertEqual(context['event_title'], event.get('title'))
         self.assertTrue(source['temporal_scope']['since'])
         report = json.loads((ROOT / 'data/reports/history/2026-11-16/revision-1.json').read_text())
         item = next(i for i in report['items'] if i['subject_id'] == 'src-82284d6c37170a8065617d7d')

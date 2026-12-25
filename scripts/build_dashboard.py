@@ -365,11 +365,15 @@ def build_research(output, legacy, base):
         def change(field):
             return next((item[field] for item in (fact, delta, comparison) if item.get(field) is not None), None)
 
-        return dict(before=change('before'), after=change('after'),
-                    webtoon=extra.get('webtoon'), status=assessment.get('status'),
-                    assessed_at=assessment.get('assessed_at'), observed_at=fact.get('observed_at'),
-                    first_observed_at=first_observations.get(subject),
-                    temporal_scope=brief(subject)['temporal_scope'])
+        context = dict(before=change('before'), after=change('after'),
+                       webtoon=extra.get('webtoon'), status=assessment.get('status'),
+                       assessed_at=assessment.get('assessed_at'), observed_at=fact.get('observed_at'),
+                       first_observed_at=first_observations.get(subject),
+                       temporal_scope=brief(subject)['temporal_scope'])
+        if subject == event:
+            # Legacy event cards keep their summary in "original", even when no title exists.
+            context['event_title'] = fact.get('title')
+        return context
 
     from scripts.build_daily_dashboard import write_home
     write_home(output, ROOT, legacy, reports, projections.get('features', {}),
