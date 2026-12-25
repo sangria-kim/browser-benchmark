@@ -342,6 +342,14 @@ def build_research(output, legacy, base):
         if read_resource(output / entry['path']) != read_json(source):
             raise ValueError('Dashboard differs from report ' + entry['report_id'])
 
+    # Use the same first selection as make_cards. A later source check cannot date the original observation.
+    first_observations = {}
+    for report in sorted(reports, key=lambda r: (r['date'], r['revision'])):
+        for item in report['items']:
+            if (item['selection_kind'] == 'features' and item['subject_kind'] == 'source_item'
+                    and item['action'] == 'selected'):
+                first_observations.setdefault(key('source_item', item['subject_id']), item.get('observed_at'))
+
     def board_context(card):
         # Only connect the exact preserved subject. Never infer a match from a title or browser.
         event = key('feature_event', card['id'])
@@ -360,6 +368,7 @@ def build_research(output, legacy, base):
         return dict(before=change('before'), after=change('after'),
                     webtoon=extra.get('webtoon'), status=assessment.get('status'),
                     assessed_at=assessment.get('assessed_at'), observed_at=fact.get('observed_at'),
+                    first_observed_at=first_observations.get(subject),
                     temporal_scope=brief(subject)['temporal_scope'])
 
     from scripts.build_daily_dashboard import write_home

@@ -159,4 +159,10 @@ test('research cards and details keep the browser, evidence and historical judgm
  assert.ok(section.includes('href="https://www.firefox.com/release"'));
  assert.match(section,/A &amp; B/);
  assert.match(html,/판단 이력 1건/);
+ assert.match(html,/기록된 요약[^]*System keyboard shortcuts/);
+ assert.doesNotMatch(html,/AFTER · 변경 후|근거 확인 2026-11-19/);
+ context.d.fact.before=0;
+ context.d.fact.after=false;
+ const comparison=vm.runInContext('detailHTML(d)',context);
+ assert.match(comparison,/BEFORE · 변경 전[^]*>0<[^]*AFTER · 변경 후[^]*>false</);
 });

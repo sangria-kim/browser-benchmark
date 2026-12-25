@@ -823,16 +823,27 @@ function decisionHTML(c, context) {
     (scope?.evidence_date ? '<p>근거 날짜 · ' + detailTime(scope.evidence_date) + '</p>' : '') +
     (scope?.reason ? '<p>' + esc(scope.reason) + '</p>' : '');
 }
+function observationHTML({ first_observed_at: first, observed_at: current }) {
+  if (!first) return current ? '<p>근거 확인 · ' + detailTime(current) + '</p>' : '';
+  return '<p>최초 수집 · ' + detailTime(first) + '</p>' +
+    (Date.parse(current) > Date.parse(first) ? '<p>최근 재확인 · ' + detailTime(current) + '</p>' : '');
+}
 function comparisonHTML(c, context) {
+  if (context.before == null && context.after == null) {
+    return '<div class="source-compare"><div><small>원제목</small><pre>' +
+      esc(c.original || '기록 없음') +
+      '</pre></div><div><small>전후 비교</small><pre>별도 기록 없음</pre></div></div>';
+  }
   const value = v => esc(typeof v === 'object' ? JSON.stringify(v, null, 2) : v);
   return '<div class="source-compare"><div><small>BEFORE · 변경 전</small><pre>' +
     value(context.before ?? '별도 변경 전 기록 없음') +
     '</pre></div><div><small>AFTER · 변경 후</small><pre>' +
-    value(context.after ?? (c.original || c.brief || c.title)) + '</pre></div></div>';
+    value(context.after ?? '별도 변경 후 기록 없음') + '</pre></div></div>';
 }
 function showDetails(c, button) {
   if (button) opener = button;
   opened = c;
+  const context = data.card_context?.[c.id] || {};
   const local = localMedia(c);
   const media = evidenceMedia(c);
   const facts = [
@@ -841,7 +852,7 @@ function showDetails(c, button) {
     ['확인 단계', c.stage],
     ...(c.collection_kind ? [['수집 구분', c.collection_kind]] : []),
     ['실기 검증', c.device_test],
-    ['수집일 (KST)', c.day],
+    ...(context.first_observed_at ? [] : [['수집일 (KST)', c.day]]),
     ['발표일', c.announced || '미확인'],
     ['적용일', c.effective || '미확인'],
   ];
@@ -901,7 +912,6 @@ function showDetails(c, button) {
     '</code></p>' +
     '</details>';
   const records = c.records || [c.record];
-  const context = data.card_context?.[c.id] || {};
   $('detail-body').innerHTML =
     '<p class="detail-brand">' +
     mark(c.browser) +
@@ -925,7 +935,7 @@ function showDetails(c, button) {
     '<div class="source-grid"><section><h3>보존된 원천 사실</h3>' +
     comparisonHTML(c, context) +
     (c.delta ? '<p>' + esc(c.delta) + '</p>' : '') +
-    (context.observed_at ? '<p>근거 확인 · ' + detailTime(context.observed_at) + '</p>' : '') +
+    observationHTML(context) +
     '<dl>' +
     facts.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') +
     '</dl>' +

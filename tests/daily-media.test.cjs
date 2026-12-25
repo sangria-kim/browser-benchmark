@@ -320,3 +320,32 @@ test('daily card keeps title beside the browser chip and connects only its own d
   assert.match(other,/2026-11-23 07:00 KST ~ 2026-12-23 07:00 KST/);
   assert.doesNotMatch(other,/notion.so|분석 선정/);
 });
+
+test('source observations stay distinct from later checks and never use the display date as evidence', () => {
+  const card = {id:'src-shortcut', browser:'firefox', day:'2026-11-16', title:'단축키',
+    original:'Shortcut <key>', record:'data/source-items/shortcut.json', stage:'베타', version:'161', platform:['macOS'], media:[], sources:[]};
+  const time = {first_observed_at:'2026-11-16T01:44:11Z', observed_at:'2026-11-19T00:17:33Z'};
+  const context = loadDaily([card], new Map(), {}, {source:{sha:'1'.repeat(40)},card_context:{[card.id]:time}});
+  const nodes = {};
+  context.document.getElementById = id => nodes[id] ||= {open:true,querySelectorAll:()=>[]};
+  context.showDetails(card);
+  const html = nodes['detail-body'].innerHTML;
+  assert.match(html, /최초 수집 · 2026-11-16 10:44 KST/);
+  assert.match(html, /최근 재확인 · 2026-11-19 09:17 KST/);
+  assert.doesNotMatch(context.observationHTML({...time, observed_at:time.first_observed_at}), /재확인/);
+  assert.doesNotMatch(context.observationHTML({observed_at:time.observed_at}), /최초 수집|재확인/);
+  assert.equal(context.observationHTML({}), '');
+});
+
+test('evidence additions never invent a comparison or a source title', () => {
+  const card = {original:'AV2 <Decoder>', title:'근거 보강', brief:'요약', collection_kind:'근거 보강'};
+  const context = loadDaily([]);
+  const html = context.comparisonHTML(card, {});
+  assert.match(html, /원제목[^]*AV2 &lt;Decoder&gt;/);
+  assert.doesNotMatch(html, /변경 후|AFTER/);
+  const missing = context.comparisonHTML({...card, original:null}, {});
+  assert.doesNotMatch(missing, /근거 보강|요약|AFTER/);
+  const partial = context.comparisonHTML(card, {before:false});
+  assert.match(partial, /false[^]*별도 변경 후 기록 없음/);
+  assert.doesNotMatch(partial, /Decoder/);
+});
