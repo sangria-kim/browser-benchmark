@@ -11,6 +11,8 @@ These rules apply to all agents that work in this repository, including Podo and
 - Keep the work branch after a merge. Reuse it for later work.
 - Do not force-push, rewrite shared history, or delete shared branches.
 
+For collection results, follow the [collection handoff and Pages checks](docs/scheduled-storage.md#수집-결과-인계). Keep UI and collection changes in separate PRs. If the work branch is in use, preserve the run and wait. Check the pinned base again before delivery.
+
 ## Before work
 
 1. Read this file from `work/browser-benchmark`.
