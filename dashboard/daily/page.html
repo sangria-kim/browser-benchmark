@@ -27,6 +27,25 @@
   <div class="workspace"><aside id="archive" aria-label="날짜별 보관함"></aside><section id="panel" aria-label="선택한 날짜의 자료"></section></div>
 </main>
 <footer class="shell site-foot"><span>브라우저 벤치마크 · 공개 근거 기준</span><a class="research-link" href="research.html">선정 이력·Chrome 실험·원천 자료 ↗</a></footer>
+<template id="calendar-template">
+  <div class="calendar-nav">
+    <button data-month="-1" aria-label="이전 달">‹</button>
+    <strong id="calendar-month" aria-live="polite"></strong>
+    <button data-month="1" aria-label="다음 달">›</button>
+  </div>
+  <div class="calendar-input">
+    <input id="calendar-date" aria-label="수집일 입력 (YYYY-MM-DD)" placeholder="YYYY-MM-DD" autocomplete="off">
+    <button id="calendar-today">오늘</button>
+  </div>
+  <div class="calendar-week" aria-hidden="true">
+    <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
+  </div>
+  <div id="calendar-days"></div>
+  <div class="calendar-actions">
+    <button id="calendar-cancel">취소</button>
+    <button id="calendar-apply">적용</button>
+  </div>
+</template>
 <dialog id="detail" aria-labelledby="detail-title"><form method="dialog" class="dialog-head"><strong>기능 상세</strong><button autofocus aria-label="상세 닫기">닫기 ×</button></form><div id="detail-body"></div></dialog>
 <noscript>브라우저 설정에서 JavaScript를 켜세요.</noscript>
 <script type="application/json" id="daily-data"><!--DATA--></script>
