@@ -68,7 +68,12 @@ test('board opens on all browsers and preserves explicit and legacy date routes'
   assert.match(view.panel(), /Edge<\/b><small>변경 0건/);
   assert.match(view.panel(), /Brave<\/b><small>대상 아님/);
   assert.match(view.cards(), /탭 &lt;설정&gt;/);
-  assert.match(view.cards(), /목표 159/);
+  assert.doesNotMatch(view.cards(), /목표 159|화면 정리|board-brief|board-tags/);
+  assert.match(view.cards(), /<table [^>]*aria-label="기능 목록">/);
+  assert.deepEqual([...view.cards().matchAll(/<th scope="col"[^>]*>([^<]+)</g)].map(m => m[1]),
+    ['브라우저', '캡처', '제목', '플랫폼', '수집 날짜', '상태(확인 단계)']);
+  assert.deepEqual(view.cards().match(/data-card="[^"]+"/g), ['data-card="one"', 'data-card="two"']);
+  assert.equal(view.node('result-count').textContent, '목록 2건');
   assert.doesNotMatch(view.cards(), /data-card="older"/);
   assert.match(board('#board/updates/'+day).panel(), /data-board-browser="chrome" aria-pressed="true"/);
   view.go('#board/updates/'+day+'/edge');
@@ -86,13 +91,15 @@ test('board search intersects date, browser and same-row filters without changin
     view.input('board-query',term);
     assert.deepEqual(view.cards().match(/data-card="[^"]+"/g), ['data-card="one"']);
   }
+  view.input('board-query','목표 159');
+  assert.equal(view.node('result-count').textContent, '목록 2건');
   view.input('board-query','android');
   view.input('board-release','stable','change');
   view.input('board-version','version:159','change');
   assert.doesNotMatch(view.cards(), /data-card=/);
-  assert.match(view.cards(), /조건에 맞는 기능 카드가 없습니다/);
+  assert.match(view.cards(), /조건에 맞는 기능이 없습니다/);
   view.input('board-version','version:158','change');
-  assert.equal(view.node('result-count').textContent,'카드 2건');
+  assert.equal(view.node('result-count').textContent,'목록 2건');
   view.input('board-query','창 관리');
   view.go('#board/updates/'+day+'/chrome');
   assert.doesNotMatch(view.cards(), /data-card=/);
@@ -104,6 +111,15 @@ test('board search intersects date, browser and same-row filters without changin
   assert.doesNotMatch(view.cards(), /data-card=/);
   view.input('board-query','');
   assert.match(view.cards(), /data-card="older"/);
+});
+
+test('board search includes displayed platforms and preserves target searches', () => {
+  const {context} = board();
+  const card = {...base, targets:{Windows:{version:'159'}}, platform:['미확인']};
+  assert.equal(context.boardMatches(card, '미확인'), true);
+  assert.equal(context.boardMatches(card, '목표 windows'), true);
+  const multiple = {...card, platform:['Windows', 'Android']};
+  assert.equal(context.boardMatches(multiple, 'windows / android'), true);
 });
 
 test('calendar starts Monday and distinguishes incomplete, verified zero and unpublished dates', () => {
@@ -146,7 +162,7 @@ test('day and Today clicks commit immediately and keep the current browser', () 
   assert.match(view.panel(), /2028-02-28/);
   assert.match(view.panel(), /수집 완료 · 기능 변경 1건/);
   assert.match(view.cards(), /data-card="older"/);
-  assert.equal(node('result-count').textContent,'카드 1건');
+  assert.equal(node('result-count').textContent,'목록 1건');
   context.calendarClick(node('board-day'));
   context.calendarClick(node('calendar-today'));
   assert.equal(node('calendar').hidden,true);
@@ -164,7 +180,8 @@ test('Enter commits a typed day and refreshes the receipt, tabs and results', ()
   handlers.hashchange();
   assert.match(view.panel(), /기능 변경 없음/);
   assert.match(view.panel(), /전체<\/b><small>변경 0건/);
-  assert.equal(node('result-count').textContent,'카드 0건');
+  assert.equal(node('result-count').textContent,'목록 0건');
+  assert.match(view.cards(), /이 날짜에 표시할 기능이 없습니다/);
   assert.doesNotMatch(view.cards(), /data-card=/);
 });
 
@@ -212,21 +229,37 @@ test('archived cards can be found without presenting them as verified daily chan
   assert.equal(html.match(/<i><\/i>/g).length,2);
 });
 
-test('duplicate titles fall back to searchable escaped evidence excerpts', () => {
+test('evidence excerpts remain searchable without rendering descriptions', () => {
   const view = board('#board/updates/2028-02-22/all');
   view.input('board-query','발췌');
-  assert.match(view.cards(), /board-brief">원문 &lt;발췌&gt;/);
+  assert.match(view.cards(), /data-card="archived"/);
+  assert.doesNotMatch(view.cards(), /발췌/);
   assert.equal(view.cards().match(/탭 &lt;설정&gt;/g).length,1);
-  assert.equal(view.context.boardBrief({...base,brief:base.title,delta:base.title}), '');
-  assert.equal(view.context.boardBrief({...base,brief:base.title}), '');
 });
 
-test('only an explicit stable release uses the stable color and all stages keep their text', () => {
-  const {context} = board();
-  const render = stage => context.boardCard({...base,id:'stage',stage});
-  assert.match(render('정식판'), /class="stable" title="정식판">정식판</);
-  for (const stage of ['제안', '계획', '소스 관찰', '변경 예고', '소스 실험', '단계 미확인',
-    '베타', '정식·베타', '정식판 내 초기 미리보기', '정식판 / 계획']) {
-    assert.ok(render(stage).includes(`class="pending" title="${stage}">${stage}</b>`), stage);
+test('version and release filters keep their evidence rules while the badge shows the recorded stage', () => {
+  const view = board();
+  const labels = {stable:'정식 채널', public:'모두 공개', beta:'베타 공개', gradual:'점진 공개',
+    preview:'실험·프리뷰', unknown:'미확인'};
+  for (const [key, label] of Object.entries(labels)) {
+    assert.ok(view.panel().includes(`<option value="${key}">${label}</option>`));
   }
+  view.input('board-version','version:158','change');
+  assert.match(view.cards(), /board-badge published">정식판</);
+  view.input('board-version','version:159','change');
+  assert.match(view.cards(), /board-badge published">정식판</);
+  assert.match(view.cards(), /board-badge pending">단계 미확인</);
+  assert.match(view.cards(), /Windows \/ Android<\/td>/);
+  view.input('board-release','stable','change');
+  assert.equal(view.node('result-count').textContent, '목록 0건');
+  view.input('board-version','','change');
+  assert.match(view.cards(), /board-badge published">정식판</);
+  assert.equal(view.node('result-count').textContent, '목록 2건');
+  const badge = stage => view.context.boardBadge({stage});
+  assert.match(badge('원천 문서 · 베타'), /published">원천 문서 · 베타</);
+  assert.match(badge('베타 / 정식판'), /published">베타 \/ 정식판</);
+  assert.match(badge('정식판 / 미리보기'), /pending">정식판 \/ 미리보기</);
+  assert.match(badge('정식판 내 초기 미리보기'), /pending">정식판 내 초기 미리보기</);
+  assert.match(badge('소스 실험'), /pending">소스 실험</);
+  assert.match(badge(), /pending">미확인</);
 });

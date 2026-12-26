@@ -60,10 +60,12 @@ const href = (layout, section, day, rev) =>
 const mark = (browser) =>
   '<span class="browser-name"><i class="dot ' + esc(browser) + '"></i>' + esc(brand(browser)) + '</span>';
 const chip = (value) => '<span class="chip">' + esc(value) + '</span>';
+const platformText = (card) => (card.platform || []).filter((value) => value?.trim()).join(' / ') || '미확인';
+const stageText = (card) => card.stage?.trim() ? card.stage : '미확인';
 function scopeLine(c) {
   const targets = Object.keys(c.targets || {});
   const platforms = targets.length ? ['목표 ' + targets.join(' / ')] : c.platform;
-  return [c.version === '미확인' ? '버전 미확인' : c.version, ...platforms].join(' · ');
+  return [c.version === '미확인' ? '버전 미확인' : c.version, ...(platforms || [])].join(' · ');
 }
 let state,
   query = '',
@@ -480,31 +482,55 @@ function boardTags(c) {
   const version = latest ? (c.latest_is_target ? '목표 ' : '') + latest : c.version;
   const targets = Object.keys(c.targets || {});
   const platforms = targets.length ? ['목표 ' + targets.join(' / ')] : latest ? c.latest_platform : c.platform;
-  return [version === '미확인' ? '버전 미확인' : version, ...platforms].filter(Boolean);
+  return [version === '미확인' ? '버전 미확인' : version, ...(platforms || [])].filter(Boolean);
 }
-function boardBrief(c) {
-  return [c.brief, c.delta].find((text) => text?.trim() && text.trim() !== c.title.trim()) || '';
+function boardCapture(card) {
+  const images = evidenceMedia(card).filter(({ local, media }) => !local && media.type === 'image');
+  const src = images.map(({ media }) => archivedScreenshot(media.archive_path)).find(Boolean) ||
+    images.map(({ media }) => mediaURL(media.url)).find(Boolean);
+  const image = src
+    ? `<img loading="lazy" src="${esc(src)}" alt="${esc(card.title)}" referrerpolicy="no-referrer">` : '';
+  return `<span class="board-capture">${image}${boardIcon(card.browser)}</span>`;
 }
-function boardCard(c) {
+document.addEventListener('error', (e) => {
+  if (e.target.matches?.('.board-capture img')) e.target.remove();
+}, true);
+
+function boardBadge(card) {
+  const label = stageText(card);
+  const stage = label.trim().replace(/^(과거 보강|초기 기준선|원천 문서) · /, '');
+  const tone = stage.split(/ \/ |·/).every(part => ['정식판', '베타', '정식'].includes(part))
+    ? 'published' : 'pending';
+  return `<span class="board-badge ${tone}">${esc(label)}</span>`;
+}
+function boardRow(c) {
   const [color] = boardIcons[c.browser] || boardIcons.all;
-  const tags = boardTags(c).map((tag) => `<span title="${esc(tag)}">${esc(tag)}</span>`).join('');
-  const stage = c.stage || '단계 미확인';
-  return `<button class="board-card" data-card="${esc(c.id)}" aria-haspopup="dialog" style="--brand:${color}">
-    <span class="board-card-head">
-      <strong>${esc(c.title)}</strong>
-      <span class="board-browser">${boardIcon(c.browser)}${esc(boardName(c.browser))}</span>
-    </span>
-    <time datetime="${esc(c.day)}">${esc(c.day.slice(5, 7))}월 ${esc(c.day.slice(8))}일</time>
-    <span class="board-brief">${esc(boardBrief(c))}</span>
-    <span class="board-tags">${tags}</span>
-    <span class="board-state"><span>${esc([c.collection_kind, mediaLabel(c)].filter(Boolean).join(' · '))}</span>
-      <b class="${stage === '정식판' ? 'stable' : 'pending'}" title="${esc(stage)}">${esc(stage)}</b></span>
-  </button>`;
+  return `<tr role="row">
+    <td class="browser-cell" role="cell"><i aria-hidden="true" style="background:${color}"></i>${esc(boardName(c.browser))}</td>
+    <td class="capture-cell" role="cell">${boardCapture(c)}</td>
+    <td class="title-cell" role="cell"><button type="button" data-card="${esc(c.id)}" aria-haspopup="dialog">${esc(c.title)}</button></td>
+    <td class="platform-cell" role="cell"><span class="board-cell-label" aria-hidden="true">플랫폼</span>${esc(platformText(c))}</td>
+    <td class="date-cell" role="cell"><span class="board-cell-label" aria-hidden="true">수집 날짜</span><time datetime="${esc(c.day)}">${esc(c.day)}</time></td>
+    <td class="status-cell" role="cell"><span class="board-cell-label" aria-hidden="true">상태(확인 단계)</span>${boardBadge(c)}</td>
+  </tr>`;
+}
+function boardList(cards) {
+  return `<table class="board-results" role="table" aria-label="기능 목록">
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader" class="browser-cell">브라우저</th>
+      <th scope="col" role="columnheader" class="capture-cell">캡처</th>
+      <th scope="col" role="columnheader">제목</th>
+      <th scope="col" role="columnheader" class="platform-cell">플랫폼</th>
+      <th scope="col" role="columnheader" class="date-cell">수집 날짜</th>
+      <th scope="col" role="columnheader" class="status-cell">상태(확인 단계)</th>
+    </tr></thead>
+    <tbody role="rowgroup">${cards.map(boardRow).join('')}</tbody>
+  </table>`;
 }
 function boardMatches(card, term) {
   return allowedByBoardFilters(card) && (!term ||
     [card.title, card.original, card.brief, card.delta, ...(brands[card.browser] || []), card.browser,
-      ...boardTags(card), scopeLine(card), card.stage, card.collection_kind]
+      ...boardTags(card), scopeLine(card), card.stage, card.collection_kind, platformText(card)]
       .join(' ').toLocaleLowerCase().includes(term));
 }
 function results() {
@@ -514,11 +540,11 @@ function results() {
     const found = rows.filter((card) => boardMatches(card, term));
     const outcome = boardOutcome();
     $('result-count').textContent = rows.length || outcome?.status === 'complete'
-      ? '카드 ' + found.length + '건' : '';
+      ? '목록 ' + found.length + '건' : '';
     $('results').innerHTML = found.length
-      ? '<div class="board-results">' + found.map(boardCard).join('') + '</div>'
+      ? boardList(found)
       : '<p class="empty">' + (term || boardVersion || boardRelease
-        ? '조건에 맞는 기능 카드가 없습니다.' : '이 날짜에 표시할 기능 카드가 없습니다.') + '</p>';
+        ? '조건에 맞는 기능이 없습니다.' : '이 날짜에 표시할 기능이 없습니다.') + '</p>';
     return;
   }
   const rows = byDay.get(state.day) || [];
@@ -852,8 +878,8 @@ function showDetails(c, button) {
   const media = evidenceMedia(c);
   const facts = [
     ['버전', c.version],
-    ['플랫폼', c.platform.join(' / ')],
-    ['확인 단계', c.stage],
+    ['플랫폼', platformText(c)],
+    ['확인 단계', stageText(c)],
     ...(c.collection_kind ? [['수집 구분', c.collection_kind]] : []),
     ['실기 검증', c.device_test],
     ...(context.first_observed_at ? [] : [['수집일 (KST)', c.day]]),
@@ -882,7 +908,7 @@ function showDetails(c, button) {
             ' · ' +
             (owner.media_version || owner.version) +
             ' · ' +
-            owner.platform.join(' / ') +
+            platformText(owner) +
             ' · ' +
             owner.stage
           : '';
@@ -920,7 +946,7 @@ function showDetails(c, button) {
     '<p class="detail-brand">' +
     mark(c.browser) +
     ' ' +
-    chip(c.stage) +
+    chip(stageText(c)) +
     '</p><h2 id="detail-title">' +
     esc(c.title) +
     '</h2><p class="detail-brief">' +
@@ -1113,7 +1139,7 @@ document.addEventListener('click', (e) => {
     $('content').focus();
     return;
   }
-  const el = e.target.closest('a,button');
+  const el = e.target.closest('a,button') || e.target.closest('.board-results tbody tr')?.querySelector('[data-card]');
   if (!el) return;
   if (el.closest('#calendar, #board-day')) return calendarClick(el);
   if (el.dataset.boardBrowser) location.hash = href('board', 'updates', state.day, el.dataset.boardBrowser);
