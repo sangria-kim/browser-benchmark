@@ -23,3 +23,5 @@
 - 2026-12-26 일일 조사 후속: [02 Chrome 복구 및 Safari 미완료](2026-12-26-daily/02-recheck.md)
 
 - 2026-12-26 Safari 범위 수정: [03 플랫폼 범위 검증](2026-12-26-daily/03-platform-scope.md)
+
+- 2026-12-26 Safari 운영 재수집: [04 병합 코드·동일 마감 완료 검증](2026-12-26-daily/04-final.md)
