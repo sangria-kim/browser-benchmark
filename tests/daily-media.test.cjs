@@ -304,13 +304,16 @@ test('daily row preserves column order and connects only its own details', () =>
     temporal_scope:{since:'2026-01-01',cutoff:'2026-11-19',evidence_date:'2026-11-09'},
   }}});
   const row = context.boardRow(card);
-  assert.match(row, /board-capture[^]*board-icon[^]*data-card="event-1" aria-haspopup="dialog">단축키<[/]button>/);
-  assert.match(row, /단축키[^]*<time datetime="2026-12-23">2026-12-23<[/]time>[^]*베타 공개[^]*aria-hidden="true"[^]*Firefox/);
+  assert.deepEqual([...row.matchAll(/<td class="([^"]+)"/g)].map(match => match[1]),
+    ['browser-cell', 'capture-cell', 'title-cell', 'platform-cell', 'date-cell', 'status-cell']);
+  assert.match(row, /aria-hidden="true"[^]*Firefox[^]*board-capture[^]*board-icon[^]*data-card="event-1" aria-haspopup="dialog">단축키<[/]button>/);
+  assert.match(row, /macOS[^]*<time datetime="2026-12-23">2026-12-23<[/]time>[^]*board-badge published">베타</);
   assert.doesNotMatch(row, /<img/);
   const nodes = {};
   context.document.getElementById = id => nodes[id] ||= {open:true,querySelectorAll:()=>[]};
   context.showDetails(card);
   const html = nodes['detail-body'].innerHTML;
+  assert.match(html, /<dt>플랫폼<\/dt><dd>macOS<\/dd><\/div><div><dt>확인 단계<\/dt><dd>베타<\/dd>/);
   assert.match(html,/보존된 원천 사실[^]*기존 &lt;조합&gt;[^]*새 조합/);
   assert.match(html,/실제 예시 · 공식 화면[^]*모찌 &amp; 푸딩 웹툰[^]*완료 &lt;확인&gt;/);
   assert.match(html,/href="https:\/\/www.notion.so\/example"/);
@@ -322,6 +325,20 @@ test('daily row preserves column order and connects only its own details', () =>
   assert.match(other,/기록 미연결/);
   assert.match(other,/2026-11-23 07:00 KST ~ 2026-12-23 07:00 KST/);
   assert.doesNotMatch(other,/notion.so|분석 선정/);
+
+  const qualified = {...card, platform:['Windows <ARM>', 'macOS'], stage:'정식판 · <조건부>'};
+  assert.match(context.boardRow(qualified), /Windows &lt;ARM&gt; \/ macOS[^]*정식판 · &lt;조건부&gt;/);
+  context.showDetails(qualified);
+  assert.match(nodes['detail-body'].innerHTML, /Windows &lt;ARM&gt; \/ macOS[^]*확인 단계<\/dt><dd>정식판 · &lt;조건부&gt;/);
+
+  for (const values of [{}, {platform:[], stage:''}, {platform:[' '], stage:' '}]) {
+    const incomplete = {...card, platform:undefined, stage:undefined, ...values};
+    assert.match(context.boardRow(incomplete), /플랫폼<\/span>미확인[^]*board-badge pending">미확인/);
+    assert.equal(context.boardMatches(incomplete, '단축키'), true);
+    context.showDetails(incomplete);
+    assert.match(nodes['detail-body'].innerHTML,
+      /<dt>플랫폼<\/dt><dd>미확인<\/dd><\/div><div><dt>확인 단계<\/dt><dd>미확인<\/dd>/);
+  }
 });
 
 test('source observations stay distinct from later checks and never use the display date as evidence', () => {

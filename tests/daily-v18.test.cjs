@@ -71,7 +71,7 @@ test('board opens on all browsers and preserves explicit and legacy date routes'
   assert.doesNotMatch(view.cards(), /목표 159|화면 정리|board-brief|board-tags/);
   assert.match(view.cards(), /<table [^>]*aria-label="기능 목록">/);
   assert.deepEqual([...view.cards().matchAll(/<th scope="col"[^>]*>([^<]+)</g)].map(m => m[1]),
-    ['캡처', '제목', '수집 날짜', '상태', '브라우저']);
+    ['브라우저', '캡처', '제목', '플랫폼', '수집 날짜', '상태(확인 단계)']);
   assert.deepEqual(view.cards().match(/data-card="[^"]+"/g), ['data-card="one"', 'data-card="two"']);
   assert.equal(view.node('result-count').textContent, '목록 2건');
   assert.doesNotMatch(view.cards(), /data-card="older"/);
@@ -228,7 +228,7 @@ test('evidence excerpts remain searchable without rendering descriptions', () =>
   assert.equal(view.cards().match(/탭 &lt;설정&gt;/g).length,1);
 });
 
-test('badge uses the same evidence version and release label as the dropdown', () => {
+test('version and release filters keep their evidence rules while the badge shows the recorded stage', () => {
   const view = board();
   const labels = {stable:'정식 채널', public:'모두 공개', beta:'베타 공개', gradual:'점진 공개',
     preview:'실험·프리뷰', unknown:'미확인'};
@@ -236,18 +236,21 @@ test('badge uses the same evidence version and release label as the dropdown', (
     assert.ok(view.panel().includes(`<option value="${key}">${label}</option>`));
   }
   view.input('board-version','version:158','change');
-  assert.match(view.cards(), /board-badge published">정식 채널</);
+  assert.match(view.cards(), /board-badge published">정식판</);
   view.input('board-version','version:159','change');
-  assert.match(view.cards(), /board-badge published">베타 공개</);
+  assert.match(view.cards(), /board-badge published">정식판</);
+  assert.match(view.cards(), /board-badge pending">단계 미확인</);
+  assert.match(view.cards(), /Windows \/ Android<\/td>/);
   view.input('board-release','stable','change');
   assert.equal(view.node('result-count').textContent, '목록 0건');
   view.input('board-version','','change');
-  assert.match(view.cards(), /board-badge published">정식 채널</);
+  assert.match(view.cards(), /board-badge published">정식판</);
   assert.equal(view.node('result-count').textContent, '목록 2건');
-  view.input('board-release','','change');
-  const badge = row => view.context.boardBadge({filter_evidence:[row]});
-  assert.match(badge({channel:'stable',rollout_status:'gradual'}), /published">점진 공개</);
-  assert.match(badge({channel:'stable',rollout_status:'fully rolled out'}), /published">모두 공개</);
-  assert.match(badge({channel:'developer'}), /pending">실험·프리뷰</);
-  assert.match(badge({}), /pending">미확인</);
+  const badge = stage => view.context.boardBadge({stage});
+  assert.match(badge('원천 문서 · 베타'), /published">원천 문서 · 베타</);
+  assert.match(badge('베타 / 정식판'), /published">베타 \/ 정식판</);
+  assert.match(badge('정식판 / 미리보기'), /pending">정식판 \/ 미리보기</);
+  assert.match(badge('정식판 내 초기 미리보기'), /pending">정식판 내 초기 미리보기</);
+  assert.match(badge('소스 실험'), /pending">소스 실험</);
+  assert.match(badge(), /pending">미확인</);
 });
