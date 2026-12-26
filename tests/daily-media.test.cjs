@@ -65,7 +65,8 @@ test('board uses browser receipts and retains verified zero days without assigni
       })();
     `, context);
   }
-  assert.match(render(day,'edge'), /조사 미완료.*탭 꾸미기.*근거 보강/);
+  assert.match(render(day,'edge'), /조사 미완료.*탭 꾸미기/);
+  assert.doesNotMatch(render(day,'edge'), /근거 보강/);
   assert.match(render(day,'firefox'), /수집 완료 · 기능 변경 없음/);
   assert.match(render(zero,'edge'), /수집 완료 · 기능 변경 없음 · 근거 보강 1건/);
   assert.match(render(zero,'brave'), /일일 수집 대상 아님/);
@@ -201,7 +202,7 @@ test('a gradual beta card renders once and requires a version from the same matc
         (nodes.results.innerHTML.match(/data-card="edge-password"/g) || []).length];
     });
   })())`, context);
-  assert.deepEqual(JSON.parse(results), [['카드 1건', 1], ['카드 1건', 1], ['카드 0건', 0], ['카드 0건', 0]]);
+  assert.deepEqual(JSON.parse(results), [['목록 1건', 1], ['목록 1건', 1], ['목록 0건', 0], ['목록 0건', 0]]);
 });
 
 test('board browser hashes do not replace newsletter revision hashes', () => {
@@ -290,7 +291,7 @@ test('manual official media export binds the real image bytes to the exact card 
   await assert.rejects(context.officialSubmission(card,fields,{size:3,arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer}));
 });
 
-test('daily card keeps title beside the browser chip and connects only its own details', () => {
+test('daily row preserves column order and connects only its own details', () => {
   const day = '2026-12-23';
   const card = {id:'event-1', browser:'firefox', day, title:'단축키', original:'Source shortcut',
     stage:'베타', version:'161', platform:['macOS'], media:[], record:'data/events/event-1.json',
@@ -302,8 +303,10 @@ test('daily card keeps title beside the browser chip and connects only its own d
     webtoon:{status:'done',url:'https://www.notion.so/example',note:'완료 <확인>'},
     temporal_scope:{since:'2026-01-01',cutoff:'2026-11-19',evidence_date:'2026-11-09'},
   }}});
-  const tile = context.boardCard(card);
-  assert.match(tile, /board-card-head[^]*?<strong>단축키<\/strong>\s*<span class="board-browser">[^]*?Firefox<\/span>\s*<\/span>\s*<time/);
+  const row = context.boardRow(card);
+  assert.match(row, /board-capture[^]*board-icon[^]*data-card="event-1" aria-haspopup="dialog">단축키<[/]button>/);
+  assert.match(row, /단축키[^]*<time datetime="2026-12-23">2026-12-23<[/]time>[^]*베타 공개[^]*aria-hidden="true"[^]*Firefox/);
+  assert.doesNotMatch(row, /<img/);
   const nodes = {};
   context.document.getElementById = id => nodes[id] ||= {open:true,querySelectorAll:()=>[]};
   context.showDetails(card);
@@ -359,4 +362,24 @@ test('archived event summaries are never used as original titles', () => {
   const titled = context.comparisonHTML(card, {event_title:'Recorded <title>'});
   assert.match(titled, /원제목<\/small><pre>Recorded &lt;title&gt;<\/pre>/);
   assert.doesNotMatch(titled, /편집한 제목/);
+});
+
+test('board captures use only official images and prefer the verified archive', () => {
+  const url = 'https://example.org/screen.png';
+  const image = {type:'image', url};
+  const card = {id:'daily', title:'탭 <보기>', browser:'edge', media:[{type:'video',url}]};
+  const stored = new Map([['browser-benchmark:daily:media:daily',JSON.stringify(image)]]);
+  const context = loadDaily([card], stored);
+  assert.doesNotMatch(context.boardCapture(card), /<img/);
+  card.related_sources = [{id:'source', media:[image]}];
+  assert.ok(context.boardCapture(card).includes(`<img loading="lazy" src="${url}" alt="탭 &lt;보기&gt;"`));
+  const archive = 'official-screenshots/edge/' + 'a'.repeat(64) + '.png';
+  card.media.push({...image, archive_path:archive});
+  const capture = context.boardCapture(card);
+  assert.ok(capture.includes(`src="${archive}"`));
+  assert.doesNotMatch(capture, /example.org/);
+  card.related_sources = [];
+  card.media = [{type:'image', url:'http://example.org', archive_path:'../bad.png'}];
+  assert.doesNotMatch(context.boardCapture(card), /<img/);
+  assert.match(context.boardCapture(card), /class="board-icon"/);
 });
