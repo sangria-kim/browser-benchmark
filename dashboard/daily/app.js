@@ -482,24 +482,48 @@ function boardTags(c) {
   const platforms = targets.length ? ['목표 ' + targets.join(' / ')] : latest ? c.latest_platform : c.platform;
   return [version === '미확인' ? '버전 미확인' : version, ...platforms].filter(Boolean);
 }
-function boardBrief(c) {
-  return [c.brief, c.delta].find((text) => text?.trim() && text.trim() !== c.title.trim()) || '';
+function boardCapture(card) {
+  const images = evidenceMedia(card).filter(({ local, media }) => !local && media.type === 'image');
+  const src = images.map(({ media }) => archivedScreenshot(media.archive_path)).find(Boolean) ||
+    images.map(({ media }) => mediaURL(media.url)).find(Boolean);
+  const image = src
+    ? `<img loading="lazy" src="${esc(src)}" alt="${esc(card.title)}" referrerpolicy="no-referrer">` : '';
+  return `<span class="board-capture">${image}${boardIcon(card.browser)}</span>`;
 }
-function boardCard(c) {
+document.addEventListener('error', (e) => {
+  if (e.target.matches?.('.board-capture img')) e.target.remove();
+}, true);
+
+function boardBadge(card) {
+  // A single feature can have several releases. Prefer the selected scope over the channel.
+  const releases = filterRows(card).filter((row) => !boardVersion || row.version === boardVersion)
+    .flatMap((row) => row.release);
+  const key = boardRelease || ['gradual', 'preview', 'beta', 'public', 'stable'].find((k) => releases.includes(k))
+    || 'unknown';
+  const tone = ['public', 'stable', 'gradual', 'beta'].includes(key) ? 'published' : 'pending';
+  return `<span class="board-badge ${tone}">${releaseLabels[key]}</span>`;
+}
+function boardRow(c) {
   const [color] = boardIcons[c.browser] || boardIcons.all;
-  const tags = boardTags(c).map((tag) => `<span title="${esc(tag)}">${esc(tag)}</span>`).join('');
-  const stage = c.stage || '단계 미확인';
-  return `<button class="board-card" data-card="${esc(c.id)}" aria-haspopup="dialog" style="--brand:${color}">
-    <span class="board-card-head">
-      <strong>${esc(c.title)}</strong>
-      <span class="board-browser">${boardIcon(c.browser)}${esc(boardName(c.browser))}</span>
-    </span>
-    <time datetime="${esc(c.day)}">${esc(c.day.slice(5, 7))}월 ${esc(c.day.slice(8))}일</time>
-    <span class="board-brief">${esc(boardBrief(c))}</span>
-    <span class="board-tags">${tags}</span>
-    <span class="board-state"><span>${esc([c.collection_kind, mediaLabel(c)].filter(Boolean).join(' · '))}</span>
-      <b class="${stage === '정식판' ? 'stable' : 'pending'}" title="${esc(stage)}">${esc(stage)}</b></span>
-  </button>`;
+  return `<tr>
+    <td class="capture-cell">${boardCapture(c)}</td>
+    <td><button type="button" data-card="${esc(c.id)}" aria-haspopup="dialog">${esc(c.title)}</button></td>
+    <td class="date-cell"><time datetime="${esc(c.day)}">${esc(c.day)}</time></td>
+    <td class="status-cell">${boardBadge(c)}</td>
+    <td class="browser-cell"><i aria-hidden="true" style="background:${color}"></i>${esc(boardName(c.browser))}</td>
+  </tr>`;
+}
+function boardList(cards) {
+  return `<table class="board-results" aria-label="기능 목록">
+    <thead><tr>
+      <th scope="col" class="capture-cell">캡처</th>
+      <th scope="col">제목</th>
+      <th scope="col" class="date-cell">수집 날짜</th>
+      <th scope="col" class="status-cell">상태</th>
+      <th scope="col" class="browser-cell">브라우저</th>
+    </tr></thead>
+    <tbody>${cards.map(boardRow).join('')}</tbody>
+  </table>`;
 }
 function boardMatches(card, term) {
   return allowedByBoardFilters(card) && (!term ||
@@ -514,11 +538,11 @@ function results() {
     const found = rows.filter((card) => boardMatches(card, term));
     const outcome = boardOutcome();
     $('result-count').textContent = rows.length || outcome?.status === 'complete'
-      ? '카드 ' + found.length + '건' : '';
+      ? '목록 ' + found.length + '건' : '';
     $('results').innerHTML = found.length
-      ? '<div class="board-results">' + found.map(boardCard).join('') + '</div>'
+      ? boardList(found)
       : '<p class="empty">' + (term || boardVersion || boardRelease
-        ? '조건에 맞는 기능 카드가 없습니다.' : '이 날짜에 표시할 기능 카드가 없습니다.') + '</p>';
+        ? '조건에 맞는 기능이 없습니다.' : '이 날짜에 표시할 기능이 없습니다.') + '</p>';
     return;
   }
   const rows = byDay.get(state.day) || [];
@@ -1113,7 +1137,7 @@ document.addEventListener('click', (e) => {
     $('content').focus();
     return;
   }
-  const el = e.target.closest('a,button');
+  const el = e.target.closest('a,button') || e.target.closest('.board-results tbody tr')?.querySelector('[data-card]');
   if (!el) return;
   if (el.closest('#calendar, #board-day')) return calendarClick(el);
   if (el.dataset.boardBrowser) location.hash = href('board', 'updates', state.day, el.dataset.boardBrowser);
