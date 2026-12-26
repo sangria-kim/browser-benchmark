@@ -530,7 +530,7 @@ function boardList(cards) {
 function boardMatches(card, term) {
   return allowedByBoardFilters(card) && (!term ||
     [card.title, card.original, card.brief, card.delta, ...(brands[card.browser] || []), card.browser,
-      ...boardTags(card), scopeLine(card), card.stage, card.collection_kind]
+      ...boardTags(card), scopeLine(card), card.stage, card.collection_kind, platformText(card)]
       .join(' ').toLocaleLowerCase().includes(term));
 }
 function results() {

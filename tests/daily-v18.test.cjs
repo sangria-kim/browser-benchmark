@@ -113,6 +113,15 @@ test('board search intersects date, browser and same-row filters without changin
   assert.match(view.cards(), /data-card="older"/);
 });
 
+test('board search includes displayed platforms and preserves target searches', () => {
+  const {context} = board();
+  const card = {...base, targets:{Windows:{version:'159'}}, platform:['미확인']};
+  assert.equal(context.boardMatches(card, '미확인'), true);
+  assert.equal(context.boardMatches(card, '목표 windows'), true);
+  const multiple = {...card, platform:['Windows', 'Android']};
+  assert.equal(context.boardMatches(multiple, 'windows / android'), true);
+});
+
 test('calendar starts Monday and distinguishes incomplete, verified zero and unpublished dates', () => {
   const {context} = board();
   const html = context.calendarCells('2028-02-01',day,older);
