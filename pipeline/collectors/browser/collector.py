@@ -33,24 +33,63 @@ EDGE_RELEASE_VERSION = re.compile(r'^Version\s+(\d+(?:\.\d+){3})(?=[:\s]|$)', re
 VIVALDI_SNAPSHOT = re.compile(
     r'(?:^|[–—-]\s*)(?:Vivaldi\s+)?(Desktop|iOS)(?:\s+Browser)?\s+snapshot\s+'
     r'(\d+\.\d+(?:/\d+)*)(?=\s*(?:\||$))', re.I)
-TVOS_RELEASE = re.compile(r'tvOS \d+(?:\.\d+)+', re.I)
-APPLE_TV_MODEL = r'Apple TV (?:HD|4K(?: \d+(?:st|nd|rd|th) generation)?)'
+TVOS_RELEASE = re.compile(r'tvOS \d+(?:\.\d+)*', re.I)
+APPLE_TV_MODEL = r'Apple TV (?:HD|4K(?: \d+(?:st|nd|rd|th) generation)?)(?: \(all models\))?'
 APPLE_TV_ONLY = re.compile(
     rf'{APPLE_TV_MODEL}(?:(?:, (?:and )?| and ){APPLE_TV_MODEL})*(?: and later)?', re.I)
+APPLE_WATCH_MODEL = (r'Apple Watch (?:Series \d+|Ultra(?: \d+)?|'
+                     r'SE(?: \(\d+(?:st|nd|rd|th) generation'
+                     r'(?: and \d+(?:st|nd|rd|th) generation)?\))?)')
+APPLE_WATCH_ONLY = re.compile(
+    rf'{APPLE_WATCH_MODEL}(?:(?:, (?:and )?| and ){APPLE_WATCH_MODEL})*(?: and later)?', re.I)
+APPLE_HOMEPOD_MODEL = r'Apple HomePod(?: mini)?(?: \(all models\))?'
+APPLE_HOMEPOD_ONLY = re.compile(
+    rf'{APPLE_HOMEPOD_MODEL}(?:(?:, (?:and )?| and ){APPLE_HOMEPOD_MODEL})*', re.I)
+APPLE_AUDIO_FIRMWARE = r'(?:AirPods|Beats) Firmware Update [A-Z0-9]+'
+APPLE_AUDIO_MODEL = (r'(?:AirPods(?: Pro| Max)?(?: \(all models\)|'
+                     r' \(\d+(?:st|nd|rd|th) generation(?: and later)?\))?'
+                     r'|Powerbeats(?: Pro)?|Beats (?:Fit Pro|Studio Buds(?: \+)?))')
+APPLE_AUDIO_RELEASE = re.compile(
+    rf'{APPLE_AUDIO_FIRMWARE}(?:(?:, (?:and )?| and ){APPLE_AUDIO_FIRMWARE})*', re.I)
+APPLE_AUDIO_ONLY = re.compile(
+    rf'{APPLE_AUDIO_MODEL}(?:(?:, (?:and )?| and ){APPLE_AUDIO_MODEL})*', re.I)
+# Pair each explicit non-target release name with its own exclusive device column.
+APPLE_SECURITY_OUT_OF_SCOPE = (
+    ('tvOS', TVOS_RELEASE, APPLE_TV_ONLY),
+    ('watchOS', re.compile(r'watchOS \d+(?:\.\d+)*', re.I), APPLE_WATCH_ONLY),
+    ('visionOS', re.compile(r'visionOS \d+(?:\.\d+)*', re.I),
+     re.compile(r'Apple Vision Pro(?: \(all models\))?', re.I)),
+    ('HomePod', re.compile(r'HomePod Software(?: Version)? \d+(?:\.\d+)*', re.I),
+     APPLE_HOMEPOD_ONLY),
+    ('HomeView', re.compile(r'HomeView Software(?: Version)? \d+(?:\.\d+)*', re.I),
+     re.compile(r'Apple HomeView(?: \(all models\))?', re.I)),
+    ('Audio firmware', APPLE_AUDIO_RELEASE, APPLE_AUDIO_ONLY),
+)
+
+
+def apple_security_out_of_scope_row(link):
+    """Return verified row evidence for an explicitly non-target platform."""
+    row = next((node for node in link.ancestors() if node.tag == 'tr'), None)
+    if not row:
+        return None
+    cells = [cell for cell in row.children if isinstance(cell, Node) and cell.tag == 'td']
+    if (len(cells) != 3 or cells[0] not in link.ancestors()
+            or link.text() != cells[0].text()):
+        return None
+    release, devices = cells[0].text(), cells[1].text()
+    date = date_value(cells[2].text())
+    if date is None:
+        return None
+    for platform, release_pattern, devices_pattern in APPLE_SECURITY_OUT_OF_SCOPE:
+        if release_pattern.fullmatch(release) and devices_pattern.fullmatch(devices):
+            return dict(platform=platform, release=release, devices=devices, date=date)
+    return None
 
 
 def apple_tv_only_index_row(link):
-    """Use both columns of an explicit tvOS-only Apple security index row."""
-    row = next((node for node in link.ancestors() if node.tag == 'tr'), None)
-    if not row:
-        return False
-    cells = [cell for cell in row.children if isinstance(cell, Node) and cell.tag == 'td']
-    return (len(cells) == 3 and cells[0] in link.ancestors()
-            and link.text() == cells[0].text()
-            and TVOS_RELEASE.fullmatch(cells[0].text()) is not None
-            and APPLE_TV_ONLY.fullmatch(cells[1].text()) is not None
-            and date_value(cells[2].text()) is not None)
-
+    """Retain the original predicate for callers and regression fixtures."""
+    evidence = apple_security_out_of_scope_row(link)
+    return evidence is not None and evidence['platform'] == 'tvOS'
 
 def edge_release_metadata(headings):
     for heading in reversed(headings):
@@ -970,10 +1009,15 @@ class BrowserCollector:
                     self.problem(url, 'No registered document links in index')
                     enumeration_valid = False
                 for doc, node in found:
-                    # Keep mixed and ambiguous rows in scope. Skip a TV-only row
-                    # before fetching its detail; the index still counts as found.
-                    if source['source_id'] == 'safari-security' and apple_tv_only_index_row(node):
-                        continue
+                    # Exclude only an explicit non-target index row. Do not
+                    # exclude the URL globally: another in-scope row may link it.
+                    if source['source_id'] == 'safari-security':
+                        excluded = apple_security_out_of_scope_row(node)
+                        if excluded:
+                            self.state.setdefault('scope_excluded_rows', []).append(dict(
+                                excluded, url=doc, index_url=response.url,
+                                index_sha256=digest(response.body)))
+                            continue
                     date = weekly_dates[doc][0] if rolling else self.index_date(node, doc)
                     article = next((a for a in node.ancestors() if a.tag == 'article'), None)
                     metadata = chrome_post_header(node) if source['source_id'] == 'chrome-releases' else article

@@ -49,7 +49,7 @@ Edge PC·모바일 Stable·Beta 공개 릴리스 노트에서 기능을 찾습�
 
 ## 저장 범위
 
-Safari 보안 조사는 Apple 보안 목록의 제품과 적용 기기를 함께 확인합니다. 출시명에 tvOS 버전이 있고 적용 기기가 Apple TV로만 명시된 행은 상세 문서를 요청하지 않습니다. iOS·iPadOS·macOS·Safari가 포함된 행과 대상이 불명확한 행은 그대로 확인합니다.
+Safari 보안 조사의 대상 플랫폼은 macOS·iOS·iPadOS입니다. Apple 보안 목록의 출시명, 적용 기기, 출시 날짜를 함께 확인합니다. tvOS(Apple TV), watchOS(Apple Watch), visionOS(Apple Vision Pro), HomePod Software(Apple HomePod), HomeView Software(Apple HomeView), 명시적인 AirPods·Beats 전용 펌웨어처럼 출시명과 기기가 모두 대상 밖의 한 플랫폼을 명확히 나타내는 행은 상세 문서를 요청하지 않습니다. 제외 행의 URL, 출시명, 적용 기기, 날짜와 목록 응답 해시는 비공개 조사 기록에 남깁니다. macOS·iOS·iPadOS·Safari를 포함한 행, 혼합 대상, 불명확한 행은 누락 방지를 위해 확인합니다. 동일 URL이 대상 행에도 있으면 해당 상세 문서를 확인합니다. 대상 문서의 접근 오류는 미완료로 유지합니다. 기존 자료는 삭제하지 않습니다.
 
 전체 후보, 원문 캐시와 분류 작업 파일은 저장소 밖에서 다룹니다. 판정한 기능, 이를 뒷받침하는 출처 항목, 조사 상태 기록과 완료표를 공개합니다. 이전 수집 자료의 ID와 경로는 이력 조회를 위해 유지합니다.
 

@@ -108,6 +108,84 @@ class CollectorsTest(unittest.TestCase):
         self.assertEqual([], records)
         self.assertEqual([s['url']], self.transport.calls)
 
+    def test_safari_security_excludes_only_explicit_non_target_platform_rows(self):
+        s = source('safari-security')
+        entries = [
+            ('vision', 'visionOS 27.3.1', 'Apple Vision Pro (all models)', True),
+            ('watch', 'watchOS 26.6.2', 'Apple Watch Series 6, Apple Watch SE (1st generation and 2nd generation), Apple Watch Series 8, and Apple Watch Ultra', True),
+            ('watch_major', 'watchOS 27', 'Apple Watch Series 9 and later', True),
+            ('homepod', 'HomePod Software Version 27.3.1', 'Apple HomePod (all models) and Apple HomePod mini (all models)', True),
+            ('homeview', 'HomeView Software Version 27.3.1', 'Apple HomeView', True),
+            ('tv', 'tvOS 27.3.1', 'Apple TV 4K 2nd generation and later', True),
+            ('tv_all', 'tvOS 27', 'Apple TV HD and Apple TV 4K (all models)', True),
+            ('beats', 'Beats Firmware Update 1B211', 'Beats Studio Buds', True),
+            ('airpods', 'AirPods Firmware Update 6A326, AirPods Firmware Update 6F8, and Beats Firmware Update 6F8', 'AirPods (2nd generation and later), AirPods Pro (all models), AirPods Max, Powerbeats Pro, and Beats Fit Pro', True),
+            ('audio_mixed', 'AirPods Firmware Update 6A326', 'AirPods Pro (all models) and iPhone', False),
+            ('ios', 'iOS 27.3.1 and iPadOS 27.3.1', 'iPhone and iPad', False),
+            ('ipad', 'iPadOS 26.7.5', 'iPad Pro', False),
+            ('mac', 'macOS Golden Gate 27.3.1', 'macOS Golden Gate', False),
+            ('safari', 'Safari 27.3.1', 'macOS Sequoia and macOS Tahoe', False),
+            ('xcode', 'Xcode 27.3', 'macOS Tahoe 26.6 and later', False),
+            ('mixed_title', 'visionOS 27.3.1 and iOS 27.3.1', 'Apple Vision Pro and iPhone', False),
+            ('mixed_device', 'visionOS 27.3.1', 'Apple Vision Pro (all models) and iPad', False),
+            ('unknown', 'visionOS 27.3.1', 'All supported devices', False),
+            ('watch_mixed', 'watchOS 27.3.1', 'Apple Watch Series 9 and iPhone', False),
+            ('malformed_date', 'visionOS 27.3.1', 'Apple Vision Pro (all models)', False),
+            ('malformed_cells', 'visionOS 27.3.1', 'Apple Vision Pro (all models)', False),
+            ('shared', 'visionOS 27.3.1', 'Apple Vision Pro (all models)', True),
+            ('shared', 'iOS 27.3.1', 'iPhone', False),
+        ]
+        urls = {key: f'https://support.apple.com/en-us/{150300+n}'
+                for n, (key, _, _, _) in enumerate(entries)}
+        rows, expected, excluded = [], [], []
+        mapping = {}
+        for key, title, devices, skip in entries:
+            url = urls[key]
+            date = 'not a valid date' if key == 'malformed_date' else '13 Nov 2026'
+            extra = '<td>extra</td>' if key == 'malformed_cells' else ''
+            rows.append(f'<tr><td><a href="{url}">{title}</a></td><td>{devices}</td>'
+                        f'<td>{date}</td>{extra}</tr>')
+            if skip:
+                excluded.append(url)
+            else:
+                expected.append(url)
+                mapping[url] = self.release(url, '<main id="article-body"><h2>WebKit</h2>'
+                                                  '<p>Improved WebKit validation.</p></main>')
+        index = response(s['url'], '<table>' + ''.join(rows) + '</table>')
+        mapping[s['url']] = index
+        state, _ = self.collect(s, mapping)
+        self.assertEqual('complete', state['status'])
+        self.assertEqual([s['url']] + expected, self.transport.calls)
+        self.assertEqual(excluded, [entry['url'] for entry in state['scope_excluded_rows']])
+        self.assertTrue(all(row['index_sha256'] == digest(index.body)
+                            and row['index_url'] == s['url']
+                            and row['date'] == '2026-11-13'
+                            for row in state['scope_excluded_rows']))
+        self.assertIn(urls['shared'], self.transport.calls)
+
+    def test_safari_security_in_scope_404_still_incomplete(self):
+        s = source('safari-security')
+        vision = 'https://support.apple.com/en-us/150292'
+        safari = 'https://support.apple.com/en-us/150293'
+        mac = 'https://support.apple.com/en-us/150294'
+        index = ('<table>'
+                 f'<tr><td><a href="{vision}">visionOS 27.3.1</a></td>'
+                 '<td>Apple Vision Pro (all models)</td><td>13 Nov 2026</td></tr>'
+                 f'<tr><td><a href="{safari}">Safari 27.3.1</a></td>'
+                 '<td>macOS Sequoia</td><td>13 Nov 2026</td></tr>'
+                 f'<tr><td><a href="{mac}">macOS 27.3.1</a></td>'
+                 '<td>Mac</td><td>13 Nov 2026</td></tr></table>')
+        state, _ = self.collect(s, {
+            s['url']: response(s['url'], index),
+            safari: HTTPError(safari, 404, 'Not Found', {}, None),
+            mac: self.release(mac, '<main id="article-body"><h2>WebKit</h2>'
+                                   '<p>Improved WebKit validation.</p></main>'),
+        })
+        self.assertEqual('partial', state['status'])
+        self.assertNotIn(vision, self.transport.calls)
+        self.assertIn(safari, self.transport.calls)
+        self.assertEqual([safari], [error['url'] for error in state['errors']])
+
     def test_all_types_pagination_language_duplicates_and_idempotence(self):
         s = source('vivaldi-desktop')
         en, ko = 'https://vivaldi.com/blog/release-en/', 'https://vivaldi.com/blog/release-ko/'
