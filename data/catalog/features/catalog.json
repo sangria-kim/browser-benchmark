@@ -83501,6 +83501,53 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-b547d0cf8dc7bdbd231e562a",
+    "browser": "opera",
+    "canonical_key": "easy-files-design-restoration",
+    "title": "Easy Files 기존 디자인 복원",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b7c09452854ad89132345847"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-b7c09452854ad89132345847": [
+        "sr-ffcaec51299bdd03b5c9939f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-ffcaec51299bdd03b5c9939f": "We brought back the old design of Easy Files, and it’s available now."
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "dev",
+        "source_item_id": "src-b7c09452854ad89132345847",
+        "revision_id": "sr-ffcaec51299bdd03b5c9939f"
+      },
+      "version": {
+        "value": "144.0.6123.0",
+        "source_item_id": "src-b7c09452854ad89132345847",
+        "revision_id": "sr-ffcaec51299bdd03b5c9939f"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:20:46+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-b54985b61284b4093b473bc5",
     "browser": "chrome",
     "canonical_key": "chromestatus:5673998232977408",
@@ -103574,6 +103621,58 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-e11ee3ba4dc5bf4f0e02a254",
+    "browser": "opera",
+    "canonical_key": "single-tab-islands",
+    "title": "단일 탭 아일랜드 기능 Developer 채널 활성화",
+    "aliases": [],
+    "source_item_ids": [
+      "src-736829f3e54a8cbfe546cf08",
+      "src-d6b12a4d630b379903ed42c0"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-736829f3e54a8cbfe546cf08": [
+        "sr-d2faedfb2e48d7093ffd785d"
+      ],
+      "src-d6b12a4d630b379903ed42c0": [
+        "sr-9f99c963cd0bed4d06865621"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-d2faedfb2e48d7093ffd785d": "The #single-tab-islands feature is now enabled on the Developer channel.",
+      "sr-9f99c963cd0bed4d06865621": "RNA-5288 [single-tab-islands] Enable on Developer channel (Dev)"
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "dev",
+        "source_item_id": "src-736829f3e54a8cbfe546cf08",
+        "revision_id": "sr-d2faedfb2e48d7093ffd785d"
+      },
+      "version": {
+        "value": "144.0.6123.0",
+        "source_item_id": "src-736829f3e54a8cbfe546cf08",
+        "revision_id": "sr-d2faedfb2e48d7093ffd785d"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "publication",
+      "evidence_date": "2026-12-23",
+      "precision": "day",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {

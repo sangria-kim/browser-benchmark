@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-12-27T01:00:00+00:00",
+    "expected": {
+      "brave": [
+        "brave-android-changelog",
+        "brave-blog",
+        "brave-releases"
+      ],
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "opera": [
+        "opera-desktop",
+        "opera-mobile",
+        "opera-news"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "vivaldi": [
+        "vivaldi-android",
+        "vivaldi-desktop",
+        "vivaldi-ios"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "weekly_reconcile",
+    "origin": "daily",
+    "registry": "ec8fd38dad6e468ec727d7254b46eea62534a36acbb676ba6d23645aabb9a29c",
+    "start": "2026-12-20T10:00:00+09:00"
+  },
+  "browsers": {
+    "brave": {
+      "status": "complete",
+      "classification": "7889fe5f5d255742a741e57e305475dd1a5dbfd8f7ebaed44634376e619a5213",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "chrome": {
+      "status": "complete",
+      "classification": "09e69e00413b9f2141b10c5804dde8278123e9fa1e6f1d837a88bbb5a66b0baf",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "edge": {
+      "status": "complete",
+      "classification": "3c9c37dcf716ad000aa479e987f64e5611f7cc0978c05d614364c4f6aa25c05d",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "firefox": {
+      "status": "complete",
+      "classification": "e233cd37ecaafa40a0b0c715db543482ff9ff7ce6372b1093da4c777c160f500",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "opera": {
+      "status": "complete",
+      "classification": "64829d8634606836f8ac76db4de73c2b316038a0cdf575dd6c041b32b7246e2e",
+      "effects": [
+        {
+          "feature_id": "feature-b547d0cf8dc7bdbd231e562a",
+          "source_id": "opera-desktop",
+          "item": "src-b7c09452854ad89132345847",
+          "revision": "sr-ffcaec51299bdd03b5c9939f",
+          "snapshot": "d4d45fd15573fcdaee5aae4094206a3ab38851508580aef7db651ab3e6460b55",
+          "quote": "d8b84e51f0e98448213c72aad6a131c5aa540a0e082e43487bfda9ec76ef4b4b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e11ee3ba4dc5bf4f0e02a254",
+          "source_id": "opera-desktop",
+          "item": "src-736829f3e54a8cbfe546cf08",
+          "revision": "sr-d2faedfb2e48d7093ffd785d",
+          "snapshot": "a5eee85981ccf6749508557a1e58f66cd8fe4c60e1de23da48a1cc2d7bc5e61f",
+          "quote": "1db04fa756fcdea0f4be1a4f4a07218d2fca76dfff130d43d3d6fd91a40c6093",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e11ee3ba4dc5bf4f0e02a254",
+          "source_id": "opera-desktop",
+          "item": "src-d6b12a4d630b379903ed42c0",
+          "revision": "sr-9f99c963cd0bed4d06865621",
+          "snapshot": "94f2d47b8316bbd43b03f17c5f9f73df35aac8ac6f4fa0c8b9ac397c733c014a",
+          "quote": "eda9da6427025bd15326b19262d478d2fe817a0c74a82ace37c3106460e33270",
+          "changed": false
+        }
+      ],
+      "change_count": 2,
+      "collected_feature_count": 2
+    },
+    "safari": {
+      "status": "complete",
+      "classification": "5cf480f68ad4f04d88e3760116281f1f781f770f2b73afde89f07c9df6a6b05e",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "vivaldi": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "whale": {
+      "status": "complete",
+      "classification": "861d3c94bebd08faf2de0c28619ee3f5d8b9d3a960c3939b5b00a95fc4c10f4d",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    }
+  },
+  "checksum": "02208a13613c393005bbb4204aa097a31cb6b7182338a2b5fcb9ff4e52049eef"
+}
