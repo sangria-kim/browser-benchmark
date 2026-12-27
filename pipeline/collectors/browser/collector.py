@@ -18,6 +18,7 @@ from urllib.error import HTTPError
 
 from schemas.validate import validate_record, validate_transition, validate_dataset
 from .html import Node, Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys, rolling_archive_cards, rolling_archive_next
+from .vivaldi_mobile import VIVALDI_MOBILE_ARCHIVES, VIVALDI_MOBILE_CATEGORY_URLS, mobile_archive_cards, mobile_article_pattern
 from .body_store import read_body, shared_run, store_body
 from .firefox_ios import collect_firefox_ios
 from .safari_preview import collect_safari_preview, safari_request
@@ -31,7 +32,7 @@ GITHUB_REST_CAP = 1000
 DOCUMENT_VERSION = re.compile(r'(?:version|firefox|chrome|safari|opera|vivaldi|brave)[ -]+(\d+(?:[.][\w]+)+)', re.I)
 EDGE_RELEASE_VERSION = re.compile(r'^Version\s+(\d+(?:\.\d+){3})(?=[:\s]|$)', re.I)
 VIVALDI_SNAPSHOT = re.compile(
-    r'(?:^|[–—-]\s*)(?:Vivaldi\s+)?(Desktop|iOS)(?:\s+Browser)?\s+snapshot\s+'
+    r'(?:^|[–—-]\s*)(?:Vivaldi\s+)?(Desktop|iOS|Android)(?:\s+Browser)?\s+snapshot\s+'
     r'(\d+\.\d+(?:/\d+)*)(?=\s*(?:\||$))', re.I)
 TVOS_RELEASE = re.compile(r'tvOS \d+(?:\.\d+)*', re.I)
 APPLE_TV_MODEL = r'Apple TV (?:HD|4K(?: \d+(?:st|nd|rd|th) generation)?)(?: \(all models\))?'
@@ -703,6 +704,8 @@ class BrowserCollector:
         text = response.text()
         root = Tree(text).root
         canonical_url = urldefrag(response.url)[0]
+        if self.rolling_weekly and self.source['source_id'] in VIVALDI_MOBILE_ARCHIVES and canonical_url != url:
+            raise ValueError('Weekly mobile Vivaldi document redirected to a different URL')
         if '<html' in text.lower() and '</html>' not in text.lower():
             self.problem(url, 'Truncated HTML document')
         # Rolling release/policy pages contain independently dated sections.
@@ -751,7 +754,8 @@ class BrowserCollector:
             self.problem(url, 'No source units in product content')
         document_title = ' '.join(n.text() for n in root.walk() if n.tag == 'title')
         snapshot_build = None
-        if self.source['source_id'] in ('vivaldi-desktop', 'vivaldi-ios'):
+        if (self.source['source_id'] in ('vivaldi-desktop', 'vivaldi-ios')
+                or self.rolling_weekly and self.source['source_id'] == 'vivaldi-android'):
             release = VIVALDI_SNAPSHOT.search(document_title)
             if release and self.source['source_id'] == 'vivaldi-' + release[1].lower():
                 snapshot_build = release[2]
@@ -826,6 +830,8 @@ class BrowserCollector:
         if not self.budget(url, 'documents'):
             raise ValueError('Weekly listing date could not be checked within the document budget')
         response = self.get(url)
+        if self.source['source_id'] in VIVALDI_MOBILE_ARCHIVES and response.url != url:
+            raise ValueError('Weekly mobile Vivaldi date document redirected to a different URL')
         text = response.text()
         if '<html' in text.lower() and '</html>' not in text.lower():
             raise ValueError('Truncated weekly listing date document: ' + url)
@@ -884,10 +890,23 @@ class BrowserCollector:
                 history = self.get_page('https://product-details.mozilla.org/1.0/firefox_history_' + name + '_releases.json')
                 self.release_dates.update(json_body(history))
         chrome_releases_since = self.since if source['source_id'] == 'chrome-releases' else None
-        pending_pages, visited_pages, documents, document_set = [source['url']], set(), [], set()
+        mobile_rolling = self.rolling_weekly and source['source_id'] in VIVALDI_MOBILE_ARCHIVES
+        archive_url = source['url']
+        if mobile_rolling:
+            # The Android registry historically points at major releases.
+            # In the fixed rolling window the parent index enumerates both
+            # registered channels. Keep the registry and old runs pinned;
+            # this adapter change requires a fresh run, not an old checkpoint.
+            if source['source_id'] == 'vivaldi-android' and archive_url == VIVALDI_MOBILE_ARCHIVES['vivaldi-android'] + 'releases/':
+                archive_url = VIVALDI_MOBILE_ARCHIVES['vivaldi-android']
+            # Both platforms also publish shared articles at /blog/<slug>/.
+            # Do not follow the other platform's dedicated article paths.
+            pattern = mobile_article_pattern(source['source_id'], pattern)
+        pending_pages, visited_pages, documents, document_set = [archive_url], set(), [], set()
         primary_documents = set()
         enumeration_valid = True
-        rolling = self.rolling_weekly and source['source_id'] in {'vivaldi-desktop', 'opera-desktop', 'opera-mobile', 'opera-news'}
+        rolling = mobile_rolling or (self.rolling_weekly and source['source_id'] in {
+            'vivaldi-desktop', 'opera-desktop', 'opera-mobile', 'opera-news'})
         previous_date, ordered_urls, boundary_page = None, set(), None
         # Opera archive pages past the list end return HTTP 200 with no
         # registered links, so a manual backfill that follows next links
@@ -928,8 +947,9 @@ class BrowserCollector:
                 if rolling:
                     if response.url != url:
                         raise ValueError('Weekly archive redirected to a different page')
-                    cards = rolling_archive_cards(root, response.url, source['source_id'], pattern)
-                    following = rolling_archive_next(root, response.url, source['url'])
+                    cards = (mobile_archive_cards(root, response.url, pattern) if mobile_rolling
+                             else rolling_archive_cards(root, response.url, source['source_id'], pattern))
+                    following = rolling_archive_next(root, response.url, archive_url)
                     ordered_dates = []
                     for doc, node, ordered in cards:
                         date, changed = self.weekly_index_dates(node, doc)
@@ -1068,7 +1088,8 @@ class BrowserCollector:
                     body = boundary(root, source['source_id'])
                     if body:
                         for related, _, _ in links(body, url):
-                            if pattern.search(related) and related not in document_set and related != source['url']:
+                            if (pattern.search(related) and related not in document_set and related != source['url']
+                                    and not (mobile_rolling and related in VIVALDI_MOBILE_CATEGORY_URLS)):
                                 document_set.add(related)
                                 documents.append((related, self.cache[url], None, None))
             except Exception as error:

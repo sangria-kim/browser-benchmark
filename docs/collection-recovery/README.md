@@ -25,3 +25,5 @@
 - 2026-12-26 Safari 범위 수정: [03 플랫폼 범위 검증](2026-12-26-daily/03-platform-scope.md)
 
 - 2026-12-26 Safari 운영 재수집: [04 병합 코드·동일 마감 완료 검증](2026-12-26-daily/04-final.md)
+
+- 2026-12-27 주간 대조: [01 Vivaldi 모바일 실패](2026-12-27-weekly/01-failure.md) → [02 7일 탐색 보완·출처 진단](2026-12-27-weekly/02-mobile-weekly.md)

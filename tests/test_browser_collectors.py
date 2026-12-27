@@ -1314,6 +1314,129 @@ class RollingWeeklyArchiveTest(unittest.TestCase):
         self.assertEqual([], state['errors'])
         self.assertEqual({recent}, {row['evidence']['url'] for row in rows})
 
+    def mobile_archives(self, platform):
+        registered = source('vivaldi-' + platform)
+        archive = dict(registered, url='https://vivaldi.com/blog/' + platform + '/')
+        return registered, archive
+
+    def mobile_card_page(self, archive, number, entries, **kwargs):
+        # Actual mobile cards use the same column wrapper as Desktop.
+        # Shared mobile releases can link both sets of platform categories.
+        page = self.archive(archive, number, entries, columns=True, **kwargs)
+        categories = ''.join(
+            '<li><a href="https://vivaldi.com/blog/' + path + '/">Category</a></li>'
+            for path in ('android', 'android/updates', 'android/snapshots', 'android/releases',
+                         'ios', 'ios/updates', 'ios/snapshots', 'ios/releases', 'news'))
+        return response(page.url, page.text().replace(
+            '<li><a href="https://vivaldi.com/blog/desktop/updates/">Desktop Updates</a></li>', categories))
+
+    def test_vivaldi_mobile_weekly_uses_both_channels_and_confirmed_boundary(self):
+        for platform in ('android', 'ios'):
+            with self.subTest(platform=platform):
+                registered, archive = self.mobile_archives(platform)
+                base = archive['url']
+                recent = base + 'minor-update-8-3/'
+                snapshot = base + platform + '-8-4-4254-120/'
+                shared = 'https://vivaldi.com/blog/vivaldi-on-mobile-8-3/'
+                old, confirmation = base + 'old/', base + 'confirmation/'
+                other = 'ios' if platform == 'android' else 'android'
+                other_url = 'https://vivaldi.com/blog/' + other + '/other-release/'
+                snapshot_doc = self.article(snapshot).text().replace(
+                    '<div class="entry-content">', '<title>New UI – Vivaldi ' +
+                    ('Android' if platform == 'android' else 'iOS') +
+                    ' Browser snapshot 4254.120 | Vivaldi Browser</title><div class="entry-content">')
+                state, rows = self.weekly(registered, {
+                    base: self.mobile_card_page(archive, 1, [
+                        (recent, '2026-12-05'), (snapshot, '2026-12-04'),
+                        (shared, '2026-12-03'), (old, '2026-11-27')], next_number=2),
+                    base + 'page/2/': self.mobile_card_page(archive, 2, [
+                        (confirmation, '2026-11-26')], next_number=3),
+                    recent: self.article(recent, related=other_url),
+                    snapshot: response(snapshot, snapshot_doc),
+                    shared: self.article(shared, day='2026-12-03', related=base),
+                })
+                self.assertEqual('complete', state['status'], state['errors'])
+                self.assertEqual('confirmed_before_window', state['weekly_discovery']['termination'])
+                self.assertEqual([base, base + 'page/2/', recent, snapshot, shared], self.transport.calls)
+                self.assertEqual({recent, snapshot, shared}, {row['evidence']['url'] for row in rows})
+                row, = [row for row in rows if row['evidence']['url'] == snapshot]
+                self.assertEqual(('4254.120', 'snapshot'), (row['version'], row['channel']))
+                self.assertEqual(source('vivaldi-' + platform), registered)
+
+    def test_vivaldi_mobile_weekly_hidden_links_fail_closed(self):
+        for platform in ('android', 'ios'):
+            registered, archive = self.mobile_archives(platform)
+            base = archive['url']
+            recent, hidden = base + 'recent/', base + 'hidden/'
+            html = self.mobile_card_page(archive, 1, [(recent, '2026-12-05')]).text()
+            for label, modified in (
+                    ('hidden outside cards', html.replace('</main>', '<div class="post-categories">'
+                     '<h2><a href="' + hidden + '">Hidden release</a></h2></div></main>')),
+                    ('hidden in sibling column', html.replace('</div></main>',
+                     '<div class="column"><a href="' + hidden + '">Hidden release</a></div></div></main>')),
+                    ('hidden inside card taxonomy', html.replace(
+                        '<li><a href="https://vivaldi.com/blog/news/">Category</a></li>',
+                        '<li><a href="' + hidden + '">Hidden release</a></li>')),
+                    ('taxonomy as a title', html.replace(recent, base, 1)),
+                    ('taxonomy outside card', html.replace('</main>', '<div class="post-categories">'
+                     '<h2><a href="' + base + '">Category</a></h2></div></main>')),
+                    ('opposite platform as a title', html.replace(recent, 'https://vivaldi.com/blog/' +
+                        ('ios' if platform == 'android' else 'android') + '/other-release/', 1))):
+                with self.subTest(platform=platform, label=label):
+                    state, _ = self.weekly(registered, {base: response(base, modified)})
+                    self.assertEqual('partial', state['status'])
+                    self.assertFalse(state['pagination_exhausted'])
+                    self.assertNotIn(hidden, self.transport.calls)
+
+    def test_vivaldi_mobile_boundary_rejects_invalid_next_and_late_dates(self):
+        for platform in ('android', 'ios'):
+            registered, archive = self.mobile_archives(platform)
+            base = archive['url']
+            old, recent = base + 'old/', base + 'recent/'
+            first = self.mobile_card_page(archive, 1, [(old, '2026-11-27')], next_number=2)
+            second = self.mobile_card_page(archive, 2, [(recent, '2026-12-05')])
+            for label, mapping in (
+                    ('non-sequential', {base: self.mobile_card_page(
+                        archive, 1, [(old, '2026-11-27')], next_number=3)}),
+                    ('redirect', {base: first, base + 'page/2/': response(
+                        base + 'page/3/', second.text())}),
+                    ('repeated', {base: first, base + 'page/2/': self.mobile_card_page(
+                        archive, 2, [(old, '2026-11-27')])}),
+                    ('date inversion', {base: first, base + 'page/2/': second}),
+                    ('empty tail', {base: first, base + 'page/2/': response(
+                        base + 'page/2/', '<html><body>No posts</body></html>')})):
+                with self.subTest(platform=platform, label=label):
+                    state, _ = self.weekly(registered, mapping)
+                    self.assertEqual('partial', state['status'])
+                    self.assertFalse(state['pagination_exhausted'])
+
+    def test_vivaldi_mobile_weekly_article_redirect_does_not_pass(self):
+        for platform in ('android', 'ios'):
+            registered, archive = self.mobile_archives(platform)
+            base = archive['url']
+            recent = base + 'recent/'
+            wrong = 'https://vivaldi.com/blog/' + ('ios' if platform == 'android' else 'android') + '/wrong/'
+            for day in ('2026-12-05', None):
+                with self.subTest(platform=platform, day=day):
+                    state, rows = self.weekly(registered, {
+                        base: self.mobile_card_page(archive, 1, [(recent, day)]),
+                        recent: self.article(wrong),
+                    })
+                    self.assertEqual('partial', state['status'])
+                    self.assertFalse(any(row['evidence']['url'] == wrong for row in rows))
+                    self.assertTrue(any('redirected' in error['reason'] for error in state['errors']))
+
+    def test_vivaldi_android_legacy_keeps_registered_release_index(self):
+        s = source('vivaldi-android')
+        recent = 'https://vivaldi.com/blog/android/recent/'
+        first = response(s['url'], '<html><body><h2><a href="' + recent +
+                         '">Release</a></h2></body></html>')
+        state, rows = self.weekly(s, {s['url']: first, recent: self.article(recent)}, rolling=False)
+        self.assertEqual('complete', state['status'], state['errors'])
+        self.assertEqual(s['url'], self.transport.calls[0])
+        self.assertNotIn('weekly_discovery', state)
+        self.assertEqual({recent}, {row['evidence']['url'] for row in rows})
+
     def test_opera_mobile_and_news_stop_at_the_confirmed_boundary(self):
         # Their WordPress pagination keeps serving empty pages past the last
         # post (mobile 31+, news 57+ on 2026-12-13). The dated latest list
