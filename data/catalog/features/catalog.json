@@ -5576,6 +5576,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-0788c8758aeba6ed920dd119",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-ios-home-button-setting-location",
+    "title": "홈 버튼 표시 설정을 Appearance & Theme으로 이동",
+    "aliases": [],
+    "source_item_ids": [
+      "src-3438bae221f6b493f5464ad9"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-3438bae221f6b493f5464ad9": [
+        "sr-d9e1c541759dbeb598762f28"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-d9e1c541759dbeb598762f28": "Moved Display Home Button to Appearance & Theme settings"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-07903449e0a3c2bd7e12f9ae",
     "browser": "chrome",
     "canonical_key": "chromestatus:6247959677108224",
@@ -13882,6 +13917,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-1af685a2a013ed5e7f8bed5e",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-ios-always-show-toolbars",
+    "title": "스크롤 중 툴바 항상 표시 옵션",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0fdd3a2f8b8e0b9c10c5df8a"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-0fdd3a2f8b8e0b9c10c5df8a": [
+        "sr-3c0224f0dc3abd9359cce61a"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-3c0224f0dc3abd9359cce61a": "Added an option to always show toolbars when scrolling"
     }
   },
   {
@@ -26392,18 +26462,19 @@
     "title": "Adapt the interface to iPhone Duo screens",
     "aliases": [],
     "source_item_ids": [
-      "src-77534efb7173203d1ef6b8f0"
+      "src-77534efb7173203d1ef6b8f0",
+      "src-842e902f250e528b296875c5"
     ],
     "event_ids": [],
     "lifecycle": "unknown",
     "legacy": false,
     "temporal_scope": {
       "version": 1,
-      "since": "2026-01-01",
-      "cutoff": "2026-11-19T23:00:00Z",
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
       "status": "in_period",
-      "basis": "publication",
-      "evidence_date": "2026-11-19T08:05:10+00:00",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
       "precision": "timestamp",
       "baseline_revision": null,
       "current_revision": null,
@@ -26414,7 +26485,13 @@
       "src-77534efb7173203d1ef6b8f0": [
         "sr-594376090c36cd62c7e0aa32",
         "sr-e8eca5224af60155c4aef0a9"
+      ],
+      "src-842e902f250e528b296875c5": [
+        "sr-11a4b3cf88b46c8f9a216e35"
       ]
+    },
+    "source_revision_excerpts": {
+      "sr-11a4b3cf88b46c8f9a216e35": "Improved browser layout for iPhone Duo"
     }
   },
   {
@@ -33811,6 +33888,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-475415bad832f501b8e872e1",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-android-edge-to-edge-toolbar-scroll",
+    "title": "툴바 숨김 시 내비게이션 바 뒤까지 웹페이지 표시",
+    "aliases": [],
+    "source_item_ids": [
+      "src-803d28eb54948ef26e4b5dfc"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-22T13:11:43+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-803d28eb54948ef26e4b5dfc": [
+        "sr-12baeb14257611ef1cb2be58"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-12baeb14257611ef1cb2be58": "[Edge-to-edge] Draw web page behind the nav bar when toolbars scroll away (VAB-14387)"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-475e0a512d3b8013c8e9783c",
     "browser": "firefox",
     "canonical_key": "firefox-extension-dns-over-https-controls",
@@ -34280,6 +34392,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-48a0fc7b163fcb801e9423a0",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-android-speed-dial-drag-group-tab",
+    "title": "Speed Dial을 그룹 탭으로 드래그하여 이동(수동 정렬)",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0ef0099b5fe5e312a11f7b05"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-22T13:11:43+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-0ef0099b5fe5e312a11f7b05": [
+        "sr-f4c11a67376c07d265006e13"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f4c11a67376c07d265006e13": "[New][Start Page] Drag a speed dial onto a group tab to move it to that group – only with manual sort order (VAB-14248)"
     }
   },
   {
@@ -43829,6 +43976,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-5cd9496cea3a194e65db0b9c",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-ios-remember-last-panel",
+    "title": "마지막으로 연 패널 기억",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c7695e5a3d5120576ed9630f"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c7695e5a3d5120576ed9630f": [
+        "sr-4422cf08d864b2fa3f11aadf"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-4422cf08d864b2fa3f11aadf": "Remember the last opened panel"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-5d14356d5329a012c65aa2de",
     "browser": "chrome",
     "canonical_key": "chromestatus:5078123181899776",
@@ -51478,6 +51660,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-6d9b8eee6dd064f7fa976d39",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-ios-frequent-sites-suggestion-toggle",
+    "title": "주소창 자주 방문한 사이트 제안 표시 설정",
+    "aliases": [],
+    "source_item_ids": [
+      "src-9edf61be27d6fc4d2703b75b"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-9edf61be27d6fc4d2703b75b": [
+        "sr-42d5eb524b85832f64b65fc9"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-42d5eb524b85832f64b65fc9": "Added an option to show or hide frequently visited sites in address bar suggestions"
     }
   },
   {
@@ -59400,6 +59617,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-7fe7b8471c5e5a3ab2cf9cc6",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-ios-pull-to-refresh-toggle",
+    "title": "당겨서 새로고침 비활성화 옵션",
+    "aliases": [],
+    "source_item_ids": [
+      "src-b79a27bdee6f146c160c1710"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-b79a27bdee6f146c160c1710": [
+        "sr-8242bad9a655e8f410d7b10f"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8242bad9a655e8f410d7b10f": "Improved Pull to Refresh and added an option to disable it"
     }
   },
   {
@@ -73487,6 +73739,57 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-a0cbbcb46315bc5fbc67be25",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-ios-adaptive-browser-ui-refresh",
+    "title": "적응형 툴바·주소창 기반 브라우저 화면 개편",
+    "aliases": [],
+    "source_item_ids": [
+      "src-1a42ccc17d9800192a821385",
+      "src-6359bacd273acbc787ab9c38",
+      "src-7042b79e532f3b31f6d05315",
+      "src-f1e30413de76403d6333f618"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-6359bacd273acbc787ab9c38": [
+        "sr-5246ca40de8aa009e08ba47d"
+      ],
+      "src-1a42ccc17d9800192a821385": [
+        "sr-7b8eef21dc570233685a55a2"
+      ],
+      "src-7042b79e532f3b31f6d05315": [
+        "sr-b58206e7a759fe2d6391a9f7"
+      ],
+      "src-f1e30413de76403d6333f618": [
+        "sr-63af56d0a12c5d98327f39fe"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-5246ca40de8aa009e08ba47d": "Redesigned browser view with adaptive toolbars and address bar",
+      "sr-7b8eef21dc570233685a55a2": "Updated toolbar and tab bar previews in onboarding and settings",
+      "sr-b58206e7a759fe2d6391a9f7": "[New][UI] UI Refresh (VIB-1772)*",
+      "sr-63af56d0a12c5d98327f39fe": "Improved browser accent colors based on Start Page and webpage colors"
+    },
+    "feature_facts": {},
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-a0e3040938e4f02cab6f2070",
     "browser": "chrome",
     "canonical_key": "chromestatus:4939796648558592",
@@ -79858,6 +80161,41 @@
   },
   {
     "schema_version": 2,
+    "feature_id": "feature-adea6cfc495225215f6a5e95",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-ios-floating-panels-pull-search",
+    "title": "플로팅 패널 및 당겨서 검색",
+    "aliases": [],
+    "source_item_ids": [
+      "src-c9423431108a7a53b0a7a3a1"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T10:00:22+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-c9423431108a7a53b0a7a3a1": [
+        "sr-20fab8f8be37b091d6ee0f45"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-20fab8f8be37b091d6ee0f45": "Redesigned panels with a floating layout and pull-to-search functionality"
+    }
+  },
+  {
+    "schema_version": 2,
     "feature_id": "feature-adec1ef1526bc99622d7b3de",
     "browser": "chrome",
     "canonical_key": "chromestatus:5168654087094272",
@@ -81094,6 +81432,63 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-b050778d7777a21145f3e141",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-global-privacy-control",
+    "title": "Global Privacy Control(GPC) 신호 지원 정식 버전 확대",
+    "aliases": [],
+    "source_item_ids": [
+      "src-0daefb18823dd1d052b3c532",
+      "src-21bc31507c233150c9264542",
+      "src-8c92ff62be9abeef0a2c86e8"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "source_revision_ids": {
+      "src-8c92ff62be9abeef0a2c86e8": [
+        "sr-f1b88061edabee4ae53ce193"
+      ],
+      "src-0daefb18823dd1d052b3c532": [
+        "sr-96dc18d4886a6fb7c29acda2"
+      ],
+      "src-21bc31507c233150c9264542": [
+        "sr-2d5f720bc4e6ba77e406b55d"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-f1b88061edabee4ae53ce193": "[DNT] Support Global Privacy Control signaling (VAB-14308)",
+      "sr-96dc18d4886a6fb7c29acda2": "[DNT] Support Global Privacy Control signaling (VIB-2236)",
+      "sr-2d5f720bc4e6ba77e406b55d": "[Settings] Support Global Privacy Control signaling (VIB-2236)"
+    },
+    "feature_facts": {
+      "channel": {
+        "value": "stable",
+        "source_item_id": "src-8c92ff62be9abeef0a2c86e8",
+        "revision_id": "sr-f1b88061edabee4ae53ce193"
+      },
+      "version": {
+        "value": "8.3",
+        "source_item_id": "src-8c92ff62be9abeef0a2c86e8",
+        "revision_id": "sr-f1b88061edabee4ae53ce193"
+      }
+    },
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-23T12:28:09+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
     }
   },
   {
@@ -85951,6 +86346,41 @@
       "current_revision": null,
       "change": null,
       "reason": "Official per-feature update; a timestamp without timezone supplies its printed calendar day only."
+    }
+  },
+  {
+    "schema_version": 2,
+    "feature_id": "feature-baa24c499f9f94a3f9f70625",
+    "browser": "vivaldi",
+    "canonical_key": "vivaldi-android-tablet-speed-dial-center",
+    "title": "태블릿 시작 페이지 Speed Dial 중앙 배치",
+    "aliases": [],
+    "source_item_ids": [
+      "src-988995cc343d7fe220a246de"
+    ],
+    "event_ids": [],
+    "lifecycle": "unknown",
+    "legacy": false,
+    "temporal_scope": {
+      "version": 1,
+      "since": "2026-12-20",
+      "cutoff": "2026-12-27T10:00:00+09:00",
+      "status": "in_period",
+      "basis": "item_change",
+      "evidence_date": "2026-12-22T13:11:43+00:00",
+      "precision": "timestamp",
+      "baseline_revision": null,
+      "current_revision": null,
+      "change": null,
+      "reason": "Official item date."
+    },
+    "source_revision_ids": {
+      "src-988995cc343d7fe220a246de": [
+        "sr-8328ea01f266abe2eb216c89"
+      ]
+    },
+    "source_revision_excerpts": {
+      "sr-8328ea01f266abe2eb216c89": "[Start Page][Tablet] Center Speed Dials on the Start Page (VAB-14289)"
     }
   },
   {
