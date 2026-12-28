@@ -17,10 +17,13 @@ from urllib.parse import quote, urljoin, urlparse, urldefrag, urlencode
 from urllib.error import HTTPError
 
 from schemas.validate import validate_record, validate_transition, validate_dataset
-from .html import Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys
+from .html import Node, Tree, boundary, blocks, links, next_links, published, modification, reconcile_modification, chrome_post_header, publication_value, date_value, item_type, unique_unit_keys, rolling_archive_cards, rolling_archive_next
+from .vivaldi_mobile import VIVALDI_MOBILE_ARCHIVES, VIVALDI_MOBILE_CATEGORY_URLS, mobile_archive_cards, mobile_article_pattern
+from .body_store import read_body, shared_run, store_body
 from .firefox_ios import collect_firefox_ios
 from .safari_preview import collect_safari_preview, safari_request
 from .transport import HTTPTransport, Response
+from .chrome_reviews import ChromeReviews, parser_sha256
 from pipeline.temporal import SEOUL, dated_scope, instant, window_status
 from pipeline.source_item_shards import edge_policy_shards, read_edge_policies
 
@@ -29,9 +32,65 @@ GITHUB_REST_CAP = 1000
 DOCUMENT_VERSION = re.compile(r'(?:version|firefox|chrome|safari|opera|vivaldi|brave)[ -]+(\d+(?:[.][\w]+)+)', re.I)
 EDGE_RELEASE_VERSION = re.compile(r'^Version\s+(\d+(?:\.\d+){3})(?=[:\s]|$)', re.I)
 VIVALDI_SNAPSHOT = re.compile(
-    r'(?:^|[–—-]\s*)(?:Vivaldi\s+)?(Desktop|iOS)(?:\s+Browser)?\s+snapshot\s+'
+    r'(?:^|[–—-]\s*)(?:Vivaldi\s+)?(Desktop|iOS|Android)(?:\s+Browser)?\s+snapshot\s+'
     r'(\d+\.\d+(?:/\d+)*)(?=\s*(?:\||$))', re.I)
+TVOS_RELEASE = re.compile(r'tvOS \d+(?:\.\d+)*', re.I)
+APPLE_TV_MODEL = r'Apple TV (?:HD|4K(?: \d+(?:st|nd|rd|th) generation)?)(?: \(all models\))?'
+APPLE_TV_ONLY = re.compile(
+    rf'{APPLE_TV_MODEL}(?:(?:, (?:and )?| and ){APPLE_TV_MODEL})*(?: and later)?', re.I)
+APPLE_WATCH_MODEL = (r'Apple Watch (?:Series \d+|Ultra(?: \d+)?|'
+                     r'SE(?: \(\d+(?:st|nd|rd|th) generation'
+                     r'(?: and \d+(?:st|nd|rd|th) generation)?\))?)')
+APPLE_WATCH_ONLY = re.compile(
+    rf'{APPLE_WATCH_MODEL}(?:(?:, (?:and )?| and ){APPLE_WATCH_MODEL})*(?: and later)?', re.I)
+APPLE_HOMEPOD_MODEL = r'Apple HomePod(?: mini)?(?: \(all models\))?'
+APPLE_HOMEPOD_ONLY = re.compile(
+    rf'{APPLE_HOMEPOD_MODEL}(?:(?:, (?:and )?| and ){APPLE_HOMEPOD_MODEL})*', re.I)
+APPLE_AUDIO_FIRMWARE = r'(?:AirPods|Beats) Firmware Update [A-Z0-9]+'
+APPLE_AUDIO_MODEL = (r'(?:AirPods(?: Pro| Max)?(?: \(all models\)|'
+                     r' \(\d+(?:st|nd|rd|th) generation(?: and later)?\))?'
+                     r'|Powerbeats(?: Pro)?|Beats (?:Fit Pro|Studio Buds(?: \+)?))')
+APPLE_AUDIO_RELEASE = re.compile(
+    rf'{APPLE_AUDIO_FIRMWARE}(?:(?:, (?:and )?| and ){APPLE_AUDIO_FIRMWARE})*', re.I)
+APPLE_AUDIO_ONLY = re.compile(
+    rf'{APPLE_AUDIO_MODEL}(?:(?:, (?:and )?| and ){APPLE_AUDIO_MODEL})*', re.I)
+# Pair each explicit non-target release name with its own exclusive device column.
+APPLE_SECURITY_OUT_OF_SCOPE = (
+    ('tvOS', TVOS_RELEASE, APPLE_TV_ONLY),
+    ('watchOS', re.compile(r'watchOS \d+(?:\.\d+)*', re.I), APPLE_WATCH_ONLY),
+    ('visionOS', re.compile(r'visionOS \d+(?:\.\d+)*', re.I),
+     re.compile(r'Apple Vision Pro(?: \(all models\))?', re.I)),
+    ('HomePod', re.compile(r'HomePod Software(?: Version)? \d+(?:\.\d+)*', re.I),
+     APPLE_HOMEPOD_ONLY),
+    ('HomeView', re.compile(r'HomeView Software(?: Version)? \d+(?:\.\d+)*', re.I),
+     re.compile(r'Apple HomeView(?: \(all models\))?', re.I)),
+    ('Audio firmware', APPLE_AUDIO_RELEASE, APPLE_AUDIO_ONLY),
+)
 
+
+def apple_security_out_of_scope_row(link):
+    """Return verified row evidence for an explicitly non-target platform."""
+    row = next((node for node in link.ancestors() if node.tag == 'tr'), None)
+    if not row:
+        return None
+    cells = [cell for cell in row.children if isinstance(cell, Node) and cell.tag == 'td']
+    if (len(cells) != 3 or cells[0] not in link.ancestors()
+            or link.text() != cells[0].text()):
+        return None
+    release, devices = cells[0].text(), cells[1].text()
+    date = date_value(cells[2].text())
+    if date is None:
+        return None
+    for platform, release_pattern, devices_pattern in APPLE_SECURITY_OUT_OF_SCOPE:
+        if release_pattern.fullmatch(release) and devices_pattern.fullmatch(devices):
+            return dict(platform=platform, release=release, devices=devices, date=date)
+    return None
+
+
+def apple_tv_only_index_row(link):
+    """Retain the original predicate for callers and regression fixtures."""
+    evidence = apple_security_out_of_scope_row(link)
+    return evidence is not None and evidence['platform'] == 'tvOS'
 
 def edge_release_metadata(headings):
     for heading in reversed(headings):
@@ -198,9 +257,10 @@ class BrowserCollector:
     The private checkpoint contains
     pending URLs, reconciliation counts, errors and last successful cutoff.
     """
-    def __init__(self, repository, private_dir, transport=None, resume=False, reviewed_attributions=None, brave_release_metadata=None, *, write_records=True):
+    def __init__(self, repository, private_dir, transport=None, resume=False, reviewed_attributions=None, brave_release_metadata=None, *, write_records=True, chrome_review_ledger=None):
         self.write_records = write_records
         self.collection_mode = None
+        self.rolling_weekly = False
         self.fact_index = self.fact_review = None
         self.enrichment_blocked = False
         self.policy_since = self.window_start = self.checkpoint_context = self.attempt_seconds = None
@@ -212,6 +272,7 @@ class BrowserCollector:
         self.transport = transport or HTTPTransport()
         self.resume = resume
         self.reviewed_attributions = reviewed_attributions or {}
+        self.chrome_reviews = ChromeReviews(chrome_review_ledger) if chrome_review_ledger is not None else None
         self.brave_release_metadata = brave_release_metadata
         self.pending_selections = set()
         self.window_exclusions = {}
@@ -366,11 +427,7 @@ class BrowserCollector:
             return self.cache[url]
         cached = self.progress['responses'].get(url)
         if cached and not refresh:
-            if not re.fullmatch(r'[0-9a-f]{64}', cached['sha256']):
-                raise ValueError('Invalid cached response checksum')
-            raw = (self.private_dir / 'cache' / cached['sha256']).read_bytes()
-            if digest(raw) != cached['sha256']:
-                raise ValueError('Cached response checksum mismatch')
+            raw = read_body(self.private_dir, cached['sha256'])
             response = Response(cached['url'], raw, 200, cached['headers'], cached.get('observed_at'))
             self.cache[url] = response
             return response
@@ -401,7 +458,10 @@ class BrowserCollector:
         # the serializable header view used by ordinary response replay.
         headers = {key.lower(): value for key, value in response.headers.items()}
         self.progress['responses'][url] = {'url': response.url, 'sha256': digest(response.body), 'headers': headers}
-        if self.checkpoint_context or self.source['source_id'] == 'edge-policies':
+        shared = shared_run(self.private_dir) is not None
+        if shared:
+            self.progress['responses'][url].update(status=response.status, length=len(response.body))
+        if shared or self.checkpoint_context or self.source['source_id'] == 'edge-policies':
             response.observed_at = response.observed_at or datetime.now(timezone.utc).isoformat()
             self.progress['responses'][url]['observed_at'] = response.observed_at
         self.write_progress()
@@ -409,17 +469,14 @@ class BrowserCollector:
         return response
 
     def cache_body(self, body, *, verify=False):
-        checksum = digest(body)
-        path = self.private_dir / 'cache' / checksum
-        if not path.exists():
-            atomic_bytes(path, body)
-        elif verify and path.read_bytes() != body:
-            raise ValueError('Cached response checksum mismatch')
-        return checksum
+        # Existing responses are now verified for every caller.
+        return store_body(self.private_dir, body)
 
     def budget(self, url, kind):
         self.check_time()
         cached = url in self.progress['responses'] if kind == 'pages' else url in self.progress['documents']
+        if kind == 'documents' and self.rolling_weekly:
+            cached = cached or url in self.progress.get('weekly_date_documents', [])
         if cached:
             return True
         field = 'new_' + kind
@@ -647,6 +704,8 @@ class BrowserCollector:
         text = response.text()
         root = Tree(text).root
         canonical_url = urldefrag(response.url)[0]
+        if self.rolling_weekly and self.source['source_id'] in VIVALDI_MOBILE_ARCHIVES and canonical_url != url:
+            raise ValueError('Weekly mobile Vivaldi document redirected to a different URL')
         if '<html' in text.lower() and '</html>' not in text.lower():
             self.problem(url, 'Truncated HTML document')
         # Rolling release/policy pages contain independently dated sections.
@@ -655,7 +714,14 @@ class BrowserCollector:
         if multi and self.rolling_revision_after_cutoff(root, url):
             return root
         reviewed = self.reviewed_attributions.get(digest(response.body), []) if self.source['source_id'] == 'chrome-releases' else ()
-        body = boundary(root, self.source['source_id'], reviewed, document_url=canonical_url)
+        diagnostics = [] if self.source['source_id'] == 'chrome-releases' else None
+        body = boundary(root, self.source['source_id'], reviewed, document_url=canonical_url,
+                        chrome_reviews=self.chrome_reviews, review_diagnostics=diagnostics)
+        if diagnostics is not None:
+            for entry in diagnostics:
+                entry['response_sha256'] = digest(response.body)
+                entry['parser_sha256'] = self.chrome_reviews.parser if self.chrome_reviews else parser_sha256()
+            self.state.setdefault('chrome_reviews', []).extend(diagnostics)
         publication = None if multi else publication_date
         if not multi and not publication_verified and (not publication or len(publication) == 10):
             page_date = published(root, self.source['source_id'], product_body=body if self.window_start else None)
@@ -688,7 +754,8 @@ class BrowserCollector:
             self.problem(url, 'No source units in product content')
         document_title = ' '.join(n.text() for n in root.walk() if n.tag == 'title')
         snapshot_build = None
-        if self.source['source_id'] in ('vivaldi-desktop', 'vivaldi-ios'):
+        if (self.source['source_id'] in ('vivaldi-desktop', 'vivaldi-ios')
+                or self.rolling_weekly and self.source['source_id'] == 'vivaldi-android'):
             release = VIVALDI_SNAPSHOT.search(document_title)
             if release and self.source['source_id'] == 'vivaldi-' + release[1].lower():
                 snapshot_build = release[2]
@@ -752,6 +819,60 @@ class BrowserCollector:
                 break
         return None
 
+    def weekly_index_dates(self, node, url):
+        """Resolve a missing card date from its own cached official article."""
+        card = next((parent for parent in node.ancestors()
+                     if parent.tag == 'article' or parent.has_class('blogcard')), None)
+        changed = modification(card) if card is not None else None
+        value = self.index_date(node, url)
+        if value:
+            return value, changed
+        if not self.budget(url, 'documents'):
+            raise ValueError('Weekly listing date could not be checked within the document budget')
+        response = self.get(url)
+        if self.source['source_id'] in VIVALDI_MOBILE_ARCHIVES and response.url != url:
+            raise ValueError('Weekly mobile Vivaldi date document redirected to a different URL')
+        text = response.text()
+        if '<html' in text.lower() and '</html>' not in text.lower():
+            raise ValueError('Truncated weekly listing date document: ' + url)
+        root = Tree(text).root
+        body = boundary(root, self.source['source_id'])
+        value = published(root, self.source['source_id'], product_body=body) if body is not None else None
+        if not value:
+            self.problem(url, 'Weekly listing publication date is unknown')
+            raise ValueError('Weekly listing publication date is unknown: ' + url)
+        changed = reconcile_modification((changed, modification(root, body)),
+                                         'weekly index and document modification dates')
+        checked = self.progress.setdefault('weekly_date_documents', [])
+        if url not in checked:
+            checked.append(url)
+            self.write_progress()
+        return value, changed
+
+    def weekly_before_start(self, value):
+        if len(value) == 10:
+            # Date-only index entries can resolve to an offset timestamp on
+            # the article. Keep the same one-day guard as possible_index_date.
+            return datetime.strptime(value, '%Y-%m-%d').date() < (
+                instant(self.window_start).astimezone(SEOUL).date() - timedelta(days=1))
+        return instant(value) < instant(self.window_start)
+
+    def before_since(self, value):
+        # Backfill lower bound, with the same one-day guard for printed
+        # dates as weekly_before_start. The bound day itself stays in scope.
+        if len(value) == 10:
+            return datetime.strptime(value, '%Y-%m-%d').date() < (
+                datetime.strptime(self.since[:10], '%Y-%m-%d').date() - timedelta(days=1))
+        return instant(value) < instant(self.since[:10] + 'T00:00:00+09:00')
+
+    @staticmethod
+    def weekly_date_increases(previous, value):
+        if len(previous) > 10 and len(value) > 10:
+            return instant(value) > instant(previous)
+        # A publisher's printed date has day precision. Do not invent a time
+        # for equal-day cards; mixed precision retains that publisher day.
+        return value[:10] > previous[:10]
+
     def collect_html(self):
         source = self.source
         if source['parser'] == 'html_document':
@@ -769,8 +890,41 @@ class BrowserCollector:
                 history = self.get_page('https://product-details.mozilla.org/1.0/firefox_history_' + name + '_releases.json')
                 self.release_dates.update(json_body(history))
         chrome_releases_since = self.since if source['source_id'] == 'chrome-releases' else None
-        pending_pages, visited_pages, documents, document_set = [source['url']], set(), [], set()
+        mobile_rolling = self.rolling_weekly and source['source_id'] in VIVALDI_MOBILE_ARCHIVES
+        archive_url = source['url']
+        if mobile_rolling:
+            # The Android registry historically points at major releases.
+            # In the fixed rolling window the parent index enumerates both
+            # registered channels. Keep the registry and old runs pinned;
+            # this adapter change requires a fresh run, not an old checkpoint.
+            if source['source_id'] == 'vivaldi-android' and archive_url == VIVALDI_MOBILE_ARCHIVES['vivaldi-android'] + 'releases/':
+                archive_url = VIVALDI_MOBILE_ARCHIVES['vivaldi-android']
+            # Both platforms also publish shared articles at /blog/<slug>/.
+            # Do not follow the other platform's dedicated article paths.
+            pattern = mobile_article_pattern(source['source_id'], pattern)
+        pending_pages, visited_pages, documents, document_set = [archive_url], set(), [], set()
+        primary_documents = set()
         enumeration_valid = True
+        rolling = mobile_rolling or (self.rolling_weekly and source['source_id'] in {
+            'vivaldi-desktop', 'opera-desktop', 'opera-mobile', 'opera-news'})
+        previous_date, ordered_urls, boundary_page = None, set(), None
+        # Opera archive pages past the list end return HTTP 200 with no
+        # registered links, so a manual backfill that follows next links
+        # to the end always fails on the empty tail. Reuse the weekly
+        # termination evidence instead: descending card dates, a boundary
+        # page, then one whole confirmation page before the lower bound.
+        # Without that evidence the empty page still fails as before.
+        archive_boundary = (self.collection_mode == 'manual' and not rolling
+                            and source['source_id'] in {'opera-desktop', 'opera-mobile', 'opera-news'}
+                            and source['discovery']['pagination'] == 'next_link')
+        archive_previous_date, archive_boundary_page, archive_boundary_disabled = None, None, False
+        archive_expected_page, archive_ordered_urls = source['url'], set()
+        if rolling:
+            if not self.window_start:
+                raise ValueError('Rolling weekly archive requires its fixed window start')
+            self.state['weekly_discovery'] = dict(
+                version=1, basis='latest_published_list_and_direct_evidence',
+                start=self.window_start, cutoff=self.cutoff, pages=[])
         while pending_pages:
             if not self.budget(pending_pages[0], 'pages'):
                 break
@@ -788,7 +942,86 @@ class BrowserCollector:
                     self.unresolved(url, response, key='index-truncated')
                     self.problem(url, 'Truncated HTML index')
                     enumeration_valid = False
-                found = [(u, n) for u, text, n in links(root, response.url) if pattern.search(u) and u != source['url'] and self.index_link(n)]
+                stop_at_boundary = False
+                weekly_dates = {}
+                if rolling:
+                    if response.url != url:
+                        raise ValueError('Weekly archive redirected to a different page')
+                    cards = (mobile_archive_cards(root, response.url, pattern) if mobile_rolling
+                             else rolling_archive_cards(root, response.url, source['source_id'], pattern))
+                    following = rolling_archive_next(root, response.url, archive_url)
+                    ordered_dates = []
+                    for doc, node, ordered in cards:
+                        date, changed = self.weekly_index_dates(node, doc)
+                        weekly_dates[doc] = date, changed
+                        if ordered:
+                            if doc in ordered_urls:
+                                raise ValueError('Repeated article in weekly latest-post pagination: ' + doc)
+                            if previous_date and self.weekly_date_increases(previous_date, date):
+                                raise ValueError('Weekly latest-post dates are not descending: ' + doc)
+                            previous_date = date
+                            ordered_urls.add(doc)
+                            ordered_dates.append(date)
+                    all_before = all(self.weekly_before_start(date) for date in ordered_dates)
+                    # Check a whole additional page beyond the first boundary.
+                    # One old card, or one all-old first page, is insufficient.
+                    stop_at_boundary = boundary_page is not None and all_before
+                    proof = self.state['weekly_discovery']
+                    proof['pages'].append(dict(url=url, sha256=digest(response.body),
+                                               first_date=ordered_dates[0], last_date=ordered_dates[-1],
+                                               ordered_count=len(ordered_dates),
+                                               sticky_count=len(cards) - len(ordered_dates)))
+                    if stop_at_boundary:
+                        proof.update(termination='confirmed_before_window', boundary_page=boundary_page,
+                                     confirmation_page=url, older_pages=following)
+                    elif not following:
+                        proof.update(termination='publisher_pagination_end')
+                    if boundary_page is None and self.weekly_before_start(ordered_dates[-1]):
+                        boundary_page = url
+                    found = [(doc, node) for doc, node, _ in cards]
+                else:
+                    found = [(u, n) for u, text, n in links(root, response.url) if pattern.search(u) and u != source['url'] and self.index_link(n)]
+                    if archive_boundary and not archive_boundary_disabled:
+                        try:
+                            cards = rolling_archive_cards(root, response.url, source['source_id'], pattern)
+                        except ValueError:
+                            # Unrecognized markup gives no boundary evidence.
+                            # Keep legacy pagination; an empty tail page
+                            # reached without evidence still fails below.
+                            cards = None
+                            archive_boundary_disabled = True
+                        if cards:
+                            ordered_cards = [(doc, node) for doc, node, ordered in cards if ordered]
+                            urls = {doc for doc, _ in ordered_cards}
+                            try:
+                                if response.url != url or url != archive_expected_page:
+                                    raise ValueError('Opera backfill archive page did not advance as expected')
+                                following = rolling_archive_next(root, response.url, source['url'])
+                                if len(urls) != len(ordered_cards) or urls & archive_ordered_urls:
+                                    raise ValueError('Repeated article in Opera backfill archive')
+                                archive_expected_page = following[0] if following else None
+                            except ValueError as error:
+                                self.problem(url, str(error))
+                                enumeration_valid = False
+                                archive_boundary_disabled = True
+                            archive_ordered_urls.update(urls)
+                            dates = [self.index_date(node, doc) for doc, node in ordered_cards]
+                            chain = [archive_previous_date] + dates if archive_previous_date else dates
+                            if not dates or any(not date for date in dates) or any(
+                                    self.weekly_date_increases(chain[i], chain[i + 1])
+                                    for i in range(len(chain) - 1)):
+                                archive_boundary_disabled = True
+                            if not archive_boundary_disabled:
+                                archive_previous_date = dates[-1]
+                                if archive_boundary_page is not None and all(
+                                        self.before_since(date) for date in dates):
+                                    stop_at_boundary = True
+                                    self.state['archive_boundary'] = dict(
+                                        termination='confirmed_before_since',
+                                        boundary_page=archive_boundary_page,
+                                        confirmation_page=url)
+                                elif archive_boundary_page is None and self.before_since(dates[-1]):
+                                    archive_boundary_page = url
                 if source['source_id'] == 'whale-notices':
                     found = [(urlparse(u)._replace(query='').geturl(), n) for u, n in found]
                 if not found:
@@ -796,10 +1029,19 @@ class BrowserCollector:
                     self.problem(url, 'No registered document links in index')
                     enumeration_valid = False
                 for doc, node in found:
-                    date = self.index_date(node, doc)
+                    # Exclude only an explicit non-target index row. Do not
+                    # exclude the URL globally: another in-scope row may link it.
+                    if source['source_id'] == 'safari-security':
+                        excluded = apple_security_out_of_scope_row(node)
+                        if excluded:
+                            self.state.setdefault('scope_excluded_rows', []).append(dict(
+                                excluded, url=doc, index_url=response.url,
+                                index_sha256=digest(response.body)))
+                            continue
+                    date = weekly_dates[doc][0] if rolling else self.index_date(node, doc)
                     article = next((a for a in node.ancestors() if a.tag == 'article'), None)
                     metadata = chrome_post_header(node) if source['source_id'] == 'chrome-releases' else article
-                    changed = modification(metadata) if metadata and self.window_start else None
+                    changed = weekly_dates[doc][1] if rolling else modification(metadata) if metadata and self.window_start else None
                     year = re.search(r'/mfsa(\d{4})-', doc) if source['source_id'] == 'firefox-security' else None
                     if changed and self.publication_status(changed) == 'after_cutoff':
                         self.revision_in_scope(doc, date, changed)
@@ -811,8 +1053,10 @@ class BrowserCollector:
                     if doc not in document_set:
                         document_set.add(doc)
                         documents.append((doc, response, date, changed))
+                    primary_documents.add(doc)
                 if source['discovery']['pagination'] == 'next_link':
-                    for next_url in next_links(root, url, chrome_releases_since, self.window_start):
+                    next_pages = [] if stop_at_boundary else following if rolling else next_links(root, url, chrome_releases_since, self.window_start)
+                    for next_url in next_pages:
                         if urlparse(next_url).netloc != urlparse(source['url']).netloc:
                             self.problem(next_url, 'Unexpected pagination host')
                         elif next_url in visited_pages:
@@ -839,11 +1083,13 @@ class BrowserCollector:
             try:
                 root = self.document(url, publication_date=discovery_date, modified=changed)
                 self.document_done(url)
-                if source['discovery']['follow_related_documents'] and url not in self.state['excluded_by_date'] and source['source_id'] != 'safari-security':
+                if (source['discovery']['follow_related_documents'] and url not in self.state['excluded_by_date']
+                        and source['source_id'] != 'safari-security' and (not rolling or url in primary_documents)):
                     body = boundary(root, source['source_id'])
                     if body:
                         for related, _, _ in links(body, url):
-                            if pattern.search(related) and related not in document_set and related != source['url']:
+                            if (pattern.search(related) and related not in document_set and related != source['url']
+                                    and not (mobile_rolling and related in VIVALDI_MOBILE_CATEGORY_URLS)):
                                 document_set.add(related)
                                 documents.append((related, self.cache[url], None, None))
             except Exception as error:

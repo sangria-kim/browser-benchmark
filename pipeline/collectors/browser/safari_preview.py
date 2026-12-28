@@ -8,6 +8,7 @@ from urllib.error import HTTPError
 from urllib.parse import urljoin
 
 from pipeline.temporal import instant
+from .body_store import read_body
 from .html import Tree, boundary, next_links, publication_value, reconcile_modification
 
 
@@ -66,8 +67,15 @@ def category_page(response, page, urls, detail_pattern):
     if not cards:
         raise ValueError('WebKit Technology Preview category has no cards')
     for tile in (n for n in posts[0].walk() if n.has_class('tile')):
-        if sum(n.has_class('tile-link') for n in tile.walk()) != 1:
-            raise ValueError('Incomplete WebKit Technology Preview category card')
+        if sum(n.has_class('tile-link') for n in tile.walk()) == 1:
+            continue
+        # WebKit pads the final grid row with empty spacer tiles. Ignore a
+        # tile only when it carries no text and no link at all; a real card
+        # that lost its tile-link must still fail closed.
+        if (tile.has_class('spacer') and not tile.text()
+                and not any(n.tag == 'a' and n.attrs.get('href') for n in tile.walk())):
+            continue
+        raise ValueError('Incomplete WebKit Technology Preview category card')
     page_versions = set()
     for card in cards:
         href = card.attrs.get('href')
@@ -303,7 +311,9 @@ def verify_freshness(headers, observed, cutoff):
     if not re.fullmatch(r'[0-9]+', raw_age):
         raise ValueError('Invalid Apple release-1 HTTP Age')
     age = max(int(raw_age), (observed - issued).total_seconds())
-    if issued > observed or age > (observed - cutoff).total_seconds():
+    # The Date header has one-second precision; a response issued in the
+    # same second it was observed can carry a Date up to one second ahead.
+    if issued > observed + timedelta(seconds=1) or age > (observed - cutoff).total_seconds():
         raise ValueError('Apple release-1 response does not establish freshness at cutoff')
     if (re.search(r'(?:^|,)\s*11[0-3]\b', headers.get('warning', ''))
             or re.search(r'\b(?:fwd\s*=\s*stale\b|ttl\s*=\s*-\d+)', headers.get('cache-status', ''), re.I)):
@@ -408,9 +418,7 @@ def exclude_old_apple_release_one(collector):
     journal = collector.progress.setdefault('apple_release_one', {}).setdefault('requests', {})
     for prior in journal.values():
         checksum = prior['sha256']
-        if (not re.fullmatch(r'[a-f0-9]{64}', checksum)
-                or hashlib.sha256((collector.private_dir / 'cache' / checksum).read_bytes()).hexdigest() != checksum):
-            raise ValueError('Apple release-1 cached proof checksum mismatch')
+        read_body(collector.private_dir, checksum)
     documents = []
     for url, media, parse in ((RELEASE_ONE_MARKDOWN, 'text/markdown', release_one_markdown),
                               (RELEASE_ONE_DOCC, 'application/json', release_one_docc)):
@@ -561,7 +569,8 @@ def collect_safari_preview(collector):
         url = urls.get(version)
         if not url:
             target = APPLE_INDEX + '#stp-release-' + str(version)
-            if (version == 1 and collector.collection_mode == 'daily' and years.get(1) == 2016
+            if (version == 1 and collector.collection_mode in ('daily', 'weekly_reconcile')
+                    and years.get(1) == 2016
                     and int(collector.window_start[:4]) > 2016 and not state['errors']):
                 try:
                     exclude_old_apple_release_one(collector)

@@ -288,6 +288,7 @@ def document_units(body, notes, *, window_anchors=False):
 
 
 def collect_firefox_ios(collector):
+    bounded = collector.collection_mode == 'daily' or collector.rolling_weekly
     sha, records = release_archive(collector)
     if collector.fact_review:
         collector.fact_review.firefox_records = records
@@ -408,7 +409,7 @@ def collect_firefox_ios(collector):
             continue
         # GitHub's source artifact is not the App Store publication date.
         older = collector.publication_status(stamp.isoformat()) == 'before_period'
-        backlog = older and collector.collection_mode == 'daily'
+        backlog = older and bounded
         if from_store(version, backlog=backlog):
             continue
         if older:
@@ -431,7 +432,7 @@ def collect_firefox_ios(collector):
                     history['schedule_errors'][version] = str(error)
             history['missing_shipping_versions'].append(version)
             collector.problem(detail_url(version), 'Firefox iOS release lacks verified rollout status or publisher notes')
-    # Daily completion covers its window, not the entire undated legacy backlog.
+    # Daily and rolling weekly completion cover their window, not the undated backlog.
     # Recheck these versions on every fresh run; never label them empty or dated.
-    if history['older_undated_shipping_versions'] and collector.collection_mode != 'daily':
+    if history['older_undated_shipping_versions'] and not bounded:
         collector.problem(SHIPPING, 'Older Firefox iOS shipments lack dated publisher records; note dates unverified')

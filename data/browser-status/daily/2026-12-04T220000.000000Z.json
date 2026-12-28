@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-12-04T22:00:00+00:00",
+    "expected": {
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "daily",
+    "origin": "daily",
+    "registry": "ec8fd38dad6e468ec727d7254b46eea62534a36acbb676ba6d23645aabb9a29c",
+    "start": "2026-11-05T07:00:00+09:00"
+  },
+  "browsers": {
+    "chrome": {
+      "status": "complete",
+      "classification": "218e6d43a205b6dd64ae734ed5d75e1b224ffdfd82664b6e98b6d8cccf41a5a1",
+      "effects": [
+        {
+          "feature_id": "feature-ad41789721355ff0e906b22f",
+          "source_id": "chrome-platform-status",
+          "item": "src-576625bdbfbca10beda00b5a",
+          "revision": "sr-eb356cd44229f211a4efc873",
+          "snapshot": "e25998ac1bfa4523c5bfbdccc5fb4ae53b3e8a166a5c2113a7dc8a5db8e09ffe",
+          "quote": "666ea092e3d0da0f7c9ae219734c1d588e1a64b20372856f2ffaa3ab3c0f0331",
+          "changed": true
+        }
+      ],
+      "change_count": 1,
+      "collected_feature_count": 1
+    },
+    "edge": {
+      "status": "complete",
+      "classification": "4d882b9006ef900be5d8d6629b60e0706325afbf67ba0faf7b57a74bc4e0dbe7",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "firefox": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "safari": {
+      "status": "incomplete",
+      "change_count": null,
+      "collected_feature_count": null
+    },
+    "whale": {
+      "status": "complete",
+      "classification": "4507a4573cd534aab89b16fdcb73075b0b2144797c8fca647fab8b770110f1d8",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    }
+  },
+  "checksum": "dea858fed70d91a4441d831d8aa7a5ebbcdd7816bb2ea0151818e177dc54c75f"
+}

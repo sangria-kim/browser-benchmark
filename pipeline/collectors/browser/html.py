@@ -369,9 +369,13 @@ def remove_chrome_post_signoff(fragment, author, reviewed_template, reviewed_sig
         fragment.children.append(UnresolvedChromeSignoff('document', parent=fragment))
 
 
-def expand_chrome_post_templates(body, reviewed_signoffs, document_url):
+def expand_chrome_post_templates(body, reviewed_signoffs, document_url, chrome_reviews=None,
+                                 review_diagnostics=None, template_review_allowed=True):
     # Chrome Releases stores the article markup in an inert Blogger template.
     # Its noscript copy remains excluded by SKIP.
+    templates = [node for content in body.children if isinstance(content, Node) and content.has_class('post-content')
+                 for node in content.children if isinstance(node, Node) and node.tag == 'script'
+                 and node.attrs.get('type') == 'text/template' and 'src' not in node.attrs]
     for content in body.children:
         if not isinstance(content, Node) or not content.has_class('post-content'):
             continue
@@ -385,6 +389,14 @@ def expand_chrome_post_templates(body, reviewed_signoffs, document_url):
             authors = [n for n in fragment.walk() if n.attrs.get('itemprop') == 'author']
             template_hash = hashlib.sha256(template.encode()).hexdigest()
             reviewed_template = REVIEWED_CHROME_TEMPLATES.get(document_url) == template_hash
+            matched, reason, review_id = False, 'no_ledger', None
+            if chrome_reviews is not None:
+                matched, reason, review_id = chrome_reviews.resolve(document_url, template_hash)
+                if len(templates) != 1 or not template_review_allowed:
+                    matched, reason = False, 'ambiguous_templates'
+                elif len(authors) != 1 or authors[0] is not children[-1]:
+                    matched, reason = False, 'ambiguous_author'
+            reviewed_template = reviewed_template or matched
             author = None
             if authors and authors[-1] is children[-1]:
                 if len(authors) == 1 or reviewed_template:
@@ -393,11 +405,15 @@ def expand_chrome_post_templates(body, reviewed_signoffs, document_url):
                 if node.attrs.get('itemprop') == 'author' or node.tag == 'header':
                     node.parent.children.remove(node)
             remove_chrome_post_signoff(fragment, author, reviewed_template, reviewed_signoffs if authors else ())
+            if review_diagnostics is not None:
+                unresolved = any(isinstance(node, UnresolvedChromeSignoff) for node in fragment.walk())
+                review_diagnostics.append(dict(url=document_url, template_sha256=template_hash,
+                    review_id=review_id, review_status=reason, unresolved_signoff=unresolved))
             fragment.parent = content
             content.children[index] = fragment
 
 
-def boundary(tree, source_id, reviewed_signoffs=(), *, document_url=None):
+def boundary(tree, source_id, reviewed_signoffs=(), *, document_url=None, chrome_reviews=None, review_diagnostics=None):
     nodes = list(tree.walk())
     # Select the publisher's product body, never navigation, replies or author cards.
     selectors = {
@@ -425,7 +441,8 @@ def boundary(tree, source_id, reviewed_signoffs=(), *, document_url=None):
                 matches.append(n)
         if matches:
             if key == 'chrome-releases':
-                expand_chrome_post_templates(matches[0], reviewed_signoffs, document_url)
+                expand_chrome_post_templates(matches[0], reviewed_signoffs, document_url,
+                                             chrome_reviews, review_diagnostics, len(matches) == 1)
             # Learn has a title-only .content before its complete article body.
             return max(matches, key=lambda n: len(n.text())) if key == 'edge' else matches[0]
     return None
@@ -437,6 +454,148 @@ def links(tree, base):
             url = urldefrag(urljoin(base, n.attrs['href']))[0]
             if url.startswith('https://'):
                 yield url, n.text(), n
+
+
+# Vivaldi category archives linked from post-categories inside desktop
+# cards. They match the article URL pattern, so only these confirmed
+# taxonomy URLs may skip the registered-link coverage check, and only
+# inside a recognized card. Checked on /blog/desktop/ pages 1-12 on
+# 2026-12-13. A new category must fail coverage until it is confirmed
+# and added here; it must not silently hide an article link.
+VIVALDI_CATEGORY_URLS = frozenset({
+    'https://vivaldi.com/blog/desktop/releases/',
+    'https://vivaldi.com/blog/desktop/snapshots/',
+    'https://vivaldi.com/blog/desktop/updates/',
+    'https://vivaldi.com/blog/news/',
+})
+
+
+def rolling_archive_cards(tree, base, source_id, pattern):
+    """Read one recognized latest-post list, never a showcase or sidebar.
+
+    Opera's first page has a separate chronological list below its two
+    showcases. Archive pages use the other wrapper. The desktop, mobile and
+    news lists share that markup. Vivaldi uses the article or blogcard
+    containers already supported by its index date reader, one per column
+    wrapper inside a single row. An unfamiliar or ambiguous layout must not
+    establish a weekly boundary.
+    """
+    excluded_tags = {'nav', 'footer', 'header', 'aside'}
+
+    def outside(node):
+        return any(parent.tag in excluded_tags for parent in (node, *node.ancestors()))
+
+    opera_paths = {'opera-desktop': '/desktop', 'opera-mobile': '/mobile', 'opera-news': '/news'}
+    if source_id in opera_paths:
+        owners = [node for node in tree.walk() if node.attrs.get('id') == 'opera' and not outside(node)]
+        if len(owners) != 1:
+            raise ValueError('Recognized Opera latest-list owner missing or ambiguous')
+        first = urlsplit(base).path.rstrip('/') == opera_paths[source_id]
+        name = 'posts-wrapper-small' if first else 'posts-wrapper'
+        wrappers = [node for node in owners[0].walk() if node.has_class(name) and not outside(node)]
+        if len(wrappers) != 1:
+            raise ValueError('Recognized Opera latest-list wrapper missing or ambiguous')
+        check_root = wrappers[0]
+        cards = [node for node in check_root.children if isinstance(node, Node) and node.tag == 'article']
+        title_class = 'post-title'
+    elif source_id == 'vivaldi-desktop':
+        cards = [node for node in tree.walk() if (node.tag == 'article' or node.has_class('blogcard'))
+                 and not outside(node) and not any(parent.tag == 'article' or parent.has_class('blogcard')
+                                                  for parent in node.ancestors())]
+        parents = {id(node.parent) for node in cards}
+        if len(parents) == 1:
+            list_parent = cards[0].parent if cards else None
+        elif cards and all(node.parent is not None and node.parent.has_class('column')
+                           and node.parent.parent is not None for node in cards) \
+                and len({id(node.parent.parent) for node in cards}) == 1 \
+                and len(parents) == len(cards):
+            # One card per column wrapper, all columns in the same row.
+            # Cards spread over different rows still belong to other lists.
+            list_parent = cards[0].parent.parent
+        else:
+            raise ValueError('Vivaldi latest-list cards are missing or belong to different lists')
+        check_root = tree
+        title_class = None
+    else:
+        raise ValueError('Rolling archive adapter is not registered')
+    if not cards:
+        raise ValueError('Recognized latest-list cards missing')
+    list_root = check_root if source_id in opera_paths else list_parent
+    result, covered_links = [], set()
+    for card in cards:
+        targets = [(url, node) for url, _, node in links(card, base)
+                   if pattern.fullmatch(url) and any(parent.tag in {'h2', 'h3'}
+                       and (title_class is None or parent.has_class(title_class)) for parent in node.ancestors()
+                       if parent is card or card in parent.ancestors())]
+        unique = {url for url, _ in targets}
+        if len(unique) != 1:
+            raise ValueError('Latest-list card has no single registered title link')
+        # A recognized card can repeat its title URL in an image or a
+        # read-more link. Cover those nodes, not other article URLs.
+        covered_links.update(id(node) for url, _, node in links(card, base) if url in unique)
+        # A sticky post is still a candidate, but cannot prove chronological
+        # order or the lower boundary of the ordinary latest-post list.
+        result.append((targets[0][0], targets[0][1], not card.has_class('sticky')))
+    card_ids = {id(card) for card in cards}
+
+    def confirmed_category(node, url):
+        # Only a confirmed Vivaldi category URL, linked from a
+        # post-categories element inside a recognized card, is taxonomy.
+        # The same class anywhere else, or any other URL under it, still
+        # needs card coverage so a hidden article cannot pass as complete.
+        if source_id != 'vivaldi-desktop' or url not in VIVALDI_CATEGORY_URLS:
+            return False
+        in_categories = False
+        for parent in node.ancestors():
+            if id(parent) in card_ids:
+                return in_categories
+            if parent.has_class('post-categories'):
+                in_categories = True
+        return False
+
+    for url, _, node in links(check_root, base):
+        # New card markup inside the known list must not escape coverage.
+        # Outside that list, retain Vivaldi's existing title-link check.
+        if confirmed_category(node, url):
+            continue
+        if (pattern.fullmatch(url) and not outside(node)
+                and (list_root in node.ancestors()
+                     or any(parent.tag in {'h2', 'h3'} for parent in node.ancestors()))
+                and id(node) not in covered_links):
+            raise ValueError('Registered latest-list article link is outside the recognized cards')
+    if not any(ordered for _, _, ordered in result):
+        raise ValueError('Latest-post list contains only sticky cards')
+    return result
+
+
+def rolling_archive_next(tree, base, source_url):
+    """Require the publisher's next link to advance exactly one archive page."""
+    source, current = urlsplit(source_url), urlsplit(base)
+    prefix = source.path.rstrip('/') + '/page/'
+    match = re.fullmatch(re.escape(prefix) + r'([1-9]\d*)/', current.path)
+    if ((current.scheme, current.netloc) != (source.scheme, source.netloc)
+            or current.query or current.fragment
+            or current.path != source.path and match is None):
+        raise ValueError('Unexpected weekly archive page URL')
+    number = int(match[1]) if match else 1
+    following = next_links(tree, base)
+    expected = source_url.rstrip('/') + '/page/' + str(number + 1) + '/'
+    if len(following) > 1 or following and following[0] != expected:
+        raise ValueError('Weekly archive has a non-sequential or ambiguous next link')
+    # Losing a next-link marker must not turn a visible later page into an
+    # apparent end of history. This also catches a changed pagination layout.
+    later = []
+    for node in tree.walk():
+        if node.tag != 'a' or not node.attrs.get('href'):
+            continue
+        target = urlsplit(urljoin(base, node.attrs['href']))
+        page = re.fullmatch(re.escape(prefix) + r'([1-9]\d*)/', target.path)
+        if (page and target.netloc == source.netloc and int(page[1]) > number
+                and not any(parent.tag in {'aside', 'footer'} for parent in node.ancestors())):
+            later.append(target)
+    if later and not following:
+        raise ValueError('Weekly archive exposes later pages without a usable next link')
+    return following
 
 
 def chrome_archive_before(node, url, since, exact_start=None):

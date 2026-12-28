@@ -17,6 +17,23 @@ const brands = {
   vivaldi: ['Vivaldi', '비발디'],
 };
 const brand = (id) => brands[id]?.[0] || id;
+const boardIcons = {
+  all: ['#1d4bff', '<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/>'],
+  chrome: ['#f6c453', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>'],
+  safari: ['#1c6fc4', '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="currentColor" stroke="none"/>'],
+  edge: ['#0e9b8a', '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>'],
+  firefox: ['#e86a2a', '<path d="M12 3c2 3.5 6 5 6 10a6 6 0 1 1-12 0c0-2 1-3.5 2-5 .3 1.2 1 2 2 2.5C10 8 10.8 5.2 12 3z"/>'],
+  whale: ['#2f56c4', '<path d="M3 15c3-6 8-9 13-8l3-2-1 4c1.5 3 .5 7-3 9-4.5 3-10 1.5-12-3z"/><circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"/>'],
+  brave: ['#fb542b', '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>'],
+  opera: ['#e01e2b', '<ellipse cx="12" cy="12" rx="5" ry="9"/>'],
+  vivaldi: ['#ef3939', '<path d="M4 5l8 14L20 5"/>'],
+};
+const boardName = (id) => id === 'all' ? '전체' : id === 'whale' ? 'Whale' : brand(id);
+function boardIcon(id) {
+  const [, shape] = boardIcons[id] || boardIcons.all;
+  return `<span class="board-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2">${shape}</svg></span>`;
+}
 const detailCards = [...data.cards, ...(data.detail_cards || [])];
 const byId = new Map(detailCards.map((c) => [c.id, c]));
 for (const c of detailCards) {
@@ -43,33 +60,50 @@ const href = (layout, section, day, rev) =>
 const mark = (browser) =>
   '<span class="browser-name"><i class="dot ' + esc(browser) + '"></i>' + esc(brand(browser)) + '</span>';
 const chip = (value) => '<span class="chip">' + esc(value) + '</span>';
+const platformText = (card) => (card.platform || []).filter((value) => value?.trim()).join(' / ') || '미확인';
+const stageText = (card) => card.stage?.trim() ? card.stage : '미확인';
 function scopeLine(c) {
   const targets = Object.keys(c.targets || {});
   const platforms = targets.length ? ['목표 ' + targets.join(' / ')] : c.platform;
-  return [c.version === '미확인' ? '버전 미확인' : c.version, ...platforms].join(' · ');
+  return [c.version === '미확인' ? '버전 미확인' : c.version, ...(platforms || [])].join(' · ');
 }
 let state,
   query = '',
   browserFilter = '',
   missing = false,
   generated = '';
+let boardVersion = '', boardRelease = '', boardQuery = '', lastBoardBrowser;
 let opened = null,
   opener = null;
 
+function validDay(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return false;
+  const date = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+function todayKST() {
+  const fields = Object.fromEntries(new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
+  return [fields.year, fields.month, fields.day].join('-');
+}
+function updateDays(today = todayKST()) {
+  return [...new Set([today, state.day, ...days])].filter(Boolean).sort().reverse();
+}
 function parseRoute() {
   const [mode, tab, date, revision] = location.hash.slice(1).split('/');
-  let saved;
-  try {
-    saved = localStorage.getItem('browser-benchmark:layout');
-  } catch {}
-  const layout = Object.hasOwn(layoutNames, mode) ? mode : saved === 'observatory' ? saved : 'board';
+  const layout = Object.hasOwn(layoutNames, mode) ? mode : 'board';
   const section = tab === 'letter' ? 'letter' : 'updates';
   const dates = section === 'letter' ? issueDays : days;
-  const day = dates.includes(date) ? date : dates[0];
+  const day = (section === 'updates' && validDay(date)) || dates.includes(date)
+    ? date : dates[0];
   const issue =
     editions.find((i) => i.day === day && String(i.revision) === revision) ||
     editions.find((i) => i.day === day);
-  return { layout, section, day, issue };
+  // Keep old date-only bookmarks on Chrome until a browser is chosen.
+  const browser = section === 'updates' && Object.hasOwn(boardIcons, revision)
+    ? revision : validDay(date) ? lastBoardBrowser || 'chrome' : 'all';
+  return { layout, section, day, issue, browser };
 }
 function navLink(url, label, active) {
   return '<a href="' + esc(url) + '"' + (active ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
@@ -126,14 +160,22 @@ function mediaLabel(c) {
 function archive() {
   const { layout, section, day, issue } = state;
   const issues = data.issues.filter((i) => !generated || i.generated === generated);
-  const entries = section === 'updates' ? days.map((d) => ({ day: d, count: (byDay.get(d) || []).length })) : issues;
+  const entries = section === 'updates' ? updateDays().map((d) => ({
+    day: d, count: (byDay.get(d) || []).length,
+  })) : issues;
   const option = (v, label, selected) =>
     '<option value="' + esc(v) + '"' + (selected ? ' selected' : '') + '>' + esc(label) + '</option>';
   const dates = entries.map((i) => {
     const active = i.day === day && (section === 'updates' || i.revision === issue?.revision);
     const url = href(layout, section, i.day, i.revision);
     const label = i.day + (i.revision > 1 ? ' · r' + i.revision : '');
-    return { active, url, label, count: i.count };
+    const receipt = dailyStatus[i.day];
+    const status = !receipt ? '미반영' : receipt.status === 'incomplete' ? '조사 미완료' : '';
+    const update = section === 'updates';
+    const optionLabel = update && status ? label + ' · ' + status : label;
+    const countLabel = !update ? i.count + '건'
+      : [status, (i.count || !status) ? '카드 ' + i.count + '건' : ''].filter(Boolean).join(' · ');
+    return { active, url, label, optionLabel, countLabel };
   });
   const group =
     section === 'letter'
@@ -157,7 +199,7 @@ function archive() {
     (section === 'letter' && issue && !issue.generated
       ? option(href(layout, section, day, issue.revision), day + ' · 발행 전', true)
       : '') +
-    dates.map((i) => option(i.url, i.label, i.active)).join('') +
+    dates.map((i) => option(i.url, i.optionLabel, i.active)).join('') +
     '</select></label><nav class="dates" aria-label="날짜 선택">' +
     dates
       .map(
@@ -169,8 +211,8 @@ function archive() {
           '><span>' +
           i.label +
           '</span><small>' +
-          i.count +
-          '건</small></a>',
+          esc(i.countLabel) +
+          '</small></a>',
       )
       .join('') +
     '</nav>';
@@ -215,7 +257,296 @@ function counts(rows) {
     '</div>'
   );
 }
+const releaseLabels = {
+  public: '모두 공개', stable: '정식 채널', gradual: '점진 공개', beta: '베타 공개',
+  preview: '실험·프리뷰', unknown: '미확인',
+};
+const isBoardUpdates = () => state.layout === 'board' && state.section === 'updates';
+const featureVersion = (version) => version && version !== '미확인' && !version.startsWith('문서 ')
+  ? 'version:' + version : 'unknown';
+function releaseKeys(row) {
+  const channel = row.channel || '';
+  const rollout = (row.rollout_status || '').toLowerCase().replaceAll('_', ' ').trim();
+  const keys = [];
+  // The release channel and rollout scope can both describe the same evidence row.
+  if (channel === 'stable' || channel === 'stable_and_beta') keys.push('stable');
+  const beta = channel === 'beta' || channel === 'stable_and_beta' || /\bbeta\b|베타/.test(rollout);
+  const preview = /experiment|preview|trial|실험|미리보기|프리뷰/.test(rollout) ||
+    /^(developer|nightly|.*preview.*|experiment_source_main)$/.test(channel);
+  const gradual = /gradual|progressive|staged|phased|rolling out|점진|순차/.test(rollout);
+  if (beta) keys.push('beta');
+  if (preview) keys.push('preview');
+  if (gradual) keys.push('gradual');
+  if (!beta && !preview && !gradual &&
+      /^(general availability|generally available|fully rolled out|available to all|모두 공개|전체 공개)$/.test(rollout)) {
+    keys.push('public');
+  }
+  return keys.length ? keys : ['unknown'];
+}
+function filterRows(card) {
+  if (card.filter_evidence?.length) return card.filter_evidence.map((row) =>
+    ({ version: featureVersion(row.version), release: releaseKeys(row) }));
+  // Legacy source selections describe a document, not a verified feature version.
+  const documentVersion = card.version?.startsWith('문서 ');
+  const legacyChannel = { '정식판': 'stable', '베타': 'beta', '정식·베타': 'stable_and_beta',
+    '개발자판': 'developer', '나이틀리': 'nightly', '소스 실험': 'experiment_source_main',
+    '정식판 내 초기 미리보기': 'stable_browser_early_preview_feature',
+    '정식판 · Windows 미리보기 필요': 'stable_browser_with_optional_windows_preview_update' }[
+    (card.stage || '').replace(/^(과거 보강|초기 기준선|원천 문서) · /, '')
+  ];
+  return (documentVersion ? card.version.slice(3).split(' / ') : [card.version]).map((version) => ({
+    version: documentVersion ? 'document:' + version : featureVersion(version),
+    release: releaseKeys({ channel: legacyChannel }),
+  }));
+}
+function allowedByBoardFilters(card) {
+  return filterRows(card).some((row) => (!boardVersion || row.version === boardVersion) &&
+    (!boardRelease || row.release.includes(boardRelease)));
+}
+function boardRows(browser = state.browser) {
+  return (byDay.get(state.day) || []).filter((card) => browser === 'all' || card.browser === browser);
+}
+function archiveLabel(count) {
+  return count ? '보관 카드 ' + count + '건' : '미반영';
+}
+function boardOutcome(browser = state.browser) {
+  const receipt = dailyStatus[state.day];
+  return browser === 'all' ? receipt : receipt?.browser_results?.[browser];
+}
+function boardReceiptText() {
+  const receipt = dailyStatus[state.day];
+  if (!receipt) {
+    const count = boardRows().length;
+    return '결과 미반영' + (count ? ' · ' + archiveLabel(count) : '');
+  }
+  const results = receipt.browser_results;
+  if (state.browser !== 'all' && !results) return '브라우저별 수집 상태 미확인';
+  const outcome = boardOutcome();
+  if (!outcome) return '이 날짜의 일일 수집 대상 아님';
+  if (outcome.status !== 'complete') return '조사 미완료 · 저장된 기능만 표시';
+  if (outcome.change_count == null) return '변경 건수 미확인';
+  const evidence = outcome.collected_feature_count - outcome.change_count;
+  return '수집 완료 · ' + (outcome.change_count ? '기능 변경 ' + outcome.change_count + '건'
+    : '기능 변경 없음') + (evidence > 0 ? ' · 근거 보강 ' + evidence + '건' : '') +
+    (!results ? ' · 브라우저별 수집 상태 미확인' : '');
+}
+const choice = (val, label, selected) =>
+  '<option value="' + esc(val) + '"' + (val === selected ? ' selected' : '') + '>' + esc(label) + '</option>';
+function boardFilters(rows) {
+  const values = rows.flatMap(filterRows);
+  const versions = [...new Set(values.map((row) => row.version))].sort((a, b) =>
+    a === 'unknown' ? (b === 'unknown' ? 0 : 1) : b === 'unknown' ? -1 :
+      b.localeCompare(a, undefined, { numeric: true }));
+  const releases = Object.keys(releaseLabels);
+  if (!versions.includes(boardVersion)) boardVersion = '';
+  const versionLabel = (value) => value === 'unknown' ? '미확인'
+    : value.startsWith('document:') ? '문서 ' + value.slice(9) : value.slice(8);
+  return '<div class="board-filters">' +
+    '<label>공개 상태<select id="board-release">' + choice('', '모든 상태', boardRelease) +
+      releases.map((value) => choice(value, releaseLabels[value], boardRelease)).join('') + '</select></label>' +
+    '<label>버전<select id="board-version">' + choice('', '모든 버전', boardVersion) +
+      versions.map((value) => choice(value, versionLabel(value), boardVersion)).join('') + '</select></label>' +
+    '<span id="result-count" role="status"></span></div>';
+}
+function boardTabs() {
+  return Object.entries(boardIcons).map(([id, [color]]) => {
+    const outcome = boardOutcome(id);
+    const text = !dailyStatus[state.day] ? archiveLabel(boardRows(id).length)
+      : !outcome ? (dailyStatus[state.day].browser_results ? '대상 아님' : '상태 미확인')
+      : outcome.status !== 'complete' ? '조사 미완료'
+      : outcome.change_count == null ? '건수 미확인' : '변경 ' + outcome.change_count + '건';
+    return `<button data-board-browser="${id}" aria-pressed="${id === state.browser}" style="--brand:${color}">
+      ${boardIcon(id)}<b>${boardName(id)}</b><small>${text}</small></button>`;
+  }).join('');
+}
+function boardUpdates() {
+  const day = state.day;
+  const label = day + ' (' + weekday(day) + ')' + (day === todayKST() ? ' · 오늘' : '');
+  $('panel').innerHTML = `
+    <div class="board-heading">
+      <div><p>${day.slice(0, 4)}년 ${dateText(day)} · ${esc(boardReceiptText())}</p>
+        <h1>브라우저 변경 현황</h1></div>
+      <div class="board-tools">
+        <button id="board-day" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar"
+          aria-label="수집일 · 한국시간 ${label}">📅 ${day}</button>
+        <div id="calendar" role="dialog" aria-label="수집일 선택 · 한국시간" hidden></div>
+        <input id="board-query" type="search" aria-label="기능 검색" placeholder="🔍 기능 검색…" value="${esc(boardQuery)}">
+      </div>
+    </div>
+    <div class="board-tabs" role="group" aria-label="브라우저 선택">${boardTabs()}</div>
+    ${boardFilters(boardRows())}<div id="results"></div>`;
+  results();
+}
+let calendarMonth, calendarDraft;
+function calendarShift(day, months, days = 0) {
+  const date = new Date(day + 'T00:00:00Z');
+  date.setUTCMonth(date.getUTCMonth() + months, date.getUTCDate() + days);
+  return date.getUTCFullYear() > 0 && date.getUTCFullYear() <= 9999 ? date.toISOString().slice(0, 10) : '';
+}
+function calendarCells(month, draft, today) {
+  const offset = (new Date(month + 'T00:00:00Z').getUTCDay() + 6) % 7;
+  return Array.from({ length: 42 }, (_, index) => {
+    const day = calendarShift(month, 0, index - offset);
+    if (!day) return '<span></span>';
+    const receipt = dailyStatus[day];
+    // An unfinished day may already contain changes verified for individual browsers.
+    const partial = Object.values(receipt?.browser_results || {}).reduce((sum, result) =>
+      sum + (result.status === 'complete' ? result.change_count || 0 : 0), 0);
+    const count = receipt?.change_count ?? partial;
+    const archived = !receipt && byDay.get(day)?.length;
+    const status = !receipt ? archiveLabel(archived) : receipt.change_count != null ? '변경 ' + count + '건'
+      : '조사 미완료' + (count ? ' · 확인된 변경 ' + count + '건' : '');
+    const label = day + (day === today ? ' · 오늘' : '') + ' · ' + status;
+    const marker = count > 0 ? '<i></i>' : archived ? '<i class="archived"></i>' : '';
+    const selected = day === draft;
+    const other = day.slice(0, 7) !== month.slice(0, 7);
+    const focusable = draft.slice(0, 7) === month.slice(0, 7) ? selected : day === month;
+    return `<button data-date="${day}" aria-label="${label}" aria-pressed="${selected}"
+      ${day === today ? 'aria-current="date"' : ''} tabindex="${focusable ? 0 : -1}"
+      class="${other ? 'other' : ''}">${Number(day.slice(8))}${marker}</button>`;
+  }).join('');
+}
+function drawCalendar(month, focusDay) {
+  calendarMonth = month.slice(0, 7) + '-01';
+  $('calendar-month').textContent = month.slice(0, 4) + '년 ' + Number(month.slice(5, 7)) + '월';
+  $('calendar-days').innerHTML = calendarCells(calendarMonth, calendarDraft, todayKST());
+  if (focusDay) {
+    const grid = $('calendar-days');
+    grid.querySelector('[tabindex="0"]').tabIndex = -1;
+    const day = grid.querySelector(`[data-date="${focusDay}"]`);
+    day.tabIndex = 0;
+    day.focus();
+  }
+}
+function setCalendarDraft(day) {
+  calendarDraft = day;
+  $('calendar-date').value = day;
+  drawCalendar(day);
+}
+function applyCalendarDate(day) {
+  if (!validDay(day)) {
+    setCalendarDraft(state.day);
+    $('calendar-date').focus();
+    $('calendar-date').select();
+    return;
+  }
+  closeCalendar();
+  if (day !== state.day) location.hash = href('board', 'updates', day, state.browser);
+}
+function closeCalendar(restore = true) {
+  $('calendar').hidden = true;
+  $('board-day').setAttribute('aria-expanded', 'false');
+  if (restore) $('board-day').focus();
+}
+function calendarClick(button) {
+  const calendar = $('calendar');
+  if (button.id === 'board-day') {
+    if (!calendar.hidden) return closeCalendar();
+    calendar.innerHTML = $('calendar-template').innerHTML;
+    calendar.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    setCalendarDraft(state.day);
+    $('calendar-date').focus();
+    $('calendar-date').select();
+  } else if (button.dataset.month) {
+    const month = calendarShift(calendarMonth, Number(button.dataset.month));
+    if (month) drawCalendar(month);
+  } else if (button.dataset.date) applyCalendarDate(button.dataset.date);
+  else if (button.id === 'calendar-today') applyCalendarDate(todayKST());
+  else if (button.id === 'calendar-cancel') closeCalendar();
+  else if (button.id === 'calendar-apply') applyCalendarDate($('calendar-date').value);
+}
+document.addEventListener('keydown', (e) => {
+  if (!$('calendar') || $('calendar').hidden) return;
+  if (e.key === 'Enter' && e.target.id === 'calendar-date' && !e.isComposing) {
+    e.preventDefault();
+    applyCalendarDate(e.target.value);
+    return;
+  }
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeCalendar();
+    return;
+  }
+  const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+  if (!delta || !e.target.dataset.date) return;
+  e.preventDefault();
+  const day = calendarShift(e.target.dataset.date, 0, delta);
+  if (day) drawCalendar(day, day);
+});
+document.addEventListener('focusin', (e) => {
+  if ($('calendar') && !$('calendar').hidden && !e.target.closest('#calendar, #board-day')) closeCalendar(false);
+});
+function boardTags(c) {
+  const latest = !boardVersion && !boardRelease && c.latest_version;
+  const version = latest ? (c.latest_is_target ? '목표 ' : '') + latest : c.version;
+  const targets = Object.keys(c.targets || {});
+  const platforms = targets.length ? ['목표 ' + targets.join(' / ')] : latest ? c.latest_platform : c.platform;
+  return [version === '미확인' ? '버전 미확인' : version, ...(platforms || [])].filter(Boolean);
+}
+function boardCapture(card) {
+  const images = evidenceMedia(card).filter(({ local, media }) => !local && media.type === 'image');
+  const src = images.map(({ media }) => archivedScreenshot(media.archive_path)).find(Boolean) ||
+    images.map(({ media }) => mediaURL(media.url)).find(Boolean);
+  const image = src
+    ? `<img loading="lazy" src="${esc(src)}" alt="${esc(card.title)}" referrerpolicy="no-referrer">` : '';
+  return `<span class="board-capture">${image}${boardIcon(card.browser)}</span>`;
+}
+document.addEventListener('error', (e) => {
+  if (e.target.matches?.('.board-capture img')) e.target.remove();
+}, true);
+
+function boardBadge(card) {
+  const label = stageText(card);
+  const stage = label.trim().replace(/^(과거 보강|초기 기준선|원천 문서) · /, '');
+  const tone = stage.split(/ \/ |·/).every(part => ['정식판', '베타', '정식'].includes(part))
+    ? 'published' : 'pending';
+  return `<span class="board-badge ${tone}">${esc(label)}</span>`;
+}
+function boardRow(c) {
+  const [color] = boardIcons[c.browser] || boardIcons.all;
+  return `<tr role="row">
+    <td class="browser-cell" role="cell"><i aria-hidden="true" style="background:${color}"></i>${esc(boardName(c.browser))}</td>
+    <td class="capture-cell" role="cell">${boardCapture(c)}</td>
+    <td class="title-cell" role="cell"><button type="button" data-card="${esc(c.id)}" aria-haspopup="dialog">${esc(c.title)}</button></td>
+    <td class="platform-cell" role="cell"><span class="board-cell-label" aria-hidden="true">플랫폼</span>${esc(platformText(c))}</td>
+    <td class="date-cell" role="cell"><span class="board-cell-label" aria-hidden="true">수집 날짜</span><time datetime="${esc(c.day)}">${esc(c.day)}</time></td>
+    <td class="status-cell" role="cell"><span class="board-cell-label" aria-hidden="true">상태(확인 단계)</span>${boardBadge(c)}</td>
+  </tr>`;
+}
+function boardList(cards) {
+  return `<table class="board-results" role="table" aria-label="기능 목록">
+    <thead role="rowgroup"><tr role="row">
+      <th scope="col" role="columnheader" class="browser-cell">브라우저</th>
+      <th scope="col" role="columnheader" class="capture-cell">캡처</th>
+      <th scope="col" role="columnheader">제목</th>
+      <th scope="col" role="columnheader" class="platform-cell">플랫폼</th>
+      <th scope="col" role="columnheader" class="date-cell">수집 날짜</th>
+      <th scope="col" role="columnheader" class="status-cell">상태(확인 단계)</th>
+    </tr></thead>
+    <tbody role="rowgroup">${cards.map(boardRow).join('')}</tbody>
+  </table>`;
+}
+function boardMatches(card, term) {
+  return allowedByBoardFilters(card) && (!term ||
+    [card.title, card.original, card.brief, card.delta, ...(brands[card.browser] || []), card.browser,
+      ...boardTags(card), scopeLine(card), card.stage, card.collection_kind, platformText(card)]
+      .join(' ').toLocaleLowerCase().includes(term));
+}
 function results() {
+  if (isBoardUpdates()) {
+    const rows = boardRows();
+    const term = boardQuery.trim().toLocaleLowerCase();
+    const found = rows.filter((card) => boardMatches(card, term));
+    const outcome = boardOutcome();
+    $('result-count').textContent = rows.length || outcome?.status === 'complete'
+      ? '목록 ' + found.length + '건' : '';
+    $('results').innerHTML = found.length
+      ? boardList(found)
+      : '<p class="empty">' + (term || boardVersion || boardRelease
+        ? '조건에 맞는 기능이 없습니다.' : '이 날짜에 표시할 기능이 없습니다.') + '</p>';
+    return;
+  }
   const rows = byDay.get(state.day) || [];
   const term = query.trim().toLocaleLowerCase();
   const found = rows.filter(
@@ -238,25 +569,6 @@ function results() {
           : receipt.collected_feature_count === 0 ? '오늘 저장된 기능 카드가 없습니다.'
           : '이 날짜에는 개별 기능 카드 기록이 없습니다.') + '</p>'
       : '<p class="empty">조건에 맞는 기능 카드가 없습니다. <button data-reset>필터 초기화</button></p>';
-  } else if (state.layout === 'board') {
-    const ids = [...new Set(found.map((c) => c.browser))];
-    $('results').innerHTML =
-      '<div class="lanes">' +
-      ids
-        .map((id) => {
-          const lane = found.filter((c) => c.browser === id);
-          return (
-            '<section class="lane"><h3>' +
-            mark(id) +
-            ' <small>' +
-            lane.length +
-            '</small></h3>' +
-            lane.map(storyCard).join('') +
-            '</section>'
-          );
-        })
-        .join('') +
-      '</div>';
   } else {
     $('results').innerHTML = '<div class="cards">' + found.map(storyCard).join('') + '</div>';
   }
@@ -264,32 +576,15 @@ function results() {
 function updates() {
   const rows = byDay.get(state.day) || [];
   const receipt = dailyStatus[state.day];
-  const status = !receipt ? '' : receipt.status === 'incomplete'
-    ? '수집 미완료 · 저장된 기능만 표시'
+  const status = !receipt ? '결과 미반영' : receipt.status === 'incomplete'
+    ? '조사 미완료 · 저장된 기능만 표시'
     : receipt.change_count === 0
       ? '수집 완료 · 오늘 업데이트 없음'
       : '수집 완료 · 기능 변경 ' + receipt.change_count + '건';
-  const board = state.layout === 'board';
   const filters =
     '<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="기능 카드 검색" placeholder="기능명, 브라우저, 플랫폼 검색" value="' +
     esc(query) +
     '"></label>' +
-    (board
-      ? '<label class="browser-select"><span>브라우저</span><select id="browser"><option value="">전체</option>' +
-        Object.keys(brands)
-          .map(
-            (id) =>
-              '<option value="' +
-              id +
-              '"' +
-              (browserFilter === id ? ' selected' : '') +
-              '>' +
-              brand(id) +
-              '</option>',
-          )
-          .join('') +
-        '</select></label>'
-      : '') +
     '<label class="check"><input type="checkbox" id="missing" ' +
     (missing ? 'checked' : '') +
     '> 화면 미확보만</label></div>';
@@ -298,7 +593,7 @@ function updates() {
     dateText(state.day) +
     ' 기능 변화</h2></div><span id="result-count" role="status"></span></div>' +
     (status ? '<p class="coverage">' + esc(status) + '</p>' : '') +
-    (!board ? counts(rows) : '') +
+    counts(rows) +
     filters +
     '<div id="results"></div>';
   results();
@@ -373,27 +668,25 @@ function render() {
   if (generated && section === 'letter' && issue?.generated !== generated) generated = '';
   document.body.dataset.layout = layout;
   document.body.dataset.section = section;
-  document.title = layoutNames[layout] + ' · ' + sections[section] + ' · 브라우저 벤치마크';
-  $('layouts').innerHTML = Object.entries(layoutNames)
-    .map(([id, label]) =>
-      navLink(href(id, section, day, section === 'letter' ? issue?.revision : null), label, id === layout),
-    )
-    .join('');
-  $('hero').innerHTML =
+  const board = isBoardUpdates();
+  if (board) lastBoardBrowser = state.browser;
+  $('archive').hidden = board;
+  document.title = layoutNames[layout] + ' · ' + (board ? boardName(state.browser) : sections[section]) + ' · 브라우저 벤치마크';
+  $('hero').innerHTML = board ? '' :
     layout === 'board'
-      ? '<div class="hero-name"><p class="kicker">브라우저 벤치마크 / 제품별 비교</p><h1>Browser Board<span>.</span></h1></div><p class="hero-note">같은 날의 기능 변화를<br>브라우저별로 비교하세요.</p>'
+      ? '<div class="hero-name"><p class="kicker">BROWSER BOARD</p><h1>브라우저 보드</h1><p>날짜별 브라우저 기능 변화와 공식 근거</p></div>'
       : '<div class="hero-name"><p class="kicker"><i class="signal"></i>BROWSER OBSERVATORY</p><h1>브라우저의 변화, <span>한눈에.</span></h1><p>날짜별 기능 업데이트와 공식 근거를 살펴보세요.</p></div>';
-  $('switcher').innerHTML =
-    '<nav aria-label="자료 보기">' +
+  $('switcher').innerHTML = board ? ''
+    : '<nav aria-label="자료 보기">' +
     Object.entries(sections)
       .map(([id, label]) =>
         navLink(
           href(
             layout,
             id,
-            (id === 'updates' ? days : issueDays).includes(day)
-              ? day
-              : (id === 'updates' ? days : issueDays)[0],
+            ((id === 'updates' && validDay(day)) || issueDays.includes(day))
+              ? day : (id === 'updates' ? days : issueDays)[0],
+            layout === 'board' && id === 'updates' ? lastBoardBrowser : null,
           ),
           label,
           id === section,
@@ -401,9 +694,11 @@ function render() {
       )
       .join('') +
     '</nav><span>KST · 한국시간</span>';
-  archive();
+  if (!board) archive();
+  else $('archive').innerHTML = '';
   if (!day) $('panel').textContent = '아직 수집된 자료가 없습니다.';
   else if (section === 'letter') letter();
+  else if (board) boardUpdates();
   else updates();
 }
 function player(type, url, label) {
@@ -528,18 +823,66 @@ async function previewOfficial(form, card, box) {
   }
 }
 
+function webtoonHTML(item) {
+  const labels = { done: '작업 완료', todo: '작업 전', excluded: '작업 대상 아님' };
+  const status = item && Object.hasOwn(labels, item.status) ? labels[item.status] : '기록 미연결';
+  return '<h3>모찌 &amp; 푸딩 웹툰</h3>' + chip(status) +
+    (item?.note ? '<p>' + esc(item.note) + '</p>' : '') +
+    (item?.scope ? '<p>제작 범위 · ' + esc(item.scope) + '</p>' : '') +
+    (item?.url ? external(item.url, '최종 웹툰 열기') : '');
+}
+function detailTime(value) {
+  if (!value) return '미확인';
+  if (validDay(value) || !Number.isFinite(Date.parse(value))) return esc(value);
+  return esc(new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short',
+  }).format(new Date(value))) + ' KST';
+}
+function decisionHTML(c, context) {
+  const labels = { selected: '분석 선정', watch: '관찰 중', pending_verification: '검증 대기', excluded: '분석 제외' };
+  const status = Object.hasOwn(labels, context.status) ? labels[context.status] : '판단 기록 없음';
+  const scope = c.collection_kind ? dailyStatus[c.day] : context.temporal_scope;
+  const start = scope?.since || scope?.start;
+  const period = start || scope?.cutoff ? detailTime(start) + ' ~ ' + detailTime(scope?.cutoff) : '기록 없음';
+  return '<p>현재 판단 · ' + status + (context.assessed_at ? ' · ' + detailTime(context.assessed_at) : '') +
+    '</p><p>수집 기간 · ' + period + '</p>' +
+    (scope?.evidence_date ? '<p>근거 날짜 · ' + detailTime(scope.evidence_date) + '</p>' : '') +
+    (scope?.reason ? '<p>' + esc(scope.reason) + '</p>' : '');
+}
+function observationHTML({ first_observed_at: first, observed_at: current }) {
+  if (!first) return current ? '<p>근거 확인 · ' + detailTime(current) + '</p>' : '';
+  return '<p>최초 수집 · ' + detailTime(first) + '</p>' +
+    (Date.parse(current) > Date.parse(first) ? '<p>최근 재확인 · ' + detailTime(current) + '</p>' : '');
+}
+function comparisonHTML(c, context) {
+  if (context.before == null && context.after == null) {
+    const isEvent = Object.hasOwn(context, 'event_title');
+    const title = isEvent ? context.event_title : c.original;
+    const note = isEvent
+      ? '<small>기록된 요약</small><pre>' + esc(c.original || '기록 없음') + '</pre>'
+      : '<small>전후 비교</small><pre>별도 기록 없음</pre>';
+    return '<div class="source-compare"><div><small>원제목</small><pre>' +
+      esc(title || '기록 없음') + '</pre></div><div>' + note + '</div></div>';
+  }
+  const value = v => esc(typeof v === 'object' ? JSON.stringify(v, null, 2) : v);
+  return '<div class="source-compare"><div><small>BEFORE · 변경 전</small><pre>' +
+    value(context.before ?? '별도 변경 전 기록 없음') +
+    '</pre></div><div><small>AFTER · 변경 후</small><pre>' +
+    value(context.after ?? '별도 변경 후 기록 없음') + '</pre></div></div>';
+}
 function showDetails(c, button) {
   if (button) opener = button;
   opened = c;
+  const context = data.card_context?.[c.id] || {};
   const local = localMedia(c);
   const media = evidenceMedia(c);
   const facts = [
     ['버전', c.version],
-    ['플랫폼', c.platform.join(' / ')],
-    ['확인 단계', c.stage],
+    ['플랫폼', platformText(c)],
+    ['확인 단계', stageText(c)],
     ...(c.collection_kind ? [['수집 구분', c.collection_kind]] : []),
     ['실기 검증', c.device_test],
-    ['수집일 (KST)', c.day],
+    ...(context.first_observed_at ? [] : [['수집일 (KST)', c.day]]),
     ['발표일', c.announced || '미확인'],
     ['적용일', c.effective || '미확인'],
   ];
@@ -565,7 +908,7 @@ function showDetails(c, button) {
             ' · ' +
             (owner.media_version || owner.version) +
             ' · ' +
-            owner.platform.join(' / ') +
+            platformText(owner) +
             ' · ' +
             owner.stage
           : '';
@@ -603,7 +946,7 @@ function showDetails(c, button) {
     '<p class="detail-brand">' +
     mark(c.browser) +
     ' ' +
-    chip(c.stage) +
+    chip(stageText(c)) +
     '</p><h2 id="detail-title">' +
     esc(c.title) +
     '</h2><p class="detail-brief">' +
@@ -619,27 +962,28 @@ function showDetails(c, button) {
         esc(c.title_id || c.id) +
         '</code></p>'
       : '') +
+    '<div class="source-grid"><section><h3>보존된 원천 사실</h3>' +
+    comparisonHTML(c, context) +
+    (c.delta ? '<p>' + esc(c.delta) + '</p>' : '') +
+    observationHTML(context) +
     '<dl>' +
     facts.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') +
     '</dl>' +
     (c.condition ? '<p>' + esc(c.condition) + '</p>' : '') +
-    '<section class="evidence"><h3>실제 화면</h3>' +
+    '</section><section class="evidence"><h3>실제 예시 · 공식 화면</h3>' +
     (figures || '<p class="unavailable">실제 화면 미확보</p>') +
-    officialForm(c) +
+    webtoonHTML(context.webtoon) + officialForm(c) +
     (c.media.length ? '' : attach) +
-    '</section>' +
+    '</section></div>' +
     '<section class="detail-question"><h3>삼성 브라우저 검토 질문</h3><p>' +
     esc(c.title_pending ? '한글 요약과 함께 검토 질문을 정리할 예정입니다.' : c.question) +
-    '</p></section><section><h3>근거와 변경 내용</h3>' +
-    (c.delta ? '<p>' + esc(c.delta) + '</p>' : '') +
-    '<ul>' +
+    '</p></section><section class="detail-sources"><h3>판단 시점 · 수집 기간과 근거</h3>' +
+    decisionHTML(c, context) +
+    '<h4>공식 근거 · 원천 링크</h4><ul>' +
     c.sources.map((url) => '<li>' + sourceLink(url) + '</li>').join('') +
-    records
-      .map(
-        (path, n) =>
-          '<li>' + originalLink(path, '수집 기록' + (records.length > 1 ? ' ' + (n + 1) : '')) + '</li>',
-      )
-      .join('') +
+    records.map((path, n) =>
+      '<li>' + originalLink(path, '수집 기록' + (records.length > 1 ? ' ' + (n + 1) : '')) + '</li>',
+    ).join('') +
     '</ul></section>';
   if (!$('detail').open) $('detail').showModal();
   $('detail').scrollTop = 0;
@@ -748,6 +1092,14 @@ $('detail').addEventListener('submit', (e) => {
   };
 });
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'calendar-date' && validDay(e.target.value)) {
+    calendarDraft = e.target.value;
+    drawCalendar(calendarDraft);
+  }
+  if (e.target.id === 'board-query') {
+    boardQuery = e.target.value;
+    results();
+  }
   if (e.target.id === 'query') {
     query = e.target.value;
     results();
@@ -767,8 +1119,12 @@ document.addEventListener('change', (e) => {
       location.hash = href(state.layout, 'letter', issue.day, issue.revision);
     else archive();
   }
-  if (e.target.id === 'browser') {
-    browserFilter = e.target.value;
+  if (e.target.id === 'board-release') {
+    boardRelease = e.target.value;
+    results();
+  }
+  if (e.target.id === 'board-version') {
+    boardVersion = e.target.value;
     results();
   }
   if (e.target.id === 'missing') {
@@ -777,13 +1133,16 @@ document.addEventListener('change', (e) => {
   }
 });
 document.addEventListener('click', (e) => {
+  if ($('calendar') && !$('calendar').hidden && !e.target.closest('#calendar, #board-day')) closeCalendar(false);
   if (e.target.closest('.skip')) {
     e.preventDefault();
     $('content').focus();
     return;
   }
-  const el = e.target.closest('a,button');
+  const el = e.target.closest('a,button') || e.target.closest('.board-results tbody tr')?.querySelector('[data-card]');
   if (!el) return;
+  if (el.closest('#calendar, #board-day')) return calendarClick(el);
+  if (el.dataset.boardBrowser) location.hash = href('board', 'updates', state.day, el.dataset.boardBrowser);
   if (el.dataset.card) {
     const c = byId.get(el.dataset.card);
     if (c) showDetails(c, el);
@@ -813,16 +1172,15 @@ window.addEventListener('hashchange', () => {
     browserFilter = '';
     missing = false;
   }
+  if (old.browser !== next.browser && next.section === 'updates' && next.layout === 'board') {
+    boardVersion = '';
+    boardRelease = '';
+  }
   render();
-  try {
-    localStorage.setItem('browser-benchmark:layout', state.layout);
-  } catch {}
-  const target =
-    old.layout !== state.layout
-      ? '#layouts [aria-current]'
-      : old.section !== state.section
-        ? '#switcher [aria-current]'
-        : '.dates [aria-current]';
+  const target = isBoardUpdates()
+    ? old.browser !== state.browser ? '.board-tabs [aria-pressed="true"]' : '#board-day'
+    : old.layout !== state.layout || old.section !== state.section
+      ? '#switcher [aria-current]' : '.dates [aria-current]';
   const dest = document.querySelector(target);
   if (dest?.getClientRects().length) dest.focus({ preventScroll: true });
   else $('compact-day')?.focus({ preventScroll: true });

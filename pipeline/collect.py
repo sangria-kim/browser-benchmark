@@ -12,6 +12,7 @@ import uuid
 
 from pipeline import browser_status, weekly_status
 from pipeline.collectors.browser import BrowserCollector
+from pipeline.collectors.browser.chrome_reviews import ChromeReviews
 from pipeline.collectors.browser.collector import EXCERPT_LIMIT, atomic_json
 from pipeline.deduplicate import feature_identity
 from pipeline.feature_enrichment import FeatureIndex, read_jobs
@@ -59,8 +60,11 @@ def file_digest(path):
 
 def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, transport=None,
                     daily_status=False, mode=None, since=None,
-                    origin=None, resume=False, reviewed_attributions=None, brave_release_metadata=None):
+                    origin=None, resume=False, reviewed_attributions=None, brave_release_metadata=None, chrome_review_ledger=None):
     """Collect only into this run's private workspace, checkpointing each source."""
+    if chrome_review_ledger is not None:
+        reviews = ChromeReviews(chrome_review_ledger)
+        chrome_review_ledger = reviews.value
     root, private = Path(repository).resolve(), Path(private_dir).resolve()
     require_external(root, private)
     private.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -101,16 +105,19 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
         registry = root / 'config/sources.yml'
         policy = load_config(registry)['baseline']
         days = policy.get('daily_window_days', 30)
-        start = window_start(mode, cutoff, policy_since, days, since)
+        start = window_start(mode, cutoff, policy_since, days, since, weekly_window=policy.get('weekly_window'))
         if daily_status:
             if mode != 'daily' or origin != 'daily':
                 raise ValueError('Daily status requires daily mode and daily origin')
             scheduled_cutoff(cutoff)
         code_commit, base_commit = publication_commits(root)
+        metadata = [reviewed_attributions or {}, brave_release_metadata]
+        if chrome_review_ledger is not None:
+            metadata.append({'chrome_review_ledger': chrome_review_ledger, 'parser_sha256': reviews.parser})
         inputs = dict(registry=file_digest(registry), base_commit=base_commit, code_commit=code_commit,
                       start=start, cutoff=cutoff, mode=mode, origin=origin,
                       sources=[source['source_id'] for source in sources],
-                      metadata=digest(encoded([reviewed_attributions or {}, brave_release_metadata])))
+                      metadata=digest(encoded(metadata)))
         config_hash = digest(encoded(inputs))
         if resume:
             if state['config_hash'] != config_hash:
@@ -119,11 +126,20 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
             state = dict(**inputs, repository=str(root), run_id=private.name, timezone='Asia/Seoul',
                          manual_since=since, config_hash=config_hash, workspace_id=uuid.uuid4().hex,
                          observed={}, source_results={}, generations={}, attempted_sources=[])
+            from pipeline.collectors.browser.body_store import shared_run
+            if shared_run(work / 'browser') is not None:
+                state['response_digests'] = {}
             if daily_status:
                 enabled, _ = registered_sources(root, None, mode=mode)
                 state['daily_status'] = dict(enabled=sorted(s['source_id'] for s in enabled),
                                              registry=inputs['registry'], catalog=file_digest(root / FEATURE_CATALOG))
+            from pipeline.classification_progress import policy_fingerprint
+            state['classification_policy'] = policy_fingerprint(root)
             work.mkdir(mode=0o700)
+            if chrome_review_ledger is not None:
+                raw_ledger = encoded(chrome_review_ledger)
+                state['chrome_review_ledger_sha256'] = digest(raw_ledger)
+                durable(work / 'chrome-review-ledger.json', raw_ledger)
             owner = state['workspace_id']
             if daily_status or mode == 'weekly_reconcile':
                 scope, paths = browser_scope(root, state)
@@ -177,15 +193,22 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                         continue
                 collector = BrowserCollector(root, work / 'browser', transport, resume=resume,
                     reviewed_attributions=reviewed_attributions, brave_release_metadata=brave_release_metadata,
-                    write_records=False)
+                    write_records=False, chrome_review_ledger=chrome_review_ledger)
                 collector.collection_mode = mode
+                collector.rolling_weekly = mode == 'weekly_reconcile' and policy.get('weekly_window') is not None
                 collector.window_start = None if mode == 'legacy' else start
                 collector.policy_since = policy_since
                 collector.checkpoint_context = digest(encoded([state['workspace_id'], config_hash, sid]))
                 collector.attempt_seconds = policy.get('source_attempt_seconds', 900)
                 collector.fact_index = fact_index
                 collector.pending_selections = pending_selections[sid]
+                pinned_responses = None
                 if review_only:
+                    if 'response_digests' in state:
+                        progress = browser_status.safe_path(work, 'browser/' + sid + '-progress.json')
+                        if not progress.is_file() or file_digest(progress) != state['response_digests'][sid]:
+                            raise ValueError('Changed response inventory before feature review')
+                        pinned_responses = response_keys(read(progress))
                     collector.collect(source, cutoff, policy_day(start), origin, review_only=True)
                     result = previous
                 else:
@@ -198,6 +221,8 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
                             row = dict(row, classification_text=collector.classification_text[ident])
                         rows.append(row)
                 jobs = collector.fact_review.run(prior_jobs, review_only=review_only) if collector.fact_review is not None else []
+                if pinned_responses is not None and not pinned_responses <= response_keys(read(progress)):
+                    raise ValueError('Feature review lost prior response evidence')
                 status = {k: result[k] for k in ('source_id', 'status', 'cutoff')}
                 if result.get('errors'):
                     status['errors'] = result['errors']
@@ -251,9 +276,20 @@ def collect_sources(repository, private_dir, *, source_ids=None, cutoff=None, tr
     return {'browser': statuses, 'complete': complete}
 
 
+def response_keys(checkpoint):
+    proofs = checkpoint.get('apple_release_one', {}).get('requests', {})
+    return {(url, entry['sha256']) for group in (checkpoint['responses'], proofs)
+            for url, entry in group.items()}
+
+
 def publish_source(work, state, state_path, sid, status):
     from pipeline.item_publication import seal_source
     state['source_results'][sid] = status
+    # Commit the last response inventory together with its candidate generation.
+    # A previously valid page checkpoint must not replace the completed one.
+    if 'response_digests' in state:
+        path = browser_status.safe_path(work, 'browser/' + sid + '-progress.json')
+        state['response_digests'][sid] = file_digest(path)
     if 'generations' in state:
         state['generations'][sid] = seal_source(work, state, sid)
     if state.get('browser_pin'):
@@ -264,19 +300,27 @@ def publish_source(work, state, state_path, sid, status):
 def collect_one(collector, source, state, private):
     if source['source_id'] == 'chrome-platform-status':
         # The first comparison facts for legacy summary-only records survive run cleanup.
-        folder = private.parent / ('.browser-benchmark-comparison-' + str(os.getuid()))
-        folder.mkdir(mode=0o700, exist_ok=True)
-        if folder.is_symlink() or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077:
-            raise ValueError('Unsafe private comparison directory')
-        baseline = folder / (digest(state['repository'].encode()) + '.json')
-        if baseline.is_symlink():
-            raise ValueError('Linked ChromeStatus comparison file')
-        initial = read(baseline) if baseline.exists() else {}
+        from pipeline.comparison_state import snapshot
+        managed = snapshot(private)
+        if managed:
+            initial = managed.initial['chrome']
+        else:
+            folder = private.parent / ('.browser-benchmark-comparison-' + str(os.getuid()))
+            folder.mkdir(mode=0o700, exist_ok=True)
+            if folder.is_symlink() or folder.stat().st_uid != os.getuid() or folder.stat().st_mode & 0o077:
+                raise ValueError('Unsafe private comparison directory')
+            baseline = folder / (digest(state['repository'].encode()) + '.json')
+            if baseline.is_symlink():
+                raise ValueError('Linked ChromeStatus comparison file')
+            initial = read(baseline) if baseline.exists() else {}
         collector.chrome_status_baselines = dict(initial)
     result = collector.collect(source, state['cutoff'], policy_day(state['start']), state['origin'])
     if (source['source_id'] == 'chrome-platform-status' and result['status'] == 'complete'
             and collector.chrome_status_baselines != initial):
-        durable(baseline, encoded(collector.chrome_status_baselines))
+        if managed:
+            managed.record_chrome(collector.chrome_status_baselines)
+        else:
+            durable(baseline, encoded(collector.chrome_status_baselines))
     return result
 
 
@@ -288,6 +332,10 @@ def verify_workspace(work, state):
     if owner != state['workspace_id'] and (not state.get('browser_pin')
             or owner != state['workspace_id'] + '\n' + state['browser_pin']):
         raise ValueError('Collection ownership or browser baseline changed; use a fresh collection at the same cutoff')
+    ledger_path = work / 'chrome-review-ledger.json'
+    expected = state.get('chrome_review_ledger_sha256')
+    if ledger_path.is_symlink() or file_digest(ledger_path) != expected:
+        raise ValueError('Pinned Chrome review ledger changed; use a fresh run')
 
 
 def browser_scope(root, state):
@@ -308,6 +356,8 @@ def browser_scope(root, state):
 
 def source_checkpoint(state, sid):
     result = dict(pin=state['browser_pin'], result=state['source_results'][sid], observed=state['observed'].get(sid))
+    if 'response_digests' in state:
+        result['response_digest'] = state['response_digests'][sid]
     if sid in state.get('generations', {}):
         result['generation'] = state['generations'][sid]
     return result
@@ -454,7 +504,7 @@ def mark_incomplete(repository, private_dir):
             store_changes(root, private / 'status-transaction', changes, before, writer)
 
 
-def save_features(repository, private_dir, decisions, *, allow_partial=False, browser=None):
+def save_features(repository, private_dir, decisions=None, *, allow_partial=False, browser=None):
     """Close a classified run after its evidence and catalog are durable."""
     root, private = Path(repository).resolve(), Path(private_dir).resolve()
     require_external(root, private)
@@ -473,6 +523,9 @@ def save_features(repository, private_dir, decisions, *, allow_partial=False, br
                     or state['run_id'] != private.name or state['status'] not in ('collecting', 'partial', 'complete')):
                 raise ValueError('Browser save requires a pinned daily status or weekly reconciliation run')
             verify_workspace(work, state)
+            if decisions is None:
+                from pipeline.classification_progress import complete_classification
+                decisions = complete_classification(root, private, state, work, browser)
             return save_browser(root, work, state, browser, decisions, writer)
         if not (daily_status or weekly) and not isinstance(decisions, list):
             raise ValueError('Expected a list of classified features')
@@ -587,6 +640,26 @@ def candidate_inventory(work, state, sources, *, checkpointed=False):
     return inventory
 
 
+def browser_classified_decisions(classification, inventory, previous_effects, *, complete=True):
+    accepted = {(e['source_id'], e['item'], e['revision']) for e in previous_effects}
+    decisions = classified_decisions(classification, inventory, accepted=accepted, complete=complete)
+    allowed = {'source_item_id', 'revision_id', 'canonical_key', 'title', 'change_kind', 'evidence_quote'}
+    if any(set(choice) - allowed for choice in decisions):
+        raise ValueError('Unexpected browser classification fields')
+    return decisions
+
+
+def browser_classified_delta(root, work, state, sources, browser, decisions, previous_effects, inventory, *, complete=True):
+    """Compute and validate the scoped publication delta without writing it."""
+    changes, before, _, _, effects = classified_delta(root, work, state, sources, decisions,
+                                                       daily_status=True, browser=browser)
+    effects = browser_status.merge_effects(previous_effects, effects)
+    if complete and previous_effects:
+        from pipeline.item_publication import check_prior_item_windows
+        check_prior_item_windows(root, work, state, browser, previous_effects, inventory, effects)
+    return changes, before, effects
+
+
 def save_browser(root, work, state, browser, classification, writer):
     pin = collection_pin(root, work, state)
     scope, baseline = browser_baseline(root, work, state, pin)
@@ -612,23 +685,15 @@ def save_browser(root, work, state, browser, classification, writer):
             raise ValueError('Cannot change data after the daily status is complete')
     outcome = detail['browsers'][browser]
     previous_effects = outcome.get('effects', [])
-    accepted = {(e['source_id'], e['item'], e['revision']) for e in previous_effects}
     if outcome['status'] == 'complete' and outcome['classification'] != signature:
         raise ValueError('This browser already has a different final classification')
-    decisions = classified_decisions(classification, inventory, accepted=accepted)
-    allowed = {'source_item_id', 'revision_id', 'canonical_key', 'title', 'change_kind', 'evidence_quote'}
-    if any(set(choice) - allowed for choice in decisions):
-        raise ValueError('Unexpected browser classification fields')
+    decisions = browser_classified_decisions(classification, inventory, previous_effects)
     if outcome['status'] == 'complete':
         from pipeline.normalize import validate_graph
         browser_status.check_effects(detail, browser_status.effect_index(validate_graph(root)))
         return len(decisions)
-    changes, before, changed, collected, effects = classified_delta(root, work, state, sources, decisions,
-                                                                   daily_status=True, browser=browser)
-    effects = browser_status.merge_effects(previous_effects, effects)
-    if previous_effects:
-        from pipeline.item_publication import check_prior_item_windows
-        check_prior_item_windows(root, work, state, browser, previous_effects, inventory, effects)
+    changes, before, effects = browser_classified_delta(root, work, state, sources, browser, decisions,
+                                                         previous_effects, inventory)
     changed = {e['feature_id'] for e in effects if e['changed']}
     collected = {e['feature_id'] for e in effects}
     include_baseline(before, baseline)
@@ -829,6 +894,9 @@ def main(*, daily=False):
         parser.add_argument('--record-incomplete', action='store_true', help='Publish only the incomplete receipt')
     parser.add_argument('--save-browser', metavar='BROWSER',
                         help='Save all classified candidates of one complete browser in a scheduled run')
+    parser.add_argument('--progress', action='store_true', help='Read verified private collection stages')
+    parser.add_argument('--record-decisions', type=Path, help='Record partial decisions or explicitly import a private ledger')
+    parser.add_argument('--browser', help='Browser for --record-decisions')
     parser.add_argument('--save-item', type=Path, help='Publish one confirmed feature from a JSON object')
     parser.add_argument('--allow-partial', action='store_true')
     parser.add_argument('--source', action='append')
@@ -839,15 +907,30 @@ def main(*, daily=False):
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--brave-release-metadata', type=Path)
     parser.add_argument('--reviewed-attributions', type=Path)
+    parser.add_argument('--chrome-review-ledger', type=Path,
+                        help='Private URL/template-bound Chrome signoff reviews')
     parser.add_argument('--save-features', type=Path, help='Save classified features from the private collection, offline')
     args = parser.parse_args()
     if daily:
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}', args.run_id):
             parser.error('Invalid run ID')
         args.private_dir = args.private_dir / args.run_id
+    if args.progress or args.record_decisions or args.browser:
+        if (args.progress and args.record_decisions or args.browser and not args.record_decisions
+                or args.record_decisions and not args.browser or args.progress and args.browser
+                or args.save_item or args.save_features or args.save_browser or args.resume or args.source
+                or args.cutoff or args.allow_partial or args.origin or args.since or args.mode
+                or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger
+                or daily and (args.daily_status or args.record_incomplete)):
+            parser.error('--progress or --record-decisions FILE --browser BROWSER uses only the existing run')
+        from pipeline.classification_progress import progress, record
+        result = (progress(args.repository, args.private_dir) if args.progress else
+                  record(args.repository, args.private_dir, args.browser, args.record_decisions))
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
     if args.save_item:
         if (args.save_features or args.save_browser or args.resume or args.source or args.cutoff or args.allow_partial
-                or args.origin or args.since or args.reviewed_attributions or args.brave_release_metadata
+                or args.origin or args.since or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger
                 or args.mode not in (None, 'manual') or daily and (args.daily_status or args.record_incomplete)):
             parser.error('--save-item uses the existing run scope or a new manual workspace')
         from pipeline.item_publication import save_item
@@ -855,31 +938,46 @@ def main(*, daily=False):
                            standalone=not daily or args.mode == 'manual', manual=args.mode == 'manual')
         print(json.dumps({'feature_id': effect['feature_id'], 'changed': effect['changed']}))
         return 0
-    if args.save_browser is not None and (not args.save_features or args.resume or args.source or args.cutoff
-            or args.allow_partial or args.origin or args.reviewed_attributions or args.brave_release_metadata):
-        parser.error('--save-browser requires --save-features and uses the existing run scope')
+    if args.save_browser is not None and (args.resume or args.source or args.cutoff
+            or args.allow_partial or args.origin or args.reviewed_attributions or args.brave_release_metadata or args.chrome_review_ledger
+            or daily and (args.daily_status or args.record_incomplete)):
+        parser.error('--save-browser uses the existing run scope')
+    if args.chrome_review_ledger is not None:
+        require_external(args.repository.resolve(), args.chrome_review_ledger.resolve())
+        if args.save_features or daily and args.record_incomplete:
+            parser.error('--chrome-review-ledger is only used when collecting')
     if daily and args.record_incomplete:
         if args.save_features or args.allow_partial or args.resume or args.daily_status or args.source or args.cutoff or args.mode or args.since or args.origin:
             parser.error('--record-incomplete uses only the existing run')
         mark_incomplete(args.repository, args.private_dir)
         print('Recorded incomplete daily status (or preserved an existing complete result).')
         return 0
-    if args.save_features:
+    if args.save_features or args.save_browser:
         if args.mode or args.since:
             parser.error('Save uses the pinned collection mode and range')
         if daily and args.daily_status:
             parser.error('--daily-status is set when collecting, not when saving')
-        if (args.private_dir / 'work').resolve() in args.save_features.resolve().parents:
+        if args.save_features and (args.private_dir / 'work').resolve() in args.save_features.resolve().parents:
             parser.error('Keep the final classification outside the temporary work directory')
-        count = save_features(args.repository, args.private_dir, load_config(args.save_features),
+        count = save_features(args.repository, args.private_dir, load_config(args.save_features) if args.save_features else None,
                               allow_partial=args.allow_partial, browser=args.save_browser)
+        if args.save_browser:
+            # save_features has released both writer locks. Keep the CLI output unchanged.
+            root = args.repository.resolve()
+            paths = ('reports/collection-status.md', 'scripts/check_collection_delivery.py')
+            from pipeline.run_daily import git
+            if (any(os.path.lexists(root / rel) for rel in paths)
+                    or (root / '.git').exists() and git(root, 'ls-tree', 'HEAD', '--', *paths)):
+                from scripts.check_collection_delivery import record_after_save
+                record_after_save(root, args.private_dir, args.save_browser)
         print(f'Saved evidence for {count} classified items.')
         return 0
     result = collect_sources(args.repository, args.private_dir, source_ids=args.source, cutoff=args.cutoff,
         mode=args.mode or (None if args.resume else 'daily' if daily else 'manual'), since=args.since,
         origin=args.origin, resume=args.resume, daily_status=daily and args.daily_status,
         reviewed_attributions=load_config(args.reviewed_attributions) if args.reviewed_attributions else None,
-        brave_release_metadata=load_config(args.brave_release_metadata) if args.brave_release_metadata else None)
+        brave_release_metadata=load_config(args.brave_release_metadata) if args.brave_release_metadata else None,
+        chrome_review_ledger=load_config(args.chrome_review_ledger) if args.chrome_review_ledger else None)
     print(json.dumps({'collection_complete': result['complete'], 'candidates': str(args.private_dir / 'work/candidates'),
                       'enrichment': str(args.private_dir / 'work/enrichment')}))
     return 0 if result['complete'] else 2

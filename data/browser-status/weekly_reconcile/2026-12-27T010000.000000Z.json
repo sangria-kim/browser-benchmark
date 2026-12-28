@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "scope": {
+    "cutoff": "2026-12-27T01:00:00+00:00",
+    "expected": {
+      "brave": [
+        "brave-android-changelog",
+        "brave-blog",
+        "brave-releases"
+      ],
+      "chrome": [
+        "chrome-blog",
+        "chrome-enterprise",
+        "chrome-platform-status",
+        "chrome-releases"
+      ],
+      "edge": [
+        "edge-beta",
+        "edge-beta-archive",
+        "edge-mobile-beta",
+        "edge-mobile-stable",
+        "edge-security",
+        "edge-stable",
+        "edge-stable-archive"
+      ],
+      "firefox": [
+        "firefox-android",
+        "firefox-beta",
+        "firefox-ios",
+        "firefox-releases",
+        "firefox-security"
+      ],
+      "opera": [
+        "opera-desktop",
+        "opera-mobile",
+        "opera-news"
+      ],
+      "safari": [
+        "safari-release-notes",
+        "safari-security",
+        "safari-technology-preview"
+      ],
+      "vivaldi": [
+        "vivaldi-android",
+        "vivaldi-desktop",
+        "vivaldi-ios"
+      ],
+      "whale": [
+        "whale-notices",
+        "whale-release-history"
+      ]
+    },
+    "mode": "weekly_reconcile",
+    "origin": "daily",
+    "registry": "ec8fd38dad6e468ec727d7254b46eea62534a36acbb676ba6d23645aabb9a29c",
+    "start": "2026-12-20T10:00:00+09:00"
+  },
+  "browsers": {
+    "brave": {
+      "status": "complete",
+      "classification": "7889fe5f5d255742a741e57e305475dd1a5dbfd8f7ebaed44634376e619a5213",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "chrome": {
+      "status": "complete",
+      "classification": "09e69e00413b9f2141b10c5804dde8278123e9fa1e6f1d837a88bbb5a66b0baf",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "edge": {
+      "status": "complete",
+      "classification": "3c9c37dcf716ad000aa479e987f64e5611f7cc0978c05d614364c4f6aa25c05d",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "firefox": {
+      "status": "complete",
+      "classification": "e233cd37ecaafa40a0b0c715db543482ff9ff7ce6372b1093da4c777c160f500",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "opera": {
+      "status": "complete",
+      "classification": "64829d8634606836f8ac76db4de73c2b316038a0cdf575dd6c041b32b7246e2e",
+      "effects": [
+        {
+          "feature_id": "feature-b547d0cf8dc7bdbd231e562a",
+          "source_id": "opera-desktop",
+          "item": "src-b7c09452854ad89132345847",
+          "revision": "sr-ffcaec51299bdd03b5c9939f",
+          "snapshot": "d4d45fd15573fcdaee5aae4094206a3ab38851508580aef7db651ab3e6460b55",
+          "quote": "d8b84e51f0e98448213c72aad6a131c5aa540a0e082e43487bfda9ec76ef4b4b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e11ee3ba4dc5bf4f0e02a254",
+          "source_id": "opera-desktop",
+          "item": "src-736829f3e54a8cbfe546cf08",
+          "revision": "sr-d2faedfb2e48d7093ffd785d",
+          "snapshot": "a5eee85981ccf6749508557a1e58f66cd8fe4c60e1de23da48a1cc2d7bc5e61f",
+          "quote": "1db04fa756fcdea0f4be1a4f4a07218d2fca76dfff130d43d3d6fd91a40c6093",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-e11ee3ba4dc5bf4f0e02a254",
+          "source_id": "opera-desktop",
+          "item": "src-d6b12a4d630b379903ed42c0",
+          "revision": "sr-9f99c963cd0bed4d06865621",
+          "snapshot": "94f2d47b8316bbd43b03f17c5f9f73df35aac8ac6f4fa0c8b9ac397c733c014a",
+          "quote": "eda9da6427025bd15326b19262d478d2fe817a0c74a82ace37c3106460e33270",
+          "changed": false
+        }
+      ],
+      "change_count": 2,
+      "collected_feature_count": 2
+    },
+    "safari": {
+      "status": "complete",
+      "classification": "5cf480f68ad4f04d88e3760116281f1f781f770f2b73afde89f07c9df6a6b05e",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    },
+    "vivaldi": {
+      "status": "complete",
+      "classification": "26434455b5db6d2ab30709c78ced27ae93c679365d175ebb47b1026c28115bf9",
+      "effects": [
+        {
+          "feature_id": "feature-0788c8758aeba6ed920dd119",
+          "source_id": "vivaldi-ios",
+          "item": "src-3438bae221f6b493f5464ad9",
+          "revision": "sr-d9e1c541759dbeb598762f28",
+          "snapshot": "7c9aececae023b898b874d3597d6afd68d756f9d59c799a65f59bd9918da34ac",
+          "quote": "82119911e0fe57ea286810e3ee1dc1f8423365676006ea08f68d395cd503f356",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-1af685a2a013ed5e7f8bed5e",
+          "source_id": "vivaldi-ios",
+          "item": "src-0fdd3a2f8b8e0b9c10c5df8a",
+          "revision": "sr-3c0224f0dc3abd9359cce61a",
+          "snapshot": "b5efd9a10ea8baba97806bf19362350261ae8f3f370428216f8b35e86f58fc1a",
+          "quote": "eb80742e1d10f558fb089855016eed8cd59d78d80fb17ae262f4d65efd91e1f7",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-366b3a675a3a822ab757d918",
+          "source_id": "vivaldi-ios",
+          "item": "src-842e902f250e528b296875c5",
+          "revision": "sr-11a4b3cf88b46c8f9a216e35",
+          "snapshot": "02a3200fd1a9fdce1e72162bd7de97a84ea3ff283ec82be1274dfa0083d06c4a",
+          "quote": "e9eb09a186e8a2440be51def24d3ec77e8db63107fdf5d82b5f47c34b9664163",
+          "changed": false
+        },
+        {
+          "feature_id": "feature-475415bad832f501b8e872e1",
+          "source_id": "vivaldi-android",
+          "item": "src-803d28eb54948ef26e4b5dfc",
+          "revision": "sr-12baeb14257611ef1cb2be58",
+          "snapshot": "77874d756127f7adc6560c007d06316b81097dc0d165ea5f3c8cfd10aaf81543",
+          "quote": "f5be007236bcdc5f56034827a500fad328a295527aeee0829f0edcd0cd29d077",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-48a0fc7b163fcb801e9423a0",
+          "source_id": "vivaldi-android",
+          "item": "src-0ef0099b5fe5e312a11f7b05",
+          "revision": "sr-f4c11a67376c07d265006e13",
+          "snapshot": "d7f028079fd8dc3db87b2aeaf25e3a2ea91a055ce1fc0f042716f1e9cc77fc45",
+          "quote": "bc770e8822e27ba9930415834144fecd164d755fde5d0b419c22835343dd0d47",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-5cd9496cea3a194e65db0b9c",
+          "source_id": "vivaldi-ios",
+          "item": "src-c7695e5a3d5120576ed9630f",
+          "revision": "sr-4422cf08d864b2fa3f11aadf",
+          "snapshot": "58128e0d7c23ac121b1886f73a656aa1d4ad3ab682d091a308eed62e925f36f4",
+          "quote": "d1bf03c389e064b357a1158ae7f8246aa45541d490cb7d1546e4e013d7926f5f",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-6d9b8eee6dd064f7fa976d39",
+          "source_id": "vivaldi-ios",
+          "item": "src-9edf61be27d6fc4d2703b75b",
+          "revision": "sr-42d5eb524b85832f64b65fc9",
+          "snapshot": "ba50991f4429f3478a7d287b9a4b4a13b37135179feada3b9855914b7d2e5054",
+          "quote": "13ae7f6b81f3c7736e0442108e8f2c46801ad9e31d39fecee518a452b3b2f608",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-7fe7b8471c5e5a3ab2cf9cc6",
+          "source_id": "vivaldi-ios",
+          "item": "src-b79a27bdee6f146c160c1710",
+          "revision": "sr-8242bad9a655e8f410d7b10f",
+          "snapshot": "a6950489e9e2a86159ab5693667143480c80cd099ad31278256d9d6f02b72361",
+          "quote": "773c1ca962b7e45be2f41b6342aa8cbb7ac19b18186fb0b3b6e08258fdcbbf46",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-a0cbbcb46315bc5fbc67be25",
+          "source_id": "vivaldi-ios",
+          "item": "src-1a42ccc17d9800192a821385",
+          "revision": "sr-7b8eef21dc570233685a55a2",
+          "snapshot": "c618e9a86bbdf8b3475289433885e46b5f554ba91453af190e516b1f346486f1",
+          "quote": "5794e857230f3c4797992afb96e98dd7bf80724c3f4299225dea96f7c99823cd",
+          "changed": false
+        },
+        {
+          "feature_id": "feature-a0cbbcb46315bc5fbc67be25",
+          "source_id": "vivaldi-ios",
+          "item": "src-6359bacd273acbc787ab9c38",
+          "revision": "sr-5246ca40de8aa009e08ba47d",
+          "snapshot": "fd3ea1e51d7b73a46a5d86e9e5459c44e4cff5dc78f8ff91979d036589595ba3",
+          "quote": "b3eaeed2e307b772fcad869d0c4c288697e4fa3a3ba1ddb22755a184e102bd9a",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-a0cbbcb46315bc5fbc67be25",
+          "source_id": "vivaldi-ios",
+          "item": "src-7042b79e532f3b31f6d05315",
+          "revision": "sr-b58206e7a759fe2d6391a9f7",
+          "snapshot": "fead5de75b2da32f399a93681db1c998d7cdc359ccad36cbc73d90f3739a4082",
+          "quote": "8e0ea31128c5b3bf28b7e97e538933fcde26bdb6047f08a9e4f8738a20a879fe",
+          "changed": false
+        },
+        {
+          "feature_id": "feature-a0cbbcb46315bc5fbc67be25",
+          "source_id": "vivaldi-ios",
+          "item": "src-f1e30413de76403d6333f618",
+          "revision": "sr-63af56d0a12c5d98327f39fe",
+          "snapshot": "d24abb1a6a92889c39b4cd95e894ad6d97d2173db78b8a49430285bdecad4f55",
+          "quote": "de281e7fb5dcf46ba449c7be1f13699cc99bbc4df8394b6f7d2c8927d675ad61",
+          "changed": false
+        },
+        {
+          "feature_id": "feature-adea6cfc495225215f6a5e95",
+          "source_id": "vivaldi-ios",
+          "item": "src-c9423431108a7a53b0a7a3a1",
+          "revision": "sr-20fab8f8be37b091d6ee0f45",
+          "snapshot": "d9ab95a9fa0061ba12668f027ac8cea7b2a3b417731a68e1cdb335814ab4fe32",
+          "quote": "015d86b9843f67330a11391450a647a9ab9e4e22f67f3eceb2e7787691611d6b",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b050778d7777a21145f3e141",
+          "source_id": "vivaldi-ios",
+          "item": "src-0daefb18823dd1d052b3c532",
+          "revision": "sr-96dc18d4886a6fb7c29acda2",
+          "snapshot": "b5eea0b73466db51efe4f63cbf3fbcbc3eee457e20210144771d57a100e44d95",
+          "quote": "5e9079f8bdb56752554966bb9b1ff54a549eda408eb0a10874d81c5723856d19",
+          "changed": false
+        },
+        {
+          "feature_id": "feature-b050778d7777a21145f3e141",
+          "source_id": "vivaldi-ios",
+          "item": "src-21bc31507c233150c9264542",
+          "revision": "sr-2d5f720bc4e6ba77e406b55d",
+          "snapshot": "813aee9aff9397c4ac52ed239b663a1f60f74235d4d7c4494f8b68e6bcbcf284",
+          "quote": "cb2421c34642f33ab08ffd2077a08d340a3a5fb1da12fc6f1358e1781bd39129",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-b050778d7777a21145f3e141",
+          "source_id": "vivaldi-android",
+          "item": "src-8c92ff62be9abeef0a2c86e8",
+          "revision": "sr-f1b88061edabee4ae53ce193",
+          "snapshot": "2c35eeb8454a40423e1e736fe4af20e92f29349f75d2b1a2aeffcc2222d3c2f6",
+          "quote": "486e76f76adc6c90dd15bccbab537e65ec67ad3a502e45518568d6120be1f3a6",
+          "changed": true
+        },
+        {
+          "feature_id": "feature-baa24c499f9f94a3f9f70625",
+          "source_id": "vivaldi-android",
+          "item": "src-988995cc343d7fe220a246de",
+          "revision": "sr-8328ea01f266abe2eb216c89",
+          "snapshot": "01be9f66ca47fb9d95ea27a7360ff8d66a0d10d2384d7dce8fd56ec8e0c82c71",
+          "quote": "65055288f90c52bc8b258585cf6e793dd971431133d8e56b54bee9281a5316f1",
+          "changed": true
+        }
+      ],
+      "change_count": 11,
+      "collected_feature_count": 12
+    },
+    "whale": {
+      "status": "complete",
+      "classification": "861d3c94bebd08faf2de0c28619ee3f5d8b9d3a960c3939b5b00a95fc4c10f4d",
+      "effects": [],
+      "change_count": 0,
+      "collected_feature_count": 0
+    }
+  },
+  "checksum": "d78bbee8875fa0d27ae22409b21d1f4a8044d90c1f5a32ee5cd19fbcc3c004d6"
+}

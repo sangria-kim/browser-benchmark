@@ -9,13 +9,126 @@ from unittest import TestCase
 from pipeline import browser_status, daily_status
 from pipeline.normalize.storage import load_source_items
 from scripts.build_daily_dashboard import write_home
-from scripts.dashboard_collection import daily_board, effect_facts
+from scripts.dashboard_collection import daily_board, effect_facts, latest_version_scope
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class DailyBoardTests(TestCase):
+
+    def test_december_9_cards_have_matching_version_and_channel_in_rendered_data(self):
+        features = json.loads((ROOT / browser_status.CATALOG).read_text())
+        payload = dict(events=[], catalog={}, source={'sha': '0' * 40})
+        with TemporaryDirectory() as temp:
+            output = Path(temp)
+            write_home(output, ROOT, payload, [], {}, features=features, sources=load_source_items(ROOT))
+            html = (output / 'index.html').read_text()
+            for private_field in ('classification-progress.json', 'recorded_candidates', 'publication_blockers', 'workspace_id'):
+                self.assertNotIn(private_field, html)
+            data = json.loads(html.split('id="daily-data">')[1].split('</script>')[0])
+        cards = [c for c in data['cards'] if c['day'] == '2026-12-09']
+        for browser, version, channel, count in [('firefox', '162.0', 'stable', 15),
+                                                 ('safari', '27.3', 'beta', 87)]:
+            matching = [c for c in cards if c['browser'] == browser]
+            self.assertEqual(count, len(matching))
+            self.assertTrue(all(any(r['version'] == version and r['channel'] == channel
+                                    for r in c['filter_evidence']) for c in matching))
+        receipt = json.loads((ROOT / daily_status.FOLDER / '2026-12-09.json').read_text())
+        self.assertEqual(receipt, {k: data['daily_status']['2026-12-09'][k] for k in receipt})
+
+    def test_release_note_fallback_keeps_unknown_scope_and_confirmed_metadata(self):
+        url = 'https://www.firefox.com/en-US/firefox/162.0/releasenotes/'
+        effect = {'source_id': 'firefox-releases', 'item': 'item', 'revision': 'rev'}
+        snapshot = {'evidence': {'url': url}}
+        self.assertEqual('stable', effect_facts({}, effect, snapshot)['channel'])
+        self.assertIsNone(effect_facts({}, effect, snapshot)['rollout_status'])
+        self.assertIsNone(effect_facts({}, effect, snapshot)['platform'])
+        self.assertIsNone(effect_facts({}, effect, {**snapshot, 'version': '163.0'})['channel'])
+        for bad_url in (url.replace('/162.0/', '/162.0beta/'), url.replace('/162.0/', '/162.0esr/'),
+                        url.replace('www.firefox.com', 'www.firefox.com.example.org')):
+            self.assertIsNone(effect_facts({}, effect, {'evidence': {'url': bad_url}})['channel'])
+
+    def test_technology_preview_version_requires_official_versioned_webkit_url(self):
+        effect = {'source_id': 'safari-technology-preview', 'item': 'item', 'revision': 'rev'}
+        url = 'https://webkit.org/blog/18658/release-notes-for-safari-technology-preview-258/'
+        snapshot = {'revision_id': 'rev', 'channel': 'technology_preview', 'evidence': {'url': url}}
+        self.assertEqual('258', effect_facts({}, effect, snapshot)['version'])
+        self.assertEqual('257', effect_facts({}, effect, {**snapshot, 'version': '257'})['version'])
+        for other_effect, other in (
+                ({**effect, 'source_id': 'safari-release-notes'}, snapshot),
+                (effect, {**snapshot, 'channel': 'stable'}),
+                (effect, {**snapshot, 'evidence': {'url': url.replace('webkit.org', 'webkit.org.example.com')}}),
+                (effect, {**snapshot, 'evidence': {'url': url.replace('258/', '258-beta/')}})):
+            with self.subTest(other_effect=other_effect, snapshot=other):
+                self.assertIsNone(effect_facts({}, other_effect, other)['version'])
+
+    def test_technology_preview_number_does_not_outrank_regular_safari(self):
+        preview = {'version': '258', 'channel': 'technology_preview', 'platform': ['macOS']}
+        regular = {'version': '27.3', 'channel': 'beta', 'platform': ['iOS']}
+        self.assertEqual(('258', ['macOS'], False), latest_version_scope([preview]))
+        self.assertEqual(('27.3', ['iOS'], False), latest_version_scope([regular, preview]))
+
+    def test_december_13_safari_preview_cards_keep_receipt_and_have_version_258(self):
+        day = '2026-12-13'
+        features = json.loads((ROOT / browser_status.CATALOG).read_text())
+        payload = dict(events=[], catalog={}, source={'sha': '0' * 40})
+        with TemporaryDirectory() as temp:
+            output = Path(temp)
+            write_home(output, ROOT, payload, [], {}, features=features, sources=load_source_items(ROOT))
+            data = json.loads((output / 'index.html').read_text().split('id="daily-data">')[1].split('</script>')[0])
+        cards = [c for c in data['cards'] if c['day'] == day and c['browser'] == 'safari']
+        self.assertEqual(14, len(cards))
+        self.assertTrue(all(c['version'] == '258' and c['latest_version'] == '258'
+                            and c['stage'] == '기술 미리보기' and
+                            all(r['version'] == '258' and r['channel'] == 'technology_preview'
+                                for r in c['filter_evidence']) for c in cards))
+        receipt = json.loads((ROOT / daily_status.FOLDER / f'{day}.json').read_text())
+        self.assertEqual((71, 63), (receipt['collected_feature_count'], receipt['change_count']))
+        self.assertEqual(receipt, {k: data['daily_status'][day][k] for k in receipt})
+
+    def test_december_13_opera_rollout_facts_only_apply_to_exact_revisions(self):
+        catalog = {f['feature_id']: f for f in json.loads((ROOT / browser_status.CATALOG).read_text())}
+        source = {s['source_item_id']: s for s in json.loads(
+            (ROOT / 'data/source-items/opera/opera-desktop.json').read_text())}
+        rel = browser_status.detail_path('weekly_reconcile', '2026-12-13T10:00:00+09:00')
+        receipt = json.loads((ROOT / rel).read_text())
+        expected = {
+            'feature-3e65ff6a3c42523dabb8e8cc': 'stable',
+            'feature-39857ad0b62ea65c852de6c5': 'stable_browser_early_preview_feature',
+            'opera-vertical-tabs-autohide': 'stable_browser_early_preview_feature',
+        }
+        seen = set()
+        for effect in receipt['browsers']['opera']['effects']:
+            feature_id = effect['feature_id']
+            if feature_id not in expected:
+                continue
+            seen.add(feature_id)
+            snapshot = next(r for r in source[effect['item']]['revisions'] if r['revision_id'] == effect['revision'])
+            self.assertEqual('https://blogs.opera.com/desktop/2026/12/opera-142-stable/', snapshot['evidence']['url'])
+            facts = effect_facts(catalog[feature_id], effect, snapshot)
+            self.assertEqual(('142', expected[feature_id]), (facts['version'], facts['channel']))
+            other = effect_facts(catalog[feature_id], {**effect, 'revision': 'other'}, snapshot)
+            self.assertEqual((None, 'unknown'), (other['version'], other['channel']))
+        self.assertEqual(set(expected), seen)
+        feature = catalog['opera-vertical-tabs-autohide']
+        self.assertEqual('세로 탭 자동 숨김', feature['title'])
+        self.assertTrue({'src-legacy-afe124189f7c8a9cca6bad78', 'src-legacy-ebd186f60e656840ae23e9c4'}
+                        <= set(feature['source_item_ids']))
+        self.assertEqual(4, receipt['browsers']['opera']['change_count'])
+
+    def test_safari_beta_correction_requires_the_reviewed_revision_and_url(self):
+        effect = {'source_id': 'safari-release-notes', 'item': 'item', 'revision': 'rev'}
+        url = 'https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes'
+        snapshot = {'revision_id': 'rev', 'evidence': {'url': url}}
+        reviewed = {'url': url, 'version': '27.3', 'channel': 'beta', 'revisions': ['rev']}
+        self.assertEqual('beta', effect_facts({}, effect, snapshot, reviewed)['channel'])
+        self.assertIsNone(effect_facts({}, effect, snapshot)['channel'])
+        self.assertIsNone(effect_facts({}, effect, {**snapshot, 'revision_id': 'later'}, reviewed)['channel'])
+        self.assertIsNone(effect_facts({}, effect, {**snapshot, 'evidence': {'url': url + '-other'}},
+                                       reviewed)['channel'])
+
+
     def test_board_shows_saved_features_from_the_morning_run(self):
         day = '2026-11-26'
         cutoff = '2026-11-26T07:00:00+09:00'
@@ -37,6 +150,12 @@ class DailyBoardTests(TestCase):
         self.assertEqual(len(changed), sum(c['collection_kind'] == '기능 변경' for c in cards))
         self.assertTrue(all(c['sources'] and c['device_test'] == '실기 확인 기록 없음' for c in cards))
         self.assertEqual(receipt, {k: data['daily_status'][day][k] for k in receipt})
+        self.assertTrue(all(c['filter_evidence'] for c in cards))
+        self.assertEqual(
+            {browser: {key: outcome[key] for key in ('status', 'change_count', 'collected_feature_count')}
+             for browser, outcome in detail['browsers'].items()},
+            data['daily_status'][day]['browser_results'],
+        )
         self.assertFalse(any(i['day'] == day for i in data['drafts']))
 
     def test_same_day_editorial_card_stays_available_only_for_details(self):
@@ -220,6 +339,49 @@ class PublicationHistoryTests(TestCase):
         self.save_day('2026-11-28')
         self.commit('Enrich the same source revision on the next day')
 
+    def test_beta_to_stable_preserves_each_day_for_same_feature(self):
+        beta = dict(self.snapshot, revision_id='rev-2', version='163.0', channel='beta')
+        self.source['revisions'].append(beta)
+        self.feature['source_revision_ids']['src-1'].append('rev-2')
+        self.effect.update(revision='rev-2', snapshot=browser_status.value_hash(beta))
+        self.save_day('2026-11-28')
+        self.commit('Pin confirmed Beta evidence')
+        before = self.board()[1][-1]
+        latest = dict(beta, revision_id='rev-3', version='163.0', channel='stable')
+        self.source['revisions'].append(latest)
+        self.feature['source_revision_ids']['src-1'].append('rev-3')
+        self.effect.update(revision='rev-3', snapshot=browser_status.value_hash(latest))
+        self.save_day('2026-11-29')
+        self.commit('Record confirmed Stable evidence the next day')
+        old, new = self.board()[1][-2:]
+        self.assertEqual(before, old)
+        self.assertEqual(old['title_id'], new['title_id'])
+        self.assertEqual(('163.0', 'beta'), (old['latest_version'], old['filter_evidence'][0]['channel']))
+        self.assertEqual(('163.0', 'stable'), (new['latest_version'], new['filter_evidence'][0]['channel']))
+
+    def test_newest_version_platform_and_announced_target_do_not_mix(self):
+        from scripts.dashboard_collection import latest_version_scope
+        stable = {'version': '162.0', 'platform': ['Windows'], 'channel': 'stable'}
+        beta = {'version': '163.2', 'platform': ['Android'], 'channel': 'beta'}
+        announced = {'version': '164.0', 'platform': ['macOS'], 'rollout_status': 'announced'}
+        self.assertEqual(('163.2', ['Android'], False), latest_version_scope([stable, beta, announced]))
+        self.assertEqual(('162.0', ['Windows'], False), latest_version_scope([stable, announced]))
+        self.assertEqual(('164.0', ['macOS'], True), latest_version_scope([announced]))
+
+    def test_latest_numeric_version_and_exact_firefox_beta_url(self):
+        from scripts.dashboard_collection import newest_numeric_version
+        self.assertEqual('163.10', newest_numeric_version(['163.2', '163.10', '99.0', 'release note']))
+        self.assertIsNone(newest_numeric_version(['release note']))
+        snapshot = dict(evidence=dict(url='https://www.firefox.com/en-US/firefox/163.0beta/releasenotes/'))
+        effect = dict(self.effect, source_id='firefox-beta')
+        facts = effect_facts({}, effect, snapshot)
+        self.assertEqual('163.0', facts['version'])
+        self.assertEqual('beta', facts['channel'])
+        self.assertIsNone(facts['platform'])
+        self.assertIsNone(facts['rollout_status'])
+        snapshot['evidence']['url'] = 'https://www.firefox.com/en-US/firefox/163.0/releasenotes/'
+        self.assertIsNone(effect_facts({}, effect, snapshot)['version'])
+
     def test_same_revision_enrichment_and_merge_keep_old_card_fixed(self):
         before = self.board()[1][0]
         self.enrich()
@@ -258,15 +420,15 @@ class PublicationHistoryTests(TestCase):
             self.board()
 
     def test_fact_precedence_requires_both_citation_parts(self):
-        snapshot = dict(version='source-version', platform=['Windows'], channel='beta')
-        for item, revision, expected in [('src-1', 'rev-1', 'feature-version'),
-                                         ('src-other', 'rev-1', 'source-version'),
-                                         ('src-1', 'rev-other', 'source-version')]:
+        snapshot = dict(version='source-version', platform=['Windows'], channel='beta', rollout_status='preview')
+        for item, revision, exact in [('src-1', 'rev-1', True),
+                                      ('src-other', 'rev-1', False),
+                                      ('src-1', 'rev-other', False)]:
             with self.subTest(item=item, revision=revision):
-                feature = dict(feature_facts={'version': dict(value='feature-version',
-                               source_item_id=item, revision_id=revision)})
-                self.assertEqual(dict(version=expected, platform=['Windows'], channel='beta'),
-                                 effect_facts(feature, self.effect, snapshot))
+                facts = {key: dict(value=value, source_item_id=item, revision_id=revision)
+                         for key, value in [('version', 'feature-version'), ('rollout_status', 'gradual')]}
+                expected = dict(snapshot, version='feature-version', rollout_status='gradual') if exact else snapshot
+                self.assertEqual(expected, effect_facts(dict(feature_facts=facts), self.effect, snapshot))
 
     def test_features_on_one_source_page_keep_independent_facts(self):
         second = deepcopy(self.feature)

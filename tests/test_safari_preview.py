@@ -95,6 +95,10 @@ class PreviewTests(unittest.TestCase):
         return state, json.loads((work / 'candidates' / (SID + '.json')).read_text())
 
     def test_weekly_recovers_251_and_preserves_existing_item_and_revision(self):
+        # This historical recovery predates the rolling weekly policy.
+        config = json.loads(self.registry.read_text())
+        config['baseline'].pop('weekly_window', None)
+        self.registry.write_text(json.dumps(config))
         # Seed the historical public row through the original html_index path.
         url = release_url(251)
         self.pages[url] = article(251, '2026-08-26T14:36:31-07:00')
@@ -424,6 +428,28 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual([release_url(1)], [r['evidence']['url'] for r in rows])
         self.assertNotIn('https://webkit.org/blog/999/engine-news/', self.calls)
 
+    def test_empty_spacer_tiles_are_ignored_but_broken_cards_still_fail(self):
+        # Live category page 22 checked 2026-12-13: four release tiles plus
+        # two empty spacer tiles padding the final grid row.
+        first = page([1])
+        spacers = '<div class="tile third-tile spacer"></div>' * 2
+        self.pages[CATEGORY] = first.replace('</div>', spacers + '</div>', 1)
+        state, rows = self.run_cli('spacer-tiles')
+        self.assertEqual([], state['errors'])
+        self.assertEqual([release_url(1)], [r['evidence']['url'] for r in rows])
+        for name, tile in [
+                ('spacer-with-text', '<div class="tile third-tile spacer">Release Notes</div>'),
+                ('spacer-with-link', '<div class="tile third-tile spacer">'
+                                     '<a href="https://webkit.org/blog/999/engine-news/">News</a></div>'),
+                ('card-without-link', '<div class="tile third-tile">'
+                                      'Release Notes for Safari Technology Preview 2</div>'),
+                ('empty-card', '<div class="tile third-tile"></div>')]:
+            with self.subTest(name=name):
+                self.pages[CATEGORY] = first.replace('</div>', tile + '</div>', 1)
+                state, rows = self.run_cli(name, expected=2)
+                self.assertTrue(state['errors'])
+                self.assertEqual([], rows)
+
     def configure_release_one(self):
         self.pages[APPLE_INDEX] = apple([2, 1], year=2016)
         self.pages[CATEGORY] = page([2])
@@ -456,7 +482,7 @@ class PreviewTests(unittest.TestCase):
             response.headers.update({'Date': 'Wed, 25 Nov 2026 12:00:50 GMT', 'Age': '2', 'Cache-Control': 'public, max-age=300'})
         return since
 
-    def test_release_one_four_live_requests_and_only_daily_coverage(self):
+    def test_release_one_four_live_requests_and_scheduled_coverage(self):
         since = self.configure_release_one()
         state, rows = self.run_cli('old-first')
         self.assertEqual([APPLE_INDEX, CATEGORY, release_url(2)], self.calls)
@@ -467,7 +493,19 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(since, receipt['if_modified_since'])
         self.assertEqual(CUTOFF, receipt['cutoff'])
         self.assertFalse((self.repo / 'data').exists())
-        for mode in ('weekly_reconcile', 'manual', 'legacy'):
+        # The same window-relative proof covers the rolling weekly window:
+        # Last-Modified and the conditional response must predate its start.
+        weekly_since = 'Tue, 17 Nov 2026 21:59:59 GMT'
+        for url in (RELEASE_ONE_MARKDOWN, RELEASE_ONE_DOCC):
+            self.proof[url, weekly_since] = copy.deepcopy(self.proof[url, since])
+        self.proof_calls.clear()
+        state, rows = self.run_cli('mode-weekly_reconcile', 'weekly_reconcile')
+        self.assertEqual([(RELEASE_ONE_MARKDOWN, None), (RELEASE_ONE_DOCC, None),
+                          (RELEASE_ONE_MARKDOWN, weekly_since),
+                          (RELEASE_ONE_DOCC, weekly_since)], self.proof_calls)
+        self.assertEqual(weekly_since,
+                         state['preview_inventory']['release_one_exclusion']['if_modified_since'])
+        for mode in ('manual', 'legacy'):
             self.proof_calls.clear()
             state, _ = self.run_cli('mode-' + mode, mode, expected=2)
             self.assertIn('Missing canonical WebKit release URL', str(state['errors']))

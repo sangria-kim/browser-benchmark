@@ -14,6 +14,7 @@ CHANNELS = {
     'stable_and_beta': '정식·베타', 'Proposed': '제안', 'Planned': '계획',
     'source-main': '소스 관찰', 'experiment_source_main': '소스 실험',
     'public_rollout_announced': '배포 발표', 'Developer trial / Finch plan': '개발자 시험 계획',
+    'technology_preview': '기술 미리보기',
     'stable_browser_early_preview_feature': '정식판 내 초기 미리보기',
     'stable_browser_with_optional_windows_preview_update': '정식판 · Windows 미리보기 필요',
 }

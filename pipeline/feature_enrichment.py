@@ -1,6 +1,7 @@
 """Private, bounded reinspection of missing facts on already selected features."""
 import copy
 from collections import defaultdict
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -8,6 +9,7 @@ import re
 from urllib.parse import parse_qsl, urldefrag, urlsplit
 
 from pipeline import browser_status
+from pipeline.collectors.browser.body_store import read_body
 from pipeline.collectors.browser import firefox_ios, firefox_ios_store
 from pipeline.collectors.browser.collector import atomic_json, canonical, digest, identity, minimal
 from pipeline.collectors.browser.html import Tree, blocks, boundary, modification, published
@@ -35,10 +37,34 @@ class FeatureIndex:
         self.by_browser = defaultdict(list)
         for feature in read(catalog) if catalog.exists() else ():
             self.by_browser[feature['browser']].append(feature)
+        from pipeline.comparison_state import snapshot
+        self.managed = snapshot(private)
+        if self.managed:
+            return
         self.folder = private.parent / ('.feature-enrichment-' + digest(str(repository).encode()))
         self.folder.mkdir(mode=0o700, exist_ok=True)
         if self.folder.is_symlink() or self.folder.stat().st_uid != os.getuid() or self.folder.stat().st_mode & 0o077:
             raise ValueError('Unsafe private feature reinspection directory')
+
+    def history(self, sid):
+        if self.managed:
+            return self.managed.history(sid)
+        path = self.folder / (sid + '.json')
+        if path.is_symlink():
+            raise ValueError('Invalid feature reinspection history')
+        return read(path) if path.exists() else {}
+
+    @contextmanager
+    def update_history(self, sid):
+        if self.managed:
+            with self.managed.update() as current:
+                yield current['history'].setdefault(sid, {})
+        else:
+            path = self.folder / (sid + '.json')
+            with run_lock(path):
+                history = self.history(sid)
+                yield history
+                atomic_json(path, history)
 
     def source(self, collector, previous):
         return SourceReview(self, collector, previous)
@@ -49,10 +75,8 @@ class SourceReview:
         self.collector = collector
         source = collector.source
         self.sid = source['source_id']
-        self.history = index.folder / (self.sid + '.json')
-        if self.history.is_symlink():
-            raise ValueError('Invalid feature reinspection history')
-        self.prior = read(self.history) if self.history.exists() else {}
+        self.index = index
+        self.prior = index.history(self.sid)
         self.links = defaultdict(list)
         self.document_owners = defaultdict(dict)
         self.by_id = {row['source_item_id']: row for row in previous}
@@ -245,17 +269,22 @@ class SourceReview:
                                            review_passages=[minimal(unit['text'], None) for unit, _, _ in units])
                 jobs.append(job)
         if touched or enrolled_now:
-            with run_lock(self.history):
-                history = read(self.history) if self.history.exists() else {}
+            with self.index.update_history(self.sid) as history:
                 if self.wait:
                     history['retry_after'] = max(history.get('retry_after', ''), self.wait)
                 for url in touched.keys() | enrolled_now.keys():
                     entry = history.setdefault(url, {})
                     entry['features'] = sorted(set(entry.get('features', [])) | enrolled_now[url] | set(touched.get(url, [])))
                     if url in touched:
-                        entry['attempt'] = c.observed_at
-                        entry.setdefault('tried', {}).update(dict.fromkeys(touched[url], c.observed_at))
-                atomic_json(self.history, history)
+                        tried = entry.setdefault('tried', {})
+                        if self.index.managed:
+                            # Older concurrent reviews must not rewind rotation order.
+                            entry['attempt'] = max(entry.get('attempt', ''), c.observed_at)
+                            for fid in touched[url]:
+                                tried[fid] = max(tried.get(fid, ''), c.observed_at)
+                        else:
+                            entry['attempt'] = c.observed_at
+                            tried.update(dict.fromkeys(touched[url], c.observed_at))
         return jobs
 
     def mixed_review_proofs(self, jobs, documents):
@@ -473,9 +502,9 @@ def verified_candidate(work, state, request):
 def verify_body(work, job, checksum):
     if not re.fullmatch('[0-9a-f]{64}', checksum):
         raise ValueError('Invalid reinspection raw evidence hash')
-    path = browser_status.safe_path(work, 'browser/cache/' + checksum)
-    if path.is_symlink() or job['content_sha256'] != checksum or digest(path.read_bytes()) != checksum:
+    if job['content_sha256'] != checksum:
         raise ValueError('Feature reinspection raw evidence checksum mismatch')
+    read_body(work / 'browser', checksum)
 
 
 def verified_reference(work, state, request):
