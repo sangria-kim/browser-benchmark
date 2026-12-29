@@ -492,12 +492,25 @@ class DashboardTopicTests(TestCase):
                  'Captured Surface Control', 'File System Access', 'MediaStreamTrack Stats (Video)',
                  'URLSearchParams: updated constructor', 'URLSearchParams: sort() method',
                  'Simpler reading methods for Blob interface', 'scheduler.yield()', 'performance.now()',
-                 'Remove CanvasRenderingContext2D method scrollPathIntoView')
+                 'Remove CanvasRenderingContext2D method scrollPathIntoView',
+                 'Raw Clipboard Access', 'Conditional Focus', 'Remove getMatchedCSSRules',
+                 'Interoperable Private Attribution', 'Sending Messages to Extensions',
+                 'ARIA Attribute Reflection for role attribute', 'FileReader - Set Result Only on Load',
+                 'WebAudio: AudioBuffer copyFromChannel and copyToChannel', 'preferCurrentTab',
+                 'jitterBufferTarget', 'jitterBufferMaximumDelay', 'URLPattern ignoreCase',
+                 'Remove WebGPU limit maxFragmentCombinedOutputResources',
+                 'Deprecate and Remove webkitCancelRequestAnimationFrame')
         for title in cases:
             with self.subTest(title=title):
                 feature = next(f for f in catalog if f['title'] == title)
                 refs = [sources[sid] for sid in feature['source_item_ids']]
                 self.assertTrue(api_topic(title, definition=platform_summary(title, refs)))
+        for title in ('Verifying IPFS client via HTTP APIs', 'Android Payment Apps',
+                      'Payment handler minimal header UX', 'Support for commonName matching in Certificates',
+                      'Chrome Extensions - Click-to-script phase 2b fluid site access'):
+            with self.subTest(title=title):
+                item = next(s for s in items if s['title'] == title)
+                self.assertFalse(api_topic(title, definition=platform_summary(title, [item])))
         source = next(s for s in items if s['title'] == 'WebOTP')
         self.assertFalse(platform_summary('Tab sharing', [source]))
         self.assertFalse(platform_summary('WebOTP', [source, source]))
@@ -505,6 +518,7 @@ class DashboardTopicTests(TestCase):
         self.assertFalse(api_topic('Tab sharing', definition='Share a tab using the Web Share API.'))
         self.assertFalse(api_topic('탭 공유 (Web Share API 사용)', definition='An API for sharing.'))
         self.assertFalse(api_topic('CSS calc()'))
+        self.assertTrue(api_topic('Future Widget', definition='Chrome status: Proposed. This feature provides a Web API.'))
 
     def test_new_titles_distinguish_interface_changes_from_use_and_references(self):
         from scripts.dashboard_topics import api_topic

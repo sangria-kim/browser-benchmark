@@ -13,7 +13,7 @@ _REFERENCE = re.compile(
     r'\b(?:share|save|translate|open|send|copy|paste|preview|summarize)\b.+?\bwith (?:the )?[^.]*?\bAPIs?\b|'
     r'(?:토글|설정 화면|버튼|메뉴|대화상자|표시|알림창|안내|개선|\b(?:toolbar|button(?! mode)|settings|dialog|toggle|menu|UI)\b)'
     r'.*?(?<![a-z0-9_])APIs?(?![a-z0-9_])|'
-    r'\bvia (?:the )?[^.]+ API(?:$|[),])|'
+    r'\bvia (?:the )?[^.]+ APIs?(?:$|[),])|'
     r'(?:개선|추가|지원|기능|변경|버튼|공유|보기|저장|탐색|로그인|검색)\s*[(（][^)]*API[)）]|'
     r'APIs?(?![a-z0-9_]).*?(?:설정 화면|안내 문구|권한 요청 창|버튼 추가|toolbar|settings page)',
     re.I,
@@ -36,7 +36,7 @@ _INTERFACE = re.compile(
     r'\b(?:[A-Z]\w*[A-Z]\w*|Blob|Selection|Console|Array|Set|DeviceOrientation Event) (?:[Ii]nterfaces?|[Mm]ethods?)\b|'
     r'\b(?=\w*[a-z])[A-Z]\w*[A-Z]\w* (?:\w+\(\)|(?:promise-based|legacy|unprefixed) methods?)|'
     r'^Constructor for [A-Z]\w+$|WebAuthn 교차 기기 대체 URL|'
-    r'\bURLPattern:|\b(?:URLSearchParams|RTCPeerConnection|'
+    r'\b(?:URLPattern|URLSearchParams|RTCPeerConnection|'
     r'MediaStreamTrack|RTCRtpReceiver|DeviceOrientationEvent|DeviceMotionEvent|'
     r'getComputedStyle|KeyframeEffect|EventTiming|TextMetrics|ImageCapture)\b|'
     r'^(?:Promise-based )?(?:PaymentRequest|getUserMedia|MediaRecorder|matchMedia|'
@@ -68,14 +68,54 @@ _OPERATION = re.compile(
 # Only use an individual ChromeStatus definition, never a release summary that
 # could describe adjacent features. A reference within a sentence is insufficient.
 _DEFINITION = re.compile(
-    r'^(?:(?:This feature defines |Provides |We introduce )?(?:an? )?'
-    r'(?:(?:new|web|declarative|performant and robust) )?APIs? (?:that|for|to|exposing|surface)\b|'
-    r'(?:This|The) API (?:allows|enables|provides|exposes|lets|asynchronously returns)\b|'
-    r'[\w -]{1,60} is (?:a|an|the) (?:new |high-level )?(?:web )?API\b|'
-    r'[\w.\x60 -]{1,55} APIs? (?:\(formerly|(?:allows|provides|enables|exposes|can be used|'
-    r'notifies|offers|defines|will allow|is a|has a means)\b)|'
-    r'(?:Adds?|Changes?|Enhances?|Extends?|Expand|Implementation of|Remove|Enables?) '
-    r'(?:[\w-]+ ){0,6}APIs?\b)', re.I)
+    r'^(?:an? |this |the )?(?:[\w/.\x60()\x27-]+ ){0,5}APIs?\b|'
+    r'\b(?:this API|(?:are|is) (?:[\w-]+ )?APIs?|API now (?:enforces|supports)|'
+    r'(?:removed from|exposing|support .{1,70} in) the [\w -]+ API)\b|'
+    r'\b(?:is|are|defines?|provides?|introduces?|creates?|exposes?|adds?) '
+    r'(?:an?|the|some) (?:[\w,-]+ ){0,5}APIs?\b|'
+    r'\b(?:adds?|removes?|deprecates?|changes?|enhances?|extends?|expands?|'
+    r'exposes?|defines?|provides?|introduces?|enables?|implementation of|'
+    r'integrates?|stop exposing|requires? a secure context for|allows?)\b.{0,140}?\bAPIs?\b',
+    re.I)
+_INDIRECT = re.compile(
+    r'\b(?:according to|uses?|using|via|through|with|based on|associated with|'
+    r'leverages?|instead of|toolbar|menu|UI|button|dialog|settings|HTML element|or APIs)\b', re.I)
+_MEMBER = re.compile(r'\b(?!(?:macOS|iOS|iPadOS|commonName)\b)[a-z]{2,}[A-Z]\w+\b')
+_PLATFORM_TYPE = re.compile(
+    r'^(?:Blob|URL|Beacon|Geolocation|Worklets|AsyncContext|ShadowRealm|OpaqueRange|'
+    r'Float16Array|VisibilityStateEntry|CapturedSurfaceResolution|JitterBufferDelayHint|'
+    r'PaymentDetailsInitId|NavigationActivation|AudioVideoTracks|Typed Arrays|KV storage|'
+    r'getMemoryEstimateUASpecific|PushSubscriptionChange|XRVisibilityMaskChange|'
+    r'Pointerrawupdate|[A-Z]\w+Event)$')
+
+
+def _platform_api(title, definition):
+    if not definition:
+        return False
+    # Web IDL members frequently omit parentheses in platform feature names.
+    # Require the source to confirm the identifier, not just a mixed-case word.
+    summary = re.sub(r'^Chrome status: [^.]+\. +', '', definition)
+    first = re.split(r'(?<=[.!?])\s+', summary, maxsplit=1)[0].replace('[', '')
+    if re.search(r'and interactive form|<audio>|^Layered APIs|[|]API value|browser UI', first, re.I):
+        return False
+    if re.search(r'\bThis feature lets users\b', summary, re.I):
+        return False
+    if _PLATFORM_TYPE.fullmatch(title):
+        return True
+    for member in _MEMBER.findall(title):
+        if member.lower() in summary.lower() and (
+                member == title or re.search(r'\b(?:methods?|interfaces?|attributes?|properties|'
+                                            r'property|parameters?|members?|limits?|options?|'
+                                            r'fields?|constructors?|getters?|setters?)\b', first)):
+            return True
+    if re.search(r'\b(?:static method|IDL attribute|dictionary (?:member|object)|'
+                 r'Provides an interface|[A-Z]\w*[A-Z]\w* interface|'
+                 r'[a-z]\w*\(\) method|[A-Z]\w+\.prototype|'
+                 r'(?:Adds?|Exposes?) (?:a |an )?\w+ (?:option|attribute) to [A-Z]\w+)\b|'
+                 r'^\w+\.\w+\(\)|\bby exposing [\w -]+ API\b', first):
+        return True
+    match = _DEFINITION.search(first)
+    return bool(match and not _INDIRECT.search(first[:match.end()]))
 
 
 def platform_summary(title, sources):
@@ -96,4 +136,4 @@ def api_topic(*titles, excerpt='', definition=''):
         if _REFERENCE.search(title):
             return False
     return any(_API.search(t) or _INTERFACE.search(t) for t in titles) or bool(
-        _OPERATION.search(excerpt or '') or _DEFINITION.search(definition))
+        _OPERATION.search(excerpt or '') or (titles and _platform_api(titles[0], definition)))
