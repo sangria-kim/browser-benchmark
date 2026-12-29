@@ -80,7 +80,26 @@ _DEFINITION = re.compile(
 _INDIRECT = re.compile(
     r'\b(?:according to|uses?|using|via|through|with|based on|associated with|'
     r'leverages?|instead of|toolbar|menu|UI|button|dialog|settings|HTML element|or APIs)\b', re.I)
-_MEMBER = re.compile(r'\b(?!(?:macOS|iOS|iPadOS|commonName)\b)[a-z]{2,}[A-Z]\w+\b')
+_MEMBER = re.compile(
+    r'\b(?!(?:macOS|iOS|iPadOS|commonName|foreignObject|preserveAspectRatio|'
+    r'edgeMode|iFrames?|savedTabGroups|prefetchCache|prerenderCache)\b)[a-z]{2,}[A-Z]\w+\b')
+_IDL = re.compile(
+    r'(?<!-)\b(?:(?:Web\s*)?IDL|constructors?|getters?|setters?|superinterface)\b|'
+    r'(?<!user )(?<!network )(?<!phone )\binterfaces?\b|'
+    r'(?<!-)(?<!payment )\bmethods?\b|'
+    r'\bevent handler attributes?\b', re.I)
+# Names of IDL types in single-feature platform records. Keep these out of
+# general browser titles, where product UI can refer to a platform capability.
+_IDL_TYPE = re.compile(
+    r'\b(?:RTC[A-Z]\w+|[A-Z]\w+(?:Events?|Observer|ObserverInit|GlobalScope|'
+    r'Controller|EncoderConfig|DecoderConfig|NodeList|ArrayBuffer|ArrayBuffers)|'
+    r'HTMLCanvasElement|HTMLCollection|FileReaderSync|XMLHttpRequest|'
+    r'CSSStyleDeclaration|CSSStyleValue|CSSPseudoElement|CSSPageRule|DOMTokenList|'
+    r'EventTarget|GlobalEventHandlers|MessagePort|AbstractRange|ImageBitmap|ImageEncodeOptions|'
+    r'MediaRecorder|MediaMetadata|MediaDevices|VideoEncoder|SerialPort|ClipboardItem|'
+    r'PaymentManager|PaymentRequest|AccessHandle|LaunchParams|OfflineAudioContext|'
+    r'PerformanceResourceTiming|EditContext|LanguageDetector|WebHID|WebAudio|WebGL|'
+    r'WebGPU|WebVR|WebXR|WebTransport|Web Serial|Web USB)\b')
 _PLATFORM_TYPE = re.compile(
     r'^(?:Blob|URL|Beacon|Geolocation|Worklets|AsyncContext|ShadowRealm|OpaqueRange|'
     r'Float16Array|VisibilityStateEntry|CapturedSurfaceResolution|JitterBufferDelayHint|'
@@ -100,13 +119,14 @@ def _platform_api(title, definition):
         return False
     if re.search(r'\bThis feature lets users\b', summary, re.I):
         return False
-    if _PLATFORM_TYPE.fullmatch(title):
+    if _PLATFORM_TYPE.fullmatch(title) or _IDL.search(title) or _IDL_TYPE.search(title):
+        return True
+    # Scope shorthand such as "dtmf attribute" to a named interface.
+    if (re.search(r'\b[A-Z]\w*[a-z]\w*[A-Z]\w*\b', title)
+            and re.search(r'\b(?:attributes?|property|properties|callback|arguments?)\b', title)):
         return True
     for member in _MEMBER.findall(title):
-        if member.lower() in summary.lower() and (
-                member == title or re.search(r'\b(?:methods?|interfaces?|attributes?|properties|'
-                                            r'property|parameters?|members?|limits?|options?|'
-                                            r'fields?|constructors?|getters?|setters?)\b', first)):
+        if member.lower() in summary.lower():
             return True
     if re.search(r'\b(?:static method|IDL attribute|dictionary (?:member|object)|'
                  r'Provides an interface|[A-Z]\w*[A-Z]\w* interface|'

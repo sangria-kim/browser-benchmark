@@ -499,7 +499,15 @@ class DashboardTopicTests(TestCase):
                  'WebAudio: AudioBuffer copyFromChannel and copyToChannel', 'preferCurrentTab',
                  'jitterBufferTarget', 'jitterBufferMaximumDelay', 'URLPattern ignoreCase',
                  'Remove WebGPU limit maxFragmentCombinedOutputResources',
-                 'Deprecate and Remove webkitCancelRequestAnimationFrame')
+                 'Deprecate and Remove webkitCancelRequestAnimationFrame',
+                 'Remove [LegacyNoInterfaceObject] from FontFaceSet IDL',
+                 'WebGLObject Web IDL superinterface', "The 'SecureContext' WebIDL attribute.",
+                 'onslotchange event handler IDL attribute', 'WorkerOptions for shared workers constructor',
+                 'DOMMatrix setTransform/getTransform on 2D Canvas', 'getElementsByTagName accepts qualified names',
+                 'Turn RTCRtpContributingSource from an interface into a dictionary',
+                 'Focusable interface and sequential focus navigation',
+                 'No Auto-Rewind for AnimationTrigger Play Methods',
+                 'Renewed HTML insertion&streaming methods', 'TextTrackList and TextTrackCueList item methods')
         for title in cases:
             with self.subTest(title=title):
                 feature = next(f for f in catalog if f['title'] == title)
@@ -518,6 +526,9 @@ class DashboardTopicTests(TestCase):
         self.assertFalse(api_topic('Tab sharing', definition='Share a tab using the Web Share API.'))
         self.assertFalse(api_topic('탭 공유 (Web Share API 사용)', definition='An API for sharing.'))
         self.assertFalse(api_topic('CSS calc()'))
+        for title in ('CORS: Access-Control-Allow-Methods headers', 'iPhone user interface',
+                      'Change payment method', 'Notification attribution for PWAs on macOS'):
+            self.assertFalse(api_topic(title, definition='Updates ' + title))
         self.assertTrue(api_topic('Future Widget', definition='Chrome status: Proposed. This feature provides a Web API.'))
 
     def test_new_titles_distinguish_interface_changes_from_use_and_references(self):
