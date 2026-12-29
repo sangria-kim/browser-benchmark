@@ -400,3 +400,23 @@ test('board captures use only official images and prefer the verified archive', 
   assert.doesNotMatch(context.boardCapture(card), /<img/);
   assert.match(context.boardCapture(card), /class="board-icon"/);
 });
+
+test('daily captures render with personal provenance and retain separate release and test versions', () => {
+  const {sources} = JSON.parse(fs.readFileSync('dashboard/catalog.json', 'utf8'));
+  const id = 'daily-2026-12-13-feature-2e41ee79267da218cda33578';
+  const card = {id, ...sources[id], browser:'edge', day:'2026-12-13', title:'마지막 탭을 닫아도 Edge 창 유지',
+    record:'data/browser-status/daily/example.json', stage:'정식판', version:'159.0.4402.55',
+    platform:['플랫폼 미확인'], sources:[], collection_kind:'기능 변경'};
+  const context = loadDaily([card], new Map(), {}, {source:{sha:'1'.repeat(40)}});
+  const nodes = {};
+  context.document.getElementById = key => nodes[key] ||= {open:true,querySelectorAll:()=>[]};
+  context.showDetails(card);
+  const html = nodes['detail-body'].innerHTML;
+  assert.match(html, /버전<\/dt><dd>159\.0\.4402\.55<\/dd>/);
+  assert.match(html, /실기 검증<\/dt><dd>사용자 직접 확인 · Edge 159\.0\.4402\.72 정식 arm64/);
+  assert.match(html, /example\.com[^]*새 탭[^]*Cmd-W[^]*꺼짐 상태로 복원/);
+  assert.doesNotMatch(html, /공식 제품 자료|실기 확인 기록 없음/);
+  assert.equal((html.match(/사용자 직접 캡처/g)||[]).length, 2);
+  assert.match(html, /<img src="[^"]+window-off\.png"[^]*<img src="[^"]+window-on\.png"/);
+  assert.match(context.boardCapture(card), /window-off\.png/);
+});

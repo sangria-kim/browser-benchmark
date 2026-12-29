@@ -30,13 +30,17 @@ const json=DashboardResources.createLoader();
 function extra(row){return row.subject_kind==='feature_event'?data.catalog.events[row.id]||{}:{};}
 function wt(row){return extra(row).webtoon||{status:'unlinked'};}
 function buttonDetail(row,label){return `<button class="history-event" data-detail="${esc(row.key)}" data-path="${esc(row.detail||'')}">${esc(label||row.title)}</button>`;}
+function visibleFeature(row){
+ return !row.api_topic;
+}
 function renderCards(selection=data.selected, selectionDate='', pending=false){
  const basis=selectionDate?`${selectionDate} 기준`:'현재';
  const formatCount=n=>selection?n.toLocaleString('ko-KR'):'—';
- const featureCount=formatCount(selection?.features.length);
+ const features=selection?.features.filter(visibleFeature);
+ const featureCount=formatCount(features?.length);
  const experimentCount=formatCount(selection?.flags.length);
  const browserSelections=Object.entries(names).map(([id,name])=>{
-  const matches=selection?.features.filter(row=>id==='all'||row.browser===id)||[];
+  const matches=features?.filter(row=>id==='all'||row.browser===id)||[];
   return {id,name,count:formatCount(matches.length),latest:matches.map(row=>row.date).sort().at(-1)};
  });
  const browserCards=browserSelections.map(({id,name,count,latest})=>{
@@ -56,7 +60,7 @@ function renderCards(selection=data.selected, selectionDate='', pending=false){
  const dateCount=$('dated-selection-count');
  dateCount.hidden=!selectionDate;
  dateCount.textContent=!selectionDate?'':selection?`선정 기능 ${featureCount}개 · Chrome 실험 ${experimentCount}개`:pending?'선정 수를 불러오는 중…':'선정 수를 불러오지 못했습니다.';
- $('source-totals').textContent=`전체 자료 · 기능 카탈로그 ${data.counts.feature.toLocaleString('ko-KR')}개 · 수집한 근거 항목 ${data.counts.source_item.toLocaleString('ko-KR')}건 · Chrome 실험 카탈로그 ${data.counts.experiment.toLocaleString('ko-KR')}개`;
+ $('source-totals').textContent=`전체 자료 · 기능 카탈로그 ${(data.visible_feature_count??data.counts.feature).toLocaleString('ko-KR')}개 · 수집한 근거 항목 ${data.counts.source_item.toLocaleString('ko-KR')}건 · Chrome 실험 카탈로그 ${data.counts.experiment.toLocaleString('ko-KR')}개`;
 }
 function updateURL(){const p=new URLSearchParams();if(view!=='features')p.set('view',view);if(browser!=='all')p.set('browser',browser);for(const id of controls){const el=$(id),v=el.type==='checkbox'?(el.checked?'1':''):el.value;if(v&&!['new','current','source_item'].includes(v))p.set(id,v);}if(view==='reports'){p.set('report-date',$('report-date').value);p.set('report-revision',$('report-revision').value);}history.replaceState(null,'',location.pathname+(p.size?'?'+p:'')+location.hash);}
 function options(id,values,label){const old=$(id).value;$(id).innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(changeNames[v]||v)}</option>`).join('');$(id).value=old;}
@@ -102,6 +106,7 @@ async function render(){
   }
   else dataset=$('membership').value==='history'?data.history.filter(r=>(!!r.experiment_kind)===(view==='flags')):data.selected[view];
   if(token!==renderToken)return;
+  if(view==='features'||(view==='all'&&$('all-kind').value==='feature'))dataset=dataset.filter(visibleFeature);
   options('platform',[...new Set(dataset.flatMap(r=>r.platform))].sort(),'전체 플랫폼');
   options('change',[...new Set(dataset.map(r=>r.event_type).filter(Boolean))].sort(),'전체 변경');
   if(restoringURL){for(const id of ['platform','change'])if(params.has(id))$(id).value=params.get(id);restoringURL=false;}
@@ -180,8 +185,9 @@ async function renderReport(){
  const token=renderToken;const entry=data.reports.find(r=>r.date===$('report-date').value&&String(r.revision)===$('report-revision').value);
  if(!entry){$('report-content').innerHTML='<p>공개 리포트가 없습니다.</p>';return;}
  const report=await json(entry.path);if(token!==renderToken)return;currentReport=report;
- const filtered=report.items.filter(i=>(browser==='all'||i.details.browser===browser)&&(!$('report-kind').value||i.selection_kind===$('report-kind').value));
- $('result-count').textContent=`${filtered.length}개 변화 · 전체 리포트 ${report.items.length}개`;$('scope-note').textContent='KST 기준 · 관측/판단일은 출시일이 아닙니다.';
+ const visible=report.items.filter(i=>i.selection_kind!=='features'||!entry.api_topics?.includes(i.subject_id));
+ const filtered=visible.filter(i=>(browser==='all'||i.details.browser===browser)&&(!$('report-kind').value||i.selection_kind===$('report-kind').value));
+ $('result-count').textContent=`${filtered.length}개 변화 · 전체 리포트 ${visible.length}개`;$('scope-note').textContent='KST 기준 · 관측/판단일은 출시일이 아닙니다.';
  const completeness={complete:'완료',partial:'부분 완료',failed:'실패',unknown:'미확인'};
  $('report-content').innerHTML=`<section class="report-summary"><p class="eyebrow">${esc(report.date)} · REVISION ${report.revision}</p><h3>수집 ${esc(completeness[report.completeness.collection])} · 평가 ${esc(completeness[report.completeness.evaluation])}</h3><p>마감 ${esc(report.cutoff)} · ${esc(report.outcome)}</p>${report.completeness.collection!=='complete'||report.completeness.evaluation!=='complete'?'<p>미완료 범위가 있습니다. 결과가 없더라도 새로운 변화가 없다고 단정하지 않습니다.</p>':''}${link(entry.markdown,'보존된 Markdown 리포트')}</section><div class="feature-grid">${filtered.map(i=>`<button class="feature-card" data-report-item="${esc(i.subject_id)}" aria-haspopup="dialog" style="--browser-color:${colors[i.details.browser]||colors.all}">${cardHeading({key:i.subject_kind+':'+i.subject_id,title:i.details.title,browser:i.details.browser})}<span class="card-date">${i.selection_kind==='flags'?'실험':'기능'}</span><span class="card-platform">${esc(i.timing==='backfill'?'과거 보강 · 신규 출시 아님':i.timing==='initial'?'초기 기준선 · 신규 출시 아님':'판단 / 사실 변화')}</span><span class="card-bottom">${esc(i.action)}<span class="card-open">보존 근거 보기 ↗</span></span></button>`).join('')}</div>${report.catalog_transitions.length?`<section class="detail"><h3>현재 대표 항목 교체</h3>${report.catalog_transitions.map(t=>`<p>${esc(t.catalog_id)} · ${buttonDetail({key:t.previous.subject_kind+':'+t.previous.subject_id,title:t.previous.subject_id})} → ${buttonDetail({key:t.current.subject_kind+':'+t.current.subject_id,title:t.current.subject_id})}<br>이전 항목의 PM 선정 해제를 새로 만든 기록이 아닙니다.</p>`).join('')}</section>`:''}`;updateURL();
 }
@@ -207,7 +213,7 @@ async function init(){try{
  $('updated').textContent=date(data.updated_at)+' KST';
  $('source-ref').textContent=`기준 ${data.source.ref} · ${data.source.sha.slice(0,7)} · 웹툰 대조 ${data.catalog.checked_at}`;
  if(data.collection_scope)$('source-ref').textContent+=` · ${data.collection_scope.since} 이후 확인 · 출처별 수집 마감은 상세 근거 참조`;
- $('judgment-date').innerHTML='<option value="">현재</option>'+data.dates.map(d=>`<option value="${d.date}">${d.date} · ${d.count}개 선정</option>`).join('');
+ $('judgment-date').innerHTML='<option value="">현재</option>'+data.dates.map(d=>`<option value="${d.date}">${d.date} · ${d.visible_count??d.count}개 선정</option>`).join('');
  $('report-date').innerHTML=[...new Set(data.reports.map(r=>r.date))].map(d=>`<option>${d}</option>`).join('');if(params.has('report-date'))$('report-date').value=params.get('report-date');reportOptions();if(params.has('report-revision'))$('report-revision').value=params.get('report-revision');
  for(const id of controls)if(params.has(id)){if($(id).type==='checkbox')$(id).checked=params.get(id)==='1';else $(id).value=params.get(id);}
  for(const id of ['browser-cards','browser-filter-boxes'])$(id).onclick=e=>{

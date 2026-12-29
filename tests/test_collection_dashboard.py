@@ -72,7 +72,8 @@ class DailyBoardTests(TestCase):
     def test_december_13_safari_preview_cards_keep_receipt_and_have_version_258(self):
         day = '2026-12-13'
         features = json.loads((ROOT / browser_status.CATALOG).read_text())
-        payload = dict(events=[], catalog={}, source={'sha': '0' * 40})
+        catalog = json.loads((ROOT / 'dashboard/catalog.json').read_text())
+        payload = dict(events=[], catalog=catalog, source={'sha': '0' * 40})
         with TemporaryDirectory() as temp:
             output = Path(temp)
             write_home(output, ROOT, payload, [], {}, features=features, sources=load_source_items(ROOT))
@@ -86,6 +87,20 @@ class DailyBoardTests(TestCase):
         receipt = json.loads((ROOT / daily_status.FOLDER / f'{day}.json').read_text())
         self.assertEqual((71, 63), (receipt['collected_feature_count'], receipt['change_count']))
         self.assertEqual(receipt, {k: data['daily_status'][day][k] for k in receipt})
+        edge_id = 'daily-2026-12-13-feature-2e41ee79267da218cda33578'
+        edge, = [c for c in data['cards'] if c['id'] == edge_id]
+        self.assertNotIn(edge_id, data['api_topics'])
+        self.assertEqual(('edge', '마지막 탭을 닫아도 Edge 창 유지', '159.0.4402.55'),
+                         (edge['browser'], edge['title'], edge['version']))
+        self.assertIn('159.0.4402.72 정식 arm64', edge['device_test'])
+        for term in ('example.com', 'X로', '빈 새 탭', 'Cmd-W', '꺼짐 상태로 복원'):
+            self.assertIn(term, edge['condition'])
+        self.assertEqual(2, len(edge['media']))
+        for state, media in zip(('off', 'on'), edge['media']):
+            name = f'edge-last-tab-keep-window-{state}.png'
+            self.assertTrue(media['url'].endswith('/dashboard/captured-media/' + name))
+            self.assertIn('직접 캡처', media['note'])
+            self.assertTrue((ROOT / 'dashboard/captured-media' / name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
 
     def test_december_13_opera_rollout_facts_only_apply_to_exact_revisions(self):
         catalog = {f['feature_id']: f for f in json.loads((ROOT / browser_status.CATALOG).read_text())}
@@ -464,3 +479,104 @@ class PublicationHistoryTests(TestCase):
         card = self.board()[1][-1]
         self.assertEqual(('158.0', ['Android'], '정식판', '근거 보강'),
                          tuple(card[k] for k in ('version', 'platform', 'stage', 'collection_kind')))
+
+
+class DashboardTopicTests(TestCase):
+    def test_chromestatus_definitions_require_the_same_single_feature(self):
+        from scripts.dashboard_topics import api_topic, platform_summary
+
+        items = json.loads((ROOT / 'data/source-items/chrome/chrome-platform-status.json').read_text())
+        sources = {item['source_item_id']: item for item in items}
+        catalog = json.loads((ROOT / browser_status.CATALOG).read_text())
+        cases = ('WebOTP', 'URLPattern', 'Idle Detection', 'Network Information', 'Container Timing',
+                 'Captured Surface Control', 'File System Access', 'MediaStreamTrack Stats (Video)',
+                 'URLSearchParams: updated constructor', 'URLSearchParams: sort() method',
+                 'Simpler reading methods for Blob interface', 'scheduler.yield()', 'performance.now()',
+                 'Remove CanvasRenderingContext2D method scrollPathIntoView',
+                 'Raw Clipboard Access', 'Conditional Focus', 'Remove getMatchedCSSRules',
+                 'Interoperable Private Attribution', 'Sending Messages to Extensions',
+                 'ARIA Attribute Reflection for role attribute', 'FileReader - Set Result Only on Load',
+                 'WebAudio: AudioBuffer copyFromChannel and copyToChannel', 'preferCurrentTab',
+                 'jitterBufferTarget', 'jitterBufferMaximumDelay', 'URLPattern ignoreCase',
+                 'Remove WebGPU limit maxFragmentCombinedOutputResources',
+                 'Deprecate and Remove webkitCancelRequestAnimationFrame',
+                 'Remove [LegacyNoInterfaceObject] from FontFaceSet IDL',
+                 'WebGLObject Web IDL superinterface', "The 'SecureContext' WebIDL attribute.",
+                 'onslotchange event handler IDL attribute', 'WorkerOptions for shared workers constructor',
+                 'DOMMatrix setTransform/getTransform on 2D Canvas', 'getElementsByTagName accepts qualified names',
+                 'Turn RTCRtpContributingSource from an interface into a dictionary',
+                 'Focusable interface and sequential focus navigation',
+                 'No Auto-Rewind for AnimationTrigger Play Methods',
+                 'Renewed HTML insertion&streaming methods', 'TextTrackList and TextTrackCueList item methods',
+                 'Window Management')
+        for title in cases:
+            with self.subTest(title=title):
+                feature = next(f for f in catalog if f['title'] == title)
+                refs = [sources[sid] for sid in feature['source_item_ids']]
+                self.assertTrue(api_topic(title, definition=platform_summary(title, refs)))
+        for title in ('Verifying IPFS client via HTTP APIs', 'Android Payment Apps',
+                      'Payment handler minimal header UX', 'Support for commonName matching in Certificates',
+                      'Chrome Extensions - Click-to-script phase 2b fluid site access'):
+            with self.subTest(title=title):
+                item = next(s for s in items if s['title'] == title)
+                self.assertFalse(api_topic(title, definition=platform_summary(title, [item])))
+        source = next(s for s in items if s['title'] == 'WebOTP')
+        self.assertFalse(platform_summary('Tab sharing', [source]))
+        self.assertFalse(platform_summary('WebOTP', [source, source]))
+        self.assertFalse(platform_summary('WebOTP', [dict(source, source_id='release-notes')]))
+        self.assertFalse(api_topic('Tab sharing', definition='Share a tab using the Web Share API.'))
+        self.assertFalse(api_topic('탭 공유 (Web Share API 사용)', definition='An API for sharing.'))
+        self.assertFalse(api_topic('CSS calc()'))
+        for title in ('CORS: Access-Control-Allow-Methods headers', 'iPhone user interface',
+                      'Change payment method', 'Notification attribution for PWAs on macOS'):
+            self.assertFalse(api_topic(title, definition='Updates ' + title))
+        self.assertTrue(api_topic('Future Widget', definition='Chrome status: Proposed. This feature provides a Web API.'))
+        self.assertFalse(api_topic('Tab preview', definition='Shows tab thumbnails. Adds a Web API for plugins.'))
+
+    def test_new_titles_distinguish_interface_changes_from_use_and_references(self):
+        from scripts.dashboard_topics import api_topic
+
+        for title in ('AsyncContext JavaScript API 제안', 'New Widget APIs on Android',
+                      'PaymentRequest', 'Promise-based getUserMedia', 'ClipboardEvent Constructor',
+                      'MediaRecorder', 'getUserMedia', 'File constructor', 'Manage browsers with Chrome Management API',
+                      '알림 API 지원', '화면 캡처 API 제안', '신규 api 지원', 'navigator.share() 추가', 'MediaStreamTrack.getCapabilities()',
+                      'Firefox Beta: Fetch API에서 요청 본문 스트리밍 업로드', 'Iterator.zip() 지원',
+                      '웹 확장 프로그램 Offscreen API 지원', 'chrome.enterprise.policy API 도입'):
+            with self.subTest(title=title):
+                self.assertTrue(api_topic(title))
+        for title in ('사이트별 접근 토글과 chrome.permissions.addHostAccessRequest API 제안',
+                      '탭 공유 (Web Share API 사용)', 'Share page with the Web Share API',
+                      'Share selected tabs with Web Share API', 'PaymentRequest 결제 내역 보기',
+                      '번역 API를 활용한 페이지 요약', '공유 API를 사용한 링크 전송', 'API 키 관리 화면', '탭 공유 버튼 (Web Share API)',
+                      'Share selected tabs using the Web Share API', 'AI 제안', 'Chrome 제안: SVG 이미지 크기 계산',
+                      'Gemini 배포 목록 누락이나 개별 API는 유지', 'Web Inspector에서 WebGPU 셰이더 편집',
+                      'Corner shaping', 'Autocapitalize', '참고 https://example.org/api/updates'):
+            with self.subTest(title=title):
+                self.assertFalse(api_topic(title, excerpt='See the API documentation.'))
+        self.assertTrue(api_topic('한글 기능 제목 편집 대기', 'Translation API'))
+        self.assertTrue(api_topic('이미지 디코더 추가', excerpt='Added support for the WebCodecs ImageDecoder API.'))
+        self.assertFalse(api_topic('Firefox 확장 프로그램의 DNS over HTTPS 설정과 제어 표시',
+                                   excerpt='Extensions can configure DoH with the dns API.'))
+
+    def test_real_mixed_proposal_and_gemini_media_survive_projection(self):
+        from unittest.mock import patch
+
+        catalog = json.loads((ROOT / 'dashboard/catalog.json').read_text())
+        features = json.loads((ROOT / browser_status.CATALOG).read_text())
+        titles = json.loads((ROOT / 'dashboard/daily/titles.json').read_text())
+        keys = {'feature-04d39cedf8b4b427de5e45ac', 'feature-b709848740747736b3054df2',
+                'feature-06b7d1fda7381a140a221c69', 'feature-90c1d83709598fffee6a8645',
+                'feature-6ba42247f6824607a2b34de8'}
+        cards = [dict(id='daily-2026-12-13-' + f['feature_id'], original=f['title'],
+                      title=titles.get(f['feature_id'], f['title']), media=[], browser='chrome')
+                 for f in features if f['feature_id'] in keys]
+        self.assertEqual(len(keys), len(cards))
+        with TemporaryDirectory() as temp, patch('scripts.dashboard_collection.daily_board', return_value=({}, cards)):
+            path = Path(temp)
+            write_home(path, path, dict(events=[], catalog=catalog, source={}), [], {})
+            html = (path / 'index.html').read_text()
+            page = json.loads(html.split('id="daily-data">')[1].split('</script>')[0])
+        self.assertEqual(['daily-2026-12-13-feature-b709848740747736b3054df2'], page['api_topics'])
+        self.assertEqual(len(keys), len(page['cards']))
+        for card in page['cards']:
+            self.assertEqual(catalog.get('sources', {}).get(card['id'], {}).get('media', []), card['media'])

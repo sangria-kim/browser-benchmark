@@ -61,6 +61,7 @@ def build_research(output, legacy, base):
     from pipeline.selection.core import build_contexts, latest_assessments, project, load_rules
     from pipeline.temporal import policy
     from pipeline.normalize.storage import load_source_items
+    from scripts.dashboard_topics import api_topic, platform_summary
     from collections import defaultdict, Counter
 
     def records(pattern):
@@ -190,6 +191,30 @@ def build_research(output, legacy, base):
             return principals.get(objects[k]['source_item_id'], k)
         cid = owner(k)
         return active.get(cid, (k, None))[0]
+
+    # Keep all selection, report and source records available for verification.
+    # The explorer filters feature views only. Source and flag indexes stay intact.
+    api_topics = set()
+    for feature in groups['feature']:
+        excerpts = feature.get('source_revision_excerpts', {}).values()
+        refs = catalog_evidence[feature['feature_id']]
+        definition = ''
+        if len(refs) == 1 and not excerpts:
+            sid, snapshot = refs[0]
+            source = dict(snapshot, source_id=objects[key('source_item', sid)].get('source_id'))
+            definition = platform_summary(feature['title'], [source])
+        if api_topic(feature['title'], excerpt=' · '.join(excerpts), definition=definition):
+            api_topics.add(key('feature', feature['feature_id']))
+    for event in groups['feature_event']:
+        if api_topic(event.get('title'), event.get('summary'), event.get('feature_title')):
+            api_topics.add(key('feature_event', event['event_id']))
+    for k in histories:
+        if not k.startswith('source_item:'):
+            continue
+        title = objects[k].get('title')
+        if api_topic(title, definition=platform_summary(title, [objects[k]])):
+            api_topics.add(k)
+
     def brief(k, selection=None):
         fact = objects[k]
         pk = principal(k)
@@ -221,6 +246,7 @@ def build_research(output, legacy, base):
                 'current_selected': pk in current_keys, 'principal': pk,
                 'temporal_scope': ((catalog.get('temporal_scope') or fact.get('temporal_scope')) if fact.get('experiment_kind')
                                    else (fact.get('temporal_scope') or catalog.get('temporal_scope'))),
+                **({'api_topic': True} if k in api_topics else {}),
                 'detail': resource(k)}
     def selected_card(row):
         k = key(row['subject_kind'], row['subject_id'])
@@ -265,7 +291,8 @@ def build_research(output, legacy, base):
         rows = [selected_card(r) for p in dated.values() for r in p['current']]
         path = 'dates/' + d + '.json.gz'
         write(path, {'date':d, 'cutoff':cutoff, 'rows':rows})
-        date_index.append({'date':d, 'path':path, 'count':len(rows)})
+        date_index.append({'date':d, 'path':path, 'count':len(rows),
+                           'visible_count':sum(not r.get('api_topic') for r in rows)})
     report_index, report_links = [], defaultdict(list)
     reports = records('data/reports/history/*/*.json')
     for report in reports:
@@ -273,6 +300,10 @@ def build_research(output, legacy, base):
         write(path, report)
         entry = {k:report[k] for k in ('report_id','date','revision','cutoff','completeness','outcome')}
         entry.update(path=path, count=len(report['items']), markdown=base+'reports/generated/'+report['date']+'/r'+str(report['revision'])+'.md')
+        entry['api_topics'] = [item['subject_id'] for item in report['items']
+                               if item['selection_kind'] == 'features' and
+                               (key(item['subject_kind'], item['subject_id']) in api_topics
+                                or api_topic(item['details'].get('title')))]
         report_index.append(entry)
         for item in report['items']:
             report_links[key(item['subject_kind'],item['subject_id'])].append(entry)
@@ -325,6 +356,7 @@ def build_research(output, legacy, base):
                'history':[brief(k) for k in sorted(ever)], 'dates':date_index,
                'reports':sorted(report_index,key=lambda r:(r['date'],r['revision']),reverse=True),
                'counts':{kind:len(rows) for kind,rows in groups.items()},
+               'visible_feature_count':sum(not r.get('api_topic') for r in all_rows['feature']),
                'experiment_counts':dict(Counter(r['experiment_kind'] for r in groups['experiment'])),
                'assessment_count':len(assessments),
                'indexes':{k:'indexes/'+k+'.json.gz' for k in all_rows}}

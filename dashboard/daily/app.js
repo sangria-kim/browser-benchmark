@@ -34,17 +34,34 @@ function boardIcon(id) {
   return `<span class="board-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
     stroke="currentColor" stroke-width="2">${shape}</svg></span>`;
 }
-const detailCards = [...data.cards, ...(data.detail_cards || [])];
+const apiTopics = new Set(data.api_topics || []);
+const visibleCards = data.cards.filter(c => !apiTopics.has(c.id));
+const detailCards = [...visibleCards, ...(data.detail_cards || []).filter(c => !apiTopics.has(c.id))];
 const byId = new Map(detailCards.map((c) => [c.id, c]));
 for (const c of detailCards) {
   for (const source of c.related_sources || []) byId.set(source.id, source);
 }
 const byDay = new Map();
-for (const c of data.cards) {
+for (const c of visibleCards) {
   if (!byDay.has(c.day)) byDay.set(c.day, []);
   byDay.get(c.day).push(c);
 }
-const dailyStatus = data.daily_status || {};
+// Preserve the raw receipts, including unknown totals on incomplete days.
+// Project before search or browser filters so tabs and calendar share a baseline.
+function displayStatus(day, receipt) {
+  if (!receipt.has_detail) return receipt;
+  const rows = byDay.get(day) || [];
+  function totals(result, cards) {
+    if (result.status !== 'complete' || result.change_count == null) return result;
+    return {...result, change_count:cards.filter(c => c.collection_kind === '기능 변경').length,
+      collected_feature_count:cards.length};
+  }
+  const results = Object.entries(receipt.browser_results).map(([id, result]) =>
+    [id, totals(result, rows.filter(c => c.browser === id))]);
+  return {...totals(receipt, rows), browser_results:Object.fromEntries(results)};
+}
+const dailyStatus = Object.fromEntries(Object.entries(data.daily_status || {}).map(
+  ([day, receipt]) => [day, displayStatus(day, receipt)]));
 const days = [...new Set([...byDay.keys(), ...Object.keys(dailyStatus)])].sort().reverse();
 const editions = [...data.drafts, ...data.issues];
 const issueDays = [...new Set(editions.map((i) => i.day))].sort().reverse();
@@ -148,12 +165,15 @@ function evidenceMedia(card) {
   }
   return items;
 }
+function capturedMedia(media) {
+  return media.url?.startsWith('https://raw.githubusercontent.com/sangria-kim/browser-benchmark/main/dashboard/captured-media/');
+}
 function mediaLabel(c) {
   const item = evidenceMedia(c)[0];
   if (!item) return '화면 미확보';
   return (
     (item.owner.id === c.id ? '' : '원천 ') +
-    (item.local ? '내 ' : '공식 ') +
+    (item.local ? '내 ' : capturedMedia(item.media) ? '직접 촬영 ' : '공식 ') +
     (item.media.type === 'video' ? '영상' : '화면')
   );
 }
@@ -899,7 +919,7 @@ function showDetails(c, button) {
   const figures = media
     .map((item) => {
       const { media: m, owner } = item;
-      const origin = item.local ? '이 브라우저에 저장한 자료' : '공식 제품 자료';
+      const origin = item.local ? '이 브라우저에 저장한 자료' : capturedMedia(m) ? '직접 촬영 자료' : '공식 제품 자료';
       const archived = !item.local && m.type === 'image' && archivedScreenshot(m.archive_path);
       const scope =
         owner.id !== c.id || owner.media_version
