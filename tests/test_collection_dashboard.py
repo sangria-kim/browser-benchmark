@@ -486,12 +486,16 @@ class DashboardTopicTests(TestCase):
         from scripts.dashboard_topics import api_topic
 
         for title in ('AsyncContext JavaScript API 제안', 'New Widget APIs on Android',
+                      'PaymentRequest', 'Promise-based getUserMedia', 'ClipboardEvent Constructor',
+                      'MediaRecorder', 'getUserMedia', 'File constructor', 'Manage browsers with Chrome Management API',
                       '알림 API 지원', '화면 캡처 API 제안', '신규 api 지원', 'navigator.share() 추가', 'MediaStreamTrack.getCapabilities()',
                       'Firefox Beta: Fetch API에서 요청 본문 스트리밍 업로드', 'Iterator.zip() 지원',
                       '웹 확장 프로그램 Offscreen API 지원', 'chrome.enterprise.policy API 도입'):
             with self.subTest(title=title):
                 self.assertTrue(api_topic(title))
         for title in ('사이트별 접근 토글과 chrome.permissions.addHostAccessRequest API 제안',
+                      '탭 공유 (Web Share API 사용)', 'Share page with the Web Share API',
+                      'Share selected tabs with Web Share API', 'PaymentRequest 결제 내역 보기',
                       '번역 API를 활용한 페이지 요약', '공유 API를 사용한 링크 전송', 'API 키 관리 화면', '탭 공유 버튼 (Web Share API)',
                       'Share selected tabs using the Web Share API', 'AI 제안', 'Chrome 제안: SVG 이미지 크기 계산',
                       'Gemini 배포 목록 누락이나 개별 API는 유지', 'Web Inspector에서 WebGPU 셰이더 편집',

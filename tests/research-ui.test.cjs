@@ -77,6 +77,21 @@ test('actual renderer applies only visible filters after switching data layers',
  await vm.runInContext("view='all';render()",context);
  assert.equal(node('result-count').textContent,'0개 항목');
  assert.equal(context.input.selected.features.length,2);
+ // The same API topic remains searchable in the unfiltered source explorer.
+ node('kind').value='';
+ for(const title of ['PaymentRequest','Promise-based getUserMedia','ClipboardEvent Constructor']){
+  api.title=title;
+  node('search').value=title;
+  node('all-kind').value='feature';
+  await vm.runInContext('render()',context);
+  assert.equal(node('result-count').textContent,'0개 항목');
+  node('all-kind').value='source_item';
+  context.input.indexes.source_item=title+'.json';
+  context.resourceData[title+'.json']=[{...api,subject_kind:'source_item',key:'source_item:raw'}];
+  await vm.runInContext('render()',context);
+  assert.equal(node('result-count').textContent,'근거 항목 1건');
+  assert.ok(node('feature-grid').innerHTML.includes(title));
+ }
 });
 
 test('computed hash/report detail paths follow new encoding and old JSON remains compatible',async()=>{
