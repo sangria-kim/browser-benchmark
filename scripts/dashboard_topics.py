@@ -113,7 +113,10 @@ def _platform_api(title, definition):
         return False
     # Web IDL members frequently omit parentheses in platform feature names.
     # Require the source to confirm the identifier, not just a mixed-case word.
-    summary = re.sub(r'^Chrome status: [^.]+\. +', '', definition)
+    # Skip only metadata sentences. A second sentence in an ordinary feature
+    # description can mention a supporting API without changing the subject.
+    summary = re.sub(r'^(?:(?:Chrome status:|(?:Previously|Formerly) (?:named|known as))'
+                     r' [^.]+\.\s+)+', '', definition, flags=re.I)
     first = re.split(r'(?<=[.!?])\s+', summary, maxsplit=1)[0].replace('[', '')
     if re.search(r'and interactive form|<audio>|^Layered APIs|[|]API value|browser UI', first, re.I):
         return False

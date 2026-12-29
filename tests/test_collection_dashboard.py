@@ -507,7 +507,8 @@ class DashboardTopicTests(TestCase):
                  'Turn RTCRtpContributingSource from an interface into a dictionary',
                  'Focusable interface and sequential focus navigation',
                  'No Auto-Rewind for AnimationTrigger Play Methods',
-                 'Renewed HTML insertion&streaming methods', 'TextTrackList and TextTrackCueList item methods')
+                 'Renewed HTML insertion&streaming methods', 'TextTrackList and TextTrackCueList item methods',
+                 'Window Management')
         for title in cases:
             with self.subTest(title=title):
                 feature = next(f for f in catalog if f['title'] == title)
@@ -530,6 +531,7 @@ class DashboardTopicTests(TestCase):
                       'Change payment method', 'Notification attribution for PWAs on macOS'):
             self.assertFalse(api_topic(title, definition='Updates ' + title))
         self.assertTrue(api_topic('Future Widget', definition='Chrome status: Proposed. This feature provides a Web API.'))
+        self.assertFalse(api_topic('Tab preview', definition='Shows tab thumbnails. Adds a Web API for plugins.'))
 
     def test_new_titles_distinguish_interface_changes_from_use_and_references(self):
         from scripts.dashboard_topics import api_topic
