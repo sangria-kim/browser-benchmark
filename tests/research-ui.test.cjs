@@ -79,7 +79,8 @@ test('actual renderer applies only visible filters after switching data layers',
  assert.equal(context.input.selected.features.length,2);
  // The same API topic remains searchable in the unfiltered source explorer.
  node('kind').value='';
- for(const title of ['PaymentRequest','Promise-based getUserMedia','ClipboardEvent Constructor']){
+ for(const title of ['PaymentRequest','Promise-based getUserMedia','ClipboardEvent Constructor',
+                     'WebOTP','URLPattern','URLSearchParams: updated constructor','scheduler.yield()']){
   api.title=title;
   node('search').value=title;
   node('all-kind').value='feature';

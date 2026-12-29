@@ -482,6 +482,30 @@ class PublicationHistoryTests(TestCase):
 
 
 class DashboardTopicTests(TestCase):
+    def test_chromestatus_definitions_require_the_same_single_feature(self):
+        from scripts.dashboard_topics import api_topic, platform_summary
+
+        items = json.loads((ROOT / 'data/source-items/chrome/chrome-platform-status.json').read_text())
+        sources = {item['source_item_id']: item for item in items}
+        catalog = json.loads((ROOT / browser_status.CATALOG).read_text())
+        cases = ('WebOTP', 'URLPattern', 'Idle Detection', 'Network Information', 'Container Timing',
+                 'Captured Surface Control', 'File System Access', 'MediaStreamTrack Stats (Video)',
+                 'URLSearchParams: updated constructor', 'URLSearchParams: sort() method',
+                 'Simpler reading methods for Blob interface', 'scheduler.yield()', 'performance.now()',
+                 'Remove CanvasRenderingContext2D method scrollPathIntoView')
+        for title in cases:
+            with self.subTest(title=title):
+                feature = next(f for f in catalog if f['title'] == title)
+                refs = [sources[sid] for sid in feature['source_item_ids']]
+                self.assertTrue(api_topic(title, definition=platform_summary(title, refs)))
+        source = next(s for s in items if s['title'] == 'WebOTP')
+        self.assertFalse(platform_summary('Tab sharing', [source]))
+        self.assertFalse(platform_summary('WebOTP', [source, source]))
+        self.assertFalse(platform_summary('WebOTP', [dict(source, source_id='release-notes')]))
+        self.assertFalse(api_topic('Tab sharing', definition='Share a tab using the Web Share API.'))
+        self.assertFalse(api_topic('탭 공유 (Web Share API 사용)', definition='An API for sharing.'))
+        self.assertFalse(api_topic('CSS calc()'))
+
     def test_new_titles_distinguish_interface_changes_from_use_and_references(self):
         from scripts.dashboard_topics import api_topic
 

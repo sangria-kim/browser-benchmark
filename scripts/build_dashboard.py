@@ -61,7 +61,7 @@ def build_research(output, legacy, base):
     from pipeline.selection.core import build_contexts, latest_assessments, project, load_rules
     from pipeline.temporal import policy
     from pipeline.normalize.storage import load_source_items
-    from scripts.dashboard_topics import api_topic
+    from scripts.dashboard_topics import api_topic, platform_summary
     from collections import defaultdict, Counter
 
     def records(pattern):
@@ -197,13 +197,22 @@ def build_research(output, legacy, base):
     api_topics = set()
     for feature in groups['feature']:
         excerpts = feature.get('source_revision_excerpts', {}).values()
-        if api_topic(feature['title'], excerpt=' · '.join(excerpts)):
+        refs = catalog_evidence[feature['feature_id']]
+        definition = ''
+        if len(refs) == 1 and not excerpts:
+            sid, snapshot = refs[0]
+            source = dict(snapshot, source_id=objects[key('source_item', sid)].get('source_id'))
+            definition = platform_summary(feature['title'], [source])
+        if api_topic(feature['title'], excerpt=' · '.join(excerpts), definition=definition):
             api_topics.add(key('feature', feature['feature_id']))
     for event in groups['feature_event']:
         if api_topic(event.get('title'), event.get('summary'), event.get('feature_title')):
             api_topics.add(key('feature_event', event['event_id']))
     for k in histories:
-        if k.startswith('source_item:') and api_topic(objects[k].get('title')):
+        if not k.startswith('source_item:'):
+            continue
+        title = objects[k].get('title')
+        if api_topic(title, definition=platform_summary(title, [objects[k]])):
             api_topics.add(k)
 
     def brief(k, selection=None):

@@ -30,14 +30,19 @@ _INTERFACE = re.compile(
     r'Intl\.PluralRules|extensionTypes|runtime\.PlatformArch)(?![a-zA-Z0-9_])|'
     r'\b(?:navigator|document|window|chrome|browser|history|[A-Z][a-zA-Z0-9]+)\.(?!(?:com|org|net|js)\b)[a-zA-Z_$]\w*|'
     r'\b[a-z]+[A-Z][a-zA-Z0-9]*\(\)|'
-    r'\bfetch\(\)|'
+    r'\b(?:fetch|alert|confirm|prompt)\(\)|\b\w+(?:\.|::)\w+\(\)|'
     r'^(?:WebGPU(?! WGSL 언어)|WebTransport|WebXR|WebUSB|Web Bluetooth|Web NFC|Async Clipboard|WebNN|WebSocket)\b|'
-    r'\b[A-Z][a-zA-Z0-9]*[A-Z][a-zA-Z0-9]* [Ii]nterface\b|WebAuthn 교차 기기 대체 URL|'
-    r'\b[A-Z][a-zA-Z0-9]+ [Cc]onstructors?\b|^Constructor for [A-Z]\w+$|'
+    r'\b[A-Z]\w*(?:: (?:updated|new))? [Cc]onstructors?\b|'
+    r'\b(?:[A-Z]\w*[A-Z]\w*|Blob|Selection|Console|Array|Set|DeviceOrientation Event) (?:[Ii]nterfaces?|[Mm]ethods?)\b|'
+    r'\b(?=\w*[a-z])[A-Z]\w*[A-Z]\w* (?:\w+\(\)|(?:promise-based|legacy|unprefixed) methods?)|'
+    r'^Constructor for [A-Z]\w+$|WebAuthn 교차 기기 대체 URL|'
+    r'\bURLPattern:|\b(?:URLSearchParams|RTCPeerConnection|'
+    r'MediaStreamTrack|RTCRtpReceiver|DeviceOrientationEvent|DeviceMotionEvent|'
+    r'getComputedStyle|KeyframeEffect|EventTiming|TextMetrics|ImageCapture)\b|'
     r'^(?:Promise-based )?(?:PaymentRequest|getUserMedia|MediaRecorder|matchMedia|'
     r'RTCRtpSender|RTCIceTransport|RTCDtlsTransport|ReportingObserver|ImageBitmap|'
     r'requestStorageAccessFor|requestIdleCallback|showModalDialog|postMessage|FileReader|'
-    r'FileWriter|URLSearchParams|BroadcastChannel|EventSource|WebSocketStream|queueMicrotask)$|'
+    r'FileWriter|BroadcastChannel|EventSource|WebSocketStream|queueMicrotask)$|'
     r'\bgetUserMedia (?:audio )?constraints?\b|'
     r'Fetch (?:요청 본문 스트리밍|스트리밍 업로드)|OffscreenCanvas|'
     r'(?:공유 워커에서 전용 워커|SharedWorker에서 Dedicated Worker)|'
@@ -60,7 +65,29 @@ _OPERATION = re.compile(
 )
 
 
-def api_topic(*titles, excerpt=''):
+# Only use an individual ChromeStatus definition, never a release summary that
+# could describe adjacent features. A reference within a sentence is insufficient.
+_DEFINITION = re.compile(
+    r'^(?:(?:This feature defines |Provides |We introduce )?(?:an? )?'
+    r'(?:(?:new|web|declarative|performant and robust) )?APIs? (?:that|for|to|exposing|surface)\b|'
+    r'(?:This|The) API (?:allows|enables|provides|exposes|lets|asynchronously returns)\b|'
+    r'[\w -]{1,60} is (?:a|an|the) (?:new |high-level )?(?:web )?API\b|'
+    r'[\w.\x60 -]{1,55} APIs? (?:\(formerly|(?:allows|provides|enables|exposes|can be used|'
+    r'notifies|offers|defines|will allow|is a|has a means)\b)|'
+    r'(?:Adds?|Changes?|Enhances?|Extends?|Expand|Implementation of|Remove|Enables?) '
+    r'(?:[\w-]+ ){0,6}APIs?\b)', re.I)
+
+
+def platform_summary(title, sources):
+    """Require the exact subject and use the already-resolved revision."""
+    if len(sources) == 1:
+        source = sources[0]
+        if source.get('source_id') == 'chrome-platform-status' and source.get('title') == title:
+            return source.get('summary') or ''
+    return ''
+
+
+def api_topic(*titles, excerpt='', definition=''):
     """Prefer explicit UI context over an incidental interface name."""
     titles = [re.sub(r'https?://\S+', '', t) for t in titles if t]
     for title in titles:
@@ -69,4 +96,4 @@ def api_topic(*titles, excerpt=''):
         if _REFERENCE.search(title):
             return False
     return any(_API.search(t) or _INTERFACE.search(t) for t in titles) or bool(
-        _OPERATION.search(excerpt or ''))
+        _OPERATION.search(excerpt or '') or _DEFINITION.search(definition))
