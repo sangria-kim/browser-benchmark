@@ -119,6 +119,27 @@ class ResearchDashboardTests(unittest.TestCase):
         sources = self.read(self.data['indexes']['source_item'])
         self.assertTrue(any(r['browser']=='safari' for r in sources))
 
+    def test_output_changes_and_mixed_features_match_daily_and_catalog_views(self):
+        html = (self.output / 'index.html').read_text()
+        page = json.loads(html.split('id="daily-data">')[1].split('</script>')[0])
+        cards = {card['id']: card for card in page['cards']}
+        features = {row['id']: row for row in self.read(self.data['indexes']['feature'])}
+        self.assertEqual(self.data['visible_feature_count'],
+                         sum(not row.get('api_topic') for row in features.values()))
+        for day, feature, hidden, evidence in (
+                ('2026-12-13', 'feature-1ecd27a511e6fa1ccb4d7432', True, 'Chrome Management API'),
+                ('2026-12-21', 'feature-796d4cc8a13bcf250537972f', True, 'navigator.hardwareConcurrency'),
+                ('2026-12-13', 'feature-04d39cedf8b4b427de5e45ac', False, 'Extensions toolbar menu'),
+                ('2026-12-13', 'feature-33671aa6b7dee181bc1fc12e', False, 'XSLTProcessor JavaScript API'),
+                ('2026-11-26', 'feature-33671aa6b7dee181bc1fc12e', False, 'XSLTProcessor JavaScript API')):
+            with self.subTest(day=day, feature=feature):
+                key = f'daily-{day}-{feature}'
+                self.assertIn(evidence, cards[key]['delta'])
+                self.assertEqual(hidden, key in page['api_topics'])
+                self.assertEqual(hidden, features[feature].get('api_topic', False))
+                receipt = json.loads((ROOT / 'data/daily-status' / f'{day}.json').read_text())
+                self.assertEqual(receipt, {k: page['daily_status'][day][k] for k in receipt})
+
     def test_original_events_and_media_are_exact_and_lazy(self):
         self.assertLess((self.output/'data.json').stat().st_size,200000)
         self.assertNotIn('events',self.data)

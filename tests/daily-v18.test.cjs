@@ -14,7 +14,7 @@ const base = {
 };
 const complete = (changes, total) =>
   ({status:'complete', change_count:changes, collected_feature_count:total});
-function board(hash = '', savedLayout, api_topics = []) {
+function board(hash = '', savedLayout, api_topics = [], fixture) {
   const handlers = {};
   const nodes = {};
   let focus;
@@ -25,7 +25,7 @@ function board(hash = '', savedLayout, api_topics = []) {
       querySelector(selector) { return node(selector); },
     };
   }
-  node('daily-data').textContent = JSON.stringify({
+  node('daily-data').textContent = JSON.stringify(fixture || {
     drafts:[], issues:[], api_topics,
     cards:[
       {...base, id:'one'}, {...base, id:'two', browser:'edge', title:'메뉴', brief:'창 관리',
@@ -291,4 +291,28 @@ test('visible evidence counts remain separate from visible changes and search', 
   view.input('board-query','Menu');
   assert.equal(view.node('result-count').textContent,'목록 1건');
   assert.match(view.cards(),/data-card="two"/);
+});
+
+test('API search retains mixed features and excludes returned URLs from date and browser counts', () => {
+  const fixture = {
+    drafts:[], issues:[], api_topics:['icons'],
+    cards:[
+      {...base,id:'icons',title:'아이콘 URL 임시 서명 링크 전환',delta:'URLs returned by the Chrome Management API'},
+      {...base,id:'toggle',title:'사이트별 확장 프로그램 접근 권한 전환 제안',delta:'toolbar menu and permissions API'},
+      {...base,id:'xslt',browser:'edge',title:'브라우저 내장 XSLT 기본 비활성화',delta:'XSLTProcessor JavaScript API'},
+    ],
+    daily_status:{[day]:{has_detail:true,...complete(3,3),
+      browser_results:{chrome:complete(2,2),edge:complete(1,1)}}},
+  };
+  const view = board('#board/updates/'+day+'/all', undefined, [], fixture);
+  assert.match(view.panel(), /기능 변경 2건/);
+  assert.match(view.panel(), /Chrome<\/b><small>변경 1건/);
+  view.input('board-query','API');
+  assert.equal(view.node('result-count').textContent,'목록 2건');
+  assert.deepEqual(view.cards().match(/data-card="[^"]+"/g), ['data-card="toggle"', 'data-card="xslt"']);
+  for (const term of ['Chrome Management API','아이콘 URL']) {
+    view.input('board-query',term);
+    assert.equal(view.node('result-count').textContent,'목록 0건');
+  }
+  assert.equal(vm.runInContext("data.daily_status['"+day+"'].change_count",view.context),3);
 });
