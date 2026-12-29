@@ -482,6 +482,27 @@ class PublicationHistoryTests(TestCase):
 
 
 class DashboardTopicTests(TestCase):
+    def test_return_contract_and_incidental_api_use(self):
+        from scripts.dashboard_topics import api_topic
+
+        for excerpt in (
+                'Icon URLs returned by the [Example API](https://example.com/api) will change to signed URLs.',
+                'The Payments API now returns a different error code.',
+                'The service changes the response schema of the Reports API.',
+                '관리 API가 반환하는 아이콘 URL 변경',
+                'Fixed randomized navigator.hardwareConcurrency values in scripts.'):
+            with self.subTest(excerpt=excerpt):
+                self.assertTrue(api_topic('동작 변경', excerpt=excerpt))
+        self.assertTrue(api_topic('관리 API 응답 필드 변경'))
+        for title, excerpt in (
+                ('API 응답 보기', 'The inspector previews URLs returned by the Reports API.'),
+                ('탭 미리보기', 'The preview uses links returned by the Reports API.'),
+                ('사이트 아이콘 표시', 'The icon is shown in the toolbar. The API now returns a URL.'),
+                ('사이트 설정', 'The API returns a list of links used by the settings page.'),
+                ('Canvas 녹화의 객체 인수·반환값 표시', 'Added support for showing return values.')):
+            with self.subTest(title=title):
+                self.assertFalse(api_topic(title, excerpt=excerpt))
+
     def test_chromestatus_definitions_require_the_same_single_feature(self):
         from scripts.dashboard_topics import api_topic, platform_summary
 
@@ -508,7 +529,10 @@ class DashboardTopicTests(TestCase):
                  'Focusable interface and sequential focus navigation',
                  'No Auto-Rewind for AnimationTrigger Play Methods',
                  'Renewed HTML insertion&streaming methods', 'TextTrackList and TextTrackCueList item methods',
-                 'Window Management')
+                 'Window Management', 'CSSPageDescriptor for @page at-rules', 'Storage Quota Usage Details',
+                 'IndexedDB database enumeration', 'Programmatic scroll promises',
+                 'HTTP response status code in Resource Timing', 'EME MediaKeySession Closed Reason',
+                 'Payment Request: Allow payment handlers to report back internal errors')
         for title in cases:
             with self.subTest(title=title):
                 feature = next(f for f in catalog if f['title'] == title)
@@ -516,7 +540,9 @@ class DashboardTopicTests(TestCase):
                 self.assertTrue(api_topic(title, definition=platform_summary(title, refs)))
         for title in ('Verifying IPFS client via HTTP APIs', 'Android Payment Apps',
                       'Payment handler minimal header UX', 'Support for commonName matching in Certificates',
-                      'Chrome Extensions - Click-to-script phase 2b fluid site access'):
+                      'Chrome Extensions - Click-to-script phase 2b fluid site access',
+                      'Dark mode support for web apps', 'Accordion pattern using name attribute on <details> elements',
+                      'IndexedDB: SQLite backend'):
             with self.subTest(title=title):
                 item = next(s for s in items if s['title'] == title)
                 self.assertFalse(api_topic(title, definition=platform_summary(title, [item])))
