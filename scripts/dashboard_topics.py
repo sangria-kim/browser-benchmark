@@ -1,0 +1,64 @@
+"""Classify dashboard topics only. Never change a feature or its evidence."""
+import re
+
+
+# Match the subject, not substrings like "shaping", IDs, URLs or API metadata.
+_API = re.compile(r'(?<![a-z0-9_])apis?(?![a-z0-9_])|\b(?:FileAPI|NPAPI)\b', re.I)
+_REFERENCE = re.compile(
+    r'(?:개별|상세|응답|출처)\s*API|API\s*(?:키|key|응답|호출 오류|문서 링크)|'
+    r'API(?:를|로|에|와)?\s*(?:통해|이용|활용|사용해|사용한|사용하는|기반|연동|의존|따라|언급|참조)|'
+    r'API로\s+.+(?:공유|저장|열기|보기|찾기|번역|검색|요약|보내기|표시)|'
+    r'\b(?:using|powered by|built on|backed by)\b[^.]*?\bAPIs?\b|\bAPI[- ]based\b|'
+    r'(?:토글|설정 화면|버튼|메뉴|대화상자|표시|알림창|안내|개선|\b(?:toolbar|button(?! mode)|settings|dialog|toggle|menu|UI)\b)'
+    r'.*?(?<![a-z0-9_])APIs?(?![a-z0-9_])|'
+    r'\bvia (?:the )?[^.]+ API(?:$|[),])|'
+    r'(?:개선|추가|지원|기능|변경|버튼|공유|보기|저장|탐색|로그인|검색)\s*[(（][^)]*API[)）]|'
+    r'APIs?(?![a-z0-9_]).*?(?:설정 화면|안내 문구|권한 요청 창|버튼 추가|toolbar|settings page)',
+    re.I,
+)
+
+# Reviewed platform interfaces whose names often omit "API". Limit matches to
+# the interface change itself. Inspector views of WebGPU, for example, stay visible.
+_INTERFACE = re.compile(
+    r'\b(?:CSS Typed Object Model|CSSOM View geometry utilities|CSSSupportsRule|CSSMediaRule|'
+    r'CSSContainerRule|DOMException|DataTransferItemList|QuotaExceededError|IntersectionObserver|'
+    r'NavigationTransition|CloseWatcher|RTCIceCandidatePair|RTCSessionDescriptionInit|RTCError|'
+    r'AudioContext|AudioWorklet|CanvasToneMapping|InputEvent|CustomEffect|ImageDecoder|'
+    r'SanitizerConfig|FileSystemHandle|WebDriver BiDi|WebMCP|WebCodecs|GPUPipelineError|'
+    r'Intl\.PluralRules|extensionTypes|runtime\.PlatformArch)(?![a-zA-Z0-9_])|'
+    r'\b(?:navigator|document|window|chrome|browser|history|[A-Z][a-zA-Z0-9]+)\.(?!(?:com|org|net|js)\b)[a-zA-Z_$]\w*|'
+    r'\b[a-z]+[A-Z][a-zA-Z0-9]*\(\)|'
+    r'\bfetch\(\)|'
+    r'^(?:WebGPU(?! WGSL 언어)|WebTransport|WebXR|WebUSB|Web Bluetooth|Web NFC|Async Clipboard|WebNN|WebSocket)\b|'
+    r'\b[A-Z][a-zA-Z0-9]*[A-Z][a-zA-Z0-9]* (?:interface|constructor)\b|WebAuthn 교차 기기 대체 URL|'
+    r'Fetch (?:요청 본문 스트리밍|스트리밍 업로드)|OffscreenCanvas|'
+    r'(?:공유 워커에서 전용 워커|SharedWorker에서 Dedicated Worker)|'
+    r'웹 확장 메시지의 구조화 복제|파일 시스템 핸들 직렬화|확장 저장소 접근 수준 설정|'
+    r'웹·확장에서 로컬 모델을 호출하는 WebAI|같은 출처 웹앱 사이의 사용자 지정 데이터 복사·붙여넣기|'
+    r'WebAssembly 예외의 스택 추적|unload 이벤트 지원 제거|pagehide·visibilitychange·unload'
+)
+# Only specific operations from the same card's excerpt, never a page-wide
+# search for the word API or a match on proposal/rollout status.
+_OPERATION = re.compile(
+    r'^(?:Added support for|New support for|Implemented|Added|Removed|Deprecated) (?:the )?'
+    r'(?:[A-Z][a-zA-Z.]* ){0,5}APIs?\b|'
+    r'Added support for (?:requesting OpenID4VP credentials with the Digital Credentials API|'
+    r'HighlightRegistry\.highlightsFromPoint\(\)|scripting\.ExecutionWorld|setAccessLevel\(\)|'
+    r'extensions to inject content scripts scoped to the page)|'
+    r'Adds a `shadowRoots` sequence to `StartViewTransitionOptions`|'
+    r'Developers can use getBoxQuads\(\)|^getDisplayMedia\(\) now restores|'
+    r'Firefox now fires mousedown , mouseup , and auxclick events|'
+    r'Web apps can specify the URL to open when a user clicks a notification'
+)
+
+
+def api_topic(*titles, excerpt=''):
+    """Prefer explicit UI context over an incidental interface name."""
+    titles = [re.sub(r'https?://\S+', '', t) for t in titles if t]
+    for title in titles:
+        if re.search(r'Web Inspector|Canvas 탭|Canvas 녹화|WebMCP 페이지 도구 사용', title):
+            return False
+        if _REFERENCE.search(title):
+            return False
+    return any(_API.search(t) or _INTERFACE.search(t) for t in titles) or bool(
+        _OPERATION.search(excerpt or ''))

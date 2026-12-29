@@ -61,6 +61,22 @@ test('actual renderer applies only visible filters after switching data layers',
  assert.equal(node('kind-label').hidden,true);assert.equal(node('build-label').hidden,true);assert.equal(node('change-label').hidden,true);assert.equal(node('judgment-status-label').hidden,true);
  assert.match(node('result-count').textContent,/1개 항목/);
  node('platform').value='Android';await vm.runInContext('render()',context);assert.match(node('result-count').textContent,/0개 항목/);
+ // Apply the topic rule before search, platform options and selection totals.
+ const api={...context.feature,key:'feature:api',api_topic:true,id:'api',title:'Fetch API',platform:['Android']};
+ context.input.selected.features.push(api);
+ context.input.visible_feature_count=3852;
+ node('platform').value='';node('search').value='Fetch';
+ await vm.runInContext('render()',context);
+ assert.equal(node('result-count').textContent,'0개 항목');
+ assert.equal(node('event-count').textContent,'1');
+ assert.doesNotMatch(node('platform').innerHTML,/Android/);
+ assert.match(node('source-totals').textContent,/카탈로그 3,852개/);
+ context.input.indexes.feature='features.json';
+ context.resourceData['features.json']=[api,context.feature];
+ node('all-kind').value='feature';node('judgment-status').value='';
+ await vm.runInContext("view='all';render()",context);
+ assert.equal(node('result-count').textContent,'0개 항목');
+ assert.equal(context.input.selected.features.length,2);
 });
 
 test('computed hash/report detail paths follow new encoding and old JSON remains compatible',async()=>{

@@ -72,7 +72,8 @@ class DailyBoardTests(TestCase):
     def test_december_13_safari_preview_cards_keep_receipt_and_have_version_258(self):
         day = '2026-12-13'
         features = json.loads((ROOT / browser_status.CATALOG).read_text())
-        payload = dict(events=[], catalog={}, source={'sha': '0' * 40})
+        catalog = json.loads((ROOT / 'dashboard/catalog.json').read_text())
+        payload = dict(events=[], catalog=catalog, source={'sha': '0' * 40})
         with TemporaryDirectory() as temp:
             output = Path(temp)
             write_home(output, ROOT, payload, [], {}, features=features, sources=load_source_items(ROOT))
@@ -86,6 +87,20 @@ class DailyBoardTests(TestCase):
         receipt = json.loads((ROOT / daily_status.FOLDER / f'{day}.json').read_text())
         self.assertEqual((71, 63), (receipt['collected_feature_count'], receipt['change_count']))
         self.assertEqual(receipt, {k: data['daily_status'][day][k] for k in receipt})
+        edge_id = 'daily-2026-12-13-feature-2e41ee79267da218cda33578'
+        edge, = [c for c in data['cards'] if c['id'] == edge_id]
+        self.assertNotIn(edge_id, data['api_topics'])
+        self.assertEqual(('edge', '마지막 탭을 닫아도 Edge 창 유지', '159.0.4402.55'),
+                         (edge['browser'], edge['title'], edge['version']))
+        self.assertIn('159.0.4402.72 정식 arm64', edge['device_test'])
+        for term in ('example.com', 'X로', '빈 새 탭', 'Cmd-W', '꺼짐 상태로 복원'):
+            self.assertIn(term, edge['condition'])
+        self.assertEqual(2, len(edge['media']))
+        for state, media in zip(('off', 'on'), edge['media']):
+            name = f'edge-last-tab-keep-window-{state}.png'
+            self.assertTrue(media['url'].endswith('/dashboard/captured-media/' + name))
+            self.assertIn('직접 캡처', media['note'])
+            self.assertTrue((ROOT / 'dashboard/captured-media' / name).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
 
     def test_december_13_opera_rollout_facts_only_apply_to_exact_revisions(self):
         catalog = {f['feature_id']: f for f in json.loads((ROOT / browser_status.CATALOG).read_text())}
@@ -464,3 +479,49 @@ class PublicationHistoryTests(TestCase):
         card = self.board()[1][-1]
         self.assertEqual(('158.0', ['Android'], '정식판', '근거 보강'),
                          tuple(card[k] for k in ('version', 'platform', 'stage', 'collection_kind')))
+
+
+class DashboardTopicTests(TestCase):
+    def test_new_titles_distinguish_interface_changes_from_use_and_references(self):
+        from scripts.dashboard_topics import api_topic
+
+        for title in ('AsyncContext JavaScript API 제안', 'New Widget APIs on Android',
+                      '알림 API 지원', '화면 캡처 API 제안', '신규 api 지원', 'navigator.share() 추가', 'MediaStreamTrack.getCapabilities()',
+                      'Firefox Beta: Fetch API에서 요청 본문 스트리밍 업로드', 'Iterator.zip() 지원',
+                      '웹 확장 프로그램 Offscreen API 지원', 'chrome.enterprise.policy API 도입'):
+            with self.subTest(title=title):
+                self.assertTrue(api_topic(title))
+        for title in ('사이트별 접근 토글과 chrome.permissions.addHostAccessRequest API 제안',
+                      '번역 API를 활용한 페이지 요약', '공유 API를 사용한 링크 전송', 'API 키 관리 화면', '탭 공유 버튼 (Web Share API)',
+                      'Share selected tabs using the Web Share API', 'AI 제안', 'Chrome 제안: SVG 이미지 크기 계산',
+                      'Gemini 배포 목록 누락이나 개별 API는 유지', 'Web Inspector에서 WebGPU 셰이더 편집',
+                      'Corner shaping', 'Autocapitalize', '참고 https://example.org/api/updates'):
+            with self.subTest(title=title):
+                self.assertFalse(api_topic(title, excerpt='See the API documentation.'))
+        self.assertTrue(api_topic('한글 기능 제목 편집 대기', 'Translation API'))
+        self.assertTrue(api_topic('이미지 디코더 추가', excerpt='Added support for the WebCodecs ImageDecoder API.'))
+        self.assertFalse(api_topic('Firefox 확장 프로그램의 DNS over HTTPS 설정과 제어 표시',
+                                   excerpt='Extensions can configure DoH with the dns API.'))
+
+    def test_real_mixed_proposal_and_gemini_media_survive_projection(self):
+        from unittest.mock import patch
+
+        catalog = json.loads((ROOT / 'dashboard/catalog.json').read_text())
+        features = json.loads((ROOT / browser_status.CATALOG).read_text())
+        titles = json.loads((ROOT / 'dashboard/daily/titles.json').read_text())
+        keys = {'feature-04d39cedf8b4b427de5e45ac', 'feature-b709848740747736b3054df2',
+                'feature-06b7d1fda7381a140a221c69', 'feature-90c1d83709598fffee6a8645',
+                'feature-6ba42247f6824607a2b34de8'}
+        cards = [dict(id='daily-2026-12-13-' + f['feature_id'], original=f['title'],
+                      title=titles.get(f['feature_id'], f['title']), media=[], browser='chrome')
+                 for f in features if f['feature_id'] in keys]
+        self.assertEqual(len(keys), len(cards))
+        with TemporaryDirectory() as temp, patch('scripts.dashboard_collection.daily_board', return_value=({}, cards)):
+            path = Path(temp)
+            write_home(path, path, dict(events=[], catalog=catalog, source={}), [], {})
+            html = (path / 'index.html').read_text()
+            page = json.loads(html.split('id="daily-data">')[1].split('</script>')[0])
+        self.assertEqual(['daily-2026-12-13-feature-b709848740747736b3054df2'], page['api_topics'])
+        self.assertEqual(len(keys), len(page['cards']))
+        for card in page['cards']:
+            self.assertEqual(catalog.get('sources', {}).get(card['id'], {}).get('media', []), card['media'])

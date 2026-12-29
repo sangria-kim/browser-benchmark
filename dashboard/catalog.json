@@ -248,5 +248,24 @@
         "note": "같은 Mac의 Chrome 스킬 갤러리 화면을 직접 캡처했습니다."
       }
     ]
-  }, "daily-2026-12-13-feature-6ba42247f6824607a2b34de8": {"media": [{"type": "image", "url": "https://raw.githubusercontent.com/sangria-kim/browser-benchmark/main/dashboard/captured-media/chrome-gemini-skill-auto-on-wide.png", "label": "스킬 자동 적용 켜짐", "note": "macOS Chrome 159.0.8154.113 정식에서 추천 스킬 저장 전 편집 화면을 직접 캡처. 자동 호출 결과는 검증하지 않았습니다."}, {"type": "image", "url": "https://raw.githubusercontent.com/sangria-kim/browser-benchmark/main/dashboard/captured-media/chrome-gemini-skill-auto-off-wide.png", "label": "스킬 자동 적용 꺼짐", "note": "같은 Mac에서 스위치를 끈 편집 화면을 직접 캡처. 저장하거나 자동 호출 결과를 검증하지 않았습니다."}]}}
+  }, "daily-2026-12-13-feature-6ba42247f6824607a2b34de8": {"media": [{"type": "image", "url": "https://raw.githubusercontent.com/sangria-kim/browser-benchmark/main/dashboard/captured-media/chrome-gemini-skill-auto-on-wide.png", "label": "스킬 자동 적용 켜짐", "note": "macOS Chrome 159.0.8154.113 정식에서 추천 스킬 저장 전 편집 화면을 직접 캡처. 자동 호출 결과는 검증하지 않았습니다."}, {"type": "image", "url": "https://raw.githubusercontent.com/sangria-kim/browser-benchmark/main/dashboard/captured-media/chrome-gemini-skill-auto-off-wide.png", "label": "스킬 자동 적용 꺼짐", "note": "같은 Mac에서 스위치를 끈 편집 화면을 직접 캡처. 저장하거나 자동 호출 결과를 검증하지 않았습니다."}]},
+    "daily-2026-12-13-feature-2e41ee79267da218cda33578": {
+      "device_test": "사용자 직접 확인 · Edge 159.0.4402.72 정식 arm64",
+      "condition": "원천 버전은 Edge 159.0.4402.55입니다. 실기에서 설정을 켠 뒤 별도 창의 마지막 탭(example.com)을 X로 닫자 새 탭이 열리고 창이 유지됐습니다. 빈 새 탭에서 Cmd-W를 누르자 창이 닫혔습니다. 확인 후 스위치를 원래의 꺼짐 상태로 복원했습니다.",
+      "media": [
+        {
+          "type": "image",
+          "url": "https://raw.githubusercontent.com/sangria-kim/browser-benchmark/main/dashboard/captured-media/edge-last-tab-keep-window-off.png",
+          "label": "마지막 탭을 닫을 때 새 Edge 창 열어 두기 · 꺼짐",
+          "note": "사용자 직접 캡처 · Edge 159.0.4402.72 정식 arm64 · 설정 꺼짐"
+        },
+        {
+          "type": "image",
+          "url": "https://raw.githubusercontent.com/sangria-kim/browser-benchmark/main/dashboard/captured-media/edge-last-tab-keep-window-on.png",
+          "label": "마지막 탭을 닫을 때 새 Edge 창 열어 두기 · 켜짐",
+          "note": "사용자 직접 캡처 · Edge 159.0.4402.72 정식 arm64 · 설정 켜짐"
+        }
+      ]
+    }
+  }
 }

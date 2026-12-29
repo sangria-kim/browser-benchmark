@@ -14,7 +14,7 @@ const base = {
 };
 const complete = (changes, total) =>
   ({status:'complete', change_count:changes, collected_feature_count:total});
-function board(hash = '', savedLayout) {
+function board(hash = '', savedLayout, api_topics = []) {
   const handlers = {};
   const nodes = {};
   let focus;
@@ -26,7 +26,7 @@ function board(hash = '', savedLayout) {
     };
   }
   node('daily-data').textContent = JSON.stringify({
-    drafts:[], issues:[],
+    drafts:[], issues:[], api_topics,
     cards:[
       {...base, id:'one'}, {...base, id:'two', browser:'edge', title:'메뉴', brief:'창 관리',
         original:'Menu', collection_kind:'근거 보강', stage:'단계 미확인'},
@@ -34,8 +34,8 @@ function board(hash = '', savedLayout) {
       {...base, id:'archived', day:'2028-02-22', brief:base.title, delta:'원문 <발췌>'},
     ],
     daily_status:{
-      [day]:{...complete(1,2), browser_results:{chrome:complete(1,1), edge:complete(0,1)}},
-      [older]:{status:'incomplete', change_count:null,
+      [day]:{has_detail:true,...complete(1,2), browser_results:{chrome:complete(1,1), edge:complete(0,1)}},
+      [older]:{has_detail:true,status:'incomplete', change_count:null,
         browser_results:{chrome:complete(1,1), edge:{status:'incomplete'}}},
       '2028-02-27':complete(0,0),
     },
@@ -262,4 +262,33 @@ test('version and release filters keep their evidence rules while the badge show
   assert.match(badge('정식판 내 초기 미리보기'), /pending">정식판 내 초기 미리보기</);
   assert.match(badge('소스 실험'), /pending">소스 실험</);
   assert.match(badge(), /pending">미확인</);
+});
+
+test('API topics stay in receipts but never reach cards, search, tabs or the calendar', () => {
+  const view = board('#board/updates/'+day+'/all', undefined, ['one', 'two', 'older', 'archived']);
+  assert.equal(view.node('result-count').textContent,'목록 0건');
+  assert.doesNotMatch(view.cards(), /data-card=/);
+  assert.match(view.panel(), /Chrome<\/b><small>변경 0건/);
+  assert.doesNotMatch(view.panel(), /근거 보강 1건|기능 변경 1건|문서 158/);
+  view.input('board-query','Tab options');
+  assert.equal(view.node('result-count').textContent,'목록 0건');
+  const cells=vm.runInContext("calendarCells('2028-02-01', '"+day+"', '2028-03-01')",view.context);
+  assert.match(cells,/2028-02-29 · 변경 0건/);
+  assert.match(cells,/2028-02-28 · 조사 미완료"/);
+  assert.doesNotMatch(cells,/보관 카드 1건|확인된 변경 1건/);
+  assert.equal(vm.runInContext("data.daily_status['"+day+"'].collected_feature_count",view.context),2);
+  view.go('#observatory/updates/'+day);
+  assert.equal(view.node('result-count').textContent,'카드 0건');
+  assert.equal(vm.runInContext("byId.has('one')",view.context),false);
+});
+
+test('visible evidence counts remain separate from visible changes and search', () => {
+  const view = board('#board/updates/'+day+'/all', undefined, ['one']);
+  assert.match(view.panel(),/기능 변경 없음 · 근거 보강 1건/);
+  assert.equal(view.node('result-count').textContent,'목록 1건');
+  view.input('board-query','Tab options');
+  assert.equal(view.node('result-count').textContent,'목록 0건');
+  view.input('board-query','Menu');
+  assert.equal(view.node('result-count').textContent,'목록 1건');
+  assert.match(view.cards(),/data-card="two"/);
 });
