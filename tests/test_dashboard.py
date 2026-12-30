@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -65,6 +66,43 @@ class DashboardDataTests(unittest.TestCase):
         self.assertIn('href="style.css"',html)
         self.assertIn('src="app.js"',html)
         self.assertEqual(self.data['source']['sha'].__len__(),40)
+
+    def test_mobile_capture_gallery_preserves_card_provenance_and_limited_evidence(self):
+        board = (self.output / 'index.html').read_text()
+        self.assertIn('href="mobile-captures/2026-12/index.html"', board)
+        data = json.loads(board.split('id="daily-data">')[1].split('</script>')[0])
+        cards = {c['id']: c for c in data['cards']}
+        gallery = self.output / 'mobile-captures/2026-12'
+        manifest = json.loads((gallery / 'manifest.json').read_text())
+        page = (gallery / 'index.html').read_text()
+        items = manifest['items']
+        self.assertEqual(23, len(items))
+        self.assertEqual(13, sum(bool(x['card_id']) for x in items))
+        self.assertEqual(7, sum(not x['card_id'] and x['status'] in ('동작 확인', '부분 확인') for x in items))
+        paths = {}
+        for x in items:
+            self.assertIn(x['id'], page)
+            for image in x['images']:
+                name = image['name']
+                file = self.output / 'captured-media/2026-12-mobile' / name
+                self.assertEqual(image['sha256'], hashlib.sha256(file.read_bytes()).hexdigest())
+                self.assertIn('src="../../captured-media/2026-12-mobile/' + name + '"', page)
+                paths[name] = image['sha256']
+            if not x['card_id']:
+                self.assertFalse(any(c['id'].endswith('-' + x['id']) and any('/2026-12-mobile/' in m['url'] for m in c['media']) for c in data['cards']))
+                continue
+            card = cards[x['card_id']]
+            self.assertNotIn(card['id'], data['api_topics'])
+            self.assertIn(x['status'], card['device_test'])
+            self.assertIn(x['ver'], card['device_test'])
+            self.assertIn(x['note'], card['condition'])
+            actual = {m['url'].rsplit('/',1)[1] for m in card['media'] if '/2026-12-mobile/' in m['url']}
+            self.assertEqual({i['name'] for i in x['images']}, actual)
+        self.assertEqual(38, len(paths))
+        # A later installed Stable build must not replace the original source version/channel.
+        edge_id = 'daily-2026-12-16-feature-8a97432d17f5abdb5ac79983'
+        self.assertEqual(('미확인', '정식판'), (cards[edge_id]['version'], cards[edge_id]['stage']))
+        self.assertIn('159.0.4402.72', cards[edge_id]['device_test'])
 
     def test_public_catalog_has_no_operational_exports(self):
         text = (ROOT/'dashboard/catalog.json').read_text()
