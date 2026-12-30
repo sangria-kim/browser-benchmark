@@ -487,6 +487,9 @@ def build(output):
     payload['research'] = build_research(output, payload, base)
     from scripts.decision_topics import example_html
     (output / 'decision-topics.html').write_text(example_html(), encoding='utf-8')
+    # Preserve the separately collected device evidence without creating daily receipts.
+    shutil.copytree(ROOT / 'dashboard/mobile-captures/2026-12', output / 'mobile-captures/2026-12', dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'dashboard/captured-media/2026-12-mobile', output / 'captured-media/2026-12-mobile', dirs_exist_ok=True)
     (output / '.nojekyll').touch()
     print(f'Built {len(events)} events, {len(set(d["feature_id"] for d in events))} features, {len(flags)} flags → {output}')
     return payload
