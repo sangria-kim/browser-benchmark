@@ -361,11 +361,15 @@ function boardFilters(rows) {
   if (!versions.includes(boardVersion)) boardVersion = '';
   const versionLabel = (value) => value === 'unknown' ? '미확인'
     : value.startsWith('document:') ? '문서 ' + value.slice(9) : value.slice(8);
+  const captureHref = location.protocol === 'file:'
+    ? 'https://sangria-kim.github.io/browser-benchmark/mobile-captures/2026-12/index.html'
+    : 'mobile-captures/2026-12/index.html';
   return '<div class="board-filters">' +
     '<label>공개 상태<select id="board-release">' + choice('', '모든 상태', boardRelease) +
       releases.map((value) => choice(value, releaseLabels[value], boardRelease)).join('') + '</select></label>' +
     '<label>버전<select id="board-version">' + choice('', '모든 버전', boardVersion) +
       versions.map((value) => choice(value, versionLabel(value), boardVersion)).join('') + '</select></label>' +
+    '<a class="mobile-capture-link" href="' + captureHref + '">모바일 실기 캡처 ↗</a>' +
     '<span id="result-count" role="status"></span></div>';
 }
 function boardTabs() {

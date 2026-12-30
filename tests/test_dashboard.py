@@ -69,7 +69,9 @@ class DashboardDataTests(unittest.TestCase):
 
     def test_mobile_capture_gallery_preserves_card_provenance_and_limited_evidence(self):
         board = (self.output / 'index.html').read_text()
-        self.assertIn('href="mobile-captures/2026-12/index.html"', board)
+        self.assertIn('mobile-captures/2026-12/index.html', board)
+        header = board.split('<header', 1)[1].split('</header>', 1)[0]
+        self.assertNotIn('mobile-capture-link', header)
         data = json.loads(board.split('id="daily-data">')[1].split('</script>')[0])
         cards = {c['id']: c for c in data['cards']}
         gallery = self.output / 'mobile-captures/2026-12'

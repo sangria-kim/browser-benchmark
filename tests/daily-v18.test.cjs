@@ -14,7 +14,7 @@ const base = {
 };
 const complete = (changes, total) =>
   ({status:'complete', change_count:changes, collected_feature_count:total});
-function board(hash = '', savedLayout, api_topics = [], fixture) {
+function board(hash = '', savedLayout, api_topics = [], fixture, protocol = 'https:') {
   const handlers = {};
   const nodes = {};
   let focus;
@@ -42,9 +42,9 @@ function board(hash = '', savedLayout, api_topics = [], fixture) {
   });
   const addEventListener = (event, fn) => { handlers[event] = fn; };
   const context = vm.createContext({
-    location:{protocol:'https:', hash}, window:{addEventListener},
+    location:{protocol, hash}, window:{addEventListener},
     localStorage:{getItem(){return savedLayout;},setItem(){}},
-    document:{body:{dataset:{}}, getElementById:node, addEventListener, querySelector(){return null;}},
+    document:{body:{dataset:{}}, getElementById:node, addEventListener, querySelector(){return null;}, querySelectorAll(){return [];}},
   });
   vm.runInContext(fs.readFileSync('dashboard/daily/app.js','utf8'), context);
   function input(id, value, event = 'input') {
@@ -145,6 +145,21 @@ test('header shows only the brand and stale layout preferences cannot hide the b
   assert.match(view.panel(), /id="board-day"/);
   view.go('#observatory/updates/'+day);
   assert.equal(view.context.document.body.dataset.layout, 'observatory');
+});
+
+test('mobile captures link stays in the board filters across date and browser changes', () => {
+  const view = board();
+  const check = () => {
+    const filters = view.panel().match(/<div class="board-filters">[\s\S]*?<\/div>/)[0];
+    assert.match(filters, /<a class="mobile-capture-link" href="mobile-captures\/2026-12\/index.html">모바일 실기 캡처 ↗<\/a>/);
+    assert.equal(view.panel().match(/class="mobile-capture-link"/g).length, 1);
+    assert.match(filters, /id="result-count" role="status"/);
+  };
+  check();
+  view.go('#board/updates/'+older+'/edge');
+  check();
+  const offline = board('', undefined, [], undefined, 'file:');
+  assert.match(offline.panel(), /href="https:\/\/sangria-kim\.github\.io\/browser-benchmark\/mobile-captures\/2026-12\/index.html"/);
 });
 
 test('day and Today clicks commit immediately and keep the current browser', () => {
